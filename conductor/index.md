@@ -28,6 +28,17 @@ workers, execute studies or close tracks.
 
 ## Current issue reconciliation
 
+### Pedigree maturity and single-paper programme — 2 January 2027
+
+The owner has authorised the [CM01.7–CM01.14 programme](./tracks/investigation-representations_20261130/pedigree-maturity-20270102/README.md)
+with source/version conformance profiles, native API hardening, generated/mutation
+qualification, FOSS comparisons, analytical interchange and five linked experiments
+for one publication. The programme uses synthetic data and agents, with the owner
+as developer reviewer; no additional human participants or new ethics application
+are planned. Agent interpretation is not human clinical/community validation.
+The audit's native-context and conformance gaps remain open until repaired and
+qualified. Earlier package 0.3.2 receipts remain valid for their stated scope.
+
 ### Pedigree distribution and review follow-through — 2 January 2027
 
 [PR #381](https://github.com/edithatogo/rcagent/pull/381) received package **0.3.2**

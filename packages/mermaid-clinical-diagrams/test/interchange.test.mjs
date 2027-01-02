@@ -408,6 +408,14 @@ test('reduced import rejects malformed options, invalid pedigree objects and unk
   assert.throws(() => importPedigree(Array.from({ length: 201 }, (_, index) => 'F P' + index + ' 0 0 0 0').join('\n'), { format: 'plink-fam', ...classified }), /1 to 200/u);
 });
 
+test('Phenopackets import does not admit hidden non-enumerable identity fields', () => {
+  const hidden = Object.defineProperties({}, Object.fromEntries(
+    Object.entries(personRow('P')).map(([key, value]) => [key, { value }]),
+  ));
+  assert.throws(() => importPedigree(jsonComponent([hidden]), { format: 'phenopackets-v2', ...classified }),
+    { name: 'PedigreeInterchangeError', message: 'Invalid familyId for phenopackets-v2' });
+});
+
 test('Phenopackets JSON input with spaced family identifiers retains valid component mappings', () => {
   const input = jsonComponent([personRow('Person A', 'FEMALE', 'UNAFFECTED', { familyId: 'Family A' })]);
   const imported = importPedigree(JSON.stringify(input), { format: 'phenopackets-v2', ...classified, sourceLabel: '[Synthetic component]', conditionLabel: '[Supplied finding]' });
@@ -415,4 +423,18 @@ test('Phenopackets JSON input with spaced family identifiers retains valid compo
   assert.equal(imported.document.conditions[0].label, '[Supplied finding]');
   const result = exportPedigree(imported.document, { format: 'phenopackets-v2', allowLoss: true, ...imported.mappings });
   assert.deepEqual(result.data, input);
+});
+
+test('unimplemented family-history formats cannot acquire clinical semantics through the reduced adapters', () => {
+  // Original synthetic snippets: no genetic or sex assertions are inferred.
+  const gedcom = '0 HEAD\n1 GEDC\n2 VERS 7.0\n0 @A@ INDI\n0 @B@ INDI\n0 @C@ INDI\n1 FAMC @F@\n2 PEDI BIRTH\n0 @F@ FAM\n1 HUSB @A@\n1 WIFE @B@\n1 CHIL @C@\n0 TRLR\n';
+  const familyHistory = { resourceType: 'FamilyMemberHistory', status: 'completed', patient: { reference: 'Patient/SYNTHETIC' }, relationship: { text: '[Supplied relationship]' } };
+  for (const [format, input] of [['gedcom7', gedcom], ['gedcomx', { persons: [] }], ['fhir-r5-familymemberhistory', familyHistory], ['plink-ped-map', 'F P 0 0 1 2 A G\n']]) {
+    const before = structuredClone(input);
+    assert.throws(() => importPedigree(input, { format, ...classified }), /Import format must be/u);
+    assert.throws(() => exportPedigree(family(), { format, allowLoss: true }), /Export format must be/u);
+    assert.deepEqual(input, before);
+  }
+  const completePhenopacket = { id: 'SYNTHETIC', subject: { id: 'P' }, pedigree: jsonComponent([personRow('P')]) };
+  assert.throws(() => importPedigree(completePhenopacket, { format: 'phenopackets-v2', ...classified }), /not an entire Phenopacket/u);
 });

@@ -1,0 +1,588 @@
+{
+  "schema_version": 1,
+  "observed_on": "2027-01-02",
+  "timezone": "Australia/Brisbane",
+  "purpose": "Source-grounded reuse and publication-design recommendation for one pedigree software paper",
+  "execution_scope": {
+    "repository_edits": false,
+    "models_executed": false,
+    "workflows_dispatched": false,
+    "align_tests_executed": false,
+    "models_lang_tests_executed": false,
+    "status": "Source inspection and official policy research; test names indicate inspected tests, not fresh passing executions."
+  },
+  "repositories": {
+    "edithatogo/align": {
+      "revision": "03ff83e050fa1e6fd6b386520e9bca4b6b4eec52"
+    },
+    "edithatogo/repository-standards": {
+      "revision": "c977621e6246766c6d4c2d4f30b1fc3088dd8fb7"
+    },
+    "edithatogo/models_lang": {
+      "revision": "19fc48a69610b7d6b4232ea4071bf4f649c30362"
+    },
+    "edithatogo/kairos": {
+      "revision": "a11e18450ce652d12f58298a9df630a9961a9a91"
+    }
+  },
+  "recommendation": {
+    "journal": "BMC Bioinformatics",
+    "article": "One full software-focused Research article; verify current submission type/details before submission",
+    "confidence": "Fit assessment, not an editorial acceptance prediction",
+    "working_title": "Standards-traceable pedigree diagrams in Mermaid: conformance, interoperability and computational interpretation",
+    "fallback": "Bioinformatics Advances Original Article only if its exceptional synthetic-only justification and authorship policy are satisfied; Journal of Community Genetics if community-facing claims remain motivation/implications rather than unmeasured outcomes. Real biological-data collection is excluded from this programme.",
+    "design": "Five linked technical experiments, with owner-only formative developer review and no recruited human cohort."
+  },
+  "reuse": [
+    {
+      "component": "Align documentary correspondence",
+      "decision": "Reuse as optional offline evidence-analysis consumer, not a renderer dependency",
+      "revision": "03ff83e050fa1e6fd6b386520e9bca4b6b4eec52",
+      "interfaces": [
+        "AlignmentDocument::from_json/validate/digest",
+        "DecisionHistory::propose/review",
+        "ReviewedSelection::from_histories",
+        "graph::coverage",
+        "lineage::difference/recompute"
+      ],
+      "purpose": "Trace standard editions and clauses to scoped requirements, implementation and evidence; retain unknown/not-applicable/missing and withdrawn mappings.",
+      "limits": [
+        "Reviewed documentary coverage is not clinical equivalence or formal compliance certification.",
+        "The requirement graph is not a pedigree or kinship graph.",
+        "Requires current authorized review for reviewed-selection coverage; automated proposals must retain their origin.",
+        "Published crate unavailable: Cargo package align-frame has publish=false; Rust1.100.1 in inspected manifest."
+      ]
+    },
+    {
+      "component": "Align evaluation",
+      "decision": "Reuse only for matching binary documentary questions",
+      "interfaces": [
+        "EvaluationDataset::from_json/validate/digest",
+        "evaluation::evaluate(dataset,method_revision,predictions,partition,threshold)",
+        "evaluation::risk_coverage",
+        "evaluation::calibrate"
+      ],
+      "tests": [
+        "tests/evaluation_contracts.rs"
+      ],
+      "purpose": "Complete case inventory, distinct nonanswers/failures, explicit known-label denominators, calibration-only selection.",
+      "limits": [
+        "Binary directional support only; richer semantic/graph metrics remain in pedigree evaluator.",
+        "All partitions must be nonempty; group/source-family/edition/content cannot cross partitions.",
+        "Do not manufacture different clinical-standard edition IDs to pass splitting checks; domain-specific family manifest belongs in linked artifact.",
+        "Synthetic labels do not become independent human review."
+      ]
+    },
+    {
+      "component": "Align model validation",
+      "decision": "Conditional structured-documentary proposals only",
+      "interfaces": [
+        "models::ModelIdentity",
+        "models::ProposalExpectation",
+        "models::StructuredModelOutput::from_json",
+        "models::check_model_run"
+      ],
+      "tests": [
+        "tests/model_contracts.rs"
+      ],
+      "limits": [
+        "Requires exact asset/tokenizer digests and independently supplied semantic expectations.",
+        "Not a generic VLM/chat response validator.",
+        "Successful output is Proposed only; hosted assets unavailable to researcher must not receive invented digest values."
+      ]
+    },
+    {
+      "component": "Repository Standards canonical research envelope",
+      "decision": "Reuse directly as canonical experiment definition and attempt record",
+      "interfaces": [
+        "scripts/research_evidence.py: definition_id/validate/verify_artifacts/render_pipeline",
+        "CLI verify RECORD --artifact-root DIRECTORY",
+        "schemas/research-evidence-run.schema.json"
+      ],
+      "current_revision": "c977621e6246766c6d4c2d4f30b1fc3088dd8fb7",
+      "align_consumed_revision": "d88303bf133e887c68a05602c462b5f8fd3f894e",
+      "schema_blob_sha": "2ff1768199004e1eed3ec912cf796f32fe82ea83",
+      "current_verifier_blob_sha": "7812cc76e0531c004f088d4529f1ba741268ca12",
+      "align_pinned_verifier_blob_sha": "1496481f9ade33d3f4d44450e02ff1949cfa620a",
+      "tests": [
+        "tests/test_research_evidence.py",
+        "align/tests/fixtures/evaluation/research_contracts.py"
+      ],
+      "limits": [
+        "Schema bytes unchanged across inspected pins; verifier bytes changed. Review/requalify chosen pin.",
+        "Local artifact integrity and run identity do not authenticate independent scientific validity.",
+        "Preserve separate attempt IDs and all failed/partial/not-run states; no new ledger or scheduler."
+      ]
+    },
+    {
+      "component": "models_lang dataset preparation",
+      "decision": "Optional reuse of existing byte-bound preparation and freeze interface",
+      "interfaces": [
+        "models_lang_decisions.dataset.validate_dataset(value,root)",
+        "models_lang_decisions.dataset.freeze_dataset(value,root,output)",
+        "qualification-dataset validate/freeze"
+      ],
+      "tests": [
+        "tests/test_dataset.py"
+      ],
+      "limits": [
+        "Supports up to2000cases; normalization/trigram checks do not eliminate leakage.",
+        "Consumers own semantic scoring.",
+        "Authored synthetic labels remain authored; independent-adjudication requirements cannot be declared satisfied by the owner or agents.",
+        "Preparation may correctly remain blocked for task qualification while valid as synthetic benchmark material."
+      ]
+    },
+    {
+      "component": "models_lang native decisions/intake",
+      "decision": "No direct pedigree reuse without a reviewed compatible adapter",
+      "interfaces": [
+        "models_lang_decisions.contract.request_bytes/validate_request/normalize_response/validate_bundle/validate_run",
+        "models_lang_decisions.consumer_evaluation.load_intake(root,path)"
+      ],
+      "tests": [
+        "tests/test_consumer_evaluation.py",
+        "tests/test_native_decisions.py"
+      ],
+      "limits": [
+        "Native primitives are choice/noul/score, not chat or multimodal.",
+        "Consumer intake has exact D03 source profiles, not pedigree evaluator support.",
+        "Registry documentation reports no accepted task qualifications; current functional records cannot qualify pedigree tasks.",
+        "Do not silently rescale metrics or convert replay to an inference-execution claim."
+      ]
+    },
+    {
+      "component": "Kairos",
+      "decision": "Exclude from this programme",
+      "reason": "Inspected README describes discrete-event/agent-based simulation; no simulation requirement in this static renderer/interchange/interpretation study."
+    }
+  ],
+  "design": [
+    {
+      "id": "E1",
+      "name": "Standards and semantic contract",
+      "unit": "Versioned requirement/fixture",
+      "outputs": [
+        "Source-edition traceability",
+        "Supported/unsupported/not-applicable/unknown scope",
+        "Independent expected semantic assertions"
+      ]
+    },
+    {
+      "id": "E2",
+      "name": "Generated cases, mutation and host contract",
+      "unit": "Pedigree family/generator template and tested package/runtime tuple",
+      "outputs": [
+        "Seeded generated population",
+        "Property/metamorphic outcomes",
+        "Code and domain-specific mutation outcomes",
+        "Native Mermaid and browser matrix"
+      ]
+    },
+    {
+      "id": "E3",
+      "name": "Comparator and resource study",
+      "unit": "Same representable pedigree across paired tool versions",
+      "outputs": [
+        "Common-denominator and capability-extension results separately",
+        "All planned runs/failures",
+        "Layout/geometry/semantic-preservation endpoints",
+        "Runtime/memory with provenance"
+      ]
+    },
+    {
+      "id": "E4",
+      "name": "Interchange and analytical oracle",
+      "unit": "Loss-accounted pedigree conversion and relationship query",
+      "outputs": [
+        "Round-trip loss manifest",
+        "Parentage/kinship/inbreeding checks only on exact supported assumptions",
+        "Independent deterministic oracle",
+        "No conflation of social/gestational/donor links with genetic edges"
+      ]
+    },
+    {
+      "id": "E5",
+      "name": "Agent interpretation and owner formative review",
+      "unit": "Pedigree family across frozen representations/model tuples",
+      "outputs": [
+        "Structured predicate answers against deterministic oracle",
+        "All failures/abstentions and representation-specific errors",
+        "Held-out generator lineages",
+        "Owner design notes as software QA, not human-subject outcomes"
+      ]
+    }
+  ],
+  "ethics_boundary": {
+    "design_choice": "Use wholly fictional authored/generated pedigrees, software artifacts, and model outputs. Owner review is author/developer design QA, not an n=1 usability participant study.",
+    "source_summary": "NHMRC2025 treats nonhuman research separately from exempt human research. Scope lists literature review, specified public-data and aggregate-data research; secondary-use provisions caution that internet access alone does not establish consent. Formal exemption for eligible human research is institutional, with a recorded decision.",
+    "limits": [
+      "No automatic ethics promise from synthetic/public/owner-only labels.",
+      "Do not collect personal clinical histories or measured clinician/patient outcomes under this design.",
+      "Record actual applicable institutional scope/policy; use a prior determination only if it covers this work.",
+      "Public actual biological data require provenance/rights/consent-context checking; journal demand does not justify relabelling synthetic data."
+    ]
+  },
+  "unsupported_claims": [
+    "100percent compliance with all possible standards",
+    "All edge cases exhausted",
+    "Clinical safety or efficacy",
+    "Clinician/patient usability benefit",
+    "Community access/equity improvement",
+    "Independent human validation from agents/owner QA",
+    "Frontier advance solely from more tests"
+  ],
+  "sources": [
+    {
+      "repository": "edithatogo/align",
+      "revision": "03ff83e050fa1e6fd6b386520e9bca4b6b4eec52",
+      "path": "AGENTS.md",
+      "blob_sha": "fb3b5caa19aea6b3deec8e9b9a5fd3f95f3bee52",
+      "url": "https://github.com/edithatogo/align/blob/03ff83e050fa1e6fd6b386520e9bca4b6b4eec52/AGENTS.md",
+      "inspection": "source_read"
+    },
+    {
+      "repository": "edithatogo/align",
+      "revision": "03ff83e050fa1e6fd6b386520e9bca4b6b4eec52",
+      "path": "README.md",
+      "blob_sha": "a747aa63336a85cc77004a92b1050db2bef4ebdf",
+      "url": "https://github.com/edithatogo/align/blob/03ff83e050fa1e6fd6b386520e9bca4b6b4eec52/README.md",
+      "inspection": "source_read"
+    },
+    {
+      "repository": "edithatogo/align",
+      "revision": "03ff83e050fa1e6fd6b386520e9bca4b6b4eec52",
+      "path": "Cargo.toml",
+      "blob_sha": "f465420cfcc461ff0f3411544032be541eb20747",
+      "url": "https://github.com/edithatogo/align/blob/03ff83e050fa1e6fd6b386520e9bca4b6b4eec52/Cargo.toml",
+      "inspection": "source_read"
+    },
+    {
+      "repository": "edithatogo/align",
+      "revision": "03ff83e050fa1e6fd6b386520e9bca4b6b4eec52",
+      "path": "src/lib.rs",
+      "blob_sha": "9caecbc458bc9bbdbfb07d474a8d621699fe2a36",
+      "url": "https://github.com/edithatogo/align/blob/03ff83e050fa1e6fd6b386520e9bca4b6b4eec52/src/lib.rs",
+      "inspection": "source_read"
+    },
+    {
+      "repository": "edithatogo/align",
+      "revision": "03ff83e050fa1e6fd6b386520e9bca4b6b4eec52",
+      "path": "src/evaluation.rs",
+      "blob_sha": "29f017a61515f2ef1908a84300330e5466c4689d",
+      "url": "https://github.com/edithatogo/align/blob/03ff83e050fa1e6fd6b386520e9bca4b6b4eec52/src/evaluation.rs",
+      "inspection": "source_read"
+    },
+    {
+      "repository": "edithatogo/align",
+      "revision": "03ff83e050fa1e6fd6b386520e9bca4b6b4eec52",
+      "path": "src/models.rs",
+      "blob_sha": "4285ec84b555ca6e30376109ad61491190014b66",
+      "url": "https://github.com/edithatogo/align/blob/03ff83e050fa1e6fd6b386520e9bca4b6b4eec52/src/models.rs",
+      "inspection": "source_read"
+    },
+    {
+      "repository": "edithatogo/align",
+      "revision": "03ff83e050fa1e6fd6b386520e9bca4b6b4eec52",
+      "path": "docs/contracts.md",
+      "blob_sha": "721393d8501ef998df431e71cf3d34b4cb6d5d61",
+      "url": "https://github.com/edithatogo/align/blob/03ff83e050fa1e6fd6b386520e9bca4b6b4eec52/docs/contracts.md",
+      "inspection": "source_read"
+    },
+    {
+      "repository": "edithatogo/align",
+      "revision": "03ff83e050fa1e6fd6b386520e9bca4b6b4eec52",
+      "path": "docs/graph.md",
+      "blob_sha": "cd4c4b3368a346b12776631034982e4a4d30a2c1",
+      "url": "https://github.com/edithatogo/align/blob/03ff83e050fa1e6fd6b386520e9bca4b6b4eec52/docs/graph.md",
+      "inspection": "source_read"
+    },
+    {
+      "repository": "edithatogo/align",
+      "revision": "03ff83e050fa1e6fd6b386520e9bca4b6b4eec52",
+      "path": "docs/evaluation.md",
+      "blob_sha": "930c345cf3ad9acb0e7a4f0976078bc7d97c7e6e",
+      "url": "https://github.com/edithatogo/align/blob/03ff83e050fa1e6fd6b386520e9bca4b6b4eec52/docs/evaluation.md",
+      "inspection": "source_read"
+    },
+    {
+      "repository": "edithatogo/align",
+      "revision": "03ff83e050fa1e6fd6b386520e9bca4b6b4eec52",
+      "path": "docs/models.md",
+      "blob_sha": "dec640c6424761699ee7a0dc5cb8ab1cc235c863",
+      "url": "https://github.com/edithatogo/align/blob/03ff83e050fa1e6fd6b386520e9bca4b6b4eec52/docs/models.md",
+      "inspection": "source_read"
+    },
+    {
+      "repository": "edithatogo/align",
+      "revision": "03ff83e050fa1e6fd6b386520e9bca4b6b4eec52",
+      "path": "docs/research-experiments.md",
+      "blob_sha": "7181e47ecdf8e93ffdcd6c25e6c3fd514a6f3cb4",
+      "url": "https://github.com/edithatogo/align/blob/03ff83e050fa1e6fd6b386520e9bca4b6b4eec52/docs/research-experiments.md",
+      "inspection": "source_read"
+    },
+    {
+      "repository": "edithatogo/align",
+      "revision": "03ff83e050fa1e6fd6b386520e9bca4b6b4eec52",
+      "path": "docs/capability-delivery.md",
+      "blob_sha": "11bb8c1548821de61c8f7ab3bd7b9bc0f8d241b1",
+      "url": "https://github.com/edithatogo/align/blob/03ff83e050fa1e6fd6b386520e9bca4b6b4eec52/docs/capability-delivery.md",
+      "inspection": "source_read"
+    },
+    {
+      "repository": "edithatogo/align",
+      "revision": "03ff83e050fa1e6fd6b386520e9bca4b6b4eec52",
+      "path": "docs/lineage.md",
+      "blob_sha": "e6b3bd10b3d18f4509784a165959b75de6a6832a",
+      "url": "https://github.com/edithatogo/align/blob/03ff83e050fa1e6fd6b386520e9bca4b6b4eec52/docs/lineage.md",
+      "inspection": "source_read"
+    },
+    {
+      "repository": "edithatogo/align",
+      "revision": "03ff83e050fa1e6fd6b386520e9bca4b6b4eec52",
+      "path": "conductor/standards-lock.json",
+      "blob_sha": "07c9ddac4a79ad99f30ad6e1409cc04fad639433",
+      "url": "https://github.com/edithatogo/align/blob/03ff83e050fa1e6fd6b386520e9bca4b6b4eec52/conductor/standards-lock.json",
+      "inspection": "source_read"
+    },
+    {
+      "repository": "edithatogo/align",
+      "revision": "03ff83e050fa1e6fd6b386520e9bca4b6b4eec52",
+      "path": "tests/evaluation_contracts.rs",
+      "blob_sha": "a43cbed6506067f8695b8ef32fefdfaf0728299d",
+      "url": "https://github.com/edithatogo/align/blob/03ff83e050fa1e6fd6b386520e9bca4b6b4eec52/tests/evaluation_contracts.rs",
+      "inspection": "source_read"
+    },
+    {
+      "repository": "edithatogo/align",
+      "revision": "03ff83e050fa1e6fd6b386520e9bca4b6b4eec52",
+      "path": "tests/model_contracts.rs",
+      "blob_sha": "8bea9d41a454c3f1a4aa4e02998da832c19093b8",
+      "url": "https://github.com/edithatogo/align/blob/03ff83e050fa1e6fd6b386520e9bca4b6b4eec52/tests/model_contracts.rs",
+      "inspection": "source_read"
+    },
+    {
+      "repository": "edithatogo/align",
+      "revision": "03ff83e050fa1e6fd6b386520e9bca4b6b4eec52",
+      "path": "tests/fixtures/evaluation/research_contracts.py",
+      "blob_sha": "22d9d1a989352004611f1322c1ab0d6dacb8311e",
+      "url": "https://github.com/edithatogo/align/blob/03ff83e050fa1e6fd6b386520e9bca4b6b4eec52/tests/fixtures/evaluation/research_contracts.py",
+      "inspection": "source_read"
+    },
+    {
+      "repository": "edithatogo/repository-standards",
+      "revision": "c977621e6246766c6d4c2d4f30b1fc3088dd8fb7",
+      "path": "AGENTS.md",
+      "blob_sha": "6c410da2b2c9e7df8f31174798270e6e526d130d",
+      "url": "https://github.com/edithatogo/repository-standards/blob/c977621e6246766c6d4c2d4f30b1fc3088dd8fb7/AGENTS.md",
+      "inspection": "source_read"
+    },
+    {
+      "repository": "edithatogo/repository-standards",
+      "revision": "c977621e6246766c6d4c2d4f30b1fc3088dd8fb7",
+      "path": "scripts/research_evidence.py",
+      "blob_sha": "7812cc76e0531c004f088d4529f1ba741268ca12",
+      "url": "https://github.com/edithatogo/repository-standards/blob/c977621e6246766c6d4c2d4f30b1fc3088dd8fb7/scripts/research_evidence.py",
+      "inspection": "source_read"
+    },
+    {
+      "repository": "edithatogo/repository-standards",
+      "revision": "c977621e6246766c6d4c2d4f30b1fc3088dd8fb7",
+      "path": "schemas/research-evidence-run.schema.json",
+      "blob_sha": "2ff1768199004e1eed3ec912cf796f32fe82ea83",
+      "url": "https://github.com/edithatogo/repository-standards/blob/c977621e6246766c6d4c2d4f30b1fc3088dd8fb7/schemas/research-evidence-run.schema.json",
+      "inspection": "source_read"
+    },
+    {
+      "repository": "edithatogo/models_lang",
+      "revision": "19fc48a69610b7d6b4232ea4071bf4f649c30362",
+      "path": "README.md",
+      "blob_sha": "0a686d7a95da083068e8111319acd1ab7c5df636",
+      "url": "https://github.com/edithatogo/models_lang/blob/19fc48a69610b7d6b4232ea4071bf4f649c30362/README.md",
+      "inspection": "source_read"
+    },
+    {
+      "repository": "edithatogo/models_lang",
+      "revision": "19fc48a69610b7d6b4232ea4071bf4f649c30362",
+      "path": "src/models_lang_decisions/dataset.py",
+      "blob_sha": "d95fc213e992434daab01b7590c502267e328b7a",
+      "url": "https://github.com/edithatogo/models_lang/blob/19fc48a69610b7d6b4232ea4071bf4f649c30362/src/models_lang_decisions/dataset.py",
+      "inspection": "source_read"
+    },
+    {
+      "repository": "edithatogo/models_lang",
+      "revision": "19fc48a69610b7d6b4232ea4071bf4f649c30362",
+      "path": "src/models_lang_decisions/contract.py",
+      "blob_sha": "5406a8b7bd08b3a6797dc39bd10b251a5ef94da7",
+      "url": "https://github.com/edithatogo/models_lang/blob/19fc48a69610b7d6b4232ea4071bf4f649c30362/src/models_lang_decisions/contract.py",
+      "inspection": "source_read"
+    },
+    {
+      "repository": "edithatogo/models_lang",
+      "revision": "19fc48a69610b7d6b4232ea4071bf4f649c30362",
+      "path": "src/models_lang_decisions/consumer_evaluation.py",
+      "blob_sha": "613e2c494fa8e77c0082c87148ec33232091fa6e",
+      "url": "https://github.com/edithatogo/models_lang/blob/19fc48a69610b7d6b4232ea4071bf4f649c30362/src/models_lang_decisions/consumer_evaluation.py",
+      "inspection": "source_read"
+    },
+    {
+      "repository": "edithatogo/models_lang",
+      "revision": "19fc48a69610b7d6b4232ea4071bf4f649c30362",
+      "path": "docs/qualification-registry.md",
+      "blob_sha": "18088f1d3a444c73dd8678258fb283fcc3df109a",
+      "url": "https://github.com/edithatogo/models_lang/blob/19fc48a69610b7d6b4232ea4071bf4f649c30362/docs/qualification-registry.md",
+      "inspection": "source_read"
+    },
+    {
+      "repository": "edithatogo/models_lang",
+      "revision": "19fc48a69610b7d6b4232ea4071bf4f649c30362",
+      "path": "docs/consumer-evaluation-intake.md",
+      "blob_sha": "80d1c09d1a82cfe6d2fd728ab095e6b07e0e9fe2",
+      "url": "https://github.com/edithatogo/models_lang/blob/19fc48a69610b7d6b4232ea4071bf4f649c30362/docs/consumer-evaluation-intake.md",
+      "inspection": "source_read"
+    },
+    {
+      "repository": "edithatogo/models_lang",
+      "revision": "19fc48a69610b7d6b4232ea4071bf4f649c30362",
+      "path": "docs/qualification-datasets.md",
+      "blob_sha": "d5c0f3f76419ca24262c8b2acdad88277db807d9",
+      "url": "https://github.com/edithatogo/models_lang/blob/19fc48a69610b7d6b4232ea4071bf4f649c30362/docs/qualification-datasets.md",
+      "inspection": "source_read"
+    },
+    {
+      "repository": "edithatogo/models_lang",
+      "revision": "19fc48a69610b7d6b4232ea4071bf4f649c30362",
+      "path": "docs/native-decision-trials.md",
+      "blob_sha": "a10ac4b02c8e7703a4c497138dacc48f198bdba8",
+      "url": "https://github.com/edithatogo/models_lang/blob/19fc48a69610b7d6b4232ea4071bf4f649c30362/docs/native-decision-trials.md",
+      "inspection": "source_read"
+    },
+    {
+      "repository": "edithatogo/models_lang",
+      "revision": "19fc48a69610b7d6b4232ea4071bf4f649c30362",
+      "path": "tests/test_dataset.py",
+      "blob_sha": "3b6166ccf23cdd7b0fa3384a903c18ac1b9b1ab7",
+      "url": "https://github.com/edithatogo/models_lang/blob/19fc48a69610b7d6b4232ea4071bf4f649c30362/tests/test_dataset.py",
+      "inspection": "source_read"
+    },
+    {
+      "repository": "edithatogo/models_lang",
+      "revision": "19fc48a69610b7d6b4232ea4071bf4f649c30362",
+      "path": "tests/test_consumer_evaluation.py",
+      "blob_sha": "8ed9eecb8efa7c8ab9d4517dad72b0ae2d0c548d",
+      "url": "https://github.com/edithatogo/models_lang/blob/19fc48a69610b7d6b4232ea4071bf4f649c30362/tests/test_consumer_evaluation.py",
+      "inspection": "source_read"
+    },
+    {
+      "repository": "edithatogo/kairos",
+      "revision": "a11e18450ce652d12f58298a9df630a9961a9a91",
+      "path": "README.md",
+      "blob_sha": "8ef024b4801cc9e2d2613f5f48834dd4bd0fb12f",
+      "url": "https://github.com/edithatogo/kairos/blob/a11e18450ce652d12f58298a9df630a9961a9a91/README.md",
+      "inspection": "source_read"
+    }
+  ],
+  "web_sources": [
+    {
+      "key": "bmc_scope",
+      "url": "https://link.springer.com/journal/12859/aims-and-scope",
+      "refs": [
+        "turn588323619view0"
+      ],
+      "verified": "Scope includes computational tools, biological data visualization and validity-based assessment."
+    },
+    {
+      "key": "bmc_submission",
+      "url": "https://link.springer.com/journal/12859/submission-guidelines",
+      "refs": [
+        "turn829678385view0"
+      ],
+      "verified": "Official route located; article-type contents unavailable to extraction. Do not claim current word limits."
+    },
+    {
+      "key": "bmc_software_precedent",
+      "url": "https://link.springer.com/article/10.1186/s12859-017-1934-z",
+      "refs": [
+        "turn829678385search0"
+      ],
+      "verified": "Publisher labels ImageJ2 (2017) Software; precedent, not proof of current format limits."
+    },
+    {
+      "key": "bioinformatics_guidance",
+      "url": "https://academic.oup.com/bioinformatics/pages/author-guidelines",
+      "refs": [
+        "turn633031108search0",
+        "turn633031108search1"
+      ],
+      "verified": "Original Papers up to seven pages; Application Notes up to four; real biological data expected for Original Papers; synthetic-only requires exceptional justification."
+    },
+    {
+      "key": "bioinformatics_scope",
+      "url": "https://academic.oup.com/bioinformatics/pages/scope_guidelines",
+      "refs": [
+        "turn633031108search3"
+      ],
+      "verified": "Molecular/biological computational focus; molecular-to-clinical/epidemiological relationships in scope."
+    },
+    {
+      "key": "advances_guidance",
+      "url": "https://academic.oup.com/bioinformaticsadvances/pages/author-guidelines",
+      "refs": [
+        "turn633031108search4",
+        "turn777695798view0"
+      ],
+      "verified": "Original Article up to eight pages, Application Note up to four; both require state-of-art comparison on real biological data except rare well-justified synthetic-only cases."
+    },
+    {
+      "key": "community_scope",
+      "url": "https://link.springer.com/journal/12687/aims-and-scope",
+      "refs": [
+        "turn664127924view0"
+      ],
+      "verified": "Agent-verified official scope: community application of genetics, access, primary care, ethical/economic issues; root must reopen."
+    },
+    {
+      "key": "community_guidance",
+      "url": "https://link.springer.com/journal/12687/submission-guidelines",
+      "refs": [
+        "turn588323619view3"
+      ],
+      "verified": "Original Articles, Short Communications, Program Reports. Short categories 1000–1500 words including references and legends, at most three figures/tables and 20 references."
+    },
+    {
+      "key": "joss_scope",
+      "url": "https://joss.theoj.org/about",
+      "refs": [
+        "turn662443864search3"
+      ],
+      "verified": "Research software, OSI licence, substantive work and demonstrated research use/impact; software review rather than full-length multi-experiment report."
+    },
+    {
+      "key": "nhmrc_current",
+      "url": "https://www.nhmrc.gov.au/research-policy/ethics/national-statement-ethical-conduct-human-research",
+      "refs": [
+        "turn141933217view3"
+      ],
+      "verified": "2025 Statement effective 23 June 2026; definition/exemption provisions under review."
+    },
+    {
+      "key": "nhmrc_2025",
+      "url": "https://www.nhmrc.gov.au/sites/default/files/documents/attachments/publications/National-Statement-on-Ethical-Conduct-Human-Research-25.pdf",
+      "refs": [
+        "turn141933217view1",
+        "turn141933217view2",
+        "turn777695798view1"
+      ],
+      "verified": "Scope pp8–9; secondary use pp37–38; institutional exemptions paragraphs5.1.15–18."
+    }
+  ],
+  "pending": [
+    "Current BMC article-format page did not expose content; verify live current type/format before submission.",
+    "Parent merges comparator/prior-art evidence from publication_novelty and clinical standards from pedigree_standards.",
+    "No new actual evaluation or model performance has been claimed."
+  ],
+  "controlling_scope_clarification": {
+    "real_data_route": "outside_current_programme_not_authorised_by_journal_preferences",
+    "current_alternative": "journal_accepts_justified_synthetic_technical_study",
+    "owner_observations": "report_only_if_actually_logged_not_established_by_registration"
+  }
+}

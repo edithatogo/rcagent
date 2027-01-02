@@ -18,6 +18,23 @@ Their existence does not establish current external method authority, native
 Mermaid support, clinical validity or visual accessibility. Verify any external
 source/version and reuse rights when its consuming leaf starts.
 
+## Pedigree maturity and research extension — 2 January 2027
+
+The current owner instruction activates [CM01.7–CM01.14](./pedigree-maturity-20270102/README.md)
+and the [prospective requirements contract](./pedigree-maturity-20270102/requirements.json).
+Repair the audited native-context gaps, add nondestructive notation conformance,
+qualify generated/mutation/host behaviour, and support explicit-loss analytical
+interchange. The standards/tool/dataset registers define proposed profiles and
+source evidence; they do not confer implementation or standards endorsement.
+
+The [single-paper protocol](./pedigree-maturity-20270102/protocol.md) requires all
+E1–E5 experiments, synthetic inputs, no additional human participants and no new
+ethics application. It replaces the earlier prospective clinical-reader/community
+study questions with technical and agent evaluation; historical instruments and
+results remain unchanged. Owner review is developer verification. Human clinical
+validity, community benefit and population usability are not publication claims.
+Use one integrator and at most two implementation lanes with the recorded ownership.
+
 ## Pedigree completion increment — 1 January 2027
 
 The owner's completion instruction activates CM01.5 under the existing CM01

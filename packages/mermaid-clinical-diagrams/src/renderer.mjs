@@ -164,7 +164,10 @@ function reproductiveEnd(w, origin, status, palette, id) {
  * @param {SvgWriter} w
  */
 export function writePedigree(document, layout, ctx, w) {
-  const validation = validatePedigree(document, { admission: ctx.pedigreeAdmission, operation: 'render' });
+  const validation = validatePedigree(document, {
+    ...(ctx.pedigreeAdmission === undefined ? {} : { admission: ctx.pedigreeAdmission }),
+    operation: 'render',
+  });
   if (!validation.valid) {
     throw Object.assign(new Error(`Invalid pedigree: ${validation.diagnostics.map((/** @type {PedigreeDiagnostic} */ item) => `${item.path}: ${item.code}`).join('; ')}`),
       { diagnostics: validation.diagnostics });
@@ -264,7 +267,7 @@ export function writePedigree(document, layout, ctx, w) {
   for (const [index, row] of layout.readingRows.entries()) y += text(w, row, 32, y, layout.textWidth, palette, { lines: required(layout.readingLines[index], 'reading text lines') }) + 9;
   w.close();
   w.open('desc', { class: 'pedigree-source-metadata' });
-  w.text(JSON.stringify({ source: document, renderer: 'rcagent-pedigree', version: '0.3.2', mermaid: ctx.version ?? '13.0.0',
+  w.text(JSON.stringify({ source: document, renderer: 'rcagent-pedigree', version: '0.4.0', mermaid: ctx.version ?? '13.0.0',
     profile: document.notationProfile, conformance: 'documented-source-profile', clinicalQualification: 'not-established' }));
   w.close(); w.close();
 }

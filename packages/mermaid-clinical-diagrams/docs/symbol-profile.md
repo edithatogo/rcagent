@@ -12,6 +12,14 @@ Original SVG geometry implements the recorded conventions. No publisher figure
 plate is copied or adapted; the correction's CC BY-NC-ND artwork licence is not
 the Apache-2.0 software licence.
 
+The [versioned application profile](normative-profile-v1.md) separates canonical
+validity from source-assertion diagnostics, rendered geometry and clinical truth.
+Its machine-readable source-to-rule map is
+[notation-profile-v1.json](../qualification/notation-profile-v1.json).
+Preserving a supplied symbol does not certify that it follows the notation
+recommendation. The optional assessor reports conflicts without changing source;
+it never converts unknown findings into globally unaffected status.
+
 ## Source-to-implementation matrix
 
 | Feature | Source baseline | Implementation rule |

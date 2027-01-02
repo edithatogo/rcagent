@@ -66,6 +66,106 @@ information that the external format never carried cannot be reconstructed.
 The returned `losses` explain placeholder/missing-parent transformations. The
 returned model, mappings and loss report form the import receipt.
 
+## Assessed targets and intentional limits
+
+These capabilities have different meanings and MUST remain distinguishable.
+The unsupported rows are evaluated interoperability targets, not claimed
+adapters. A new adapter requires a receiving use case, an explicit source/target
+profile and independent round-trip and loss tests before it becomes supported.
+
+| Target | Implemented scope | Preserved boundary or reason for abstention |
+| --- | --- | --- |
+| Canonical JSON 0.1/0.2/0.3 | Exact accepted version, with all supported source fields | The same-version round trip preserves structure, provenance and supplied uncertainty. It does not migrate an old record. |
+| PLINK 1.9 categorical FAM | Six columns and one categorical phenotype | Sex and parental slots require explicit mapping. Missing values never become unaffected. |
+| Quantitative FAM and genotype-bearing PED/MAP | Unsupported | A six-column shape alone cannot identify phenotype meaning. This importer accepts only its declared categorical codes and rejects quantitative values and extra genotype columns. No genotype, assembly or marker information is inferred. |
+| GA4GH Phenopackets v2 Pedigree component | Exact six-field persons records | Preserve enum distinctions and explicit mappings; a complete Phenopacket requires additional subject, biosample, phenotype, interpretation and provenance contracts. |
+| HL7 FHIR R5 FamilyMemberHistory | Assessed; unsupported | It records a patient's family-history information. It does not alone provide this canonical graph's identity, parentage-hypothesis and layout contract. No receiving EHR workflow has been demonstrated. |
+| GEDCOM 7 and GEDCOM X | Assessed; unsupported | Genealogy relations, uncertain dates, citations and family structures need an explicit profile. A GEDCOM BIRTH classification is not sufficient evidence of genetic parentage; HUSB/WIFE roles must not establish sex or gender. |
+| GA4GH conceptual pedigree / KIN / FHIR implementation guide | Assessed; unsupported experimental targets | They are distinct artefacts with different version and maturity labels. Their conceptual or ontology assertions must not silently become canonical data or inferred clinical relationships. |
+
+Primary target specifications are the
+[PLINK formats](https://www.cog-genomics.org/plink/1.9/formats),
+[Phenopackets component](https://phenopacket-schema.readthedocs.io/en/stable/pedigree.html),
+[FHIR R5 resource](https://www.hl7.org/fhir/R5/familymemberhistory.html),
+[GEDCOM 7 specification](https://gedcom.io/specifications/FamilySearchGEDCOMv7.html)
+(FAM role descriptions and enumset-PEDI),
+[GEDCOM X specifications](https://gedcomx.org/Specifications.html),
+[GA4GH conceptual model](https://pedigree.readthedocs.io/en/latest/pedigree-model.html),
+[KIN repository](https://github.com/ga4gh/pedigree_family_history_terminology), and
+[GA4GH FHIR guide](https://ga4gh.github.io/pedigree-fhir-ig/).
+The programme's source registry pins the assessed artefacts. FHIR R5 marks this
+resource maturity level 2 / Trial Use; the separate GA4GH FHIR guide identifies
+itself as a draft 0.1.0 implementation guide. Neither label is evidence that an
+adapter exists in this package. A future assessment MUST pin the then-current
+version rather than infer support from a project name.
+
+## Bounded autosomal analytical projection
+
+`projectPedigreeAnalysis(document, options)` produces a source-traceable input
+for an external numerical engine. It does not calculate relatedness, infer
+inheritance or provide clinical risk estimates. Its profile is
+`autosomal-dag-v1`, version `1.0.0`. The required explicit assumptions are:
+
+```js
+const projection = projectPedigreeAnalysis(document, {
+  assumptions: {
+    inheritance: 'diploid-autosomal',
+    founders: 'unrelated-noninbred',
+    missingParents: 'unrelated-unobserved',
+  },
+  allowLoss: true, // Only after reviewing the diagnostic loss report.
+  // hypothesisId: null, // Required when the source declares hypotheses.
+  // parentSlots: { CHILD: { paternal: 'PARENT_A', maternal: 'PARENT_B' } },
+  // sexByPerson: { PARENT_A: 'unknown', PARENT_B: 'unknown' },
+});
+```
+
+The result retains the full cloned `retainedSource`, assumptions, chosen
+`scenarioId`, source schema/document IDs, field-level `losses`,
+`excludedAssertions`, and `conditionalAssertions`. Each topologically ordered
+row has `individualId`, `paternalId`, `maternalId`, `sex`, and
+`sourceParentageIds`. Unrepresented parents remain `null`; the projection does
+not create people or guess roles from a symbol, gender, gamete label or union.
+Source edge IDs trace a row but are not a complete edge ledger; preserve the
+canonical source to recover every exact assertion. Supplied missing-parent
+records remain distinguishable in that source and the tracing IDs.
+
+Only identified, reported genetic edges or an explicitly selected hypothesis
+enter this DAG. A selection uses the shared base graph plus that hypothesis;
+`null` selects the base graph. Selected uncertainty remains conditional and
+unchanged in the retained source. Omission of a hypothesis selection fails.
+Social, adoptive, foster, gestational and mitochondrial assertions are excluded
+with their original paths and reasons. Embryo contributions, unresolved base
+genetic parentage, more than two genetic slots and unmapped identified parents
+fail. Any person with `groupCount`, including an unspecified count, also fails:
+an aggregate sibling glyph cannot be treated as one identified individual or
+expanded into invented people. `allowLoss` cannot override those failures.
+Explicit consanguinity without
+its connecting ancestry also fails under the unrelated-founder assumption.
+
+Explicit monozygotic groups and disjoint monozygotic subgroups in mixed births
+are passed to the engine separately, with identical mapped parent slots
+required. Unknown zygosity fails; it cannot silently become ordinary siblings.
+The projection preserves unknown/other external sex and never changes it to
+satisfy an engine. An engine requiring additional sex/parent constraints MUST
+reject incompatible inputs and retain that negative receipt. This bounded
+projection supports at most the canonical 200-person limit; its simple repeated
+topological scan introduces no new numerical library or runtime dependency.
+
+The analysis output is always marked `lossless: false`: the numerical rows do
+not carry the complete clinical record even though the sidecar does. A known
+external sex and an absent mapping are distinct in the loss ledger. Caller
+mapping does not erase a source role recorded as unspecified. Clinical sources
+require host permission for `export`, including any checked conditional model.
+The result contains full source metadata and inherits its disclosure obligations.
+
+The programme qualifies numerical calculations separately against pinned,
+unmodified external software and independent hand-derived cases. A relatedness
+matrix or rendered image does not uniquely identify a pedigree: a non-inbred
+parent-child pair and two full siblings can share the same two-person expected
+kinship values under unrelated-founder assumptions. Exact source reconstruction
+uses the retained canonical ledger, not an inverse guessed from those values.
+
 ## Clinical admission is an explicit host policy
 
 Default operations admit declared synthetic data only. The declaration does not

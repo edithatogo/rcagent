@@ -1,0 +1,52 @@
+{
+  "id": "rcagent-pedigree-notation-profile",
+  "version": "1.0.0",
+  "namespace": "https://github.com/edithatogo/rcagent/tree/master/packages/mermaid-clinical-diagrams",
+  "canonicalSchemaVersions": ["0.1.0", "0.2.0", "0.3.0"],
+  "profiles": ["source-preserving-canonical-v1", "nsgc-2025corr-assertions-v1"],
+  "authority": "Project-owned bounded application profile; no standards-body endorsement or clinical certification.",
+  "states": ["conformant", "partial", "unsupported", "ambiguous", "inapplicable", "violation", "not-assessed"],
+  "terminology": {
+    "conformant": "The stated check satisfies this exact bounded requirement.",
+    "partial": "Some declared checks have an unresolved or incomplete result.",
+    "unsupported": "The selected profile does not define the supplied construct.",
+    "ambiguous": "The supplied assertions do not determine a unique permitted interpretation.",
+    "inapplicable": "The requirement's triggering construct is absent.",
+    "violation": "A supplied assertion conflicts with a stated requirement.",
+    "not-assessed": "This operation did not evaluate the requirement or necessary evidence is absent.",
+    "genetic": "Explicit genetic contribution; not inferred from sex, symbol, partnership or gestation.",
+    "gestational": "Explicit gestation assertion, separate from any genetic contribution.",
+    "adoptive": "Explicit adoptive relation; not an alias for all legal relationships.",
+    "foster": "Explicit foster relation; project extension.",
+    "social": "Explicit social relation; project extension and not an analytical genetic edge.",
+    "legal": "Not representable as a distinct parentage kind in canonical schema 0.3.0; reject rather than alias."
+  },
+  "sources": {
+    "project": {"url": "https://github.com/edithatogo/rcagent/blob/4531d71676ba3725297b7332cdabbc31e09f7857/packages/mermaid-clinical-diagrams/docs/pedigree-v0.md", "edition": "canonical schema 0.3.0 with legacy 0.1/0.2", "authority": "project contract"},
+    "nsgc2008": {"url": "https://doi.org/10.1007/s10897-008-9169-9", "doi": "10.1007/s10897-008-9169-9", "edition": "2008", "authority": "published practice resource"},
+    "nsgc2022": {"url": "https://doi.org/10.1002/jgc4.1621", "doi": "10.1002/jgc4.1621", "edition": "2022 focused revision", "authority": "published practice resource"},
+    "nsgc2025": {"url": "https://doi.org/10.1002/jgc4.2020", "doi": "10.1002/jgc4.2020", "edition": "2025-03-21 correction", "authority": "published correction"}
+  },
+  "rules": [
+    {"id": "NP-STRUCTURE", "requirement": "PM-C02", "sourceId": "project", "locator": "Canonical validation and runtime admission", "scope": "structural", "check": "Validate the exact version and host admission without source mutation."},
+    {"id": "NP-GENDER", "requirement": "PM-C01", "sourceId": "nsgc2022", "locator": "Box 1.1 and section 4.1", "scope": "assertion", "check": "Compare a bounded explicit gender term with the supplied ordinary symbol; never derive gender from assigned sex."},
+    {"id": "NP-ASSIGNED-SEX", "requirement": "PM-C02", "sourceId": "nsgc2022", "locator": "Section 4.1 and Figure 1, corrected 2025", "scope": "assertion", "check": "Retain assigned-sex information independently; unknown and absent observations remain distinct."},
+    {"id": "NP-PROBAND", "requirement": "PM-C03", "sourceId": "nsgc2025", "locator": "Corrected Figure 2, proband definition", "scope": "assertion", "check": "Assess the affected premise only for an explicitly identified proband condition."},
+    {"id": "NP-CONSULTAND", "requirement": "PM-C03", "sourceId": "nsgc2025", "locator": "Corrected Figure 2, consultand definition", "scope": "assertion", "check": "Retain consultand identity independently of proband and affected status."},
+    {"id": "NP-FINDING", "requirement": "PM-C03", "sourceId": "project", "locator": "Findings and display selection", "scope": "assertion", "check": "A selected condition retains present, absent, uncertain, unknown and not-recorded distinctions."},
+    {"id": "NP-CARRIER", "requirement": "PM-C03", "sourceId": "nsgc2022", "locator": "Section 4.5", "scope": "assertion", "check": "Carrier and manifestation observations are distinct; renderer checks separately exclude the historical central dot."},
+    {"id": "NP-GESTATION", "requirement": "PM-C05", "sourceId": "nsgc2025", "locator": "Correction paragraphs 1-3 and corrected Figure 5", "scope": "assertion", "check": "A G expectation requires an explicitly reported non-genetic carrier."},
+    {"id": "NP-DONOR", "requirement": "PM-C05", "sourceId": "nsgc2025", "locator": "Correction paragraph 4 and corrected Figure 5", "scope": "assertion", "check": "A D expectation requires an explicitly reported donor, not intended parenthood."},
+    {"id": "NP-OUTCOME", "requirement": "PM-C01", "sourceId": "nsgc2025", "locator": "Correction paragraph 5 and corrected Figure 4; 2008 Figure 1", "scope": "render-not-assessed", "check": "Record outcome-specific glyph expectations, including ectopic slash; rendering requires separate evidence."},
+    {"id": "NP-EXTENSION", "requirement": "PM-C05", "sourceId": "project", "locator": "Project mappings and extensions", "scope": "assertion", "check": "Identify project extensions without attributing them to NSGC or creating genetic assertions."},
+    {"id": "NP-GEOMETRY", "requirement": "PM-C04", "sourceId": "project", "locator": "Separate layout, rendering and clinical acceptance gates", "scope": "render-not-assessed", "check": "Source assessment does not certify rendered geometry, placement, accessibility or clinical truth."}
+  ],
+  "intentionalDeviations": [
+    "No sex/gender alignment is inferred for children, pregnancies or relatives; source records must supply observations.",
+    "Unknown, uncertain and not-recorded selected findings receive distinct project annotations.",
+    "Social/foster relationships, temporal episodes and alternative hypotheses use explicitly labelled project notation.",
+    "Ordinary labels may preserve supplied symbols conflicting with current notation; conformance reports the conflict without rewriting source."
+  ],
+  "unsupported": ["complete NSGC nomenclature certification", "legal/guardian parentage kind", "frozen-embryo-storage glyph", "automatic translation of arbitrary identity text", "clinical truth", "patient-data authorisation"],
+  "rights": "Primary-source links and original rules only. No copied or adapted publisher figure plates. Source artwork rights are separate from Apache-2.0 code."
+}

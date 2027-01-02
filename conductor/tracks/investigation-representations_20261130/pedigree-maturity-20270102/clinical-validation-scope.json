@@ -1,0 +1,507 @@
+{
+  "assessmentDate": "2027-01-02",
+  "baselineReference": {
+    "repository": "edithatogo/rcagent",
+    "commit": "4531d71676ba3725297b7332cdabbc31e09f7857",
+    "note": "Reference reviewed by the audit; this standalone script fingerprints files and does not independently verify a Git commit."
+  },
+  "package": {
+    "name": "@rcagent/mermaid-clinical-diagrams",
+    "version": "0.3.2",
+    "directory": "/workspace/scratch/a26d259ab773/rcagent-review/packages/mermaid-clinical-diagrams"
+  },
+  "runtime": {
+    "node": "v24.24.0",
+    "platform": "linux",
+    "architecture": "x64"
+  },
+  "scope": "Three synthetic validation-scope observations using unchanged package source. No claim of patient harm. No browser or patient-study evaluation.",
+  "sourceHashes": {
+    "package.json": "8ccf3dde697f8cadf6821f22b0073d060332c52e6a73f87f98e4aa5432ea8bb9",
+    "schema/pedigree.schema.json": "f74590a903b0f1c392d4a65b617304d1237523f33e8a5573bfb3d6fa70a73eef",
+    "src/pedigree.mjs": "14fb8b4b295a6a9485932c5c036c18b105719c98626a3851519149ec06f16ffc",
+    "src/layout.mjs": "e9c7ec3fb0b6fe7d0349506457c0e551c2acdbaa2b1034e6a04fe03ef3382b2b",
+    "src/annotations.mjs": "0fe890a6df86fb9396fb6f90c0919f778a1c27c398afd5a39fce1e2f5403e9d9",
+    "src/glyphs.mjs": "a23c085a525c9f4c1936c37d662ddbf002b65b0516d8247d41b4cbd79d997b3e",
+    "src/renderer.mjs": "2b1ad753989a458ba04a922e42c9a492ac93a648a24e3131100f917f81701a94",
+    "test/fixtures/basic.json": "0effa5bddeefdac314ef014dfbe478c569f92d13b781c424e9dc1493023c108a"
+  },
+  "observations": [
+    {
+      "id": "supplied-shape-and-gender",
+      "question": "Does the structural/domain validator accept an explicitly supplied square with gender woman and assigned sex male?",
+      "result": {
+        "valid": true,
+        "diagnostics": []
+      },
+      "observed": "accepted",
+      "matchesRecordedObservation": true,
+      "interpretation": "Supplied identity and shape are preserved. Acceptance is not a strict NSGC symbol-conformance determination.",
+      "input": {
+        "schemaVersion": "0.1.0",
+        "kind": "pedigree",
+        "notationProfile": "nsgc-pedigree-2008-2022-2025corr",
+        "dataClassification": "synthetic",
+        "id": "CASE_BASIC",
+        "title": "[Case ID] — synthetic basic pedigree",
+        "sources": [
+          {
+            "id": "S1",
+            "label": "[Synthetic source A]",
+            "kind": "synthetic-fixture"
+          }
+        ],
+        "persons": [
+          {
+            "id": "P1",
+            "label": "[Person A]",
+            "displaySymbol": "square",
+            "lifeStatus": "alive",
+            "gender": {
+              "status": "reported",
+              "value": "woman",
+              "sourceRefs": [
+                "S1"
+              ]
+            },
+            "sexAssignedAtBirth": {
+              "status": "reported",
+              "value": "male",
+              "sourceRefs": [
+                "S1"
+              ]
+            },
+            "sourceRefs": [
+              "S1"
+            ]
+          },
+          {
+            "id": "P2",
+            "label": "[Person B]",
+            "displaySymbol": "circle",
+            "sourceRefs": [
+              "S1"
+            ]
+          },
+          {
+            "id": "P3",
+            "label": "[Person C]",
+            "displaySymbol": "diamond",
+            "gender": {
+              "status": "unknown",
+              "sourceRefs": [
+                "S1"
+              ]
+            },
+            "sexAssignedAtBirth": {
+              "status": "not-recorded",
+              "sourceRefs": [
+                "S1"
+              ]
+            },
+            "findings": [
+              {
+                "id": "F1",
+                "label": "[Finding A]",
+                "status": "uncertain",
+                "sourceRefs": [
+                  "S1"
+                ]
+              }
+            ],
+            "sourceRefs": [
+              "S1"
+            ]
+          }
+        ],
+        "unions": [
+          {
+            "id": "U1",
+            "memberIds": [
+              "P1",
+              "P2"
+            ],
+            "certainty": "reported",
+            "consanguinity": {
+              "status": "unknown",
+              "sourceRefs": [
+                "S1"
+              ]
+            },
+            "sourceRefs": [
+              "S1"
+            ]
+          }
+        ],
+        "parentages": [
+          {
+            "id": "R1",
+            "kind": "genetic",
+            "parentId": "P1",
+            "childId": "P3",
+            "certainty": "reported",
+            "unionId": "U1",
+            "sourceRefs": [
+              "S1"
+            ]
+          },
+          {
+            "id": "R2",
+            "kind": "genetic",
+            "parentId": "P2",
+            "childId": "P3",
+            "certainty": "reported",
+            "unionId": "U1",
+            "sourceRefs": [
+              "S1"
+            ]
+          }
+        ],
+        "probandId": "P3"
+      }
+    },
+    {
+      "id": "proband-with-only-selected-condition-absent",
+      "question": "Does the validator accept a proband whose only declared selected condition is absent, asymptomatic and non-carrier?",
+      "result": {
+        "valid": true,
+        "diagnostics": []
+      },
+      "observed": "accepted",
+      "layoutObservation": {
+        "id": "P1",
+        "symbol": "square",
+        "findingStatus": "not-selected",
+        "conditions": [
+          {
+            "id": "C1",
+            "label": "Example condition",
+            "status": "absent",
+            "carrierStatus": "non-carrier",
+            "clinicalStatus": "asymptomatic"
+          }
+        ]
+      },
+      "matchesRecordedObservation": true,
+      "interpretation": "The domain validator does not establish the affected-status premise of a strict proband notation rule. This script records validation and layout, not browser rendering.",
+      "input": {
+        "schemaVersion": "0.3.0",
+        "kind": "pedigree",
+        "notationProfile": "nsgc-pedigree-2008-2022-2025corr",
+        "dataClassification": "synthetic",
+        "id": "CASE_BASIC",
+        "title": "[Case ID] — synthetic basic pedigree",
+        "sources": [
+          {
+            "id": "S1",
+            "label": "[Synthetic source A]",
+            "kind": "synthetic-fixture"
+          }
+        ],
+        "persons": [
+          {
+            "id": "P1",
+            "label": "[Person A]",
+            "displaySymbol": "square",
+            "lifeStatus": "alive",
+            "gender": {
+              "status": "reported",
+              "value": "man",
+              "sourceRefs": [
+                "S1"
+              ]
+            },
+            "sexAssignedAtBirth": {
+              "status": "reported",
+              "value": "male",
+              "sourceRefs": [
+                "S1"
+              ]
+            },
+            "sourceRefs": [
+              "S1"
+            ],
+            "findings": [
+              {
+                "id": "F_ABSENT",
+                "label": "Example condition",
+                "conditionId": "C1",
+                "status": "absent",
+                "clinicalStatus": "asymptomatic",
+                "carrierStatus": "non-carrier",
+                "sourceRefs": [
+                  "S1"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "P2",
+            "label": "[Person B]",
+            "displaySymbol": "circle",
+            "sourceRefs": [
+              "S1"
+            ]
+          },
+          {
+            "id": "P3",
+            "label": "[Person C]",
+            "displaySymbol": "diamond",
+            "gender": {
+              "status": "unknown",
+              "sourceRefs": [
+                "S1"
+              ]
+            },
+            "sexAssignedAtBirth": {
+              "status": "not-recorded",
+              "sourceRefs": [
+                "S1"
+              ]
+            },
+            "findings": [
+              {
+                "id": "F1",
+                "label": "[Finding A]",
+                "status": "uncertain",
+                "sourceRefs": [
+                  "S1"
+                ]
+              }
+            ],
+            "sourceRefs": [
+              "S1"
+            ]
+          }
+        ],
+        "unions": [
+          {
+            "id": "U1",
+            "memberIds": [
+              "P1",
+              "P2"
+            ],
+            "certainty": "reported",
+            "consanguinity": {
+              "status": "unknown",
+              "sourceRefs": [
+                "S1"
+              ]
+            },
+            "sourceRefs": [
+              "S1"
+            ]
+          }
+        ],
+        "parentages": [
+          {
+            "id": "R1",
+            "kind": "genetic",
+            "parentId": "P1",
+            "childId": "P3",
+            "certainty": "reported",
+            "unionId": "U1",
+            "sourceRefs": [
+              "S1"
+            ]
+          },
+          {
+            "id": "R2",
+            "kind": "genetic",
+            "parentId": "P2",
+            "childId": "P3",
+            "certainty": "reported",
+            "unionId": "U1",
+            "sourceRefs": [
+              "S1"
+            ]
+          }
+        ],
+        "probandId": "P1",
+        "conditions": [
+          {
+            "id": "C1",
+            "label": "Example condition",
+            "sourceRefs": [
+              "S1"
+            ]
+          }
+        ],
+        "shadingConditions": [
+          "C1"
+        ]
+      }
+    },
+    {
+      "id": "affected-aggregate-rejected",
+      "question": "Does the validator reject a grouped sibling record with an explicitly present finding?",
+      "result": {
+        "valid": false,
+        "diagnostics": [
+          {
+            "code": "AGGREGATE_FINDING_STATE",
+            "path": "/persons/2/findings",
+            "message": "Use separate individual records for supplied affected or symptomatic condition states rather than an aggregate sibling count."
+          }
+        ]
+      },
+      "observed": "rejected",
+      "matchesRecordedObservation": true,
+      "interpretation": "The affected-person aggregation restriction is implemented and enforced in this controlled case.",
+      "input": {
+        "schemaVersion": "0.3.0",
+        "kind": "pedigree",
+        "notationProfile": "nsgc-pedigree-2008-2022-2025corr",
+        "dataClassification": "synthetic",
+        "id": "CASE_BASIC",
+        "title": "[Case ID] — synthetic basic pedigree",
+        "sources": [
+          {
+            "id": "S1",
+            "label": "[Synthetic source A]",
+            "kind": "synthetic-fixture"
+          }
+        ],
+        "persons": [
+          {
+            "id": "P1",
+            "label": "[Person A]",
+            "displaySymbol": "square",
+            "lifeStatus": "alive",
+            "gender": {
+              "status": "reported",
+              "value": "man",
+              "sourceRefs": [
+                "S1"
+              ]
+            },
+            "sexAssignedAtBirth": {
+              "status": "reported",
+              "value": "male",
+              "sourceRefs": [
+                "S1"
+              ]
+            },
+            "sourceRefs": [
+              "S1"
+            ],
+            "findings": [
+              {
+                "id": "F_ABSENT",
+                "label": "Example condition",
+                "conditionId": "C1",
+                "status": "absent",
+                "clinicalStatus": "asymptomatic",
+                "carrierStatus": "non-carrier",
+                "sourceRefs": [
+                  "S1"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "P2",
+            "label": "[Person B]",
+            "displaySymbol": "circle",
+            "sourceRefs": [
+              "S1"
+            ]
+          },
+          {
+            "id": "P3",
+            "label": "[Person C]",
+            "displaySymbol": "diamond",
+            "gender": {
+              "status": "unknown",
+              "sourceRefs": [
+                "S1"
+              ]
+            },
+            "sexAssignedAtBirth": {
+              "status": "not-recorded",
+              "sourceRefs": [
+                "S1"
+              ]
+            },
+            "findings": [
+              {
+                "id": "F_GROUP",
+                "label": "Example condition",
+                "conditionId": "C1",
+                "status": "present",
+                "sourceRefs": [
+                  "S1"
+                ]
+              }
+            ],
+            "sourceRefs": [
+              "S1"
+            ],
+            "groupCount": {
+              "value": 3,
+              "sourceRefs": [
+                "S1"
+              ]
+            }
+          }
+        ],
+        "unions": [
+          {
+            "id": "U1",
+            "memberIds": [
+              "P1",
+              "P2"
+            ],
+            "certainty": "reported",
+            "consanguinity": {
+              "status": "unknown",
+              "sourceRefs": [
+                "S1"
+              ]
+            },
+            "sourceRefs": [
+              "S1"
+            ]
+          }
+        ],
+        "parentages": [
+          {
+            "id": "R1",
+            "kind": "genetic",
+            "parentId": "P1",
+            "childId": "P3",
+            "certainty": "reported",
+            "unionId": "U1",
+            "sourceRefs": [
+              "S1"
+            ]
+          },
+          {
+            "id": "R2",
+            "kind": "genetic",
+            "parentId": "P2",
+            "childId": "P3",
+            "certainty": "reported",
+            "unionId": "U1",
+            "sourceRefs": [
+              "S1"
+            ]
+          }
+        ],
+        "conditions": [
+          {
+            "id": "C1",
+            "label": "Example condition",
+            "sourceRefs": [
+              "S1"
+            ]
+          }
+        ],
+        "shadingConditions": [
+          "C1"
+        ]
+      }
+    }
+  ],
+  "allRecordedObservationsReproduced": true
+}
