@@ -1,0 +1,9 @@
+src/interchange-profiles.mjs(149,62): error TS2322: Type '{ [k: string]: number | null | undefined; }' is not assignable to type 'Record<string, number | null>'.
+  'string' index signatures are incompatible.
+    Type 'number | null | undefined' is not assignable to type 'number | null'.
+      Type 'undefined' is not assignable to type 'number | null'.
+src/interchange-profiles.mjs(162,66): error TS2379: Argument of type '{ sexByPerson?: Record<string, 'male' | 'female' | 'unknown' | 'other'>; parentSlots?: Record<string, { paternal?: string | null; maternal?: string | null; }>; externalIds?: Record<string, string>; ... 9 more ...; admission: PedigreeAdmissionPolicy | undefined; }' is not assignable to parameter of type 'ProfileOptions' with 'exactOptionalPropertyTypes: true'. Consider adding 'undefined' to the types of the target's properties.
+  Type '{ sexByPerson?: Record<string, 'male' | 'female' | 'unknown' | 'other'>; parentSlots?: Record<string, { paternal?: string | null; maternal?: string | null; }>; externalIds?: Record<string, string>; ... 9 more ...; admission: PedigreeAdmissionPolicy | undefined; }' is not assignable to type 'Partial<PedigreeExportOptions & PedigreeImportOptions>' with 'exactOptionalPropertyTypes: true'. Consider adding 'undefined' to the types of the target's properties.
+    Types of property 'admission' are incompatible.
+      Type 'PedigreeAdmissionPolicy | undefined' is not assignable to type 'PedigreeAdmissionPolicy'.
+        Type 'undefined' is not assignable to type 'PedigreeAdmissionPolicy'.

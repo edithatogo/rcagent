@@ -1,0 +1,558 @@
+--- a/packages/mermaid-clinical-diagrams/src/index.mjs
++++ b/packages/mermaid-clinical-diagrams/src/index.mjs
+@@ -5,3 +5,6 @@
+ export { pedigreeDiagram, createPedigreeDiagram, registerClinicalDiagrams } from './integration.mjs';
+ export { assertStandalonePedigreeSource, assertStandaloneSvg, renderStandalonePedigree } from './standalone.mjs';
+ export { PedigreeInterchangeError, serializePedigree, deserializePedigree, exportPedigree, importPedigree } from './interchange.mjs';
++export { PEDIGREE_NOTATION_PROFILE, PedigreeConformanceError, assessPedigreeConformance } from './conformance.mjs';
++export { PEDIGREE_ANALYSIS_PROFILE, PedigreeAnalysisError, projectPedigreeAnalysis, createKinship2Request, acceptKinship2Result, pedigreeInverseLimit } from './analysis.mjs';
++export { PEDIGREE_INTERCHANGE_PROFILES, getPedigreeInterchangeProfile, exportProfiledPedigree, importProfiledPedigree, reconstructPedigreeFromReceipt, assessGedcomParentageAssertion } from './interchange-profiles.mjs';
+--- a/packages/mermaid-clinical-diagrams/index.d.ts
++++ b/packages/mermaid-clinical-diagrams/index.d.ts
+@@ -142,5 +142,15 @@
+ export class PedigreeInterchangeError extends Error { readonly diagnostics: PedigreeDiagnostic[] }
+ export function serializePedigree(document: PedigreeDocument, options?: PedigreeHostOptions): string;
+ export function deserializePedigree(source: string, options?: PedigreeHostOptions): PedigreeDocument;
++export function exportPedigree(document: PedigreeDocument, options: import('./src/interchange-profiles.mjs').ProfileOptions): import('./src/interchange-profiles.mjs').ProfiledExportResult;
+ export function exportPedigree(document: PedigreeDocument, options: PedigreeExportOptions): PedigreeExportResult;
++export function importPedigree(input: unknown, options: import('./src/interchange-profiles.mjs').ProfileOptions & Pick<PedigreeImportOptions, 'dataClassification'>): import('./src/interchange-profiles.mjs').ProfiledImportResult;
+ export function importPedigree(input: unknown, options: PedigreeImportOptions): PedigreeImportResult;
++
++// CM01 source profiles: receive after the lane implementation and independent evidence.
++export { PEDIGREE_NOTATION_PROFILE, PedigreeConformanceError, assessPedigreeConformance } from './src/conformance.mjs';
++export { PEDIGREE_ANALYSIS_PROFILE, PedigreeAnalysisError, projectPedigreeAnalysis, createKinship2Request, acceptKinship2Result, pedigreeInverseLimit } from './src/analysis.mjs';
++export { PEDIGREE_INTERCHANGE_PROFILES, getPedigreeInterchangeProfile, exportProfiledPedigree, importProfiledPedigree, reconstructPedigreeFromReceipt, assessGedcomParentageAssertion } from './src/interchange-profiles.mjs';
++export type { State as PedigreeConformanceState, ProfileDiagnostic as PedigreeProfileDiagnostic, Options as PedigreeConformanceOptions } from './src/conformance.mjs';
++export type { AnalysisOptions as PedigreeAnalysisOptions, EngineOptions as PedigreeEngineOptions, EngineResult as PedigreeEngineResult } from './src/analysis.mjs';
++export type { ProfileOptions as PedigreeProfileOptions, Quantitative as PedigreeQuantitativeTrait, ConversionReceipt as PedigreeConversionReceipt, ProfiledExportResult as PedigreeProfiledExportResult, ProfiledImportResult as PedigreeProfiledImportResult, GedcomAssertion as PedigreeGedcomAssertion } from './src/interchange-profiles.mjs';
+--- /dev/null
++++ b/packages/mermaid-clinical-diagrams/src/conformance.d.mts
+@@ -0,0 +1,61 @@
++export type Document = import('../index.d.ts').PedigreeDocument;
++export type Admission = import('../index.d.ts').PedigreeAdmissionPolicy;
++export type State = 'conformant' | 'partial' | 'unsupported' | 'ambiguous' | 'inapplicable' | 'violation' | 'not-assessed';
++export type ProfileDiagnostic = {
++    profileId: string;
++    profileRevision: number;
++    requirementId: string;
++    ruleId: string;
++    sourceId: string;
++    sourceEdition: string;
++    sourceUrl: string;
++    sourceLocator: string;
++    path: string;
++    state: State;
++    expected: unknown;
++    observed: unknown;
++    severity: 'info' | 'warning' | 'error';
++    reason: string;
++    lossAction: 'preserve-source';
++};
++export type Options = {
++    profile?: string;
++    revision?: number;
++    probandConditionId?: string;
++    requestedCapabilities?: string[];
++    admission?: Admission;
++};
++/** @typedef {import('../index.d.ts').PedigreeDocument} Document */
++/** @typedef {import('../index.d.ts').PedigreeAdmissionPolicy} Admission */
++/** @typedef {'conformant'|'partial'|'unsupported'|'ambiguous'|'inapplicable'|'violation'|'not-assessed'} State */
++/** @typedef {{profileId:string, profileRevision:number, requirementId:string, ruleId:string, sourceId:string, sourceEdition:string, sourceUrl:string, sourceLocator:string, path:string, state:State, expected:unknown, observed:unknown, severity:'info'|'warning'|'error', reason:string, lossAction:'preserve-source'}} ProfileDiagnostic */
++/** @typedef {{profile?:string, revision?:number, probandConditionId?:string, requestedCapabilities?:string[], admission?:Admission}} Options */
++export declare const PEDIGREE_NOTATION_PROFILE: Readonly<{
++    id: string;
++    revision: number;
++}>;
++export declare class PedigreeConformanceError extends Error {
++    diagnostics: unknown[];
++    /** @param {string} message @param {unknown[]} [diagnostics] */
++    constructor(message: string, diagnostics?: unknown[]);
++}
++/**
++ * Assess assertions, not geometry or clinical truth. Export admission applies
++ * because diagnostics disclose source values; no new permission is introduced.
++ * @param {Document} document @param {Options} [options]
++ */
++export declare function assessPedigreeConformance(document: Document, options?: Options): {
++    profileId: string;
++    profileRevision: number;
++    sourceDocumentId: string;
++    sourceSchemaVersion: "0.1.0" | "0.2.0" | "0.3.0";
++    structuralValidity: string;
++    state: string | undefined;
++    diagnostics: ProfileDiagnostic[];
++    counts: {
++        [k: string]: number;
++    };
++    clinicalTruth: string;
++    renderedGeometry: string;
++    sourceModified: boolean;
++};
+--- /dev/null
++++ b/packages/mermaid-clinical-diagrams/src/analysis.d.mts
+@@ -0,0 +1,186 @@
++export type Document = import('../index.d.ts').PedigreeDocument;
++export type Parentage = import('../index.d.ts').PedigreeParentage;
++export type Admission = import('../index.d.ts').PedigreeAdmissionPolicy;
++export type AnalysisOptions = {
++    inheritance: 'diploid-autosomal';
++    founderAssumption: 'unrelated-noninbred';
++    hypothesisId?: string;
++    admission?: Admission;
++};
++export type EngineOptions = AnalysisOptions & {
++    sexByPerson: Record<string, 'male' | 'female' | 'unknown'>;
++    parentSlots?: Record<string, {
++        paternal: string;
++        maternal: string;
++    }>;
++};
++/** @typedef {import('../index.d.ts').PedigreeDocument} Document */
++/** @typedef {import('../index.d.ts').PedigreeParentage} Parentage */
++/** @typedef {import('../index.d.ts').PedigreeAdmissionPolicy} Admission */
++/** @typedef {{inheritance:'diploid-autosomal', founderAssumption:'unrelated-noninbred', hypothesisId?:string, admission?:Admission}} AnalysisOptions */
++/** @typedef {AnalysisOptions & {sexByPerson:Record<string,'male'|'female'|'unknown'>, parentSlots?:Record<string,{paternal:string,maternal:string}>}} EngineOptions */
++export declare const PEDIGREE_ANALYSIS_PROFILE: Readonly<{
++    id: "explicit-diploid-autosomal-v1";
++    revision: 1;
++}>;
++export declare class PedigreeAnalysisError extends Error {
++    diagnostics: {
++        code: string;
++        path: string;
++        message: string;
++    }[];
++    /** @param {string} code @param {string} path @param {string} message */
++    constructor(code: string, path: string, message: string);
++}
++/**
++ * A thin projection, not a kinship algorithm. Only selected explicit genetic
++ * assertions enter the autosomal DAG; supplied facts remain in the sidecar.
++ * @param {Document} document @param {AnalysisOptions} options
++ */
++export declare function projectPedigreeAnalysis(document: Document, options: AnalysisOptions): {
++    profile: "explicit-diploid-autosomal-v1";
++    revision: number;
++    sourceDocumentId: string;
++    ids: string[];
++    edges: import("../index.d.ts").PedigreeParentage[];
++    founders: string[];
++    monozygoticGroups: string[][];
++    selectedHypothesis: string | null;
++    excludedAssertions: {
++        path: string;
++        reason: string;
++        assertion: Parentage;
++    }[];
++    assumptions: {
++        inheritance: "diploid-autosomal";
++        founderAssumption: "unrelated-noninbred";
++        missingParentPolicy: string;
++        genotypeEstimated: boolean;
++    };
++    canonicalSource: import("../index.d.ts").PedigreeDocument;
++    limits: string;
++};
++/** @param {Document} document @param {EngineOptions} options */
++export declare function createKinship2Request(document: Document, options: EngineOptions): {
++    profile: "explicit-diploid-autosomal-v1";
++    revision: number;
++    sourceDocumentId: string;
++    ids: string[];
++    edges: import("../index.d.ts").PedigreeParentage[];
++    founders: string[];
++    monozygoticGroups: string[][];
++    selectedHypothesis: string | null;
++    excludedAssertions: {
++        path: string;
++        reason: string;
++        assertion: Parentage;
++    }[];
++    assumptions: {
++        inheritance: "diploid-autosomal";
++        founderAssumption: "unrelated-noninbred";
++        missingParentPolicy: string;
++        genotypeEstimated: boolean;
++    };
++    canonicalSource: import("../index.d.ts").PedigreeDocument;
++    limits: string;
++    engine: string;
++    engineInterface: string;
++    requestIdentity: string;
++    rows: {
++        id: string;
++        father: string | null;
++        mother: string | null;
++        sex: number;
++    }[];
++    relation: {
++        id1: string | undefined;
++        id2: string;
++        code: number;
++    }[];
++    mappings: {
++        sexByPerson: Record<string, "female" | "male" | "unknown">;
++        parentSlots: Record<string, {
++            paternal: string;
++            maternal: string;
++        }>;
++    };
++    engineBoundary: string;
++};
++export type EngineResult = {
++    requestIdentity: string;
++    ids: string[];
++    kinship: number[][];
++    engine: {
++        name: string;
++        version: string;
++        source: string;
++    };
++};
++/** @typedef {{requestIdentity:string, ids:string[], kinship:number[][], engine:{name:string,version:string,source:string}}} EngineResult */
++/** Validate result identity/conventions, not its independent numerical correctness. @param {Document} document @param {EngineOptions} options @param {EngineResult} result */
++export declare function acceptKinship2Result(document: Document, options: EngineOptions, result: EngineResult): {
++    request: {
++        profile: "explicit-diploid-autosomal-v1";
++        revision: number;
++        sourceDocumentId: string;
++        ids: string[];
++        edges: import("../index.d.ts").PedigreeParentage[];
++        founders: string[];
++        monozygoticGroups: string[][];
++        selectedHypothesis: string | null;
++        excludedAssertions: {
++            path: string;
++            reason: string;
++            assertion: Parentage;
++        }[];
++        assumptions: {
++            inheritance: "diploid-autosomal";
++            founderAssumption: "unrelated-noninbred";
++            missingParentPolicy: string;
++            genotypeEstimated: boolean;
++        };
++        canonicalSource: import("../index.d.ts").PedigreeDocument;
++        limits: string;
++        engine: string;
++        engineInterface: string;
++        requestIdentity: string;
++        rows: {
++            id: string;
++            father: string | null;
++            mother: string | null;
++            sex: number;
++        }[];
++        relation: {
++            id1: string | undefined;
++            id2: string;
++            code: number;
++        }[];
++        mappings: {
++            sexByPerson: Record<string, "female" | "male" | "unknown">;
++            parentSlots: Record<string, {
++                paternal: string;
++                maternal: string;
++            }>;
++        };
++        engineBoundary: string;
++    };
++    ids: string[];
++    kinship: number[][];
++    additiveRelationship: number[][];
++    inbreeding: number[];
++    engine: {
++        name: string;
++        version: string;
++        source: string;
++    };
++    validation: string;
++    independentNumericalQualification: string;
++};
++/** @param {'kinship-matrix'|'genotype-matrix'|'image'} input */
++export declare function pedigreeInverseLimit(input: 'kinship-matrix' | 'genotype-matrix' | 'image'): {
++    state: string;
++    code: string;
++    input: "genotype-matrix" | "image" | "kinship-matrix";
++    reason: string;
++    alternative: string;
++};
+--- /dev/null
++++ b/packages/mermaid-clinical-diagrams/src/interchange-profiles.d.mts
+@@ -0,0 +1,203 @@
++export type Document = import('../index.d.ts').PedigreeDocument;
++export type HostOptions = import('../index.d.ts').PedigreeHostOptions;
++export type ExportOptions = import('../index.d.ts').PedigreeExportOptions;
++export type ImportOptions = import('../index.d.ts').PedigreeImportOptions;
++export type ExportResult = import('../index.d.ts').PedigreeExportResult;
++export type ImportResult = import('../index.d.ts').PedigreeImportResult;
++export type Quantitative = {
++    traitId: string;
++    unit: string;
++    missingValue: number;
++    valuesByPerson?: Record<string, number | null>;
++    sourceRefs?: string[];
++};
++export type ProfileOptions = Partial<ExportOptions & ImportOptions> & {
++    profile: string;
++    revision?: number;
++    quantitative?: Quantitative;
++};
++export type ConversionReceipt = {
++    schemaVersion: string;
++    profile: string;
++    profileRevision: number;
++    sourceSchemaVersion: string;
++    nativeTargetLossless: boolean;
++    equality: string;
++    canonicalSource: Document;
++    mappings: Partial<ExportOptions>;
++    quantitative?: Quantitative;
++    losses: import('../index.d.ts').PedigreeDiagnostic[];
++};
++export type ProfiledExportResult = ExportResult & {
++    profile: string;
++    profileRevision: number;
++    receipt: ConversionReceipt;
++};
++export type ProfiledImportResult = ImportResult & {
++    profile: string;
++    profileRevision: number;
++    sourcePreserved: unknown;
++    limits: string;
++    quantitative?: Quantitative;
++};
++export type GedcomAssertion = {
++    profile: string;
++    dataClassification: string;
++    familyId: string;
++    childId: string;
++    familyRolePointers: Partial<Record<'HUSB' | 'WIFE', string>>;
++    pedigree: string;
++    sourceRefs: string[];
++};
++/** Named capabilities; unsupported entries are not successful empty adapters. */
++export declare const PEDIGREE_INTERCHANGE_PROFILES: readonly (Readonly<{
++    id: "plink-fam-categorical-v1";
++    revision: 1;
++    format: "plink-fam";
++    state: "supported";
++    scope: "Six columns; one categorical finding";
++    source: "https://www.cog-genomics.org/plink/1.9/formats#fam";
++}> | Readonly<{
++    id: "plink-fam-quantitative-v1";
++    revision: 1;
++    format: "plink-fam";
++    state: "supported";
++    scope: "Six columns; quantitative sidecar and explicit missing sentinel";
++    source: "https://www.cog-genomics.org/plink/1.9/formats#fam";
++}> | Readonly<{
++    id: "phenopackets-v2-pedigree-json-v1";
++    revision: 1;
++    format: "phenopackets-v2";
++    state: "supported";
++    scope: "Six-field Pedigree component; JSON enum strings";
++    source: "https://github.com/ga4gh/phenopacket-schema/tree/dd70d53b2c1dfd5ab6ac25b1b4b422b7be90a6ae";
++}> | Readonly<{
++    id: "phenopackets-v2-pedigree-compatible-v1";
++    revision: 1;
++    format: "phenopackets-v2";
++    state: "supported";
++    scope: "Existing component numeric enum import compatibility";
++    source: "https://phenopacket-schema.readthedocs.io/en/stable/pedigree.html";
++}> | Readonly<{
++    id: "plink-ped-map-v1";
++    revision: 1;
++    format: null;
++    state: "unsupported";
++    scope: "Genotype-bearing PED/MAP is not FAM";
++    source: "https://www.cog-genomics.org/plink/1.9/formats#ped";
++}> | Readonly<{
++    id: "phenopackets-v2-full-v1";
++    revision: 1;
++    format: null;
++    state: "unsupported";
++    scope: "Complete Phenopacket/Family validation is not component validation";
++    source: "https://phenopacket-schema.readthedocs.io/en/stable/index.html";
++}> | Readonly<{
++    id: "gedcom7-full-v1";
++    revision: 1;
++    format: null;
++    state: "unsupported";
++    scope: "GEDCOM 7.0.18 full parsing unsupported; assertion review separate";
++    source: "https://gedcom.io/specifications/FamilySearchGEDCOMv7.html";
++}> | Readonly<{
++    id: "fhir-r5-family-history-v1";
++    revision: 1;
++    format: null;
++    state: "unsupported";
++    scope: "FHIR R5 5.0.0 FamilyMemberHistory";
++    source: "https://hl7.org/fhir/R5/familymemberhistory.html";
++}> | Readonly<{
++    id: "ga4gh-fhir-pedigree-0.1-v1";
++    revision: 1;
++    format: null;
++    state: "unsupported";
++    scope: "Experimental draft 0.1.0 CI build on FHIR 4.0.1; not normative";
++    source: "https://ga4gh.github.io/pedigree-fhir-ig/";
++}>)[];
++/** @param {string} id */
++export declare function getPedigreeInterchangeProfile(id: string): {
++    id: "plink-fam-categorical-v1";
++    revision: 1;
++    format: "plink-fam";
++    state: "supported";
++    scope: "Six columns; one categorical finding";
++    source: "https://www.cog-genomics.org/plink/1.9/formats#fam";
++} | {
++    id: "plink-fam-quantitative-v1";
++    revision: 1;
++    format: "plink-fam";
++    state: "supported";
++    scope: "Six columns; quantitative sidecar and explicit missing sentinel";
++    source: "https://www.cog-genomics.org/plink/1.9/formats#fam";
++} | {
++    id: "phenopackets-v2-pedigree-json-v1";
++    revision: 1;
++    format: "phenopackets-v2";
++    state: "supported";
++    scope: "Six-field Pedigree component; JSON enum strings";
++    source: "https://github.com/ga4gh/phenopacket-schema/tree/dd70d53b2c1dfd5ab6ac25b1b4b422b7be90a6ae";
++} | {
++    id: "phenopackets-v2-pedigree-compatible-v1";
++    revision: 1;
++    format: "phenopackets-v2";
++    state: "supported";
++    scope: "Existing component numeric enum import compatibility";
++    source: "https://phenopacket-schema.readthedocs.io/en/stable/pedigree.html";
++} | {
++    id: "plink-ped-map-v1";
++    revision: 1;
++    format: null;
++    state: "unsupported";
++    scope: "Genotype-bearing PED/MAP is not FAM";
++    source: "https://www.cog-genomics.org/plink/1.9/formats#ped";
++} | {
++    id: "phenopackets-v2-full-v1";
++    revision: 1;
++    format: null;
++    state: "unsupported";
++    scope: "Complete Phenopacket/Family validation is not component validation";
++    source: "https://phenopacket-schema.readthedocs.io/en/stable/index.html";
++} | {
++    id: "gedcom7-full-v1";
++    revision: 1;
++    format: null;
++    state: "unsupported";
++    scope: "GEDCOM 7.0.18 full parsing unsupported; assertion review separate";
++    source: "https://gedcom.io/specifications/FamilySearchGEDCOMv7.html";
++} | {
++    id: "fhir-r5-family-history-v1";
++    revision: 1;
++    format: null;
++    state: "unsupported";
++    scope: "FHIR R5 5.0.0 FamilyMemberHistory";
++    source: "https://hl7.org/fhir/R5/familymemberhistory.html";
++} | {
++    id: "ga4gh-fhir-pedigree-0.1-v1";
++    revision: 1;
++    format: null;
++    state: "unsupported";
++    scope: "Experimental draft 0.1.0 CI build on FHIR 4.0.1; not normative";
++    source: "https://ga4gh.github.io/pedigree-fhir-ig/";
++};
++/** Canonical sidecar permits source reconstruction; the native target stays lossy. @param {Document} document @param {ProfileOptions} options @returns {ProfiledExportResult} */
++export declare function exportProfiledPedigree(document: Document, options: ProfileOptions): ProfiledExportResult;
++/** @param {unknown} input @param {ProfileOptions} options @returns {ProfiledImportResult} */
++export declare function importProfiledPedigree(input: unknown, options: ProfileOptions): ProfiledImportResult;
++/** Recompute the projection to check receipt consistency; not authentication. @param {unknown} data @param {ConversionReceipt} receipt @param {HostOptions} options */
++export declare function reconstructPedigreeFromReceipt(data: unknown, receipt: ConversionReceipt, { admission }?: HostOptions): import("../index.d.ts").PedigreeDocument;
++/** Review a bounded already-parsed GEDCOM assertion; not a GEDCOM file importer. @param {GedcomAssertion} assertion */
++export declare function assessGedcomParentageAssertion(assertion: GedcomAssertion): {
++    profile: string;
++    profileRevision: number;
++    source: GedcomAssertion;
++    geneticEdges: never[];
++    inferredSex: never[];
++    state: string;
++    diagnostics: {
++        code: string;
++        path: string;
++        message: string;
++    }[];
++    sourceLocators: string[];
++    nextAction: string;
++};
+--- a/packages/mermaid-clinical-diagrams/test/contract.test.mjs
++++ b/packages/mermaid-clinical-diagrams/test/contract.test.mjs
+@@ -26,6 +26,21 @@
+   registration_path: 'src/integration.mjs', interchange_path: 'src/interchange.mjs', admission_path: 'src/admission.mjs',
+ };
+ const publicTypes = {
++  PEDIGREE_NOTATION_PROFILE: 'object',
++  PedigreeConformanceError: 'function',
++  assessPedigreeConformance: 'function',
++  PEDIGREE_ANALYSIS_PROFILE: 'object',
++  PedigreeAnalysisError: 'function',
++  projectPedigreeAnalysis: 'function',
++  createKinship2Request: 'function',
++  acceptKinship2Result: 'function',
++  pedigreeInverseLimit: 'function',
++  PEDIGREE_INTERCHANGE_PROFILES: 'object',
++  getPedigreeInterchangeProfile: 'function',
++  exportProfiledPedigree: 'function',
++  importProfiledPedigree: 'function',
++  reconstructPedigreeFromReceipt: 'function',
++  assessGedcomParentageAssertion: 'function',
+   validatePedigree: 'function', parsePedigree: 'function', PedigreeSyntaxError: 'function',
+   layoutPedigree: 'function', renderPedigree: 'function', pedigreeDiagram: 'object',
+   createPedigreeDiagram: 'function', registerClinicalDiagrams: 'function',
+--- a/packages/mermaid-clinical-diagrams/test/fixtures/packed-consumer.mjs
++++ b/packages/mermaid-clinical-diagrams/test/fixtures/packed-consumer.mjs
+@@ -8,11 +8,25 @@
+ const metadata = JSON.parse(await readFile(packageUrl, 'utf8'));
+ assert.equal(metadata.version, process.argv[2]);
+ const names = ['PedigreeInterchangeError', 'PedigreeSyntaxError', 'assertStandalonePedigreeSource', 'assertStandaloneSvg', 'createPedigreeDiagram', 'deserializePedigree', 'exportPedigree', 'importPedigree', 'layoutPedigree', 'parsePedigree', 'pedigreeDiagram', 'registerClinicalDiagrams', 'renderPedigree', 'renderStandalonePedigree', 'serializePedigree', 'validatePedigree'];
++names.push('PEDIGREE_NOTATION_PROFILE', 'PedigreeConformanceError', 'assessPedigreeConformance', 'PEDIGREE_ANALYSIS_PROFILE', 'PedigreeAnalysisError', 'projectPedigreeAnalysis', 'createKinship2Request', 'acceptKinship2Result', 'pedigreeInverseLimit', 'PEDIGREE_INTERCHANGE_PROFILES', 'getPedigreeInterchangeProfile', 'exportProfiledPedigree', 'importProfiledPedigree', 'reconstructPedigreeFromReceipt', 'assessGedcomParentageAssertion');
+ assert.deepEqual(Object.keys(api).sort(), names.sort());
+ const source = await readFile(new URL('examples/basic.mmd', packageUrl), 'utf8');
+ const document = api.parsePedigree(source);
+ assert.deepEqual(api.deserializePedigree(api.serializePedigree(document)), document);
+ assert.throws(() => api.parsePedigree(source.replace('data synthetic', 'data clinical')));
++const notation = api.assessPedigreeConformance(document);
++assert.equal(notation.sourceModified, false);
++const reduced = api.exportPedigree(document, { profile: 'plink-fam-categorical-v1', allowLoss: true });
++assert.deepEqual(api.reconstructPedigreeFromReceipt(reduced.data, reduced.receipt), document);
++const one = api.parsePedigree('pedigree-beta\ndata synthetic\nsource S "Fixture"\nperson P "[Artificial founder]" symbol=diamond source=S');
++const analyticalOptions = { inheritance: 'diploid-autosomal', founderAssumption: 'unrelated-noninbred', sexByPerson: { P: 'male' } };
++const request = api.createKinship2Request(one, analyticalOptions);
++const numerical = api.acceptKinship2Result(one, analyticalOptions, { requestIdentity: request.requestIdentity, ids: ['P'], kinship: [[0.5]], engine: { name: 'kinship2', version: 'synthetic-smoke', source: 'original literal unit case; not engine execution' } });
++assert.deepEqual(numerical.inbreeding, [0]);
++assert.equal(api.pedigreeInverseLimit('kinship-matrix').state, 'unsupported');
++const gedcom = api.assessGedcomParentageAssertion({ profile: 'gedcom7-relationship-assertions-v1', dataClassification: 'synthetic', familyId: 'F', childId: 'C', familyRolePointers: { HUSB: 'A', WIFE: 'B' }, pedigree: 'BIRTH', sourceRefs: ['[Synthetic source]'] });
++assert.deepEqual(gedcom.geneticEdges, []);
++
+ 
+ const direct = createMermaid();
+ await api.registerClinicalDiagrams(direct);
+--- a/packages/mermaid-clinical-diagrams/test/types/consumer.mts
++++ b/packages/mermaid-clinical-diagrams/test/types/consumer.mts
+@@ -233,3 +233,17 @@
+   reductionDiagnostic, componentExport, importedDocument, importedSex, importedLossless,
+   importedFam, asyncAdmission,
+ ];
++
++// Candidate CM01 public API types; original synthetic inputs only.
++import { assessPedigreeConformance, createKinship2Request, acceptKinship2Result,
++  reconstructPedigreeFromReceipt, pedigreeInverseLimit, type PedigreeEngineOptions } from '@rcagent/mermaid-clinical-diagrams';
++const profileExport = exportPedigree(document, { profile: 'plink-fam-categorical-v1', allowLoss: true });
++const restoredProfile: PedigreeDocument = reconstructPedigreeFromReceipt(profileExport.data, profileExport.receipt);
++const profileImport = importPedigree(profileExport.data, { profile: 'plink-fam-categorical-v1', dataClassification: 'synthetic' });
++const sourceUnmodified: boolean = assessPedigreeConformance(document).sourceModified;
++const engineOptions: PedigreeEngineOptions = { inheritance: 'diploid-autosomal', founderAssumption: 'unrelated-noninbred', sexByPerson: { P: 'male' } };
++const engineRequest = createKinship2Request(document, engineOptions);
++const engineAccepted = acceptKinship2Result(document, engineOptions, { requestIdentity: engineRequest.requestIdentity, ids: ['P'], kinship: [[0.5]], engine: { name: 'kinship2', version: 'type-fixture', source: 'synthetic' } });
++const inbreeding: number[] = engineAccepted.inbreeding;
++const inverseState: string = pedigreeInverseLimit('image').state;
++void [restoredProfile, profileImport, sourceUnmodified, inbreeding, inverseState];

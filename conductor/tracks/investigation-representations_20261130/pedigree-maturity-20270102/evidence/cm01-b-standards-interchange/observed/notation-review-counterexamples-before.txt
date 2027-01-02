@@ -1,0 +1,65 @@
+✔ N01 woman/circle versus square preserves contradictory identity (31.423402ms)
+✔ N01 unknown and unmapped literal gender never infer identity (61.161871ms)
+✔ N03 selected proband affectedness and N04 consultand are independent (18.8599ms)
+✔ N05 absence, unknown, uncertainty and unrecorded remain distinguishable (7.273263ms)
+✔ N06 carrier state cannot certify its rendered pattern (2.25553ms)
+✔ N07 G requires explicit carrier status; N08 donation is explicit (54.374491ms)
+✔ N09-N12 retain typed relations, hypotheses, MZ membership and outcomes (48.003387ms)
+✔ N13-N14 seven-state exact-profile diagnostic contract (6.94246ms)
+✔ invalid inputs/options fail before diagnostics disclose source (8.103319ms)
+✖ independent source inventory binds each notation rule to its owner and locator (6.185914ms)
+✖ reproductive diagnostics retain uncertainty and marker eligibility independently (6.115148ms)
+ℹ tests 11
+ℹ suites 0
+ℹ pass 9
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 852.02596
+
+✖ failing tests:
+
+test at test/conformance.test.mjs:108:1
+✖ independent source inventory binds each notation rule to its owner and locator (6.185914ms)
+  AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+  
+    assert.ok(rule.locator.includes(locator))
+  
+      at TestContext.<anonymous> (file:///workspace/scratch/4bd8fc3bd56e/rcagent/packages/mermaid-clinical-diagrams/test/conformance.test.mjs:121:86)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1004:18)
+      at Test.postRun (node:internal/test_runner/test:1572:19)
+      at Test.run (node:internal/test_runner/test:1497:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1004:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at test/conformance.test.mjs:128:1
+✖ reproductive diagnostics retain uncertainty and marker eligibility independently (6.115148ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + undefined
+  - 'reported'
+  
+      at TestContext.<anonymous> (file:///workspace/scratch/4bd8fc3bd56e/rcagent/packages/mermaid-clinical-diagrams/test/conformance.test.mjs:139:14)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1004:18)
+      at Test.postRun (node:internal/test_runner/test:1572:19)
+      at Test.run (node:internal/test_runner/test:1497:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1004:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: 'reported',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

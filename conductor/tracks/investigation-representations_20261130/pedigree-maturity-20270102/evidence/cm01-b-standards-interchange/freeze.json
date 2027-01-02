@@ -1,0 +1,42 @@
+{
+  "schemaVersion": 1,
+  "id": "cm01-b-standards-interchange-v1",
+  "clientDate": "2027-01-02",
+  "timezone": "Australia/Brisbane",
+  "base": "4e0cdf234dd07ef649bba0189ef6ed601071409e",
+  "masterObserved": "207062da57d4df0cab83016afb815945d62142d7",
+  "programmePr": 386,
+  "nativeLanePr": 388,
+  "tasks": ["CM01.8", "CM01.10"],
+  "evidenceContribution": ["E1", "E4"],
+  "population": "Original synthetic development and deterministic qualification cases only; no held-out scientific performance claim.",
+  "sourceRules": "notation-contract.json",
+  "notationCases": [
+    "woman-circle-versus-square", "unknown-gender-diamond-versus-square", "unrecognised-literal-gender",
+    "proband-present-absent-unknown-unrecorded", "consultand-independent-affectedness", "condition-specific-missingness",
+    "carrier-specific-notation-limit", "gestation-explicit-versus-unknown", "donor-versus-intended-parent",
+    "typed-social-genetic-hypothetical-relations", "unknown-zygosity-versus-mz-subgroup", "adoption-certainty",
+    "pregnancy-outcome-distinction", "seven-state-report", "no-input-or-return-alias-mutation", "clinical-admission-denial"
+  ],
+  "interchangeCases": [
+    "legacy-categorical-behaviour", "explicit-profile-version", "phenopackets-string-versus-integer-enums",
+    "loss-acknowledgement", "canonical-sidecar-exact-source", "sidecar-target-tamper-rejection",
+    "explicit-quantitative-zero-versus-missing", "unsupported-ped-map-full-phenopacket-fhir",
+    "gedcom-birth-husb-wife-no-inference", "family-person-sample-variant-phenotype-provenance"
+  ],
+  "analyticalCases": [
+    "reported-genetic-only", "explicit-hypothesis-selection", "unknown-parent-abstention", "genetic-directed-cycle",
+    "consanguineous-reconnection", "mitochondrial-versus-nuclear", "aggregate-person-rejection",
+    "mz-versus-unknown-zygosity", "engine-row-identity-finiteness-symmetry", "non-identifiable-inverse"
+  ],
+  "numericalOracle": {
+    "method": "Independent exact enumeration of founder-allele transmissions plus literal rational matrices, not production tabular recurrence.",
+    "cases": ["single_noninbred_founder", "trio", "full_siblings", "half_siblings", "first_cousin_child", "full_sibling_child", "mz_twins_with_descendants"],
+    "absoluteTolerance": 1e-12,
+    "engine": "External kinship2 candidate at 4fd94a14fd334a375788974d8cee6e5b86c923fb; no GPL code copied into Apache production.",
+    "engineSelectionForRelease": "Programme integrator retains production dependency/export selection; qualification uses the already registered external candidate.",
+    "assumptions": ["diploid-autosomal", "unrelated-noninbred-founders", "complete-two-parent-or-founder-records", "explicit-mz-sharing", "no-genotype-estimated-relatedness"]
+  },
+  "retention": "All failures, unavailable gates and review corrections retained. One eventual publication combines E1-E5.",
+  "sharedOwnership": "No edits to canonical schema/model, public entry/type declarations, existing contracts, package lock/scripts, workflows, shared Conductor records or Mermaid gitlink. Deliver concrete integration patch separately."
+}

@@ -10,9 +10,9 @@ serialisation fails before returning oversized output. Rendering has its separat
 decoded UTF-16 bound. External JSON decoding cannot recover duplicate property
 names that its decoder has discarded.
 
-## Reduced formats and explicit mappings
+## Legacy reduced formats and explicit mappings
 
-Supported reduced formats are:
+The existing `format` interface remains categorical. Its reduced formats are:
 
 - [`plink-fam`](https://www.cog-genomics.org/plink/1.9/formats#fam): exactly six
   columns, including categorical phenotype. This does not implement genotype
@@ -59,12 +59,145 @@ later reduced export. External parent `0` creates no invented person or unknown
 parent slot: the parent is simply unrepresented in that dataset. A nonzero parent
 reference must resolve to a represented person in the same family. Duplicate
 identities, ancestry cycles, unknown enum values, extra columns and quantitative
-phenotypes fail explicitly. No union is inferred from two parental references.
+phenotypes fail explicitly in this legacy categorical interface. No union is
+inferred from two parental references.
 
 An import is not a lossless conversion into the richer canonical model: source
 information that the external format never carried cannot be reconstructed.
 The returned `losses` explain placeholder/missing-parent transformations. The
 returned model, mappings and loss report form the import receipt.
+
+## Named interchange profiles, revision 1
+
+Supplying `profile` to the existing `exportPedigree` or `importPedigree` entry
+selects an exact capability. The source implementation also provides
+`getPedigreeInterchangeProfile` and `reconstructPedigreeFromReceipt`.
+Root exports and declaration overloads are supplied as an integration patch for
+the programme's single receiving writer; they are not yet claimed as received.
+
+| Profile ID | Capability and boundary |
+| --- | --- |
+| `plink-fam-categorical-v1` | Six columns and one categorical finding; checked canonical sidecar |
+| `plink-fam-quantitative-v1` | Six columns with finite numeric values or explicit missingness; trait metadata stays in a sidecar |
+| `phenopackets-v2-pedigree-json-v1` | Pedigree component with string enums only; a deliberately narrow project JSON profile |
+| `phenopackets-v2-pedigree-compatible-v1` | Existing component import including its numeric enum compatibility |
+| `plink-ped-map-v1` | Unsupported: genotype-bearing PED/MAP is a separate capability |
+| `phenopackets-v2-full-v1` | Unsupported: a component is not a validated full Phenopacket or Family |
+| `gedcom7-full-v1` | Unsupported: no full GEDCOM parser or importer |
+| `fhir-r5-family-history-v1` | Unsupported: FHIR R5 5.0.0 FamilyMemberHistory mapping |
+| `ga4gh-fhir-pedigree-0.1-v1` | Unsupported: experimental 0.1.0 draft on FHIR 4.0.1, not universal normative conformance |
+
+An unknown profile, revision or contradictory `format` fails before a conversion
+is returned. Named profiles abstain on reported mitochondrial-only and embryo
+contributions: neither may become an ordinary nuclear parental slot. This
+stricter boundary does not silently change historical legacy format behavior.
+Uncertain, hypothetical, social and gestational assertions remain unprojected
+and appear in field-specific losses. Source assertions are never rewritten.
+
+The normative Phenopackets source pin is
+[`dd70d53b2c1dfd5ab6ac25b1b4b422b7be90a6ae`](https://github.com/ga4gh/phenopacket-schema/tree/dd70d53b2c1dfd5ab6ac25b1b4b422b7be90a6ae)
+(v2.0.0). The stable pedigree prose incorrectly describes the PLINK sex-code
+ordering; this adapter follows PLINK's own format definition and Phenopackets'
+separate Sex enumeration. The discrepancy is retained, not resolved by changing
+source identity or inferring sex from a symbol.
+
+### Quantitative FAM is a separate measurement profile
+
+Export requires `quantitative: { traitId, unit, missingValue, valuesByPerson,
+sourceRefs }`. Every person has exactly one finite number or `null`. **Zero is
+an observed value**. The missing sentinel must be a negative safe integer and
+must not collide with an observed value. References must identify 1–16 unique
+declared sources. Import requires the same trait, unit and missing sentinel;
+it returns numbers in a separate quantitative sidecar and creates no condition
+finding from them. This metadata is supplied by the caller, not inferred from
+the values.
+
+PLINK's [`--missing-phenotype`](https://www.cog-genomics.org/plink/1.9/input#pheno)
+policy must match the declared integer. PLINK can automatically classify a
+0/1/2-only column as categorical. Preserve the quantitative profile and use a
+loader whose interpretation is explicitly controlled; a six-column file alone
+cannot encode trait type, units, provenance or missingness policy. This work
+qualifies adapter values and receipts, not an executed PLINK association study
+or every PLINK loading mode.
+
+### What conversion receipts preserve
+
+A named export contains `profile`, `profileRevision`, every native-target loss,
+the exact validated canonical JSON value, explicit mappings and any quantitative
+supplement. The canonical source remains bounded by 1,048,576 UTF-8 bytes; the
+complete conversion receipt is limited to 4,194,304 bytes. `allowLoss: true`
+acknowledges all losses, including sidecar-only trait metadata. It does not make
+the target format lossless.
+
+`reconstructPedigreeFromReceipt(data, receipt, { admission })` validates the
+canonical source and repeats the named projection. It requires target/receipt
+consistency before returning a separate source copy. JSON object property order
+is immaterial, while array order and values are significant; FAM text is compared
+exactly. This is **replay consistency, not authentication**. A jointly altered
+source, target and receipt are not independently verified historical evidence.
+Imports retain the original supplied reduced input in `sourcePreserved`.
+
+Without a retained canonical sidecar, reduced input cannot recover omitted
+identity observations, uncertainty, condition states, sources, reproductive or
+social relationships. The synthetic genomic example retains sample, variant,
+assembly and phenotype linkages in a separate explicit supplement with a loss
+entry for each supplemental field; it is not a full Phenopackets or PED/MAP
+adapter.
+
+### Genealogical assertions
+
+`assessGedcomParentageAssertion` reviews a small, already-parsed synthetic
+`gedcom7-relationship-assertions-v1` record. It preserves `BIRTH`, `HUSB` and
+`WIFE` exactly and returns **no genetic edges or inferred sex**. GEDCOM 7.0.18's
+[`PEDI` definition](https://gedcom.io/specifications/FamilySearchGEDCOMv7.html#enumset-PEDI)
+does not resolve genetic versus social parentage at birth. Other accepted
+genealogical enumerations remain unsupported as genetic assertions. This
+reviewer is not a file parser; it accepts only its bounded synthetic record.
+
+## Explicit analytical projection
+
+The source module `analysis.mjs` implements the versioned
+`explicit-diploid-autosomal-v1` projection. It requires explicit diploid-autosomal
+inheritance and unrelated, noninbred founder assumptions. These assumptions are
+model choices, not observed facts. Only supported explicit nuclear genetic
+assertions and one explicitly selected scenario enter the DAG. Unselected
+scenarios and non-genetic assertions remain in the source and exclusion receipt.
+Unknown genetic parents, incomplete one-parent records, aggregate persons,
+unresolved base uncertainty and embryo contributions cause abstention.
+Mitochondrial contribution is excluded from this autosomal projection.
+
+Directed genetic cycles fail; consanguineous reconnection is admissible.
+Monozygotic sharing requires explicit matching genetic parents; MZ founders
+would conflict with the unrelated-founder assumption and are rejected. Unknown
+zygosity is not silently interpreted as independent meioses.
+
+`createKinship2Request` is a thin external-engine adapter. It requires explicit
+sex mappings and compatible paternal/maternal slots; it neither infers these
+from glyphs nor invents missing parents. Supplied slot maps must contain both
+nonempty IDs. The engine's required male-father/female-mother mapping is an
+external-interface restriction; incompatible source data remains intact and
+the request is rejected. No GPL algorithm is copied into the Apache package.
+
+`acceptKinship2Result` requires the exact request identity to be echoed. That
+identity binds the selected graph, assumptions, scenario, MZ relations, IDs and
+engine mappings. It validates identity, finite square matrix shape, symmetry and
+kinship conventions, then reports kinship `phi`, additive relationship `A = 2phi`
+and inbreeding `F = 2 diag(phi) - 1`. This consistency check is not numerical
+proof or source authentication; qualification requires the separate execution
+receipt and independent oracle.
+
+`pedigreeInverseLimit` explicitly rejects inverse reconstruction from a kinship
+matrix, genotype matrix or image. A parent–child pair and a full-sibling pair
+can have the same observed two-person kinship submatrix when ancestors are
+unrepresented. That is a counterexample to unique inversion, not a claim that
+their complete pedigree matrices are identical. The implementation estimates
+neither genotype-based relatedness nor clinical relationships.
+
+Source-only E1/E4 development evidence, exact numerical oracles, failed attempts
+and the synthetic genomic demonstration are retained in the programme's
+`evidence/cm01-b-standards-interchange` directory. They are not distributed with
+the runtime package and do not establish held-out scientific performance,
+human comprehension, clinical validity or 1.0 readiness.
 
 ## Clinical admission is an explicit host policy
 
@@ -107,6 +240,14 @@ Register a policy-bound native instance with
 `createPedigreeDiagram({ admission })`. Pass the policy to each direct API as
 `{ admission }`; standalone rendering accepts it in a fifth options argument.
 The default CLI and checked-in browser host provide no clinical opt-in.
+
+Notation diagnostics and analytical projection use the existing `export`
+admission operation because they disclose source-valued results. Receipt
+reconstruction requires both `import` and `export`. The callback receives the
+canonical document, not quantitative supplements or an entire raw external
+input. Host policy must govern **all** supplied input and retained sidecars;
+canonical admission alone does not assess or authorise those supplemental
+fields. Policies and callbacks are not embedded in exported receipts.
 
 Every SVG includes the complete model in accessible source metadata and the
 reading alternative. The host is responsible for authorised input, access,
