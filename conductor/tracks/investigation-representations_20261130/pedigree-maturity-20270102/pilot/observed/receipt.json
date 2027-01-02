@@ -1,0 +1,338 @@
+{
+  "schema_version": 1,
+  "date": "2027-01-02",
+  "scope": "one_external_synthetic_development_fixture",
+  "qualification": "not_held_out_E3_E4_completion_not_clinical_validation",
+  "package_version": "0.3.2",
+  "runtime": {
+    "node": "v24.24.0",
+    "platform": "linux",
+    "arch": "x64"
+  },
+  "source_hashes": {
+    "package.json": "8ccf3dde697f8cadf6821f22b0073d060332c52e6a73f87f98e4aa5432ea8bb9",
+    "package-lock.json": "b54a90033efc5b007888a50d38fe7e87fc971405810e5edae8ac37a4ca4a48be",
+    "src/index.mjs": "b2aa51f10ab6de0cca7d5aa214cfd01519381e9dd2e803d962a3130526711db3",
+    "src/interchange.mjs": "81122f212f5ade766f363b3e299d6162875a8ff12292a558ac112ca2952e9580",
+    "src/renderer.mjs": "2b1ad753989a458ba04a922e42c9a492ac93a648a24e3131100f917f81701a94",
+    "src/layout.mjs": "e9c7ec3fb0b6fe7d0349506457c0e551c2acdbaa2b1034e6a04fe03ef3382b2b",
+    "src/pedigree.mjs": "14fb8b4b295a6a9485932c5c036c18b105719c98626a3851519149ec06f16ffc"
+  },
+  "input_sha256": "226c951b57f45e77ebce47cce865f97097f263a7024ae3b013577bfd9baf3b7a",
+  "input_git_blob": "e4af712e7c4342f6784d50360e548f72ce75ee36",
+  "external_fixture_commit": "3254662e3a0e8b05751e736911ad50a76d54848c",
+  "cases": 1,
+  "assertion_groups": 8,
+  "checks": [
+    {
+      "name": "three_people_two_genetic_edges_no_inferred_union",
+      "status": "passed"
+    },
+    {
+      "name": "independent_parent_and_affectedness_expectations",
+      "status": "passed"
+    },
+    {
+      "name": "external_identifiers_and_sex_preserved_in_mapping",
+      "status": "passed"
+    },
+    {
+      "name": "no_gender_assigned_sex_or_display_inference",
+      "status": "passed"
+    },
+    {
+      "name": "canonical_round_trip",
+      "status": "passed"
+    },
+    {
+      "name": "loss_acknowledgement_required",
+      "status": "passed"
+    },
+    {
+      "name": "six_column_round_trip_exact_with_explicit_mappings",
+      "status": "passed"
+    },
+    {
+      "name": "direct_svg_three_people_and_determinism",
+      "status": "passed"
+    }
+  ],
+  "importer_losses": [
+    {
+      "code": "SOURCE_ID_MAPPING",
+      "path": "/persons/0",
+      "message": "Canonical IDs and display labels are explicit import placeholders. Preserve returned external-ID and sex mappings for interchange; display symbols do not encode imported sex."
+    },
+    {
+      "code": "PARENT_NOT_REPRESENTED",
+      "path": "/persons/0/paternalId",
+      "message": "External 0 means no parent is represented in the dataset; no unknown-parent person or slot is invented."
+    },
+    {
+      "code": "PARENT_NOT_REPRESENTED",
+      "path": "/persons/0/maternalId",
+      "message": "External 0 means no parent is represented in the dataset; no unknown-parent person or slot is invented."
+    },
+    {
+      "code": "SOURCE_ID_MAPPING",
+      "path": "/persons/1",
+      "message": "Canonical IDs and display labels are explicit import placeholders. Preserve returned external-ID and sex mappings for interchange; display symbols do not encode imported sex."
+    },
+    {
+      "code": "PARENT_NOT_REPRESENTED",
+      "path": "/persons/1/paternalId",
+      "message": "External 0 means no parent is represented in the dataset; no unknown-parent person or slot is invented."
+    },
+    {
+      "code": "PARENT_NOT_REPRESENTED",
+      "path": "/persons/1/maternalId",
+      "message": "External 0 means no parent is represented in the dataset; no unknown-parent person or slot is invented."
+    },
+    {
+      "code": "SOURCE_ID_MAPPING",
+      "path": "/persons/2",
+      "message": "Canonical IDs and display labels are explicit import placeholders. Preserve returned external-ID and sex mappings for interchange; display symbols do not encode imported sex."
+    }
+  ],
+  "exporter_losses": [
+    {
+      "code": "FIELD_NOT_REPRESENTED",
+      "path": "/conditions/0/id",
+      "message": "plink-fam does not retain this canonical source field; preserve the canonical JSON and this loss report."
+    },
+    {
+      "code": "FIELD_NOT_REPRESENTED",
+      "path": "/conditions/0/label",
+      "message": "plink-fam does not retain this canonical source field; preserve the canonical JSON and this loss report."
+    },
+    {
+      "code": "FIELD_NOT_REPRESENTED",
+      "path": "/conditions/0/sourceRefs/0",
+      "message": "plink-fam does not retain this canonical source field; preserve the canonical JSON and this loss report."
+    },
+    {
+      "code": "FIELD_NOT_REPRESENTED",
+      "path": "/dataClassification",
+      "message": "plink-fam does not retain this canonical source field; preserve the canonical JSON and this loss report."
+    },
+    {
+      "code": "FIELD_NOT_REPRESENTED",
+      "path": "/id",
+      "message": "plink-fam does not retain this canonical source field; preserve the canonical JSON and this loss report."
+    },
+    {
+      "code": "FIELD_NOT_REPRESENTED",
+      "path": "/kind",
+      "message": "plink-fam does not retain this canonical source field; preserve the canonical JSON and this loss report."
+    },
+    {
+      "code": "FIELD_NOT_REPRESENTED",
+      "path": "/notationProfile",
+      "message": "plink-fam does not retain this canonical source field; preserve the canonical JSON and this loss report."
+    },
+    {
+      "code": "FIELD_NOT_REPRESENTED",
+      "path": "/parentages/0/childId",
+      "message": "plink-fam does not retain this canonical source field; preserve the canonical JSON and this loss report."
+    },
+    {
+      "code": "FIELD_NOT_REPRESENTED",
+      "path": "/parentages/0/id",
+      "message": "plink-fam does not retain this canonical source field; preserve the canonical JSON and this loss report."
+    },
+    {
+      "code": "FIELD_NOT_REPRESENTED",
+      "path": "/parentages/0/parentId",
+      "message": "plink-fam does not retain this canonical source field; preserve the canonical JSON and this loss report."
+    },
+    {
+      "code": "FIELD_NOT_REPRESENTED",
+      "path": "/parentages/0/sourceRefs/0",
+      "message": "plink-fam does not retain this canonical source field; preserve the canonical JSON and this loss report."
+    },
+    {
+      "code": "FIELD_NOT_REPRESENTED",
+      "path": "/parentages/1/childId",
+      "message": "plink-fam does not retain this canonical source field; preserve the canonical JSON and this loss report."
+    },
+    {
+      "code": "FIELD_NOT_REPRESENTED",
+      "path": "/parentages/1/id",
+      "message": "plink-fam does not retain this canonical source field; preserve the canonical JSON and this loss report."
+    },
+    {
+      "code": "FIELD_NOT_REPRESENTED",
+      "path": "/parentages/1/parentId",
+      "message": "plink-fam does not retain this canonical source field; preserve the canonical JSON and this loss report."
+    },
+    {
+      "code": "FIELD_NOT_REPRESENTED",
+      "path": "/parentages/1/sourceRefs/0",
+      "message": "plink-fam does not retain this canonical source field; preserve the canonical JSON and this loss report."
+    },
+    {
+      "code": "FIELD_NOT_REPRESENTED",
+      "path": "/persons/0/displaySymbol",
+      "message": "plink-fam does not retain this canonical source field; preserve the canonical JSON and this loss report."
+    },
+    {
+      "code": "FIELD_NOT_REPRESENTED",
+      "path": "/persons/0/findings/0/conditionId",
+      "message": "plink-fam does not retain this canonical source field; preserve the canonical JSON and this loss report."
+    },
+    {
+      "code": "FIELD_NOT_REPRESENTED",
+      "path": "/persons/0/findings/0/id",
+      "message": "plink-fam does not retain this canonical source field; preserve the canonical JSON and this loss report."
+    },
+    {
+      "code": "FIELD_NOT_REPRESENTED",
+      "path": "/persons/0/findings/0/label",
+      "message": "plink-fam does not retain this canonical source field; preserve the canonical JSON and this loss report."
+    },
+    {
+      "code": "FIELD_NOT_REPRESENTED",
+      "path": "/persons/0/findings/0/sourceRefs/0",
+      "message": "plink-fam does not retain this canonical source field; preserve the canonical JSON and this loss report."
+    },
+    {
+      "code": "FIELD_NOT_REPRESENTED",
+      "path": "/persons/0/id",
+      "message": "plink-fam does not retain this canonical source field; preserve the canonical JSON and this loss report."
+    },
+    {
+      "code": "FIELD_NOT_REPRESENTED",
+      "path": "/persons/0/label",
+      "message": "plink-fam does not retain this canonical source field; preserve the canonical JSON and this loss report."
+    },
+    {
+      "code": "FIELD_NOT_REPRESENTED",
+      "path": "/persons/0/sourceRefs/0",
+      "message": "plink-fam does not retain this canonical source field; preserve the canonical JSON and this loss report."
+    },
+    {
+      "code": "FIELD_NOT_REPRESENTED",
+      "path": "/persons/1/displaySymbol",
+      "message": "plink-fam does not retain this canonical source field; preserve the canonical JSON and this loss report."
+    },
+    {
+      "code": "FIELD_NOT_REPRESENTED",
+      "path": "/persons/1/findings/0/conditionId",
+      "message": "plink-fam does not retain this canonical source field; preserve the canonical JSON and this loss report."
+    },
+    {
+      "code": "FIELD_NOT_REPRESENTED",
+      "path": "/persons/1/findings/0/id",
+      "message": "plink-fam does not retain this canonical source field; preserve the canonical JSON and this loss report."
+    },
+    {
+      "code": "FIELD_NOT_REPRESENTED",
+      "path": "/persons/1/findings/0/label",
+      "message": "plink-fam does not retain this canonical source field; preserve the canonical JSON and this loss report."
+    },
+    {
+      "code": "FIELD_NOT_REPRESENTED",
+      "path": "/persons/1/findings/0/sourceRefs/0",
+      "message": "plink-fam does not retain this canonical source field; preserve the canonical JSON and this loss report."
+    },
+    {
+      "code": "FIELD_NOT_REPRESENTED",
+      "path": "/persons/1/id",
+      "message": "plink-fam does not retain this canonical source field; preserve the canonical JSON and this loss report."
+    },
+    {
+      "code": "FIELD_NOT_REPRESENTED",
+      "path": "/persons/1/label",
+      "message": "plink-fam does not retain this canonical source field; preserve the canonical JSON and this loss report."
+    },
+    {
+      "code": "FIELD_NOT_REPRESENTED",
+      "path": "/persons/1/sourceRefs/0",
+      "message": "plink-fam does not retain this canonical source field; preserve the canonical JSON and this loss report."
+    },
+    {
+      "code": "FIELD_NOT_REPRESENTED",
+      "path": "/persons/2/displaySymbol",
+      "message": "plink-fam does not retain this canonical source field; preserve the canonical JSON and this loss report."
+    },
+    {
+      "code": "FIELD_NOT_REPRESENTED",
+      "path": "/persons/2/findings/0/conditionId",
+      "message": "plink-fam does not retain this canonical source field; preserve the canonical JSON and this loss report."
+    },
+    {
+      "code": "FIELD_NOT_REPRESENTED",
+      "path": "/persons/2/findings/0/id",
+      "message": "plink-fam does not retain this canonical source field; preserve the canonical JSON and this loss report."
+    },
+    {
+      "code": "FIELD_NOT_REPRESENTED",
+      "path": "/persons/2/findings/0/label",
+      "message": "plink-fam does not retain this canonical source field; preserve the canonical JSON and this loss report."
+    },
+    {
+      "code": "FIELD_NOT_REPRESENTED",
+      "path": "/persons/2/findings/0/sourceRefs/0",
+      "message": "plink-fam does not retain this canonical source field; preserve the canonical JSON and this loss report."
+    },
+    {
+      "code": "FIELD_NOT_REPRESENTED",
+      "path": "/persons/2/id",
+      "message": "plink-fam does not retain this canonical source field; preserve the canonical JSON and this loss report."
+    },
+    {
+      "code": "FIELD_NOT_REPRESENTED",
+      "path": "/persons/2/label",
+      "message": "plink-fam does not retain this canonical source field; preserve the canonical JSON and this loss report."
+    },
+    {
+      "code": "FIELD_NOT_REPRESENTED",
+      "path": "/persons/2/sourceRefs/0",
+      "message": "plink-fam does not retain this canonical source field; preserve the canonical JSON and this loss report."
+    },
+    {
+      "code": "FIELD_NOT_REPRESENTED",
+      "path": "/schemaVersion",
+      "message": "plink-fam does not retain this canonical source field; preserve the canonical JSON and this loss report."
+    },
+    {
+      "code": "FIELD_NOT_REPRESENTED",
+      "path": "/shadingConditions/0",
+      "message": "plink-fam does not retain this canonical source field; preserve the canonical JSON and this loss report."
+    },
+    {
+      "code": "FIELD_NOT_REPRESENTED",
+      "path": "/sources/0/id",
+      "message": "plink-fam does not retain this canonical source field; preserve the canonical JSON and this loss report."
+    },
+    {
+      "code": "FIELD_NOT_REPRESENTED",
+      "path": "/sources/0/kind",
+      "message": "plink-fam does not retain this canonical source field; preserve the canonical JSON and this loss report."
+    },
+    {
+      "code": "FIELD_NOT_REPRESENTED",
+      "path": "/sources/0/label",
+      "message": "plink-fam does not retain this canonical source field; preserve the canonical JSON and this loss report."
+    },
+    {
+      "code": "FIELD_NOT_REPRESENTED",
+      "path": "/title",
+      "message": "plink-fam does not retain this canonical source field; preserve the canonical JSON and this loss report."
+    },
+    {
+      "code": "FIELD_NOT_REPRESENTED",
+      "path": "/unions",
+      "message": "plink-fam does not retain this canonical source field; preserve the canonical JSON and this loss report."
+    }
+  ],
+  "output_sha256": "bc46fe759caea0645f84372ee3d2541751379cbac7683569333833185d724c7f",
+  "boundaries": [
+    "No pypedigree code executed.",
+    "No browser or image-to-image correctness test.",
+    "Reference PNG is comparator output, not a gold oracle.",
+    "Neutral imported glyphs intentionally differ from the reference sex-coded glyphs.",
+    "SVG includes canonical source and is not an image-only agent input.",
+    "No human observations; no complete comparative, analytical or agent study."
+  ]
+}
