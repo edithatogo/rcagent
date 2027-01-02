@@ -1,0 +1,16 @@
+pedigree-beta
+data synthetic
+id REVIEW_ASSISTED_REPRODUCTION
+title "[Original synthetic review] Assisted reproduction"
+accTitle "Original synthetic interpretation case: Assisted reproduction"
+source S "[Original synthetic review source]"
+person A "[Person A]" symbol=diamond source=S
+person B "[Person B]" symbol=diamond source=S
+person C "[Person C]" symbol=diamond source=S
+person D "[Person D]" symbol=diamond source=S
+person E "[Person E]" symbol=diamond source=S
+parent AE A -> E kind=genetic certainty=reported contribution=sperm donor=true role=paternal source=S
+parent BE B -> E kind=genetic certainty=reported contribution=oocyte donor=false role=maternal source=S
+parent CE C -> E kind=gestational certainty=reported gestationalRole=carrier source=S
+parent DE D -> E kind=social certainty=reported source=S
+reproduction EVENT "[Supplied IVF event]" method=ivf children=E parentages=AE,BE,CE source=S

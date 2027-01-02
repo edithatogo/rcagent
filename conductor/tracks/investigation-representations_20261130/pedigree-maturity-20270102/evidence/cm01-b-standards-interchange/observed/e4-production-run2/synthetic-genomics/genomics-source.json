@@ -1,0 +1,131 @@
+{
+  "profile": "original-synthetic-genomics-example-v1",
+  "dataClassification": "synthetic",
+  "familyId": "SYNTHETIC_GENOMIC_FAMILY",
+  "assembly": {
+    "id": "SYNTHETIC-ASSEMBLY-1",
+    "contig": "SYNTHETIC-CONTIG",
+    "coordinateSystem": "one-based",
+    "sourceRefs": [
+      "SYNTHETIC_SOURCE"
+    ]
+  },
+  "samples": [
+    {
+      "id": "SAMPLE_PARENT_A",
+      "subjectId": "PARENT_A",
+      "familyId": "SYNTHETIC_GENOMIC_FAMILY",
+      "sourceRefs": [
+        "SYNTHETIC_SOURCE"
+      ]
+    },
+    {
+      "id": "SAMPLE_PARENT_B",
+      "subjectId": "PARENT_B",
+      "familyId": "SYNTHETIC_GENOMIC_FAMILY",
+      "sourceRefs": [
+        "SYNTHETIC_SOURCE"
+      ]
+    },
+    {
+      "id": "SAMPLE_CHILD",
+      "subjectId": "CHILD",
+      "familyId": "SYNTHETIC_GENOMIC_FAMILY",
+      "sourceRefs": [
+        "SYNTHETIC_SOURCE"
+      ]
+    }
+  ],
+  "variants": [
+    {
+      "id": "VARIANT_1",
+      "assemblyId": "SYNTHETIC-ASSEMBLY-1",
+      "contig": "SYNTHETIC-CONTIG",
+      "position": 101,
+      "reference": "A",
+      "alternatives": [
+        "G",
+        "T"
+      ],
+      "sourceRefs": [
+        "SYNTHETIC_SOURCE"
+      ]
+    }
+  ],
+  "genotypes": [
+    {
+      "id": "CALL_PARENT_A",
+      "subjectId": "PARENT_A",
+      "sampleId": "SAMPLE_PARENT_A",
+      "variantId": "VARIANT_1",
+      "alleles": [
+        "A",
+        "G"
+      ],
+      "phased": false,
+      "ploidy": 2,
+      "molecularResultId": "MOLECULAR_PARENT_A",
+      "sourceRefs": [
+        "SYNTHETIC_SOURCE"
+      ]
+    },
+    {
+      "id": "CALL_PARENT_B",
+      "subjectId": "PARENT_B",
+      "sampleId": "SAMPLE_PARENT_B",
+      "variantId": "VARIANT_1",
+      "alleles": [
+        "A",
+        "G"
+      ],
+      "phased": false,
+      "ploidy": 2,
+      "molecularResultId": "MOLECULAR_PARENT_B",
+      "sourceRefs": [
+        "SYNTHETIC_SOURCE"
+      ]
+    },
+    {
+      "id": "CALL_CHILD",
+      "subjectId": "CHILD",
+      "sampleId": "SAMPLE_CHILD",
+      "variantId": "VARIANT_1",
+      "alleles": [
+        "G",
+        "G"
+      ],
+      "phased": false,
+      "ploidy": 2,
+      "molecularResultId": "MOLECULAR_CHILD",
+      "sourceRefs": [
+        "SYNTHETIC_SOURCE"
+      ]
+    }
+  ],
+  "phenotypes": [
+    {
+      "subjectId": "PARENT_A",
+      "findingId": "FINDING_PARENT_A",
+      "conditionId": "SYNTHETIC_CONDITION",
+      "sourceRefs": [
+        "SYNTHETIC_SOURCE"
+      ]
+    },
+    {
+      "subjectId": "PARENT_B",
+      "findingId": "FINDING_PARENT_B",
+      "conditionId": "SYNTHETIC_CONDITION",
+      "sourceRefs": [
+        "SYNTHETIC_SOURCE"
+      ]
+    },
+    {
+      "subjectId": "CHILD",
+      "findingId": "FINDING_CHILD",
+      "conditionId": "SYNTHETIC_CONDITION",
+      "sourceRefs": [
+        "SYNTHETIC_SOURCE"
+      ]
+    }
+  ]
+}

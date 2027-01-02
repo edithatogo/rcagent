@@ -1,0 +1,54 @@
+✔ analytical projection needs explicit assumptions and source admission (39.360036ms)
+✖ only explicit nuclear genetic assertions enter the DAG and canonical source stays intact (2.013005ms)
+✔ uncertainty, missing parent, unsupported contribution and aggregate identities abstain (13.233047ms)
+✔ hypothesis selection is explicit, conditional and source preserving (4.040322ms)
+✔ directed cycles fail, while consanguineous reconnection remains valid (2.897053ms)
+✔ explicit MZ sharing is preserved and unknown zygosity is never DZ (10.169767ms)
+✔ kinship2 restrictions never invent parental slots or sex (12.512763ms)
+✔ engine results align by identity and retain estimand/convention limitations (11.267095ms)
+✔ matrix/image/genotype inverse is explicitly non-identifiable (1.638826ms)
+✔ N01 woman/circle versus square preserves contradictory identity (14.951466ms)
+✔ N01 unknown and unmapped literal gender never infer identity (12.640389ms)
+✔ N03 selected proband affectedness and N04 consultand are independent (13.798432ms)
+✔ N05 absence, unknown, uncertainty and unrecorded remain distinguishable (7.152979ms)
+✔ N06 carrier state cannot certify its rendered pattern (3.59297ms)
+✔ N07 G requires explicit carrier status; N08 donation is explicit (9.79105ms)
+✔ N09-N12 retain typed relations, hypotheses, MZ membership and outcomes (73.530868ms)
+✔ N13-N14 seven-state exact-profile diagnostic contract (45.360031ms)
+✔ invalid inputs/options fail before diagnostics disclose source (7.191428ms)
+✔ independent source inventory binds each notation rule to its owner and locator (19.924422ms)
+✔ reproductive diagnostics retain uncertainty and marker eligibility independently (9.999293ms)
+✔ plink-fam-categorical-v1: named profiles preserve legacy bytes and canonical sidecar (60.529234ms)
+✔ phenopackets-v2-pedigree-json-v1: named profiles preserve legacy bytes and canonical sidecar (6.638924ms)
+✔ phenopackets-v2-pedigree-compatible-v1: named profiles preserve legacy bytes and canonical sidecar (7.97417ms)
+✔ explicit profile IDs/revisions and format contradictions are enforced (0.953365ms)
+✔ strict Phenopackets enums differ from PLINK and preserve compatibility profile (4.776921ms)
+✔ quantitative FAM preserves zero, decimals, missing policy and source through sidecar (8.784273ms)
+✔ quantitative missingness, invalid numbers and metadata omissions fail explicitly (3.576164ms)
+✔ GEDCOM BIRTH/HUSB/WIFE preserve ambiguity and create no genetic/sex claims (2.221868ms)
+✔ profile APIs retain per-operation clinical admission and no hidden policy sidecar (1.787747ms)
+ℹ tests 29
+ℹ suites 0
+ℹ pass 28
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 706.649772
+
+✖ failing tests:
+
+test at test/analysis.test.mjs:16:1
+✖ only explicit nuclear genetic assertions enter the DAG and canonical source stays intact (2.013005ms)
+  Error [PedigreeAnalysisError]: [{"code":"DUPLICATE_ID","path":"/persons/3/id","message":"Every entity needs a globally unique ID."}]
+      at fail (file:///workspace/scratch/4bd8fc3bd56e/rcagent/packages/mermaid-clinical-diagrams/src/analysis.mjs:16:44)
+      at projectPedigreeAnalysis (file:///workspace/scratch/4bd8fc3bd56e/rcagent/packages/mermaid-clinical-diagrams/src/analysis.mjs:25:26)
+      at TestContext.<anonymous> (file:///workspace/scratch/4bd8fc3bd56e/rcagent/packages/mermaid-clinical-diagrams/test/analysis.test.mjs:20:58)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1004:18)
+      at Test.postRun (node:internal/test_runner/test:1572:19)
+      at Test.run (node:internal/test_runner/test:1497:12)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3) {
+    diagnostics: [ { code: 'INVALID_CANONICAL_SOURCE', path: '', message: '[{"code":"DUPLICATE_ID","path":"/persons/3/id","message":"Every entity needs a globally unique ID."}]' } ]
+  }

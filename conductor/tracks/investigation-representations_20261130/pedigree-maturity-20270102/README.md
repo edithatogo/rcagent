@@ -122,3 +122,8 @@ Three role-specific agent reviews are preserved in [reviews](reviews/disposition
 with explicit correction dispositions. The [registration validation](registration-validation.json)
 covers metadata, requirement ownership, links and admitted-asset integrity. These
 checks do not close production or study milestones.
+
+## Planning closeout and active ownership
+
+See the dated [planning closeout and A–D handoff](planning-closeout-20270102.md).
+Planning closure preserves the active execution lanes and their separate acceptance gates.

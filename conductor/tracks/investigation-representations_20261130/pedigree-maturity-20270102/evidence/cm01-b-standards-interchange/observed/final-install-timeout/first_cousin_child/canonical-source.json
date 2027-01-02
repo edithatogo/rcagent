@@ -1,0 +1,202 @@
+{
+  "schemaVersion": "0.3.0",
+  "kind": "pedigree",
+  "notationProfile": "nsgc-pedigree-2008-2022-2025corr",
+  "dataClassification": "synthetic",
+  "id": "FAMILY_first_cousin_child",
+  "title": "[Original synthetic numerical family]",
+  "sources": [
+    {
+      "id": "ORACLE_SOURCE",
+      "kind": "synthetic-fixture",
+      "label": "[Explicit synthetic analytical inputs]"
+    }
+  ],
+  "persons": [
+    {
+      "id": "G1",
+      "label": "[G1]",
+      "displaySymbol": "diamond",
+      "sourceRefs": [
+        "ORACLE_SOURCE"
+      ]
+    },
+    {
+      "id": "G2",
+      "label": "[G2]",
+      "displaySymbol": "diamond",
+      "sourceRefs": [
+        "ORACLE_SOURCE"
+      ]
+    },
+    {
+      "id": "U1",
+      "label": "[U1]",
+      "displaySymbol": "diamond",
+      "sourceRefs": [
+        "ORACLE_SOURCE"
+      ]
+    },
+    {
+      "id": "U2",
+      "label": "[U2]",
+      "displaySymbol": "diamond",
+      "sourceRefs": [
+        "ORACLE_SOURCE"
+      ]
+    },
+    {
+      "id": "S1",
+      "label": "[S1]",
+      "displaySymbol": "diamond",
+      "sourceRefs": [
+        "ORACLE_SOURCE"
+      ]
+    },
+    {
+      "id": "S2",
+      "label": "[S2]",
+      "displaySymbol": "diamond",
+      "sourceRefs": [
+        "ORACLE_SOURCE"
+      ]
+    },
+    {
+      "id": "C1",
+      "label": "[C1]",
+      "displaySymbol": "diamond",
+      "sourceRefs": [
+        "ORACLE_SOURCE"
+      ]
+    },
+    {
+      "id": "C2",
+      "label": "[C2]",
+      "displaySymbol": "diamond",
+      "sourceRefs": [
+        "ORACLE_SOURCE"
+      ]
+    },
+    {
+      "id": "J",
+      "label": "[J]",
+      "displaySymbol": "diamond",
+      "sourceRefs": [
+        "ORACLE_SOURCE"
+      ]
+    }
+  ],
+  "unions": [],
+  "parentages": [
+    {
+      "id": "EDGE_S1_0",
+      "kind": "genetic",
+      "parentId": "G1",
+      "childId": "S1",
+      "role": "paternal",
+      "certainty": "reported",
+      "sourceRefs": [
+        "ORACLE_SOURCE"
+      ]
+    },
+    {
+      "id": "EDGE_S1_1",
+      "kind": "genetic",
+      "parentId": "G2",
+      "childId": "S1",
+      "role": "maternal",
+      "certainty": "reported",
+      "sourceRefs": [
+        "ORACLE_SOURCE"
+      ]
+    },
+    {
+      "id": "EDGE_S2_0",
+      "kind": "genetic",
+      "parentId": "G1",
+      "childId": "S2",
+      "role": "paternal",
+      "certainty": "reported",
+      "sourceRefs": [
+        "ORACLE_SOURCE"
+      ]
+    },
+    {
+      "id": "EDGE_S2_1",
+      "kind": "genetic",
+      "parentId": "G2",
+      "childId": "S2",
+      "role": "maternal",
+      "certainty": "reported",
+      "sourceRefs": [
+        "ORACLE_SOURCE"
+      ]
+    },
+    {
+      "id": "EDGE_C1_0",
+      "kind": "genetic",
+      "parentId": "S1",
+      "childId": "C1",
+      "role": "paternal",
+      "certainty": "reported",
+      "sourceRefs": [
+        "ORACLE_SOURCE"
+      ]
+    },
+    {
+      "id": "EDGE_C1_1",
+      "kind": "genetic",
+      "parentId": "U1",
+      "childId": "C1",
+      "role": "maternal",
+      "certainty": "reported",
+      "sourceRefs": [
+        "ORACLE_SOURCE"
+      ]
+    },
+    {
+      "id": "EDGE_C2_0",
+      "kind": "genetic",
+      "parentId": "S2",
+      "childId": "C2",
+      "role": "paternal",
+      "certainty": "reported",
+      "sourceRefs": [
+        "ORACLE_SOURCE"
+      ]
+    },
+    {
+      "id": "EDGE_C2_1",
+      "kind": "genetic",
+      "parentId": "U2",
+      "childId": "C2",
+      "role": "maternal",
+      "certainty": "reported",
+      "sourceRefs": [
+        "ORACLE_SOURCE"
+      ]
+    },
+    {
+      "id": "EDGE_J_0",
+      "kind": "genetic",
+      "parentId": "C1",
+      "childId": "J",
+      "role": "paternal",
+      "certainty": "reported",
+      "sourceRefs": [
+        "ORACLE_SOURCE"
+      ]
+    },
+    {
+      "id": "EDGE_J_1",
+      "kind": "genetic",
+      "parentId": "C2",
+      "childId": "J",
+      "role": "maternal",
+      "certainty": "reported",
+      "sourceRefs": [
+        "ORACLE_SOURCE"
+      ]
+    }
+  ]
+}
