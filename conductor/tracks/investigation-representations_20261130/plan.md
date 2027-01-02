@@ -146,6 +146,21 @@ lane may work within the existing two-implementation-lane portfolio limit.
   No ODE simulation, parameter fitting, new renderer, or clinical
   qualification is performed; browser rendering review and empirical/clinical
   qualification remain open.
+- [~] CM04: bounded deterministic decision/chance/outcome tree validator added
+  (`tools/decision_analysis_tree.py`, `tests/test_decision_analysis_tree.py`)
+  enforcing namespaced `dec:<slug>` / `chn:<slug>` / `out:<slug>` / `br:<slug>`
+  identifiers, rooted-tree topology (single root, in-degree 1 for non-root
+  nodes, terminal outcomes, non-terminal decision/chance nodes, cycle/reachability
+  checks), explicit probability-sum modes (`strict_sum_to_one` and
+  `incomplete_explicit`), probability rejection on decision branches, consistent
+  `utility_unit` on outcome nodes, non-defaulted unknown probabilities/utilities
+  (`defaulted_to_zero_count: 0`), and rejection of out-of-scope numerical and
+  clinical keys, emitting native Mermaid `flowchart LR` source, a companion
+  Markdown table, and a permutation-invariant SHA-256 `result_fingerprint`.
+  No new renderer, expected-value rollback, optimal-strategy selection,
+  sensitivity analysis, or clinical qualification is performed; numerical
+  modelling stays with Track 17 and browser rendering review and
+  empirical/clinical qualification remain open.
 - [~] CM10: bounded deterministic gene/variant coordinate track validator added
   (`tools/gene_variant_tracks.py`, `tests/test_gene_variant_tracks.py`)
   enforcing uniform reference assembly (`GRCh37`, `GRCh38`, `T2T-CHM13v2.0`),
@@ -158,8 +173,7 @@ lane may work within the existing two-implementation-lane portfolio limit.
   SHA-256 `result_fingerprint`. No new renderer, coordinate liftover, variant
   classification, or clinical qualification is performed; browser rendering
   review and empirical/clinical qualification remain open.
-- [ ] CM04/CM05: retain decision-analysis and SBGN candidates for their
-  explicit fit/standard gates.
+- [ ] CM05: retain SBGN candidate for its explicit fit/standard gate.
 - [x] Shared harness: planned-domain inventory, correction-linked sources and
   acceptance-case metadata received through PR #352 and replayed by the 34
   inventory checks in the native plugin run. The twelve-type catalogue remains
