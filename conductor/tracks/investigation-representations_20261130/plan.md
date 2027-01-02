@@ -16,6 +16,29 @@ claims until their own gates pass.
   before new method rendering. This priority is recorded here and implemented
   by its existing owner, not duplicated in Track 18.
 
+## Current pedigree maturity queue — 2 January 2027
+
+Follow the [programme](./pedigree-maturity-20270102/README.md),
+[machine dependencies](./pedigree-maturity-20270102/programme.json),
+[candidate requirements](./pedigree-maturity-20270102/requirements.json) and
+[parallel prompts](./pedigree-maturity-20270102/parallel-prompts.md).
+The registration does not close runtime findings or execute E1–E5.
+
+- [ ] CM01.7: native measurement, prefix, preprocessing, presentation and implementation-type hardening.
+- [ ] CM01.8: source-atomic notation requirements and nondestructive conformance diagnostics.
+- [ ] CM01.9: generated/metamorphic, production-mutation, host and resource qualification.
+- [ ] CM01.10: versioned explicit-loss interchange and independent analytical/genomics validation.
+- [ ] CM01.11: rights-qualified synthetic corpus and actual comparative FOSS experiments.
+- [ ] CM01.12: frozen blinded agent interpretation with independent assertions and complete outcomes.
+- [ ] CM01.13: all five experiments in one publication and reproducibility supplement; compatible Align/evidence reuse.
+- [ ] CM01.14: exact downloaded-artifact qualification, disclosure profiles and maintenance receiving.
+
+Use two implementation lanes at most and a single shared-record integrator.
+The owner excludes additional human participants and a new ethics application;
+synthetic technical/agent experiments replace the earlier prospective human
+reader/community design. Do not infer clinical or human usability evidence.
+Preserve CM01.1–CM01.6 and unrelated Mermaid receiving histories below.
+
 ## Clinical and medical queue — 31 December 2026
 
 Follow the [expanded programme](./clinical-medical-programme-20261231.md) and

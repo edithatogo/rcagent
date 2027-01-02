@@ -1,0 +1,124 @@
+{
+  "schema_version": 1,
+  "audit_date": "2027-01-02",
+  "reviewed_commit": "4531d71676ba3725297b7332cdabbc31e09f7857",
+  "package": "@rcagent/mermaid-clinical-diagrams@0.3.2",
+  "current_source_identity_check": {
+    "commit": "5acd825ce8f3bd702ac6377c339f01e5023e13fd",
+    "unchanged_materialised_package_files": 81
+  },
+  "prior_execution": {
+    "node_passed": 477,
+    "line_coverage": 99.75,
+    "branch_coverage": 98.56,
+    "function_coverage": 98.74,
+    "public_declaration_types": "passed",
+    "isolated_packed_consumer": "passed",
+    "hosted_browser_passed": 183,
+    "hosted_workflow": "https://github.com/edithatogo/rcagent/actions/runs/53241308096",
+    "browser_rerun_locally": false
+  },
+  "direct_evidence": [
+    "mermaid-native-contract-review.json",
+    "clinical-validation-scope.json"
+  ],
+  "findings": [
+    {
+      "id": "AUD-01",
+      "category": "native_measurer_ignored",
+      "requirements": [
+        "PM-N01"
+      ],
+      "observation": "Supplied measurer was called zero times for pedigree; built-in flowchart positive control called width 12 and metrics 4 times.",
+      "disposition": "registered_for_scoped_follow_up_not_fixed_by_documentation"
+    },
+    {
+      "id": "AUD-02",
+      "category": "child_identifier_prefix_mismatch",
+      "requirements": [
+        "PM-N02"
+      ],
+      "observation": "Title/description child IDs encode rather than begin with the supplied idPrefix; no collision was demonstrated.",
+      "disposition": "registered_for_scoped_follow_up_not_fixed_by_documentation"
+    },
+    {
+      "id": "AUD-03",
+      "category": "native_frontmatter_rejected",
+      "requirements": [
+        "PM-N03"
+      ],
+      "observation": "Native rendering of ordinary YAML frontmatter failed at the leading delimiter; standalone admission has a separate scope.",
+      "disposition": "registered_for_scoped_follow_up_not_fixed_by_documentation"
+    },
+    {
+      "id": "AUD-04",
+      "category": "custom_presentation_ignored",
+      "requirements": [
+        "PM-N04"
+      ],
+      "observation": "Requested serif 30px/custom palette remained DejaVu Sans Mono 14px/default colours without warnings.",
+      "disposition": "registered_for_scoped_follow_up_not_fixed_by_documentation"
+    },
+    {
+      "id": "AUD-05",
+      "category": "structural_validity_not_notation_conformance",
+      "requirements": [
+        "PM-C01",
+        "PM-C02",
+        "PM-C03"
+      ],
+      "observation": "Supplied symbol/gender discordance and condition-specific proband case were accepted; these observations do not establish actual disease/identity or patient harm.",
+      "disposition": "registered_for_scoped_follow_up_not_fixed_by_documentation"
+    },
+    {
+      "id": "AUD-06",
+      "category": "mutation_and_generated_evidence_gap",
+      "requirements": [
+        "PM-T01",
+        "PM-T02"
+      ],
+      "observation": "Authored invalid-input/contract cases and high coverage do not establish a generated property campaign or production-JavaScript mutation score.",
+      "disposition": "registered_for_scoped_follow_up_not_fixed_by_documentation"
+    },
+    {
+      "id": "AUD-07",
+      "category": "declared_types_not_all_implementation",
+      "requirements": [
+        "PM-N05"
+      ],
+      "observation": "The observed type gate checked public handwritten declarations and a consumer; full production .mjs checking was not demonstrated.",
+      "disposition": "registered_for_scoped_follow_up_not_fixed_by_documentation"
+    },
+    {
+      "id": "AUD-08",
+      "category": "bounded_browser_scope",
+      "requirements": [
+        "PM-T03",
+        "PM-T04"
+      ],
+      "observation": "183 hosted tests were Chromium desktop/narrow/CSS zoom; other engines, actual browser zoom, human assistive use and broad resource claims were not established.",
+      "disposition": "registered_for_scoped_follow_up_not_fixed_by_documentation"
+    },
+    {
+      "id": "AUD-09",
+      "category": "source_disclosure_and_distribution",
+      "requirements": [
+        "PM-D01",
+        "PM-D02"
+      ],
+      "observation": "SVGs carry the complete canonical model and reading alternative; public release was an asset-free draft at the audit observation.",
+      "disposition": "registered_for_scoped_follow_up_not_fixed_by_documentation"
+    },
+    {
+      "id": "AUD-10",
+      "category": "human_observations_absent",
+      "requirements": [
+        "PM-R01",
+        "PM-R02",
+        "PM-R03"
+      ],
+      "observation": "Eight cases/26 questions/16 SVGs were prepared; no human responses existed. The new programme replaces human/community endpoints with technical/agent questions.",
+      "disposition": "registered_for_scoped_follow_up_not_fixed_by_documentation"
+    }
+  ]
+}

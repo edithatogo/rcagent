@@ -51,6 +51,19 @@ loader/database interface. Preserve isolated parse/prepare/render results;
 there is no v13 mutable `db.clear()` contract to emulate. The existing v12.4.1
 package retains its own registry, lockfile and qualification.
 
+For current pedigree maturity, load the [CM01.7–CM01.14 programme](../../conductor/tracks/investigation-representations_20261130/pedigree-maturity-20270102/README.md),
+[candidate requirements](../../conductor/tracks/investigation-representations_20261130/pedigree-maturity-20270102/requirements.json)
+and [single-publication protocol](../../conductor/tracks/investigation-representations_20261130/pedigree-maturity-20270102/protocol.md).
+Repair native measurement, ID prefixes, preprocessing and presentation gaps;
+separate source preservation from notation conformance. Keep proposed standards
+profiles and source-only comparisons distinct from executed qualification.
+Use no more than two implementation lanes and one shared-record integrator.
+All five experiments feed one paper using synthetic data and agents; no recruited
+human readers or new ethics application are work items. Agent interpretation and
+owner developer QA cannot establish clinical/community or human-usability claims.
+Reuse the inspected Align/research-evidence interfaces only within their actual
+contracts; do not invent model hashes, edition splits or clinical authority.
+
 For pedigree, run `npm ci --ignore-scripts`, `npm run test:contracts`, `npm run test:coverage` and
 `npm run check:types` inside the clinical package. Its independently pinned
 hosted Chromium suite runs with `npm run test:browser`; never spoof the hosted
