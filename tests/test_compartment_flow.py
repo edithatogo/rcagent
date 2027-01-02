@@ -17,7 +17,7 @@ from tools.json_shapes import is_array, is_object
 
 def _rows(payload: dict[str, object], key: str) -> list[object]:
     raw = payload[key]
-    assert isinstance(raw, list)
+    assert is_array(raw)
     return raw
 
 
