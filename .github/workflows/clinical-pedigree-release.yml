@@ -1,0 +1,71 @@
+name: Clinical pedigree beta release
+
+on:
+  workflow_dispatch:
+  workflow_run:
+    workflows: [Mermaid diagram extensions]
+    types: [completed]
+    branches: [master]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: clinical-pedigree-beta-release
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    if: >-
+      github.repository == 'edithatogo/rcagent' &&
+      ((github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/master') ||
+      (github.event_name == 'workflow_run' && github.event.workflow_run.event == 'push' &&
+      github.event.workflow_run.head_branch == 'master' &&
+      github.event.workflow_run.head_repository.full_name == 'edithatogo/rcagent' &&
+      github.event.workflow_run.conclusion == 'success'))
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write
+      actions: read
+    steps:
+      - name: Check out protected receiving automation
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.event.workflow_run.head_sha || github.sha }}
+          persist-credentials: false
+          submodules: false
+      - name: Set up qualified Node
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '24.24.0'
+          package-manager-cache: false
+      - name: Check source, asset and release rejection guards
+        run: node --test packages/mermaid-clinical-diagrams/test/release-automation.test.mjs
+      - name: Read reviewed release descriptor
+        id: release
+        run: node .github/scripts/clinical-pedigree-release.mjs describe
+      - name: Check out exact qualified package source
+        if: steps.release.outputs.enabled == 'true'
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ steps.release.outputs.source }}
+          path: qualified-source
+          persist-credentials: false
+          submodules: false
+      - name: Populate the qualified dependency cache without lifecycle scripts
+        if: steps.release.outputs.enabled == 'true'
+        run: npm --prefix qualified-source/packages/mermaid-clinical-diagrams ci --ignore-scripts --no-audit --no-fund
+      - name: Reproduce, publish and install actual public downloads
+        if: steps.release.outputs.enabled == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: node .github/scripts/clinical-pedigree-release.mjs publish qualified-source "$RUNNER_TEMP/clinical-pedigree-release"
+      - name: Retain successful and failed release receipts
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: clinical-pedigree-release-evidence
+          path: ${{ runner.temp }}/clinical-pedigree-release/
+          retention-days: 90
+          if-no-files-found: warn
