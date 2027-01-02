@@ -1,0 +1,24 @@
+{
+  "record_type": "whitespace_check_with_verbatim_fixture_accounting",
+  "full_exit_code": 2,
+  "full_command": [
+    "git",
+    "diff",
+    "--cached",
+    "--check"
+  ],
+  "flagged_data_lines": 12,
+  "authored_command": [
+    "git",
+    "diff",
+    "--cached",
+    "--check",
+    "--",
+    ".",
+    ":(exclude)evaluation/pedigree/comparators/preparation-20270102/fixtures/pypedigree"
+  ],
+  "authored_exit_code": 0,
+  "disposition": "Twelve trailing-tab lines in two unchanged upstream PED fixtures encode empty annotation fields. Fixture hash equality takes precedence over destructive whitespace normalization; all other authored files passed. No production lint/type policy changed.",
+  "full_stdout_path": "whitespace-full.stdout.json",
+  "full_stdout_encoding": "JSON string; decoded exact stdout bytes hashed in envelope"
+}
