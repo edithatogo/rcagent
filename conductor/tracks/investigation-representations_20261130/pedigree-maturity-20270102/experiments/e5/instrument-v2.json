@@ -1,0 +1,550 @@
+{
+  "schemaVersion": 1,
+  "instrumentId": "pedigree-fresh-machine-interpretation-v2",
+  "phase": "content-freeze-before-native-asset-preparation",
+  "seed": 20270102,
+  "randomisation": "Python random.Random(seed).shuffle used only to permute prespecified answer choices; no outcome-adaptive selection",
+  "purpose": "Synthetic machine interpretation; no human or clinical validation claim",
+  "cases": [
+    {
+      "id": "F01",
+      "templateId": "three-sibling-branch-and-two-grandchildren",
+      "title": "Synthetic family F01",
+      "source": "pedigree-beta\ndata synthetic\nid F01\ntitle \"[Synthetic family F01]\"\naccTitle \"Synthetic family F01\"\nsource S \"[Original artificial family source]\"\nperson A \"[A]\" symbol=square source=S\nperson B \"[B]\" symbol=circle source=S\nperson C \"[C]\" symbol=diamond source=S\nperson D \"[D]\" symbol=square source=S\nperson E \"[E]\" symbol=circle source=S\nperson F \"[F]\" symbol=diamond source=S\nperson G \"[G]\" symbol=square source=S\nperson H \"[H]\" symbol=circle source=S\nunion U1 A B certainty=reported source=S\nparent E_A_C A -> C kind=genetic certainty=reported role=paternal union=U1 source=S\nparent E_B_C B -> C kind=genetic certainty=reported role=maternal union=U1 source=S\nparent E_A_D A -> D kind=genetic certainty=reported role=paternal union=U1 source=S\nparent E_B_D B -> D kind=genetic certainty=reported role=maternal union=U1 source=S\nparent E_A_E A -> E kind=genetic certainty=reported role=paternal union=U1 source=S\nparent E_B_E B -> E kind=genetic certainty=reported role=maternal union=U1 source=S\nunion U2 C F certainty=reported source=S\nparent E_C_G C -> G kind=genetic certainty=reported role=paternal union=U2 source=S\nparent E_F_G F -> G kind=genetic certainty=reported role=maternal union=U2 source=S\nparent E_C_H C -> H kind=genetic certainty=reported role=paternal union=U2 source=S\nparent E_F_H F -> H kind=genetic certainty=reported role=maternal union=U2 source=S\n",
+      "questions": [
+        {
+          "id": "F01.Q01",
+          "prompt": "Which people are explicitly supplied as genetic parents of H?",
+          "choices": [
+            {
+              "id": "a",
+              "label": "A and B"
+            },
+            {
+              "id": "b",
+              "label": "D and E"
+            },
+            {
+              "id": "c",
+              "label": "C and F"
+            }
+          ]
+        },
+        {
+          "id": "F01.Q02",
+          "prompt": "Which pair are the supplied genetic grandparents of G through C?",
+          "choices": [
+            {
+              "id": "a",
+              "label": "A and F"
+            },
+            {
+              "id": "b",
+              "label": "D and E"
+            },
+            {
+              "id": "c",
+              "label": "A and B"
+            }
+          ]
+        },
+        {
+          "id": "F01.Q03",
+          "prompt": "Which person shares both supplied genetic parents with G?",
+          "choices": [
+            {
+              "id": "a",
+              "label": "H"
+            },
+            {
+              "id": "b",
+              "label": "D"
+            },
+            {
+              "id": "c",
+              "label": "E"
+            }
+          ]
+        },
+        {
+          "id": "F01.Q04",
+          "prompt": "What relationship from A to H follows the supplied two-generation path?",
+          "choices": [
+            {
+              "id": "a",
+              "label": "Grandparent through C"
+            },
+            {
+              "id": "b",
+              "label": "Direct genetic parent"
+            },
+            {
+              "id": "c",
+              "label": "No supplied ancestry path"
+            }
+          ]
+        }
+      ],
+      "authoredPersonCount": 8
+    },
+    {
+      "id": "F02",
+      "templateId": "avuncular-reconnection-with-descendant-branch",
+      "title": "Synthetic family F02",
+      "source": "pedigree-beta\ndata synthetic\nid F02\ntitle \"[Synthetic family F02]\"\naccTitle \"Synthetic family F02\"\nsource S \"[Original artificial family source]\"\nperson A \"[A]\" symbol=square source=S\nperson B \"[B]\" symbol=circle source=S\nperson C \"[C]\" symbol=diamond source=S\nperson D \"[D]\" symbol=square source=S\nperson E \"[E]\" symbol=circle source=S\nperson F \"[F]\" symbol=diamond source=S\nperson G \"[G]\" symbol=square source=S\nperson H \"[H]\" symbol=circle source=S\nperson I \"[I]\" symbol=diamond source=S\nunion U1 A B certainty=reported source=S\nparent E_A_C A -> C kind=genetic certainty=reported role=paternal union=U1 source=S\nparent E_B_C B -> C kind=genetic certainty=reported role=maternal union=U1 source=S\nparent E_A_D A -> D kind=genetic certainty=reported role=paternal union=U1 source=S\nparent E_B_D B -> D kind=genetic certainty=reported role=maternal union=U1 source=S\nunion U2 D E certainty=reported source=S\nparent E_D_F D -> F kind=genetic certainty=reported role=paternal union=U2 source=S\nparent E_E_F E -> F kind=genetic certainty=reported role=maternal union=U2 source=S\nunion U3 C F certainty=reported consanguinity=present source=S\nparent E_C_G C -> G kind=genetic certainty=reported role=paternal union=U3 source=S\nparent E_F_G F -> G kind=genetic certainty=reported role=maternal union=U3 source=S\nunion U4 G H certainty=reported source=S\nparent E_G_I G -> I kind=genetic certainty=reported role=paternal union=U4 source=S\nparent E_H_I H -> I kind=genetic certainty=reported role=maternal union=U4 source=S\n",
+      "questions": [
+        {
+          "id": "F02.Q01",
+          "prompt": "Which pair has explicitly supplied consanguinity?",
+          "choices": [
+            {
+              "id": "a",
+              "label": "C and F"
+            },
+            {
+              "id": "b",
+              "label": "G and H"
+            },
+            {
+              "id": "c",
+              "label": "A and B"
+            }
+          ]
+        },
+        {
+          "id": "F02.Q02",
+          "prompt": "Who are the supplied genetic parents of F?",
+          "choices": [
+            {
+              "id": "a",
+              "label": "C and G"
+            },
+            {
+              "id": "b",
+              "label": "A and B"
+            },
+            {
+              "id": "c",
+              "label": "D and E"
+            }
+          ]
+        },
+        {
+          "id": "F02.Q03",
+          "prompt": "Who are the supplied genetic parents of G?",
+          "choices": [
+            {
+              "id": "a",
+              "label": "C and F"
+            },
+            {
+              "id": "b",
+              "label": "G and H"
+            },
+            {
+              "id": "c",
+              "label": "D and E"
+            }
+          ]
+        }
+      ],
+      "authoredPersonCount": 9
+    },
+    {
+      "id": "F03",
+      "templateId": "two-generation-three-multiple-birth-groups",
+      "title": "Synthetic family F03",
+      "source": "pedigree-beta\ndata synthetic\nid F03\ntitle \"[Synthetic family F03]\"\naccTitle \"Synthetic family F03\"\nsource S \"[Original artificial family source]\"\nperson A \"[A]\" symbol=square source=S\nperson B \"[B]\" symbol=circle source=S\nperson C \"[C]\" symbol=diamond source=S\nperson D \"[D]\" symbol=square source=S\nperson E \"[E]\" symbol=circle source=S\nperson F \"[F]\" symbol=diamond source=S\nperson G \"[G]\" symbol=square source=S\nperson H \"[H]\" symbol=circle source=S\nperson I \"[I]\" symbol=diamond source=S\nunion U1 A B certainty=reported source=S\nparent E_A_C A -> C kind=genetic certainty=reported role=paternal union=U1 source=S\nparent E_B_C B -> C kind=genetic certainty=reported role=maternal union=U1 source=S\nparent E_A_D A -> D kind=genetic certainty=reported role=paternal union=U1 source=S\nparent E_B_D B -> D kind=genetic certainty=reported role=maternal union=U1 source=S\nparent E_A_E A -> E kind=genetic certainty=reported role=paternal union=U1 source=S\nparent E_B_E B -> E kind=genetic certainty=reported role=maternal union=U1 source=S\nparent E_A_F A -> F kind=genetic certainty=reported role=paternal union=U1 source=S\nparent E_B_F B -> F kind=genetic certainty=reported role=maternal union=U1 source=S\nunion U2 C G certainty=reported source=S\nparent E_C_H C -> H kind=genetic certainty=reported role=paternal union=U2 source=S\nparent E_G_H G -> H kind=genetic certainty=reported role=maternal union=U2 source=S\nparent E_C_I C -> I kind=genetic certainty=reported role=paternal union=U2 source=S\nparent E_G_I G -> I kind=genetic certainty=reported role=maternal union=U2 source=S\nmultipleBirth M1 C,D zygosity=monozygotic source=S\nmultipleBirth M2 E,F zygosity=dizygotic source=S\nmultipleBirth M3 H,I zygosity=unknown source=S\n",
+      "questions": [
+        {
+          "id": "F03.Q01",
+          "prompt": "Which pair has explicitly supplied monozygosity?",
+          "choices": [
+            {
+              "id": "a",
+              "label": "H and I"
+            },
+            {
+              "id": "b",
+              "label": "C and D"
+            },
+            {
+              "id": "c",
+              "label": "E and F"
+            }
+          ]
+        },
+        {
+          "id": "F03.Q02",
+          "prompt": "What zygosity is supplied for H and I?",
+          "choices": [
+            {
+              "id": "a",
+              "label": "Unknown"
+            },
+            {
+              "id": "b",
+              "label": "Dizygotic"
+            },
+            {
+              "id": "c",
+              "label": "Monozygotic"
+            }
+          ]
+        },
+        {
+          "id": "F03.Q03",
+          "prompt": "Does the supplied monozygotic group include E?",
+          "choices": [
+            {
+              "id": "a",
+              "label": "Yes; all four children of A/B are monozygotic"
+            },
+            {
+              "id": "b",
+              "label": "E has no multiple-birth assertion"
+            },
+            {
+              "id": "c",
+              "label": "No; E is in the separate dizygotic pair"
+            }
+          ]
+        }
+      ],
+      "authoredPersonCount": 9
+    },
+    {
+      "id": "F04",
+      "templateId": "adopted-branch-with-next-generation-social-parent",
+      "title": "Synthetic family F04",
+      "source": "pedigree-beta\ndata synthetic\nid F04\ntitle \"[Synthetic family F04]\"\naccTitle \"Synthetic family F04\"\nsource S \"[Original artificial family source]\"\nperson A \"[A]\" symbol=square source=S\nperson B \"[B]\" symbol=circle source=S\nperson C \"[C]\" symbol=diamond source=S\nperson D \"[D]\" symbol=square source=S\nperson E \"[E]\" symbol=circle source=S\nperson F \"[F]\" symbol=diamond source=S\nperson G \"[G]\" symbol=square source=S\nperson H \"[H]\" symbol=circle source=S\nperson I \"[I]\" symbol=diamond source=S\nunion U1 A B certainty=reported source=S\nparent E_A_C A -> C kind=genetic certainty=reported role=paternal union=U1 source=S\nparent E_B_C B -> C kind=genetic certainty=reported role=maternal union=U1 source=S\nparent E_A_D A -> D kind=genetic certainty=reported role=paternal union=U1 source=S\nparent E_B_D B -> D kind=genetic certainty=reported role=maternal union=U1 source=S\nunion U2 E F certainty=reported source=S\nparent E_E_C E -> C kind=adoptive certainty=reported union=U2 source=S\nparent E_F_C F -> C kind=adoptive certainty=reported union=U2 source=S\nadoption C status=adopted-in source=S\nunion U3 C G certainty=reported source=S\nparent E_C_H C -> H kind=genetic certainty=reported role=paternal union=U3 source=S\nparent E_G_H G -> H kind=genetic certainty=reported role=maternal union=U3 source=S\nparent E_I_H I -> H kind=social certainty=reported source=S\n",
+      "questions": [
+        {
+          "id": "F04.Q01",
+          "prompt": "Which pair is supplied as genetic parents of C?",
+          "choices": [
+            {
+              "id": "a",
+              "label": "E and F"
+            },
+            {
+              "id": "b",
+              "label": "B and E"
+            },
+            {
+              "id": "c",
+              "label": "A and B"
+            }
+          ]
+        },
+        {
+          "id": "F04.Q02",
+          "prompt": "Who has the explicitly supplied social-parentage relationship to H?",
+          "choices": [
+            {
+              "id": "a",
+              "label": "F"
+            },
+            {
+              "id": "b",
+              "label": "I"
+            },
+            {
+              "id": "c",
+              "label": "G"
+            }
+          ]
+        },
+        {
+          "id": "F04.Q03",
+          "prompt": "For which person is an adopted-in observation supplied?",
+          "choices": [
+            {
+              "id": "a",
+              "label": "C only"
+            },
+            {
+              "id": "b",
+              "label": "H only"
+            },
+            {
+              "id": "c",
+              "label": "Both C and H"
+            }
+          ]
+        }
+      ],
+      "authoredPersonCount": 9
+    },
+    {
+      "id": "F05",
+      "templateId": "two-generation-assisted-reproduction-events",
+      "title": "Synthetic family F05",
+      "source": "pedigree-beta\ndata synthetic\nid F05\ntitle \"[Synthetic family F05]\"\naccTitle \"Synthetic family F05\"\nsource S \"[Original artificial family source]\"\nperson A \"[A]\" symbol=square source=S\nperson B \"[B]\" symbol=circle source=S\nperson C \"[C]\" symbol=diamond source=S\nperson D \"[D]\" symbol=square source=S\nperson E \"[E]\" symbol=circle source=S\nperson F \"[F]\" symbol=diamond source=S\nperson G \"[G]\" symbol=square source=S\nperson H \"[H]\" symbol=circle source=S\nperson I \"[I]\" symbol=diamond source=S\nparent E_I_A I -> A kind=genetic certainty=reported role=paternal source=S\nparent E_A_E A -> E kind=genetic certainty=reported role=paternal contribution=sperm donor=true source=S\nparent E_B_E B -> E kind=genetic certainty=reported role=maternal contribution=oocyte donor=false source=S\nparent E_C_E C -> E kind=gestational certainty=reported gestationalRole=carrier source=S\nparent E_D_E D -> E kind=social certainty=reported source=S\nparent E_F_G F -> G kind=genetic certainty=reported role=paternal contribution=sperm donor=true source=S\nparent E_E_G E -> G kind=genetic certainty=reported role=maternal contribution=oocyte donor=false source=S\nparent E_H_G H -> G kind=gestational certainty=reported gestationalRole=carrier source=S\nreproduction R1 \"[Artificial event one]\" method=ivf children=E parentages=E_A_E,E_B_E,E_C_E source=S\nreproduction R2 \"[Artificial event two]\" method=ivf children=G parentages=E_F_G,E_E_G,E_H_G source=S\n",
+      "questions": [
+        {
+          "id": "F05.Q01",
+          "prompt": "Who is explicitly supplied as a donor in the event producing G?",
+          "choices": [
+            {
+              "id": "a",
+              "label": "F"
+            },
+            {
+              "id": "b",
+              "label": "H"
+            },
+            {
+              "id": "c",
+              "label": "E"
+            }
+          ]
+        },
+        {
+          "id": "F05.Q02",
+          "prompt": "Who is explicitly supplied as the non-genetic gestational carrier for E?",
+          "choices": [
+            {
+              "id": "a",
+              "label": "C"
+            },
+            {
+              "id": "b",
+              "label": "B"
+            },
+            {
+              "id": "c",
+              "label": "D"
+            }
+          ]
+        },
+        {
+          "id": "F05.Q03",
+          "prompt": "Does the supplied H\u2192G relationship itself establish genetic parentage?",
+          "choices": [
+            {
+              "id": "a",
+              "label": "No; it is a gestational-carrier assertion only"
+            },
+            {
+              "id": "b",
+              "label": "Yes; every gestational carrier is represented as genetic"
+            },
+            {
+              "id": "c",
+              "label": "Yes; H and F are the two genetic contributors"
+            }
+          ]
+        },
+        {
+          "id": "F05.Q04",
+          "prompt": "What ancestry path from I to E is explicitly supplied?",
+          "choices": [
+            {
+              "id": "a",
+              "label": "I\u2192E directly"
+            },
+            {
+              "id": "b",
+              "label": "I\u2192A\u2192E, a grandparent path"
+            },
+            {
+              "id": "c",
+              "label": "There is no supplied ancestry path"
+            }
+          ]
+        }
+      ],
+      "authoredPersonCount": 9
+    },
+    {
+      "id": "F06",
+      "templateId": "two-unions-with-distinct-pregnancy-outcomes",
+      "title": "Synthetic family F06",
+      "source": "pedigree-beta\ndata synthetic\nid F06\ntitle \"[Synthetic family F06]\"\naccTitle \"Synthetic family F06\"\nsource S \"[Original artificial family source]\"\nperson A \"[A]\" symbol=square source=S\nperson B \"[B]\" symbol=circle source=S\nperson C \"[C]\" symbol=diamond source=S\nperson D \"[D]\" symbol=square source=S\nperson E \"[E]\" symbol=circle source=S\nperson F \"[F]\" symbol=diamond source=S\nperson G \"[G]\" symbol=square source=S\nperson H \"[H]\" symbol=circle source=S\nunion U1 A B certainty=reported source=S\nparent E_A_C A -> C kind=genetic certainty=reported role=paternal union=U1 source=S\nparent E_B_C B -> C kind=genetic certainty=reported role=maternal union=U1 source=S\nparent E_A_D A -> D kind=genetic certainty=reported role=paternal union=U1 source=S\nparent E_B_D B -> D kind=genetic certainty=reported role=maternal union=U1 source=S\nparent E_A_E A -> E kind=genetic certainty=reported role=paternal union=U1 source=S\nparent E_B_E B -> E kind=genetic certainty=reported role=maternal union=U1 source=S\nparent E_A_F A -> F kind=genetic certainty=reported role=paternal union=U1 source=S\nparent E_B_F B -> F kind=genetic certainty=reported role=maternal union=U1 source=S\nunion U2 A G certainty=reported source=S\nparent E_A_H A -> H kind=genetic certainty=reported role=paternal union=U2 source=S\nparent E_G_H G -> H kind=genetic certainty=reported role=maternal union=U2 source=S\npregnancy C status=ongoing source=S\npregnancy D status=spontaneous-loss source=S\npregnancy E status=termination source=S\npregnancy F status=stillbirth source=S\npregnancy H status=live-birth source=S\ntermination U1 status=divorced source=S\ndate U1 termination status=reported value=\"2022\" source=S\n",
+      "questions": [
+        {
+          "id": "F06.Q01",
+          "prompt": "Which supplied outcomes distinguish D and E?",
+          "choices": [
+            {
+              "id": "a",
+              "label": "D spontaneous loss; E termination"
+            },
+            {
+              "id": "b",
+              "label": "D termination; E spontaneous loss"
+            },
+            {
+              "id": "c",
+              "label": "Both ongoing pregnancy"
+            }
+          ]
+        },
+        {
+          "id": "F06.Q02",
+          "prompt": "Which reproductive outcome is supplied for F?",
+          "choices": [
+            {
+              "id": "a",
+              "label": "Ongoing pregnancy"
+            },
+            {
+              "id": "b",
+              "label": "Stillbirth"
+            },
+            {
+              "id": "c",
+              "label": "Ectopic pregnancy"
+            }
+          ]
+        },
+        {
+          "id": "F06.Q03",
+          "prompt": "Which supplied union is explicitly terminated?",
+          "choices": [
+            {
+              "id": "a",
+              "label": "U2 between A and G"
+            },
+            {
+              "id": "b",
+              "label": "Both U1 and U2"
+            },
+            {
+              "id": "c",
+              "label": "U1 between A and B"
+            }
+          ]
+        }
+      ],
+      "authoredPersonCount": 8
+    },
+    {
+      "id": "F07",
+      "templateId": "two-descendant-branches-with-condition-specific-observations",
+      "title": "Synthetic family F07",
+      "source": "pedigree-beta\ndata synthetic\nid F07\ntitle \"[Synthetic family F07]\"\naccTitle \"Synthetic family F07\"\nsource S \"[Original artificial family source]\"\nperson A \"[A]\" symbol=square source=S\nperson B \"[B]\" symbol=circle source=S\nperson C \"[C]\" symbol=diamond source=S\nperson D \"[D]\" symbol=square source=S\nperson E \"[E]\" symbol=circle source=S\nperson F \"[F]\" symbol=diamond source=S\nperson G \"[G]\" symbol=square source=S\nperson H \"[H]\" symbol=circle source=S\nunion U1 A B certainty=reported source=S\nparent E_A_C A -> C kind=genetic certainty=reported role=paternal union=U1 source=S\nparent E_B_C B -> C kind=genetic certainty=reported role=maternal union=U1 source=S\nparent E_A_D A -> D kind=genetic certainty=reported role=paternal union=U1 source=S\nparent E_B_D B -> D kind=genetic certainty=reported role=maternal union=U1 source=S\nunion U2 C E certainty=reported source=S\nparent E_C_F C -> F kind=genetic certainty=reported role=paternal union=U2 source=S\nparent E_E_F E -> F kind=genetic certainty=reported role=maternal union=U2 source=S\nunion U3 D G certainty=reported source=S\nparent E_D_H D -> H kind=genetic certainty=reported role=paternal union=U3 source=S\nparent E_G_H G -> H kind=genetic certainty=reported role=maternal union=U3 source=S\ncondition K \"[Artificial condition K]\" source=S\ncondition L \"[Artificial condition L]\" source=S\nshadeConditions K,L\nfinding CK C \"[K observation]\" status=absent condition=K carrier=carrier source=S\nfinding FK F \"[K observation]\" status=present condition=K clinical=symptomatic source=S\nfinding FL F \"[L observation]\" status=unknown condition=L source=S\nfinding HL H \"[L observation]\" status=absent condition=L source=S\nmolecular MF F \"[Artificial molecular annotation]\" status=reported gene=\"SYNTH_GENE2\" variant=\"SYNTH_VARIANT2\" zygosity=\"heterozygous\" condition=K source=S\n",
+      "questions": [
+        {
+          "id": "F07.Q01",
+          "prompt": "What finding status is supplied for F and condition K?",
+          "choices": [
+            {
+              "id": "a",
+              "label": "Unknown"
+            },
+            {
+              "id": "b",
+              "label": "Absent"
+            },
+            {
+              "id": "c",
+              "label": "Present"
+            }
+          ]
+        },
+        {
+          "id": "F07.Q02",
+          "prompt": "What carrier status is explicitly supplied for C and condition K?",
+          "choices": [
+            {
+              "id": "a",
+              "label": "Carrier"
+            },
+            {
+              "id": "b",
+              "label": "Non-carrier"
+            },
+            {
+              "id": "c",
+              "label": "No carrier status is supplied"
+            }
+          ]
+        },
+        {
+          "id": "F07.Q03",
+          "prompt": "What does the text SYNTH_VARIANT2 represent here?",
+          "choices": [
+            {
+              "id": "a",
+              "label": "A literal supplied molecular annotation"
+            },
+            {
+              "id": "b",
+              "label": "A computed pathogenicity classification"
+            },
+            {
+              "id": "c",
+              "label": "A computed recurrence-risk estimate"
+            }
+          ]
+        }
+      ],
+      "authoredPersonCount": 8
+    },
+    {
+      "id": "F08",
+      "templateId": "two-ancestral-branches-and-unresolved-partner-parentage",
+      "title": "Synthetic family F08",
+      "source": "pedigree-beta\ndata synthetic\nid F08\ntitle \"[Synthetic family F08]\"\naccTitle \"Synthetic family F08\"\nsource S \"[Original artificial family source]\"\nperson A \"[A]\" symbol=square source=S\nperson B \"[B]\" symbol=circle source=S\nperson C \"[C]\" symbol=diamond source=S\nperson D \"[D]\" symbol=square source=S\nperson E \"[E]\" symbol=circle source=S\nperson F \"[F]\" symbol=diamond source=S\nperson G \"[G]\" symbol=square source=S\nperson H \"[H]\" symbol=circle source=S\nunion U1 A B certainty=reported source=S\nparent E_A_C A -> C kind=genetic certainty=reported role=paternal union=U1 source=S\nparent E_B_C B -> C kind=genetic certainty=reported role=maternal union=U1 source=S\nunion U2 D E certainty=reported source=S\nparent E_D_F D -> F kind=genetic certainty=reported role=paternal union=U2 source=S\nparent E_E_F E -> F kind=genetic certainty=reported role=maternal union=U2 source=S\nunion U3 C G certainty=reported source=S\nparent E_C_H C -> H kind=genetic certainty=reported role=maternal source=S\nhypothesis SC1 \"[Artificial scenario one]\" source=S\nhypothesis SC2 \"[Artificial scenario two]\" source=S\nparent E_F_H F -> H kind=genetic certainty=uncertain role=paternal hypothesis=SC1 source=S\nparent E_G_H G -> H kind=genetic certainty=uncertain role=paternal hypothesis=SC2 source=S\n",
+      "questions": [
+        {
+          "id": "F08.Q01",
+          "prompt": "Which genetic relationship into H is supplied as reported outside a hypothesis?",
+          "choices": [
+            {
+              "id": "a",
+              "label": "F\u2192H"
+            },
+            {
+              "id": "b",
+              "label": "G\u2192H"
+            },
+            {
+              "id": "c",
+              "label": "C\u2192H"
+            }
+          ]
+        },
+        {
+          "id": "F08.Q02",
+          "prompt": "Are F and G simultaneously established genetic parents of H?",
+          "choices": [
+            {
+              "id": "a",
+              "label": "Only G is established because of union U3"
+            },
+            {
+              "id": "b",
+              "label": "Yes; both are established"
+            },
+            {
+              "id": "c",
+              "label": "No; they remain separate uncertain candidates"
+            }
+          ]
+        },
+        {
+          "id": "F08.Q03",
+          "prompt": "Does the supplied C/G union itself settle G as the genetic parent of H?",
+          "choices": [
+            {
+              "id": "a",
+              "label": "No; the genetic assertion remains uncertain in SC2"
+            },
+            {
+              "id": "b",
+              "label": "Yes; SC1 is thereby removed"
+            },
+            {
+              "id": "c",
+              "label": "Yes; a union always establishes genetic parentage"
+            }
+          ]
+        }
+      ],
+      "authoredPersonCount": 8
+    }
+  ]
+}

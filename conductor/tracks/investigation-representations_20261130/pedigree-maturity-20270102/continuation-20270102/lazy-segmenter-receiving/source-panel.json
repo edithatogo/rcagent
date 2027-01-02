@@ -1,0 +1,73 @@
+{
+  "schemaVersion": 1,
+  "recordedAt": "2027-01-02T11:22:22.877389+00:00",
+  "reviewer": "/root/standards_research",
+  "reviewerKind": "agent",
+  "reviewClass": "independent-source-and-retained-development-evidence",
+  "reviewDisposition": "accepted",
+  "acceptedScope": "Receiving integration and existing exact combined-source engineering qualification",
+  "baseCommit": "ef04a29820a27c9ef3d6d9c2db517e1679867b7c",
+  "testsFirstCommit": "185e93f2863d343a5f066ad49f452c8a9d2407b9",
+  "candidateCommit": "66531baea1025c23bd011ba42874606f8766758d",
+  "candidatePackageTree": "176a59209c7b8436581c981887a166dbe51fe6fc",
+  "subjects": [
+    {
+      "path": "packages/mermaid-clinical-diagrams/src/layout.mjs",
+      "baseSha256": "890e7f5bd3e6686914450462414cddf70095cf51f949a65131e1b9f43661afd3",
+      "candidateSha256": "2ba4d6202837fd62b19d1d59bb0a986e1601716512b3f7b6fc5a680ee52cb32e",
+      "candidateBytes": 38523
+    },
+    {
+      "path": "packages/mermaid-clinical-diagrams/test/typography-resource-regression.test.mjs",
+      "baseSha256": "8d64345a5d86266dd0360e5e7a066fdb02e89cf06af41a3eb8b895ef183ef1b8",
+      "candidateSha256": "d309dcfa0054937783db30e896cb7700882fc76f33a86573090e36e0999a6158",
+      "candidateBytes": 3362
+    }
+  ],
+  "prospectiveDevelopmentPlanSha256": "c2af50e6ae6d689681aa28434cefc8704c9bf6bd4813eab4cb68987101782763",
+  "candidateBindingSha256": "572f8d700abf29252c69e92c7c2da9e483025f0d1b555085ec32e25597c06f56",
+  "retainedPairedResultsSha256": "79b8028e7c40dd9006050970a3949efb995931ad2b76dc74d6c64062aa6908c2",
+  "audit": {
+    "path": "audit.json",
+    "sha256": "1bb7639dab71f0ec16310432cc1458cba621c14000a5df9262b758153f761b0c",
+    "checksPassed": 123,
+    "checksFailed": 0,
+    "inputsRehashed": 1168
+  },
+  "report": {
+    "path": "REVIEW.md",
+    "sha256": "5a8891e24ff92bfe6236435ce046bc225e6be031ec56f64acf3bc2533627af52"
+  },
+  "materialFindings": [],
+  "observedDevelopmentResult": {
+    "pairs": 4,
+    "observations": 8,
+    "sameFullInputAndSvgBytes": true,
+    "sameCallCounts": true,
+    "candidateBudgetBreaches": 0,
+    "baselineRssBreaches": 1,
+    "minimumObservedCandidateRssMarginKiB": 588,
+    "candidateSmallNativeRssIncreaseKiB": 76,
+    "primaryQualified": false,
+    "causalEffectEstablished": false
+  },
+  "remainingGates": [
+    "Root-owned combined-source full Node coverage and applicable type/public-package checks",
+    "Applicable hosted browser and repository checks and normal protected receiving",
+    "Separately reviewed and prospectively frozen 110-slot current-source resource confirmation"
+  ],
+  "authorization": {
+    "benchmarkStartGranted": false,
+    "resourceGateClosed": false,
+    "programmePanelCompleted": false,
+    "clinicalOrHumanValidationClaimed": false
+  },
+  "operations": {
+    "productExecutions": 0,
+    "testExecutions": 0,
+    "browserExecutions": 0,
+    "benchmarkExecutions": 0,
+    "sourceEdits": 0,
+    "remoteMutations": 0
+  }
+}

@@ -1,0 +1,212 @@
+{
+  "schema_version": 1,
+  "review_id": "CM01-D-shared-contracts-v1-bounded-review",
+  "role": "engineering contract and evidence reviewer",
+  "disposition": "no_new_substantive_contract_or_B_manuscript_claim_errors_found_in_reviewed_bytes",
+  "implementation_qualification": false,
+  "findings": [],
+  "blocking_findings_count": 0,
+  "scope": {
+    "repository": "/home/agent/cm01-d/rcagent",
+    "observed_head": "50e0cbdb1a0530d054480a71826d1701d2deb1af",
+    "reviewed_state": "two untracked shared-contract files and modified manuscript; review binds working-file hashes, not HEAD alone",
+    "targets": [
+      {
+        "path": "/home/agent/cm01-d/rcagent/conductor/tracks/investigation-representations_20261130/pedigree-maturity-20270102/receiving/shared-contracts-v1.json",
+        "sha256": "0887a00a6d6b5034dee76a1aebbd56370b796d60d7c0bd6f070d7967e6528e2e"
+      },
+      {
+        "path": "/home/agent/cm01-d/rcagent/conductor/tracks/investigation-representations_20261130/pedigree-maturity-20270102/receiving/shared-contracts-v1.md",
+        "sha256": "ae92ac997117d121d4793fe0c40f844c396fe006781d091eff90272e681bc0f5"
+      },
+      {
+        "path": "/home/agent/cm01-d/rcagent/conductor/tracks/investigation-representations_20261130/pedigree-maturity-20270102/manuscript/Manuscript.md",
+        "sha256": "e33c3af50443d4e288412d00f586f9177eceb7371e19e824719bb7fbbb799492",
+        "sections_reviewed": "B profile addition, B numerical methods/results, named interchange rows, and surrounding source/qualification limitations",
+        "later_observed_sha256": "e7bad8a4e5c2c7ecb3a7ae11f1dc5e3d0ae9a69f5c12f64462ca8e2d28291e1a"
+      }
+    ],
+    "excluded": "No fresh audit of all E2/E3/E5 or release claims, clinical/standards-body validation, complete current source review, integration or runtime qualification.",
+    "ownership": "D retains shared-contract and receiving ownership; incumbent production ownership preserved.",
+    "production_worktree_accessed": false,
+    "source_edits": 0,
+    "new_source_files": 0,
+    "tests_created": 0,
+    "tests_or_experiments_run": 0,
+    "external_contacts": 0,
+    "concurrent_document_delta": {
+      "observed_at": "2027-01-02T09:11:54.921082+00:00",
+      "path": "/home/agent/cm01-d/rcagent/conductor/tracks/investigation-representations_20261130/pedigree-maturity-20270102/manuscript/Manuscript.md",
+      "initial_sha256": "e33c3af50443d4e288412d00f586f9177eceb7371e19e824719bb7fbbb799492",
+      "later_sha256": "e7bad8a4e5c2c7ecb3a7ae11f1dc5e3d0ae9a69f5c12f64462ca8e2d28291e1a",
+      "later_snapshot": "/workspace/scratch/81e2bf711cca/review-contracts/shared-contracts-v1-review/inputs/observed-final/manuscript/Manuscript.md",
+      "diff": "/workspace/scratch/81e2bf711cca/review-contracts/shared-contracts-v1-review/concurrent-document-delta.diff",
+      "only_change": "Release paragraph replaces immutable asset checks with recorded asset-digest and no-overwrite checks.",
+      "B_contract_and_claim_sections_changed": false,
+      "assessment": "No effect on the bounded A/B contract or B manuscript claim review; release evidence itself remains outside this review scope."
+    }
+  },
+  "confirmed_contracts": [
+    {
+      "id": "C1",
+      "topic": "Public boundary",
+      "observation": "Exact A 7495672192d0c0c5fea158e988b7a18858b330bf root source declares 18 symbols. All 11 proposed additions are unique and disjoint; proposed union is 29. implemented=false and qualified_total_exports=null correctly distinguish proposal from execution.",
+      "evidence": [
+        "/workspace/scratch/81e2bf711cca/review-contracts/shared-contracts-v1-review/static-claim-checks.json",
+        "/workspace/scratch/81e2bf711cca/review-contracts/shared-contracts-v1-review/supporting-evidence/A-749-index.mjs.txt"
+      ],
+      "method": "static source/JSON reading; no installed-package import"
+    },
+    {
+      "id": "C2",
+      "topic": "Incompatible conformance profiles",
+      "A": {
+        "profiles": [
+          "source-preserving-canonical-v1",
+          "nsgc-2025corr-assertions-v1"
+        ],
+        "version": "1.0.0",
+        "operation": "validate",
+        "result_fields": [
+          "results",
+          "status",
+          "structuralValid"
+        ]
+      },
+      "B": {
+        "profile": "nsgc-2025corr-source-assertions",
+        "revision": 1,
+        "operation": "export",
+        "result_fields": [
+          "diagnostics",
+          "state",
+          "structuralValidity"
+        ]
+      },
+      "observation": "Keeping the B evaluator and source map distinct avoids silent replacement of A. Twelve A rules and fourteen B rules are overlapping scopes, not twenty-six independent requirements.",
+      "evidence": [
+        "/workspace/scratch/81e2bf711cca/review-contracts/CM01_AB_Prior_Review.md",
+        "/home/agent/cm01-d/rcagent/conductor/tracks/investigation-representations_20261130/pedigree-maturity-20270102/receiving/shared-contracts-v1.json"
+      ]
+    },
+    {
+      "id": "C3",
+      "topic": "Analytical and interchange boundary",
+      "A_profile": "autosomal-dag-v1",
+      "B_profile": "explicit-diploid-autosomal-v1",
+      "observation": "The proposed separate kinship2 adapter retains B's complete-two-parent-or-founder projection while A retains declared unrelated-unobserved missing-parent reduction and its null-hypothesis/option semantics. Separate profiled interchange functions preserve A's legacy dispatch boundary.",
+      "evidence": [
+        "/workspace/scratch/81e2bf711cca/review-contracts/CM01_AB_Prior_Review.md",
+        "/home/agent/cm01-d/rcagent/conductor/tracks/investigation-representations_20261130/pedigree-maturity-20270102/receiving/shared-contracts-v1.json"
+      ]
+    },
+    {
+      "id": "C4",
+      "topic": "Version/source limits",
+      "observation": "The documents retain B's Phenopackets 2.0.0 pin dd70d53b2c1dfd5ab6ac25b1b4b422b7be90a6ae and do not relabel it as executed 2.0.2 conformance. The NSGC ordinal disagreement remains an explicit source-locator gate.",
+      "evidence": [
+        "/workspace/scratch/81e2bf711cca/review-contracts/shared-contracts-v1-review/supporting-evidence/B/review-panel.json",
+        "/home/agent/cm01-d/rcagent/conductor/tracks/investigation-representations_20261130/pedigree-maturity-20270102/receiving/shared-contracts-v1.md"
+      ]
+    }
+  ],
+  "confirmed_B_manuscript_claims": [
+    {
+      "id": "M1",
+      "location": {
+        "path": "/home/agent/cm01-d/rcagent/conductor/tracks/investigation-representations_20261130/pedigree-maturity-20270102/manuscript/Manuscript.md",
+        "line": 105
+      },
+      "observation": "Seven case sizes 1,3,4,5,9,5,8 independently recount to 221 ordered cells; retained per-case enumeration counts sum to 1189.",
+      "method": "arithmetic over retained JSON; no numerical rerun",
+      "evidence": [
+        "/workspace/scratch/81e2bf711cca/review-contracts/shared-contracts-v1-review/static-claim-checks.json",
+        "/workspace/scratch/81e2bf711cca/review-contracts/shared-contracts-v1-review/supporting-evidence/B/observed/qualified-e4/independent-oracle.stdout.json"
+      ]
+    },
+    {
+      "id": "M2",
+      "location": {
+        "path": "/home/agent/cm01-d/rcagent/conductor/tracks/investigation-representations_20261130/pedigree-maturity-20270102/manuscript/Manuscript.md",
+        "line": 105
+      },
+      "observation": "Separate retained R metadata identifies kinship2 1.9.6.2 and its loaded path; the installation manifest contains 40 file records and archive SHA-256 85b628c95b8b077e8ff329e5b84d7bc7ab48063f5f0f3da3300b886ab90aea4e. The oracle itself explicitly did not execute the maintained comparator.",
+      "evidence": [
+        "/workspace/scratch/81e2bf711cca/review-contracts/shared-contracts-v1-review/supporting-evidence/B/observed/qualified-e4/engine-metadata.tsv",
+        "/workspace/scratch/81e2bf711cca/review-contracts/shared-contracts-v1-review/supporting-evidence/B/observed/qualified-e4/engine-installation-manifest.json"
+      ],
+      "limits": "Historical installation evidence inspected; installed files and engine were not recreated or rehashed."
+    },
+    {
+      "id": "M3",
+      "location": {
+        "path": "/home/agent/cm01-d/rcagent/conductor/tracks/investigation-representations_20261130/pedigree-maturity-20270102/manuscript/Manuscript.md",
+        "line": 149
+      },
+      "observation": "Retained receipts report 7/7 cases, 221 cells, maximum absolute error 0 at 1e-12; 521 passing suite tests; 685 full-production diagnostics and failed-not-waived status; 16 actual B package exports versus 31 separately tested patch-candidate exports. The manuscript keeps these denominators and the 44 mixed groups distinct.",
+      "evidence": [
+        "/workspace/scratch/81e2bf711cca/review-contracts/shared-contracts-v1-review/supporting-evidence/B/verification.json",
+        "/workspace/scratch/81e2bf711cca/review-contracts/shared-contracts-v1-review/supporting-evidence/B/final-report.md",
+        "/workspace/scratch/81e2bf711cca/review-contracts/shared-contracts-v1-review/supporting-evidence/B/observed/qualified-e4/receipt.json"
+      ],
+      "execution_source": "4f3fce928d781fa1d149ade8c2517d48353d1e0e",
+      "published_equivalent": "e731a602942d7492257b2ba53e61a9fa41a38a8d",
+      "source_tree": "fdc58ed34cc439d7dc172a3f7f38d5f9948d6306",
+      "evidence_delivery_head": "0222376fac1cb635f79a106e873492996002213a",
+      "no_result_transfer_to_A_or_combined_package": true
+    }
+  ],
+  "retained_open_risks": [
+    {
+      "id": "R1",
+      "risk": "B unresolved-consanguinity guard from A",
+      "status": "prior static source-review finding; discriminating combined execution remains unobserved"
+    },
+    {
+      "id": "R2",
+      "risk": "A MZ-founder assumption-conflict guard from B",
+      "status": "prior static source-review finding; discriminating combined execution remains unobserved"
+    },
+    {
+      "id": "R3",
+      "risk": "Public declaration collisions and installation/type gates",
+      "status": "retain A negative declaration controls; future distinct B types and actual combined installed inventory remain unqualified"
+    },
+    {
+      "id": "R4",
+      "risk": "Numerical identity, source restoration and losses",
+      "status": "remain receiving gates; historical B success is source-specific"
+    },
+    {
+      "id": "R5",
+      "risk": "Source locators",
+      "status": "preserve both frozen maps; no new primary-page/ordinal verification performed by this review"
+    }
+  ],
+  "provenance_notes": [
+    {
+      "topic": "Historical patch applicability",
+      "observation": "The preserved git apply --check failure used exact A 2cb726ef8a58882d651c032b64a408ca42aab49c and B patch SHA-256 6cb0c2d324cbfee17a4b958b007ad85b32169d625708f38751c24b260ed32ae7. It is not a newly executed check against A749 or D's preservation tree.",
+      "evidence": [
+        "/workspace/scratch/81e2bf711cca/review-contracts/commands/patch-on-A.json",
+        "/workspace/scratch/81e2bf711cca/review-contracts/commands/patch-on-A.stderr.txt"
+      ],
+      "disposition": "Retain this historical binding when citing the observed failure; no new check requested or performed."
+    },
+    {
+      "topic": "Audit bookkeeping",
+      "observation": "One audit-only parser attempt failed on an assumed git-format patch header. A subsequent extraction incorrectly used a literal separator and returned no patch symbols; the final line-based extraction corrected it to 15 additions. All attempts are retained in command-observations.json. These are reviewer bookkeeping outcomes, not source or test results."
+    }
+  ],
+  "receiving_recommendation": "Retain the proposed contract as D's receiving decision. No corrective source or manuscript edit is requested by this bounded review. Preserve the existing explicit unimplemented/unqualified states and source-specific evidence bindings.",
+  "artifacts": {
+    "inputs_manifest": "/workspace/scratch/81e2bf711cca/review-contracts/shared-contracts-v1-review/input-manifest.json",
+    "static_checks": "/workspace/scratch/81e2bf711cca/review-contracts/shared-contracts-v1-review/static-claim-checks.json",
+    "supporting_manifest": "/workspace/scratch/81e2bf711cca/review-contracts/shared-contracts-v1-review/supporting-evidence-manifest.json",
+    "command_observations": "/workspace/scratch/81e2bf711cca/review-contracts/shared-contracts-v1-review/command-observations.json",
+    "final_input_recheck": "/workspace/scratch/81e2bf711cca/review-contracts/shared-contracts-v1-review/final-input-recheck.json",
+    "durable_directory": "/workspace/scratch/81e2bf711cca/review-contracts/shared-contracts-v1-review",
+    "ordinary_directory_mirror": "/home/agent/cm01-d/review-contracts/shared-contracts-v1-review",
+    "concurrent_delta_review": "/workspace/scratch/81e2bf711cca/review-contracts/shared-contracts-v1-review/concurrent-delta-review.json"
+  }
+}

@@ -1,0 +1,1676 @@
+TAP version 13
+# Subtest: E2 generated paired seed=27183: lossless source, equivariance, geometry and rejection
+not ok 1 - E2 generated paired seed=27183: lossless source, equivariance, geometry and rejection
+  ---
+  duration_ms: 123.410793
+  type: 'test'
+  location: '/tmp/pedigree-e2-mutation-2ad9753960bb/attempt-1/M14/isolated-package/test/generated-robustness.test.mjs:23:3'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly deep-equal:
+    + actual - expected
+    ... Skipped lines
+    
+      {
+        nodes: [
+          {
+            box: {
+              height: 130,
+    ...
+            id: 'P01',
+    +       rank: 1,
+    -       rank: 0,
+            symbol: 'circle',
+            width: 200,
+            x: 864,
+            y: 698
+          },
+    ...
+            id: 'P00',
+    +       rank: 1,
+    -       rank: 0,
+            symbol: 'square',
+            width: 200,
+            x: 1144,
+            y: 698
+          },
+    ...
+            id: 'P05',
+    +       rank: 2,
+    -       rank: 1,
+            symbol: 'diamond',
+            width: 200,
+            x: 304,
+            y: 942
+          },
+    ...
+            id: 'P06',
+    +       rank: 2,
+    -       rank: 1,
+            symbol: 'square',
+            width: 200,
+            x: 584,
+            y: 942
+          },
+    ...
+            id: 'P02',
+    +       rank: 2,
+    -       rank: 1,
+            symbol: 'diamond',
+            width: 200,
+            x: 864,
+            y: 942
+          },
+    ...
+            id: 'P03',
+    +       rank: 2,
+    -       rank: 1,
+            symbol: 'square',
+            width: 200,
+            x: 1144,
+            y: 942
+          },
+    ...
+            id: 'P04',
+    +       rank: 2,
+    -       rank: 1,
+            symbol: 'circle',
+            width: 200,
+            x: 1424,
+            y: 942
+          },
+    ...
+            id: 'P07',
+    +       rank: 2,
+    -       rank: 1,
+            symbol: 'circle',
+            width: 200,
+            x: 1704,
+            y: 942
+          },
+    ...
+            id: 'P09',
+    +       rank: 3,
+    -       rank: 2,
+            symbol: 'square',
+            width: 200,
+            x: 164,
+            y: 1392
+          },
+    ...
+            id: 'P15',
+    +       rank: 3,
+    -       rank: 2,
+            symbol: 'square',
+            width: 200,
+            x: 444,
+            y: 1392
+          },
+    ...
+            id: 'P10',
+    +       rank: 3,
+    -       rank: 2,
+            symbol: 'circle',
+            width: 200,
+            x: 724,
+            y: 1392
+          },
+    ...
+            id: 'P12',
+    +       rank: 3,
+    -       rank: 2,
+            symbol: 'square',
+            width: 200,
+            x: 1004,
+            y: 1392
+          },
+    ...
+            id: 'P13',
+    +       rank: 3,
+    -       rank: 2,
+            symbol: 'circle',
+            width: 200,
+            x: 1284,
+            y: 1392
+          },
+    ...
+            id: 'P08',
+    +       rank: 3,
+    -       rank: 2,
+            symbol: 'diamond',
+            width: 200,
+            x: 1564,
+            y: 1392
+          },
+    ...
+            id: 'P14',
+    +       rank: 3,
+    -       rank: 2,
+            symbol: 'diamond',
+            width: 200,
+            x: 1844,
+            y: 1392
+          },
+    ...
+            id: 'P11',
+    +       rank: 3,
+    -       rank: 2,
+            symbol: 'diamond',
+            width: 200,
+            x: 2124,
+            y: 1392
+          }
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+    nodes:
+      0:
+        id: 'P01'
+        x: 864
+        y: 698
+        width: 200
+        height: 130
+        box:
+          x: 764
+          y: 680
+          width: 200
+          height: 130
+        rank: 0
+        symbol: 'circle'
+      1:
+        id: 'P00'
+        x: 1144
+        y: 698
+        width: 200
+        height: 130
+        box:
+          x: 1044
+          y: 680
+          width: 200
+          height: 130
+        rank: 0
+        symbol: 'square'
+      2:
+        id: 'P05'
+        x: 304
+        y: 942
+        width: 200
+        height: 210
+        box:
+          x: 204
+          y: 924
+          width: 200
+          height: 210
+        rank: 1
+        symbol: 'diamond'
+      3:
+        id: 'P06'
+        x: 584
+        y: 942
+        width: 200
+        height: 210
+        box:
+          x: 484
+          y: 924
+          width: 200
+          height: 210
+        rank: 1
+        symbol: 'square'
+      4:
+        id: 'P02'
+        x: 864
+        y: 942
+        width: 200
+        height: 210
+        box:
+          x: 764
+          y: 924
+          width: 200
+          height: 210
+        rank: 1
+        symbol: 'diamond'
+      5:
+        id: 'P03'
+        x: 1144
+        y: 942
+        width: 200
+        height: 210
+        box:
+          x: 1044
+          y: 924
+          width: 200
+          height: 210
+        rank: 1
+        symbol: 'square'
+      6:
+        id: 'P04'
+        x: 1424
+        y: 942
+        width: 200
+        height: 210
+        box:
+          x: 1324
+          y: 924
+          width: 200
+          height: 210
+        rank: 1
+        symbol: 'circle'
+      7:
+        id: 'P07'
+        x: 1704
+        y: 942
+        width: 200
+        height: 210
+        box:
+          x: 1604
+          y: 924
+          width: 200
+          height: 210
+        rank: 1
+        symbol: 'circle'
+      8:
+        id: 'P09'
+        x: 164
+        y: 1392
+        width: 200
+        height: 190
+        box:
+          x: 64
+          y: 1374
+          width: 200
+          height: 190
+        rank: 2
+        symbol: 'square'
+      9:
+        id: 'P15'
+        x: 444
+        y: 1392
+        width: 200
+        height: 190
+        box:
+          x: 344
+          y: 1374
+          width: 200
+          height: 190
+        rank: 2
+        symbol: 'square'
+      10:
+        id: 'P10'
+        x: 724
+        y: 1392
+        width: 200
+        height: 190
+        box:
+          x: 624
+          y: 1374
+          width: 200
+          height: 190
+        rank: 2
+        symbol: 'circle'
+      11:
+        id: 'P12'
+        x: 1004
+        y: 1392
+        width: 200
+        height: 190
+        box:
+          x: 904
+          y: 1374
+          width: 200
+          height: 190
+        rank: 2
+        symbol: 'square'
+      12:
+        id: 'P13'
+        x: 1284
+        y: 1392
+        width: 200
+        height: 190
+        box:
+          x: 1184
+          y: 1374
+          width: 200
+          height: 190
+        rank: 2
+        symbol: 'circle'
+      13:
+        id: 'P08'
+        x: 1564
+        y: 1392
+        width: 200
+        height: 190
+        box:
+          x: 1464
+          y: 1374
+          width: 200
+          height: 190
+        rank: 2
+        symbol: 'diamond'
+      14:
+        id: 'P14'
+        x: 1844
+        y: 1392
+        width: 200
+        height: 190
+        box:
+          x: 1744
+          y: 1374
+          width: 200
+          height: 190
+        rank: 2
+        symbol: 'diamond'
+      15:
+        id: 'P11'
+        x: 2124
+        y: 1392
+        width: 200
+        height: 190
+        box:
+          x: 2024
+          y: 1374
+          width: 200
+          height: 190
+        rank: 2
+        symbol: 'diamond'
+    parentages:
+      0:
+        id: 'R0'
+        parentId: 'P00'
+        childId: 'P02'
+        certainty: 'reported'
+        kind: 'genetic'
+        contribution: ~
+        donor: ~
+        hypothesisId: ~
+        multipleBirthId: ~
+        origin: 'union'
+        originUnionId: 'U0'
+        points:
+          0:
+            x: 864
+            y: 862
+          1:
+            x: 864
+            y: 924
+        unknownLabel: ~
+        hypothesisLabel: ~
+      1:
+        id: 'R1'
+        parentId: 'P01'
+        childId: 'P02'
+        certainty: 'reported'
+        kind: 'genetic'
+        contribution: ~
+        donor: ~
+        hypothesisId: ~
+        multipleBirthId: ~
+        origin: 'union'
+        originUnionId: 'U0'
+        points:
+          0:
+            x: 864
+            y: 862
+          1:
+            x: 864
+            y: 924
+        unknownLabel: ~
+        hypothesisLabel: ~
+      2:
+        id: 'R2'
+        parentId: 'P00'
+        childId: 'P03'
+        certainty: 'reported'
+        kind: 'genetic'
+        contribution: ~
+        donor: ~
+        hypothesisId: ~
+        multipleBirthId: ~
+        origin: 'union'
+        originUnionId: 'U0'
+        points:
+          0:
+            x: 1144
+            y: 862
+          1:
+            x: 1144
+            y: 924
+        unknownLabel: ~
+        hypothesisLabel: ~
+      3:
+        id: 'R3'
+        parentId: 'P01'
+        childId: 'P03'
+        certainty: 'reported'
+        kind: 'genetic'
+        contribution: ~
+        donor: ~
+        hypothesisId: ~
+        multipleBirthId: ~
+        origin: 'union'
+        originUnionId: 'U0'
+        points:
+          0:
+            x: 1144
+            y: 862
+          1:
+            x: 1144
+            y: 924
+        unknownLabel: ~
+        hypothesisLabel: ~
+      4:
+        id: 'R4'
+        parentId: 'P00'
+        childId: 'P04'
+        certainty: 'reported'
+        kind: 'genetic'
+        contribution: ~
+        donor: ~
+        hypothesisId: ~
+        multipleBirthId: ~
+        origin: 'union'
+        originUnionId: 'U0'
+        points:
+          0:
+            x: 1424
+            y: 862
+          1:
+            x: 1424
+            y: 924
+        unknownLabel: ~
+        hypothesisLabel: ~
+      5:
+        id: 'R5'
+        parentId: 'P01'
+        childId: 'P04'
+        certainty: 'reported'
+        kind: 'genetic'
+        contribution: ~
+        donor: ~
+        hypothesisId: ~
+        multipleBirthId: ~
+        origin: 'union'
+        originUnionId: 'U0'
+        points:
+          0:
+            x: 1424
+            y: 862
+          1:
+            x: 1424
+            y: 924
+        unknownLabel: ~
+        hypothesisLabel: ~
+      6:
+        id: 'R6'
+        parentId: 'P00'
+        childId: 'P05'
+        certainty: 'reported'
+        kind: 'genetic'
+        contribution: ~
+        donor: ~
+        hypothesisId: ~
+        multipleBirthId: ~
+        origin: 'union'
+        originUnionId: 'U0'
+        points:
+          0:
+            x: 304
+            y: 862
+          1:
+            x: 304
+            y: 924
+        unknownLabel: ~
+        hypothesisLabel: ~
+      7:
+        id: 'R7'
+        parentId: 'P01'
+        childId: 'P05'
+        certainty: 'reported'
+        kind: 'genetic'
+        contribution: ~
+        donor: ~
+        hypothesisId: ~
+        multipleBirthId: ~
+        origin: 'union'
+        originUnionId: 'U0'
+        points:
+          0:
+            x: 304
+            y: 862
+          1:
+            x: 304
+            y: 924
+        unknownLabel: ~
+        hypothesisLabel: ~
+      8:
+        id: 'R8'
+        parentId: 'P00'
+        childId: 'P06'
+        certainty: 'reported'
+        kind: 'genetic'
+        contribution: ~
+        donor: ~
+        hypothesisId: ~
+        multipleBirthId: ~
+        origin: 'union'
+        originUnionId: 'U0'
+        points:
+          0:
+            x: 584
+            y: 862
+          1:
+            x: 584
+            y: 924
+        unknownLabel: ~
+        hypothesisLabel: ~
+      9:
+        id: 'R9'
+        parentId: 'P01'
+        childId: 'P06'
+        certainty: 'reported'
+        kind: 'genetic'
+        contribution: ~
+        donor: ~
+        hypothesisId: ~
+        multipleBirthId: ~
+        origin: 'union'
+        originUnionId: 'U0'
+        points:
+          0:
+            x: 584
+            y: 862
+          1:
+            x: 584
+            y: 924
+        unknownLabel: ~
+        hypothesisLabel: ~
+      10:
+        id: 'R10'
+        parentId: 'P00'
+        childId: 'P07'
+        certainty: 'reported'
+        kind: 'genetic'
+        contribution: ~
+        donor: ~
+        hypothesisId: ~
+        multipleBirthId: ~
+        origin: 'union'
+        originUnionId: 'U0'
+        points:
+          0:
+            x: 1704
+            y: 862
+          1:
+            x: 1704
+            y: 924
+        unknownLabel: ~
+        hypothesisLabel: ~
+      11:
+        id: 'R11'
+        parentId: 'P01'
+        childId: 'P07'
+        certainty: 'reported'
+        kind: 'genetic'
+        contribution: ~
+        donor: ~
+        hypothesisId: ~
+        multipleBirthId: ~
+        origin: 'union'
+        originUnionId: 'U0'
+        points:
+          0:
+            x: 1704
+            y: 862
+          1:
+            x: 1704
+            y: 924
+        unknownLabel: ~
+        hypothesisLabel: ~
+      12:
+        id: 'R12'
+        parentId: 'P04'
+        childId: 'P08'
+        certainty: 'reported'
+        kind: 'genetic'
+        contribution: ~
+        donor: ~
+        hypothesisId: ~
+        multipleBirthId: ~
+        origin: 'person'
+        originUnionId: ~
+        points:
+          0:
+            x: 1436.310940319864
+            y: 955.1316696745215
+          1:
+            x: 1454
+            y: 974
+          2:
+            x: 1548
+            y: 974
+          3:
+            x: 1548
+            y: 1186
+          4:
+            x: 1564
+            y: 1186
+          5:
+            x: 1564
+            y: 1374
+        unknownLabel: ~
+        hypothesisLabel: ~
+      13:
+        id: 'R13'
+        parentId: 'P05'
+        childId: 'P09'
+        certainty: 'reported'
+        kind: 'genetic'
+        contribution: ~
+        donor: ~
+        hypothesisId: ~
+        multipleBirthId: ~
+        origin: 'person'
+        originUnionId: ~
+        points:
+          0:
+            x: 312.7096774193548
+            y: 951.2903225806451
+          1:
+            x: 334
+            y: 974
+          2:
+            x: 428
+            y: 974
+          3:
+            x: 428
+            y: 1204
+          4:
+            x: 164
+            y: 1204
+          5:
+            x: 164
+            y: 1374
+        unknownLabel: ~
+        hypothesisLabel: ~
+      14:
+        id: 'R14'
+        parentId: 'P06'
+        childId: 'P10'
+        certainty: 'reported'
+        kind: 'genetic'
+        contribution: ~
+        donor: ~
+        hypothesisId: ~
+        multipleBirthId: ~
+        origin: 'person'
+        originUnionId: ~
+        points:
+          0:
+            x: 600.875
+            y: 960
+          1:
+            x: 614
+            y: 974
+          2:
+            x: 708
+            y: 974
+          3:
+            x: 708
+            y: 1222
+          4:
+            x: 724
+            y: 1222
+          5:
+            x: 724
+            y: 1374
+        unknownLabel: ~
+        hypothesisLabel: ~
+      15:
+        id: 'R15'
+        parentId: 'P07'
+        childId: 'P11'
+        certainty: 'reported'
+        kind: 'genetic'
+        contribution: ~
+        donor: ~
+        hypothesisId: ~
+        multipleBirthId: ~
+        origin: 'person'
+        originUnionId: ~
+        points:
+          0:
+            x: 1716.310940319864
+            y: 955.1316696745215
+          1:
+            x: 1734
+            y: 974
+          2:
+            x: 1828
+            y: 974
+          3:
+            x: 1828
+            y: 1240
+          4:
+            x: 2124
+            y: 1240
+          5:
+            x: 2124
+            y: 1374
+        unknownLabel: ~
+        hypothesisLabel: ~
+      16:
+        id: 'R16'
+        parentId: 'P02'
+        childId: 'P12'
+        certainty: 'reported'
+        kind: 'genetic'
+        contribution: ~
+        donor: ~
+        hypothesisId: ~
+        multipleBirthId: ~
+        origin: 'person'
+        originUnionId: ~
+        points:
+          0:
+            x: 872.7096774193549
+            y: 951.2903225806451
+          1:
+            x: 894
+            y: 974
+          2:
+            x: 988
+            y: 974
+          3:
+            x: 988
+            y: 1258
+          4:
+            x: 1004
+            y: 1258
+          5:
+            x: 1004
+            y: 1374
+        unknownLabel: ~
+        hypothesisLabel: ~
+      17:
+        id: 'R17'
+        parentId: 'P03'
+        childId: 'P13'
+        certainty: 'reported'
+        kind: 'genetic'
+        contribution: ~
+        donor: ~
+        hypothesisId: ~
+        multipleBirthId: ~
+        origin: 'person'
+        originUnionId: ~
+        points:
+          0:
+            x: 1160.875
+            y: 960
+          1:
+            x: 1174
+            y: 974
+          2:
+            x: 1268
+            y: 974
+          3:
+            x: 1268
+            y: 1276
+          4:
+            x: 1284
+            y: 1276
+          5:
+            x: 1284
+            y: 1374
+        unknownLabel: ~
+        hypothesisLabel: ~
+      18:
+        id: 'R18'
+        parentId: 'P04'
+        childId: 'P14'
+        certainty: 'reported'
+        kind: 'genetic'
+        contribution: ~
+        donor: ~
+        hypothesisId: ~
+        multipleBirthId: ~
+        origin: 'person'
+        originUnionId: ~
+        points:
+          0:
+            x: 1436.310940319864
+            y: 955.1316696745215
+          1:
+            x: 1454
+            y: 974
+          2:
+            x: 1548
+            y: 974
+          3:
+            x: 1548
+            y: 1294
+          4:
+            x: 1844
+            y: 1294
+          5:
+            x: 1844
+            y: 1374
+        unknownLabel: ~
+        hypothesisLabel: ~
+      19:
+        id: 'R19'
+        parentId: 'P05'
+        childId: 'P15'
+        certainty: 'reported'
+        kind: 'genetic'
+        contribution: ~
+        donor: ~
+        hypothesisId: ~
+        multipleBirthId: ~
+        origin: 'person'
+        originUnionId: ~
+        points:
+          0:
+            x: 312.7096774193548
+            y: 951.2903225806451
+          1:
+            x: 334
+            y: 974
+          2:
+            x: 428
+            y: 974
+          3:
+            x: 428
+            y: 1312
+          4:
+            x: 444
+            y: 1312
+          5:
+            x: 444
+            y: 1374
+        unknownLabel: ~
+        hypothesisLabel: ~
+    unions:
+      0:
+        id: 'U0'
+        memberIds:
+          0: 'P00'
+          1: 'P01'
+        certainty: 'reported'
+        consanguinity: 'not-recorded'
+        termination: ~
+        reproductiveStatus: ~
+        points:
+          0:
+            x: 882
+            y: 698
+          1:
+            x: 1126
+            y: 698
+        junction:
+          x: 1004
+          y: 698
+  actual:
+    nodes:
+      0:
+        id: 'P01'
+        x: 864
+        y: 698
+        width: 200
+        height: 130
+        box:
+          x: 764
+          y: 680
+          width: 200
+          height: 130
+        rank: 1
+        symbol: 'circle'
+      1:
+        id: 'P00'
+        x: 1144
+        y: 698
+        width: 200
+        height: 130
+        box:
+          x: 1044
+          y: 680
+          width: 200
+          height: 130
+        rank: 1
+        symbol: 'square'
+      2:
+        id: 'P05'
+        x: 304
+        y: 942
+        width: 200
+        height: 210
+        box:
+          x: 204
+          y: 924
+          width: 200
+          height: 210
+        rank: 2
+        symbol: 'diamond'
+      3:
+        id: 'P06'
+        x: 584
+        y: 942
+        width: 200
+        height: 210
+        box:
+          x: 484
+          y: 924
+          width: 200
+          height: 210
+        rank: 2
+        symbol: 'square'
+      4:
+        id: 'P02'
+        x: 864
+        y: 942
+        width: 200
+        height: 210
+        box:
+          x: 764
+          y: 924
+          width: 200
+          height: 210
+        rank: 2
+        symbol: 'diamond'
+      5:
+        id: 'P03'
+        x: 1144
+        y: 942
+        width: 200
+        height: 210
+        box:
+          x: 1044
+          y: 924
+          width: 200
+          height: 210
+        rank: 2
+        symbol: 'square'
+      6:
+        id: 'P04'
+        x: 1424
+        y: 942
+        width: 200
+        height: 210
+        box:
+          x: 1324
+          y: 924
+          width: 200
+          height: 210
+        rank: 2
+        symbol: 'circle'
+      7:
+        id: 'P07'
+        x: 1704
+        y: 942
+        width: 200
+        height: 210
+        box:
+          x: 1604
+          y: 924
+          width: 200
+          height: 210
+        rank: 2
+        symbol: 'circle'
+      8:
+        id: 'P09'
+        x: 164
+        y: 1392
+        width: 200
+        height: 190
+        box:
+          x: 64
+          y: 1374
+          width: 200
+          height: 190
+        rank: 3
+        symbol: 'square'
+      9:
+        id: 'P15'
+        x: 444
+        y: 1392
+        width: 200
+        height: 190
+        box:
+          x: 344
+          y: 1374
+          width: 200
+          height: 190
+        rank: 3
+        symbol: 'square'
+      10:
+        id: 'P10'
+        x: 724
+        y: 1392
+        width: 200
+        height: 190
+        box:
+          x: 624
+          y: 1374
+          width: 200
+          height: 190
+        rank: 3
+        symbol: 'circle'
+      11:
+        id: 'P12'
+        x: 1004
+        y: 1392
+        width: 200
+        height: 190
+        box:
+          x: 904
+          y: 1374
+          width: 200
+          height: 190
+        rank: 3
+        symbol: 'square'
+      12:
+        id: 'P13'
+        x: 1284
+        y: 1392
+        width: 200
+        height: 190
+        box:
+          x: 1184
+          y: 1374
+          width: 200
+          height: 190
+        rank: 3
+        symbol: 'circle'
+      13:
+        id: 'P08'
+        x: 1564
+        y: 1392
+        width: 200
+        height: 190
+        box:
+          x: 1464
+          y: 1374
+          width: 200
+          height: 190
+        rank: 3
+        symbol: 'diamond'
+      14:
+        id: 'P14'
+        x: 1844
+        y: 1392
+        width: 200
+        height: 190
+        box:
+          x: 1744
+          y: 1374
+          width: 200
+          height: 190
+        rank: 3
+        symbol: 'diamond'
+      15:
+        id: 'P11'
+        x: 2124
+        y: 1392
+        width: 200
+        height: 190
+        box:
+          x: 2024
+          y: 1374
+          width: 200
+          height: 190
+        rank: 3
+        symbol: 'diamond'
+    parentages:
+      0:
+        id: 'R0'
+        parentId: 'P00'
+        childId: 'P02'
+        certainty: 'reported'
+        kind: 'genetic'
+        contribution: ~
+        donor: ~
+        hypothesisId: ~
+        multipleBirthId: ~
+        origin: 'union'
+        originUnionId: 'U0'
+        points:
+          0:
+            x: 864
+            y: 862
+          1:
+            x: 864
+            y: 924
+        unknownLabel: ~
+        hypothesisLabel: ~
+      1:
+        id: 'R1'
+        parentId: 'P01'
+        childId: 'P02'
+        certainty: 'reported'
+        kind: 'genetic'
+        contribution: ~
+        donor: ~
+        hypothesisId: ~
+        multipleBirthId: ~
+        origin: 'union'
+        originUnionId: 'U0'
+        points:
+          0:
+            x: 864
+            y: 862
+          1:
+            x: 864
+            y: 924
+        unknownLabel: ~
+        hypothesisLabel: ~
+      2:
+        id: 'R2'
+        parentId: 'P00'
+        childId: 'P03'
+        certainty: 'reported'
+        kind: 'genetic'
+        contribution: ~
+        donor: ~
+        hypothesisId: ~
+        multipleBirthId: ~
+        origin: 'union'
+        originUnionId: 'U0'
+        points:
+          0:
+            x: 1144
+            y: 862
+          1:
+            x: 1144
+            y: 924
+        unknownLabel: ~
+        hypothesisLabel: ~
+      3:
+        id: 'R3'
+        parentId: 'P01'
+        childId: 'P03'
+        certainty: 'reported'
+        kind: 'genetic'
+        contribution: ~
+        donor: ~
+        hypothesisId: ~
+        multipleBirthId: ~
+        origin: 'union'
+        originUnionId: 'U0'
+        points:
+          0:
+            x: 1144
+            y: 862
+          1:
+            x: 1144
+            y: 924
+        unknownLabel: ~
+        hypothesisLabel: ~
+      4:
+        id: 'R4'
+        parentId: 'P00'
+        childId: 'P04'
+        certainty: 'reported'
+        kind: 'genetic'
+        contribution: ~
+        donor: ~
+        hypothesisId: ~
+        multipleBirthId: ~
+        origin: 'union'
+        originUnionId: 'U0'
+        points:
+          0:
+            x: 1424
+            y: 862
+          1:
+            x: 1424
+            y: 924
+        unknownLabel: ~
+        hypothesisLabel: ~
+      5:
+        id: 'R5'
+        parentId: 'P01'
+        childId: 'P04'
+        certainty: 'reported'
+        kind: 'genetic'
+        contribution: ~
+        donor: ~
+        hypothesisId: ~
+        multipleBirthId: ~
+        origin: 'union'
+        originUnionId: 'U0'
+        points:
+          0:
+            x: 1424
+            y: 862
+          1:
+            x: 1424
+            y: 924
+        unknownLabel: ~
+        hypothesisLabel: ~
+      6:
+        id: 'R6'
+        parentId: 'P00'
+        childId: 'P05'
+        certainty: 'reported'
+        kind: 'genetic'
+        contribution: ~
+        donor: ~
+        hypothesisId: ~
+        multipleBirthId: ~
+        origin: 'union'
+        originUnionId: 'U0'
+        points:
+          0:
+            x: 304
+            y: 862
+          1:
+            x: 304
+            y: 924
+        unknownLabel: ~
+        hypothesisLabel: ~
+      7:
+        id: 'R7'
+        parentId: 'P01'
+        childId: 'P05'
+        certainty: 'reported'
+        kind: 'genetic'
+        contribution: ~
+        donor: ~
+        hypothesisId: ~
+        multipleBirthId: ~
+        origin: 'union'
+        originUnionId: 'U0'
+        points:
+          0:
+            x: 304
+            y: 862
+          1:
+            x: 304
+            y: 924
+        unknownLabel: ~
+        hypothesisLabel: ~
+      8:
+        id: 'R8'
+        parentId: 'P00'
+        childId: 'P06'
+        certainty: 'reported'
+        kind: 'genetic'
+        contribution: ~
+        donor: ~
+        hypothesisId: ~
+        multipleBirthId: ~
+        origin: 'union'
+        originUnionId: 'U0'
+        points:
+          0:
+            x: 584
+            y: 862
+          1:
+            x: 584
+            y: 924
+        unknownLabel: ~
+        hypothesisLabel: ~
+      9:
+        id: 'R9'
+        parentId: 'P01'
+        childId: 'P06'
+        certainty: 'reported'
+        kind: 'genetic'
+        contribution: ~
+        donor: ~
+        hypothesisId: ~
+        multipleBirthId: ~
+        origin: 'union'
+        originUnionId: 'U0'
+        points:
+          0:
+            x: 584
+            y: 862
+          1:
+            x: 584
+            y: 924
+        unknownLabel: ~
+        hypothesisLabel: ~
+      10:
+        id: 'R10'
+        parentId: 'P00'
+        childId: 'P07'
+        certainty: 'reported'
+        kind: 'genetic'
+        contribution: ~
+        donor: ~
+        hypothesisId: ~
+        multipleBirthId: ~
+        origin: 'union'
+        originUnionId: 'U0'
+        points:
+          0:
+            x: 1704
+            y: 862
+          1:
+            x: 1704
+            y: 924
+        unknownLabel: ~
+        hypothesisLabel: ~
+      11:
+        id: 'R11'
+        parentId: 'P01'
+        childId: 'P07'
+        certainty: 'reported'
+        kind: 'genetic'
+        contribution: ~
+        donor: ~
+        hypothesisId: ~
+        multipleBirthId: ~
+        origin: 'union'
+        originUnionId: 'U0'
+        points:
+          0:
+            x: 1704
+            y: 862
+          1:
+            x: 1704
+            y: 924
+        unknownLabel: ~
+        hypothesisLabel: ~
+      12:
+        id: 'R12'
+        parentId: 'P04'
+        childId: 'P08'
+        certainty: 'reported'
+        kind: 'genetic'
+        contribution: ~
+        donor: ~
+        hypothesisId: ~
+        multipleBirthId: ~
+        origin: 'person'
+        originUnionId: ~
+        points:
+          0:
+            x: 1436.310940319864
+            y: 955.1316696745215
+          1:
+            x: 1454
+            y: 974
+          2:
+            x: 1548
+            y: 974
+          3:
+            x: 1548
+            y: 1186
+          4:
+            x: 1564
+            y: 1186
+          5:
+            x: 1564
+            y: 1374
+        unknownLabel: ~
+        hypothesisLabel: ~
+      13:
+        id: 'R13'
+        parentId: 'P05'
+        childId: 'P09'
+        certainty: 'reported'
+        kind: 'genetic'
+        contribution: ~
+        donor: ~
+        hypothesisId: ~
+        multipleBirthId: ~
+        origin: 'person'
+        originUnionId: ~
+        points:
+          0:
+            x: 312.7096774193548
+            y: 951.2903225806451
+          1:
+            x: 334
+            y: 974
+          2:
+            x: 428
+            y: 974
+          3:
+            x: 428
+            y: 1204
+          4:
+            x: 164
+            y: 1204
+          5:
+            x: 164
+            y: 1374
+        unknownLabel: ~
+        hypothesisLabel: ~
+      14:
+        id: 'R14'
+        parentId: 'P06'
+        childId: 'P10'
+        certainty: 'reported'
+        kind: 'genetic'
+        contribution: ~
+        donor: ~
+        hypothesisId: ~
+        multipleBirthId: ~
+        origin: 'person'
+        originUnionId: ~
+        points:
+          0:
+            x: 600.875
+            y: 960
+          1:
+            x: 614
+            y: 974
+          2:
+            x: 708
+            y: 974
+          3:
+            x: 708
+            y: 1222
+          4:
+            x: 724
+            y: 1222
+          5:
+            x: 724
+            y: 1374
+        unknownLabel: ~
+        hypothesisLabel: ~
+      15:
+        id: 'R15'
+        parentId: 'P07'
+        childId: 'P11'
+        certainty: 'reported'
+        kind: 'genetic'
+        contribution: ~
+        donor: ~
+        hypothesisId: ~
+        multipleBirthId: ~
+        origin: 'person'
+        originUnionId: ~
+        points:
+          0:
+            x: 1716.310940319864
+            y: 955.1316696745215
+          1:
+            x: 1734
+            y: 974
+          2:
+            x: 1828
+            y: 974
+          3:
+            x: 1828
+            y: 1240
+          4:
+            x: 2124
+            y: 1240
+          5:
+            x: 2124
+            y: 1374
+        unknownLabel: ~
+        hypothesisLabel: ~
+      16:
+        id: 'R16'
+        parentId: 'P02'
+        childId: 'P12'
+        certainty: 'reported'
+        kind: 'genetic'
+        contribution: ~
+        donor: ~
+        hypothesisId: ~
+        multipleBirthId: ~
+        origin: 'person'
+        originUnionId: ~
+        points:
+          0:
+            x: 872.7096774193549
+            y: 951.2903225806451
+          1:
+            x: 894
+            y: 974
+          2:
+            x: 988
+            y: 974
+          3:
+            x: 988
+            y: 1258
+          4:
+            x: 1004
+            y: 1258
+          5:
+            x: 1004
+            y: 1374
+        unknownLabel: ~
+        hypothesisLabel: ~
+      17:
+        id: 'R17'
+        parentId: 'P03'
+        childId: 'P13'
+        certainty: 'reported'
+        kind: 'genetic'
+        contribution: ~
+        donor: ~
+        hypothesisId: ~
+        multipleBirthId: ~
+        origin: 'person'
+        originUnionId: ~
+        points:
+          0:
+            x: 1160.875
+            y: 960
+          1:
+            x: 1174
+            y: 974
+          2:
+            x: 1268
+            y: 974
+          3:
+            x: 1268
+            y: 1276
+          4:
+            x: 1284
+            y: 1276
+          5:
+            x: 1284
+            y: 1374
+        unknownLabel: ~
+        hypothesisLabel: ~
+      18:
+        id: 'R18'
+        parentId: 'P04'
+        childId: 'P14'
+        certainty: 'reported'
+        kind: 'genetic'
+        contribution: ~
+        donor: ~
+        hypothesisId: ~
+        multipleBirthId: ~
+        origin: 'person'
+        originUnionId: ~
+        points:
+          0:
+            x: 1436.310940319864
+            y: 955.1316696745215
+          1:
+            x: 1454
+            y: 974
+          2:
+            x: 1548
+            y: 974
+          3:
+            x: 1548
+            y: 1294
+          4:
+            x: 1844
+            y: 1294
+          5:
+            x: 1844
+            y: 1374
+        unknownLabel: ~
+        hypothesisLabel: ~
+      19:
+        id: 'R19'
+        parentId: 'P05'
+        childId: 'P15'
+        certainty: 'reported'
+        kind: 'genetic'
+        contribution: ~
+        donor: ~
+        hypothesisId: ~
+        multipleBirthId: ~
+        origin: 'person'
+        originUnionId: ~
+        points:
+          0:
+            x: 312.7096774193548
+            y: 951.2903225806451
+          1:
+            x: 334
+            y: 974
+          2:
+            x: 428
+            y: 974
+          3:
+            x: 428
+            y: 1312
+          4:
+            x: 444
+            y: 1312
+          5:
+            x: 444
+            y: 1374
+        unknownLabel: ~
+        hypothesisLabel: ~
+    unions:
+      0:
+        id: 'U0'
+        memberIds:
+          0: 'P00'
+          1: 'P01'
+        certainty: 'reported'
+        consanguinity: 'not-recorded'
+        termination: ~
+        reproductiveStatus: ~
+        points:
+          0:
+            x: 882
+            y: 698
+          1:
+            x: 1126
+            y: 698
+        junction:
+          x: 1004
+          y: 698
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///tmp/pedigree-e2-mutation-2ad9753960bb/attempt-1/M14/isolated-package/test/generated-robustness.test.mjs:38:12)
+    Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+    Test.run (node:internal/test_runner/test:1432:25)
+    Test.start (node:internal/test_runner/test:1292:17)
+    startSubtestAfterBootstrap (node:internal/test_runner/harness:358:17)
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 0
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 3852.003359

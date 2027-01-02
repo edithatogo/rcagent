@@ -109,9 +109,9 @@
   },
   "interchange_path": "src/interchange.mjs",
   "admission_path": "src/admission.mjs",
-  "implementation_version": "0.3.2",
+  "implementation_version": "0.4.0",
   "acceptance": {
-    "revision": 1,
+    "revision": 2,
     "test_path": "test/contract.test.mjs",
     "command": "npm run test:contracts",
     "requirements": [
@@ -281,6 +281,7 @@
     "required_gates": [
       "npm run test:coverage",
       "npm run check:types",
+      "npm run check:implementation",
       "npm run render:examples",
       "npm run test:browser"
     ]
@@ -299,6 +300,13 @@
       "test_path": "test/interpretation-review.test.mjs",
       "command": "npm run review:prepare",
       "claim": "synthetic review preparation; no human clinical observations or deployment authority"
+    },
+    {
+      "id": "pedigree-source-and-analysis-v2",
+      "contract_path": "qualification/standards-interchange/notation-contract.json",
+      "test_path": "test/public-profiles.test.mjs",
+      "command": "npm run test:profiles",
+      "claim": "versioned source diagnostics, explicit reduced formats and distinct analytical assumptions; geometry, numerical engine and clinical qualification remain separately evidenced"
     }
   ]
 }

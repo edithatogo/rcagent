@@ -1,0 +1,517 @@
+{
+  "schema_version": 1,
+  "frameworks": [
+    {
+      "id": "project-contract",
+      "label": "Pedigree project acceptance requirements"
+    },
+    {
+      "id": "verification-records",
+      "label": "Actual bounded engineering observations"
+    }
+  ],
+  "editions": [
+    {
+      "id": "project-contract-v1",
+      "framework_id": "project-contract",
+      "revision": "sha256:2cbaadb2e668eb75c30971dea0d809464ecf587a11e928beb04ae4aa186fbf27",
+      "source_id": "project-source",
+      "effective_at": null,
+      "known_at": 1798873660
+    },
+    {
+      "id": "verification-records-v1",
+      "framework_id": "verification-records",
+      "revision": "sha256:acf97a00baf58706e54a2f2d891de5990ee33736fa1903d02ba8c7538634b99a",
+      "source_id": "verification-source",
+      "effective_at": null,
+      "known_at": 1798873660
+    }
+  ],
+  "sources": [
+    {
+      "id": "project-source",
+      "revision": "sha256:2cbaadb2e668eb75c30971dea0d809464ecf587a11e928beb04ae4aa186fbf27",
+      "sha256": "2cbaadb2e668eb75c30971dea0d809464ecf587a11e928beb04ae4aa186fbf27",
+      "byte_len": 14522,
+      "rights": "public_cleared"
+    },
+    {
+      "id": "verification-source",
+      "revision": "sha256:acf97a00baf58706e54a2f2d891de5990ee33736fa1903d02ba8c7538634b99a",
+      "sha256": "acf97a00baf58706e54a2f2d891de5990ee33736fa1903d02ba8c7538634b99a",
+      "byte_len": 1810,
+      "rights": "public_cleared"
+    }
+  ],
+  "requirements": [
+    {
+      "id": "PM-N01",
+      "edition_id": "project-contract-v1",
+      "label": "Use supplied native text measurement and font metrics.",
+      "applicability": "applicable",
+      "availability": "present"
+    },
+    {
+      "id": "PM-N02",
+      "edition_id": "project-contract-v1",
+      "label": "Prefix every non-root SVG ID with RenderContext.idPrefix.",
+      "applicability": "applicable",
+      "availability": "present"
+    },
+    {
+      "id": "PM-N03",
+      "edition_id": "project-contract-v1",
+      "label": "Respect admitted native preprocessing and frontmatter.",
+      "applicability": "applicable",
+      "availability": "present"
+    },
+    {
+      "id": "PM-N04",
+      "edition_id": "project-contract-v1",
+      "label": "Honour supported theme/font options; diagnose unsupported settings.",
+      "applicability": "applicable",
+      "availability": "present"
+    },
+    {
+      "id": "PM-N05",
+      "edition_id": "project-contract-v1",
+      "label": "Type-check implementation against the pinned native API.",
+      "applicability": "applicable",
+      "availability": "present"
+    },
+    {
+      "id": "PM-C01",
+      "edition_id": "project-contract-v1",
+      "label": "Map atomic notation assertions to exact editions and corrections.",
+      "applicability": "applicable",
+      "availability": "present"
+    },
+    {
+      "id": "PM-C02",
+      "edition_id": "project-contract-v1",
+      "label": "Separate structural validity, notation conformance and clinical truth.",
+      "applicability": "applicable",
+      "availability": "present"
+    },
+    {
+      "id": "PM-C03",
+      "edition_id": "project-contract-v1",
+      "label": "Distinguish proband/consultand and condition-specific states.",
+      "applicability": "applicable",
+      "availability": "present"
+    },
+    {
+      "id": "PM-C04",
+      "edition_id": "project-contract-v1",
+      "label": "Report exact-profile conformant, partial, unsupported, ambiguous, inapplicable, violation and not-assessed states.",
+      "applicability": "applicable",
+      "availability": "present"
+    },
+    {
+      "id": "PM-C05",
+      "edition_id": "project-contract-v1",
+      "label": "Preserve distinct genetic, gamete, gestational, adoptive, legal and social assertions.",
+      "applicability": "applicable",
+      "availability": "present"
+    },
+    {
+      "id": "PM-T01",
+      "edition_id": "project-contract-v1",
+      "label": "Use seeded generated and metamorphic tests with family-disjoint holdouts.",
+      "applicability": "applicable",
+      "availability": "present"
+    },
+    {
+      "id": "PM-T02",
+      "edition_id": "project-contract-v1",
+      "label": "Measure production-code mutations separately from invalid-input tests.",
+      "applicability": "applicable",
+      "availability": "present"
+    },
+    {
+      "id": "PM-T03",
+      "edition_id": "project-contract-v1",
+      "label": "Qualify each declared host/browser/font/theme/zoom/accessibility scope.",
+      "applicability": "applicable",
+      "availability": "present"
+    },
+    {
+      "id": "PM-T04",
+      "edition_id": "project-contract-v1",
+      "label": "Measure resource bounds on defined family complexity strata.",
+      "applicability": "applicable",
+      "availability": "present"
+    },
+    {
+      "id": "PM-I01",
+      "edition_id": "project-contract-v1",
+      "label": "Retain canonical round trips and explicit field/assertion losses for reduced formats.",
+      "applicability": "applicable",
+      "availability": "present"
+    },
+    {
+      "id": "PM-I02",
+      "edition_id": "project-contract-v1",
+      "label": "Separate categorical FAM, quantitative FAM, genotype-bearing PED/MAP and full Phenopackets capabilities.",
+      "applicability": "applicable",
+      "availability": "present"
+    },
+    {
+      "id": "PM-I03",
+      "edition_id": "project-contract-v1",
+      "label": "Do not infer genetic parentage or sex from GEDCOM BIRTH/HUSB/WIFE.",
+      "applicability": "applicable",
+      "availability": "present"
+    },
+    {
+      "id": "PM-I04",
+      "edition_id": "project-contract-v1",
+      "label": "Version optional genealogy/FHIR/GA4GH profiles and disclose maturity.",
+      "applicability": "applicable",
+      "availability": "present"
+    },
+    {
+      "id": "PM-A01",
+      "edition_id": "project-contract-v1",
+      "label": "Derive an analytical DAG only from supported explicit genetic assertions and selected hypotheses.",
+      "applicability": "applicable",
+      "availability": "present"
+    },
+    {
+      "id": "PM-A02",
+      "edition_id": "project-contract-v1",
+      "label": "Validate kinship/inbreeding under declared inheritance and founder assumptions.",
+      "applicability": "applicable",
+      "availability": "present"
+    },
+    {
+      "id": "PM-A03",
+      "edition_id": "project-contract-v1",
+      "label": "Preserve family/person/sample/genotype/phenotype identities in analytical exchange.",
+      "applicability": "applicable",
+      "availability": "present"
+    },
+    {
+      "id": "PM-A04",
+      "edition_id": "project-contract-v1",
+      "label": "State non-identifiable inverse conversions from matrices or images.",
+      "applicability": "applicable",
+      "availability": "present"
+    },
+    {
+      "id": "PM-B01",
+      "edition_id": "project-contract-v1",
+      "label": "Admit comparators and fixture assets by pin, rights and synthetic provenance.",
+      "applicability": "applicable",
+      "availability": "present"
+    },
+    {
+      "id": "PM-B02",
+      "edition_id": "project-contract-v1",
+      "label": "Compare common supported tasks and complete capability coverage.",
+      "applicability": "applicable",
+      "availability": "present"
+    },
+    {
+      "id": "PM-R01",
+      "edition_id": "project-contract-v1",
+      "label": "Freeze agent identity/modality/prompts/cases/rubric and preserve every outcome slot.",
+      "applicability": "applicable",
+      "availability": "present"
+    },
+    {
+      "id": "PM-R02",
+      "edition_id": "project-contract-v1",
+      "label": "Use agents without relabelling their results human or clinical validation.",
+      "applicability": "applicable",
+      "availability": "present"
+    },
+    {
+      "id": "PM-R03",
+      "edition_id": "project-contract-v1",
+      "label": "Execute and report all E1–E5 in one publication with nonhuman synthetic scope.",
+      "applicability": "applicable",
+      "availability": "present"
+    },
+    {
+      "id": "PM-R04",
+      "edition_id": "project-contract-v1",
+      "label": "Reuse Align and canonical research evidence through compatible offline adapters.",
+      "applicability": "applicable",
+      "availability": "present"
+    },
+    {
+      "id": "PM-D01",
+      "edition_id": "project-contract-v1",
+      "label": "Cover visible and hidden content in export disclosure policy.",
+      "applicability": "applicable",
+      "availability": "present"
+    },
+    {
+      "id": "PM-D02",
+      "edition_id": "project-contract-v1",
+      "label": "Qualify actual downloaded releases and define maintenance/compatibility windows.",
+      "applicability": "applicable",
+      "availability": "present"
+    },
+    {
+      "id": "OBS-RELEASE",
+      "edition_id": "verification-records-v1",
+      "label": "The hash-verified retained 0.3.2 rehearsal records nine successful installed-consumer commands and identical release assets; public download was not performed by that rehearsal.",
+      "applicability": "applicable",
+      "availability": "present"
+    },
+    {
+      "id": "OBS-ALIGN-CONTRACTS",
+      "edition_id": "verification-records-v1",
+      "label": "The unchanged pinned Align contracts executed successfully in this attempt; this is bounded engineering evidence.",
+      "applicability": "applicable",
+      "availability": "present"
+    },
+    {
+      "id": "OBS-HISTORICAL-CONSUMER",
+      "edition_id": "verification-records-v1",
+      "label": "The unchanged Align canonical consumer passed against its exact historical d88303b producer revision.",
+      "applicability": "applicable",
+      "availability": "present"
+    },
+    {
+      "id": "OBS-CURRENT-PIN-REFUSAL",
+      "edition_id": "verification-records-v1",
+      "label": "The unchanged Align consumer refused the different c977621 producer pin with exit one; compatibility is not inferred from matching schema bytes.",
+      "applicability": "applicable",
+      "availability": "negative"
+    },
+    {
+      "id": "OBS-CURRENT-PRODUCER",
+      "edition_id": "verification-records-v1",
+      "label": "The current canonical producer focused tests executed successfully; this adapter separately uses that exact producer for its envelopes.",
+      "applicability": "applicable",
+      "availability": "present"
+    },
+    {
+      "id": "OBS-RUST-ENOSPC",
+      "edition_id": "verification-records-v1",
+      "label": "An earlier Rust extraction attempt failed with ENOSPC; its original failure receipt remains retained and is not replaced by the later pass.",
+      "applicability": "applicable",
+      "availability": "negative"
+    }
+  ],
+  "evidence": [
+    {
+      "id": "span-PM-D02",
+      "requirement_id": "PM-D02",
+      "edition_id": "project-contract-v1",
+      "source_id": "project-source",
+      "source_sha256": "2cbaadb2e668eb75c30971dea0d809464ecf587a11e928beb04ae4aa186fbf27",
+      "start": 14131,
+      "end": 14213,
+      "span_sha256": "e34b09cae6f12231f11f3d277843c9afbbd4c2c1fa295ebeed7cf0e458e0274d"
+    },
+    {
+      "id": "span-OBS-RELEASE",
+      "requirement_id": "OBS-RELEASE",
+      "edition_id": "verification-records-v1",
+      "source_id": "verification-source",
+      "source_sha256": "acf97a00baf58706e54a2f2d891de5990ee33736fa1903d02ba8c7538634b99a",
+      "start": 294,
+      "end": 473,
+      "span_sha256": "07c10dd22092d688bbec5650ac7a4d3304132c849d97777df5218aa713730aca"
+    },
+    {
+      "id": "span-PM-R04",
+      "requirement_id": "PM-R04",
+      "edition_id": "project-contract-v1",
+      "source_id": "project-source",
+      "source_sha256": "2cbaadb2e668eb75c30971dea0d809464ecf587a11e928beb04ae4aa186fbf27",
+      "start": 13179,
+      "end": 13261,
+      "span_sha256": "8091fa543cb6d5e75f1a274397e01df4d4e9d12bb3e9c7c46ed43b8819bfb3c9"
+    },
+    {
+      "id": "span-OBS-ALIGN-CONTRACTS",
+      "requirement_id": "OBS-ALIGN-CONTRACTS",
+      "edition_id": "verification-records-v1",
+      "source_id": "verification-source",
+      "source_sha256": "acf97a00baf58706e54a2f2d891de5990ee33736fa1903d02ba8c7538634b99a",
+      "start": 608,
+      "end": 723,
+      "span_sha256": "cccbdf180f65ebf2e6eadd2fe782ed5f27d3eba32df852dd83a075829f47360a"
+    },
+    {
+      "id": "span-OBS-HISTORICAL-CONSUMER",
+      "requirement_id": "OBS-HISTORICAL-CONSUMER",
+      "edition_id": "verification-records-v1",
+      "source_id": "verification-source",
+      "source_sha256": "acf97a00baf58706e54a2f2d891de5990ee33736fa1903d02ba8c7538634b99a",
+      "start": 862,
+      "end": 965,
+      "span_sha256": "ddc3c6a016a5459341b3d6690cd5cbbf09419d6ba98aea30aa1e0e97cc78976f"
+    },
+    {
+      "id": "span-OBS-CURRENT-PIN-REFUSAL",
+      "requirement_id": "OBS-CURRENT-PIN-REFUSAL",
+      "edition_id": "verification-records-v1",
+      "source_id": "verification-source",
+      "source_sha256": "acf97a00baf58706e54a2f2d891de5990ee33736fa1903d02ba8c7538634b99a",
+      "start": 1105,
+      "end": 1251,
+      "span_sha256": "4e1373fae889650dc14222f57f94c65fb3d2169ce582172948a79db5071714b8"
+    },
+    {
+      "id": "span-OBS-CURRENT-PRODUCER",
+      "requirement_id": "OBS-CURRENT-PRODUCER",
+      "edition_id": "verification-records-v1",
+      "source_id": "verification-source",
+      "source_sha256": "acf97a00baf58706e54a2f2d891de5990ee33736fa1903d02ba8c7538634b99a",
+      "start": 1387,
+      "end": 1524,
+      "span_sha256": "ce0f5de07b95dd0d5a7ac9cbdab7e3c0f87ebf7fb6290221a643c4426dc1a6e7"
+    },
+    {
+      "id": "span-OBS-RUST-ENOSPC",
+      "requirement_id": "OBS-RUST-ENOSPC",
+      "edition_id": "verification-records-v1",
+      "source_id": "verification-source",
+      "source_sha256": "acf97a00baf58706e54a2f2d891de5990ee33736fa1903d02ba8c7538634b99a",
+      "start": 1656,
+      "end": 1797,
+      "span_sha256": "fa01ab5ea9eee953e0f0c5e544ca7e6d4f9c3b0dde5b6b1999677233677125db"
+    }
+  ],
+  "assertions": [
+    {
+      "id": "proposal-OBS-RELEASE",
+      "source_ids": [
+        "PM-D02"
+      ],
+      "target_ids": [
+        "OBS-RELEASE"
+      ],
+      "relation": "partial",
+      "applicability": "applicable",
+      "confidence": null,
+      "uncertain": false,
+      "evidence_sets": [
+        [
+          "span-PM-D02",
+          "span-OBS-RELEASE"
+        ]
+      ],
+      "method_revision": "PM-R04-offline-consumer-v1",
+      "configuration_sha256": "90ca998b3a8d24865fa30e40703b63183b1c58bcdc13ffbe4a74ad3324ed32e7",
+      "model_revision": null
+    },
+    {
+      "id": "proposal-OBS-ALIGN-CONTRACTS",
+      "source_ids": [
+        "PM-R04"
+      ],
+      "target_ids": [
+        "OBS-ALIGN-CONTRACTS"
+      ],
+      "relation": "partial",
+      "applicability": "applicable",
+      "confidence": null,
+      "uncertain": false,
+      "evidence_sets": [
+        [
+          "span-PM-R04",
+          "span-OBS-ALIGN-CONTRACTS"
+        ]
+      ],
+      "method_revision": "PM-R04-offline-consumer-v1",
+      "configuration_sha256": "90ca998b3a8d24865fa30e40703b63183b1c58bcdc13ffbe4a74ad3324ed32e7",
+      "model_revision": null
+    },
+    {
+      "id": "proposal-OBS-HISTORICAL-CONSUMER",
+      "source_ids": [
+        "PM-R04"
+      ],
+      "target_ids": [
+        "OBS-HISTORICAL-CONSUMER"
+      ],
+      "relation": "partial",
+      "applicability": "applicable",
+      "confidence": null,
+      "uncertain": false,
+      "evidence_sets": [
+        [
+          "span-PM-R04",
+          "span-OBS-HISTORICAL-CONSUMER"
+        ]
+      ],
+      "method_revision": "PM-R04-offline-consumer-v1",
+      "configuration_sha256": "90ca998b3a8d24865fa30e40703b63183b1c58bcdc13ffbe4a74ad3324ed32e7",
+      "model_revision": null
+    },
+    {
+      "id": "proposal-OBS-CURRENT-PIN-REFUSAL",
+      "source_ids": [
+        "PM-R04"
+      ],
+      "target_ids": [
+        "OBS-CURRENT-PIN-REFUSAL"
+      ],
+      "relation": "partial",
+      "applicability": "applicable",
+      "confidence": null,
+      "uncertain": false,
+      "evidence_sets": [
+        [
+          "span-PM-R04",
+          "span-OBS-CURRENT-PIN-REFUSAL"
+        ]
+      ],
+      "method_revision": "PM-R04-offline-consumer-v1",
+      "configuration_sha256": "90ca998b3a8d24865fa30e40703b63183b1c58bcdc13ffbe4a74ad3324ed32e7",
+      "model_revision": null
+    },
+    {
+      "id": "proposal-OBS-CURRENT-PRODUCER",
+      "source_ids": [
+        "PM-R04"
+      ],
+      "target_ids": [
+        "OBS-CURRENT-PRODUCER"
+      ],
+      "relation": "partial",
+      "applicability": "applicable",
+      "confidence": null,
+      "uncertain": false,
+      "evidence_sets": [
+        [
+          "span-PM-R04",
+          "span-OBS-CURRENT-PRODUCER"
+        ]
+      ],
+      "method_revision": "PM-R04-offline-consumer-v1",
+      "configuration_sha256": "90ca998b3a8d24865fa30e40703b63183b1c58bcdc13ffbe4a74ad3324ed32e7",
+      "model_revision": null
+    },
+    {
+      "id": "proposal-OBS-RUST-ENOSPC",
+      "source_ids": [
+        "PM-R04"
+      ],
+      "target_ids": [
+        "OBS-RUST-ENOSPC"
+      ],
+      "relation": "partial",
+      "applicability": "applicable",
+      "confidence": null,
+      "uncertain": false,
+      "evidence_sets": [
+        [
+          "span-PM-R04",
+          "span-OBS-RUST-ENOSPC"
+        ]
+      ],
+      "method_revision": "PM-R04-offline-consumer-v1",
+      "configuration_sha256": "90ca998b3a8d24865fa30e40703b63183b1c58bcdc13ffbe4a74ad3324ed32e7",
+      "model_revision": null
+    }
+  ]
+}

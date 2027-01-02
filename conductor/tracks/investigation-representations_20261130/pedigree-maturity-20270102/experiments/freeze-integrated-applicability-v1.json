@@ -1,0 +1,90 @@
+{
+  "schemaVersion": 1,
+  "frozenAt": "2027-01-02T07:37:31.223157+00:00",
+  "scope": "Bounded applicability rerun of original frozen E3/E4 cases on integrated candidate. No new cohort, no new independent scientific sample, and no replacement of prior findings.",
+  "sourceRevision": "5b1849dd56059c9b2ac2d155174824d413445c43",
+  "sourceSnapshot": "/tmp/pedigree-evaluation-5b1849dd5605",
+  "precedingResearchRevision": "21d19dd",
+  "priorE4Candidate": "f8d92e36e86561f60a92813a9a1f56be09c1ee6f",
+  "changes": "Only source candidate revision changes in E4 metadata; cases, oracles, budgets, scorer and comparator pins unchanged.",
+  "hostedQualification": "Not established by this local rerun.",
+  "executionPlan": {
+    "E3": {
+      "tools": [
+        "rcagent"
+      ],
+      "cases": [
+        "E3-01",
+        "E3-02",
+        "E3-03",
+        "E3-04",
+        "E3-05",
+        "E3-06",
+        "E3-07",
+        "E3-08",
+        "E3-09",
+        "E3-10",
+        "E3-11",
+        "E3-12"
+      ],
+      "processesPerCase": 3,
+      "caseOrchestration": "One unchanged existing run-comparison.py command per case; --tool rcagent; retain every invocation.",
+      "timeoutSeconds": 30,
+      "outputPrefix": "/workspace/scratch/2ad9753960bb/pedigree-integrated-e3-v1-",
+      "comparators": "Pinned external comparators remain unchanged and are not re-executed or represented as newly observed."
+    },
+    "E4": {
+      "projection": "prepare-projection.mjs with projection-inputs-integrated-v1.json; all6 original cases,2 aggregate rejections and30 genomic sidecar checks",
+      "projectionOutput": "/workspace/scratch/2ad9753960bb/pedigree-integrated-projection-v1",
+      "numerical": "Actual generated rows through unchanged kinship2 4fd94a14fd334a375788974d8cee6e5b86c923fb and existing run-numerical.py; unknown-sex MZ remains explicitly unsupported.",
+      "numericalOutput": "/workspace/scratch/2ad9753960bb/pedigree-integrated-numerical-v1",
+      "inverse": "Run unchanged analyse-inverse.py on actual E4-01 result."
+    }
+  },
+  "files": {
+    "e3/corpus.json": {
+      "bytes": 52244,
+      "sha256": "8c451e6e8d63106bc6cf32b31c4ab2428a82286fdaa22e85cd3a42682091d394"
+    },
+    "e3/eligibility.json": {
+      "bytes": 2939,
+      "sha256": "136565fb31328984c82e9c23401f3e811ccf904ceb35545fd373cdf75d568881"
+    },
+    "e3/run-comparison.py": {
+      "bytes": 11780,
+      "sha256": "385c1d90a3fdead41722e3247feaf7e8c8d9480f5a3144243b6ad3a6a7b56a52"
+    },
+    "e3/rcagent-run.mjs": {
+      "bytes": 1672,
+      "sha256": "90db249d2f8f919a22daac25d3c01b258faed9925b63b8fb083c102a86eafe2e"
+    },
+    "e4/projection-inputs-integrated-v1.json": {
+      "bytes": 31281,
+      "sha256": "0b513a66011582b88f2981f1a441af6ae899e0929e0a0eb80524a2d239c0f562"
+    },
+    "e4/corpus.json": {
+      "bytes": 9298,
+      "sha256": "3f0b662d00129edd4ea1468a9bafa7b3d8c4c19056da95e7d37f2040627cecad"
+    },
+    "e4/genomic-identity-fixture.json": {
+      "bytes": 11499,
+      "sha256": "46dbfed51c8a00016294825e2cb9561da7d53906521c40ec356eb29adc4baea5"
+    },
+    "e4/prepare-projection.mjs": {
+      "bytes": 12245,
+      "sha256": "03e606bf5cfe645f3e58b0f2e7eef63f280392c2b27b5b355af6e8f4ca60173d"
+    },
+    "e4/run-numerical.py": {
+      "bytes": 5868,
+      "sha256": "3f15f974ab2ce762175e956b15e0c49ba636c32b642f117099ffd306f2ed339c"
+    },
+    "e4/run-kinship.R": {
+      "bytes": 1009,
+      "sha256": "2418a18eea6d7912ecf5818e857cad50ecf7d5c5fbf8fc17f08a7a9ea31ccbb7"
+    },
+    "e4/analyse-inverse.py": {
+      "bytes": 1809,
+      "sha256": "aa672e0882dcade607e033a8b06f0f55eaf4fb1c138b35612cd1269df1650def"
+    }
+  }
+}

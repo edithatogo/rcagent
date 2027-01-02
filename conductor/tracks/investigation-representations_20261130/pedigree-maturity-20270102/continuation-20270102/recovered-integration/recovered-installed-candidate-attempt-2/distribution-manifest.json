@@ -1,0 +1,863 @@
+{
+  "schemaVersion": 1,
+  "contract": "clinical-pedigree-distribution-v1",
+  "status": "passed",
+  "startedAt": "2027-01-02T09:03:41.084Z",
+  "commands": [
+    {
+      "name": "npm-pack",
+      "executable": "npm",
+      "args": [
+        "pack",
+        "--offline",
+        "--ignore-scripts",
+        "--json",
+        "--pack-destination",
+        "/workspace/scratch/3dbb751abb4c/evidence/recovered-installed-candidate-attempt-2"
+      ],
+      "cwd": "/tmp/pedigree-receiving-recovery-3dbb/packages/mermaid-clinical-diagrams",
+      "exitCode": 0,
+      "errorCode": null,
+      "signal": null,
+      "killed": false,
+      "expectedExit": 0,
+      "log": "01-npm-pack.json"
+    },
+    {
+      "name": "consumer-lock",
+      "executable": "npm",
+      "args": [
+        "install",
+        "--package-lock-only",
+        "--offline",
+        "--ignore-scripts",
+        "--no-audit",
+        "--no-fund"
+      ],
+      "cwd": "/tmp/pedigree-packed-consumer-i35EGQ",
+      "exitCode": 0,
+      "errorCode": null,
+      "signal": null,
+      "killed": false,
+      "expectedExit": 0,
+      "log": "02-consumer-lock.json"
+    },
+    {
+      "name": "consumer-install",
+      "executable": "npm",
+      "args": [
+        "ci",
+        "--offline",
+        "--ignore-scripts",
+        "--no-audit",
+        "--no-fund"
+      ],
+      "cwd": "/tmp/pedigree-packed-consumer-i35EGQ",
+      "exitCode": 0,
+      "errorCode": null,
+      "signal": null,
+      "killed": false,
+      "expectedExit": 0,
+      "log": "03-consumer-install.json"
+    },
+    {
+      "name": "public-consumer",
+      "executable": "/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin/node",
+      "args": [
+        "consumer.mjs",
+        "0.4.0"
+      ],
+      "cwd": "/tmp/pedigree-packed-consumer-i35EGQ",
+      "exitCode": 0,
+      "errorCode": null,
+      "signal": null,
+      "killed": false,
+      "expectedExit": 0,
+      "log": "04-public-consumer.json"
+    },
+    {
+      "name": "public-types",
+      "executable": "/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin/node",
+      "args": [
+        "/tmp/pedigree-packed-consumer-i35EGQ/node_modules/typescript/bin/tsc",
+        "--ignoreConfig",
+        "--noEmit",
+        "--strict",
+        "--noUncheckedIndexedAccess",
+        "--exactOptionalPropertyTypes",
+        "--target",
+        "ES2022",
+        "--module",
+        "NodeNext",
+        "--moduleResolution",
+        "NodeNext",
+        "consumer.mts"
+      ],
+      "cwd": "/tmp/pedigree-packed-consumer-i35EGQ",
+      "exitCode": 0,
+      "errorCode": null,
+      "signal": null,
+      "killed": false,
+      "expectedExit": 0,
+      "log": "05-public-types.json"
+    },
+    {
+      "name": "standalone-cli",
+      "executable": "/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin/node",
+      "args": [
+        "/tmp/pedigree-packed-consumer-i35EGQ/node_modules/@rcagent/mermaid-clinical-diagrams/scripts/render.mjs",
+        "/tmp/pedigree-packed-consumer-i35EGQ/node_modules/@rcagent/mermaid-clinical-diagrams/examples/basic.mmd",
+        "/workspace/scratch/3dbb751abb4c/evidence/recovered-installed-candidate-attempt-2/standalone-cli.svg"
+      ],
+      "cwd": "/tmp/pedigree-packed-consumer-i35EGQ",
+      "exitCode": 0,
+      "errorCode": null,
+      "signal": null,
+      "killed": false,
+      "expectedExit": 0,
+      "log": "06-standalone-cli.json"
+    },
+    {
+      "name": "standalone-cli-overwrite-refused",
+      "executable": "/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin/node",
+      "args": [
+        "/tmp/pedigree-packed-consumer-i35EGQ/node_modules/@rcagent/mermaid-clinical-diagrams/scripts/render.mjs",
+        "/tmp/pedigree-packed-consumer-i35EGQ/node_modules/@rcagent/mermaid-clinical-diagrams/examples/basic.mmd",
+        "/workspace/scratch/3dbb751abb4c/evidence/recovered-installed-candidate-attempt-2/standalone-cli.svg"
+      ],
+      "cwd": "/tmp/pedigree-packed-consumer-i35EGQ",
+      "exitCode": 1,
+      "errorCode": null,
+      "signal": null,
+      "killed": false,
+      "expectedExit": 1,
+      "log": "07-standalone-cli-overwrite-refused.json"
+    },
+    {
+      "name": "native-mermaid-cli",
+      "executable": "/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin/node",
+      "args": [
+        "/tmp/pedigree-packed-consumer-i35EGQ/node_modules/mermaid/dist/cli.js",
+        "render",
+        "/tmp/pedigree-packed-consumer-i35EGQ/node_modules/@rcagent/mermaid-clinical-diagrams/examples/basic.mmd",
+        "--format",
+        "svg",
+        "--plugin",
+        "@rcagent/mermaid-clinical-diagrams"
+      ],
+      "cwd": "/tmp/pedigree-packed-consumer-i35EGQ",
+      "exitCode": 0,
+      "errorCode": null,
+      "signal": null,
+      "killed": false,
+      "expectedExit": 0,
+      "log": "08-native-mermaid-cli.json"
+    },
+    {
+      "name": "installed-review-preparation",
+      "executable": "/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin/node",
+      "args": [
+        "/tmp/pedigree-packed-consumer-i35EGQ/node_modules/@rcagent/mermaid-clinical-diagrams/scripts/prepare-interpretation-review.mjs",
+        "/workspace/scratch/3dbb751abb4c/evidence/recovered-installed-candidate-attempt-2/interpretation-preparation"
+      ],
+      "cwd": "/tmp/pedigree-packed-consumer-i35EGQ",
+      "exitCode": 0,
+      "errorCode": null,
+      "signal": null,
+      "killed": false,
+      "expectedExit": 0,
+      "log": "09-installed-review-preparation.json"
+    }
+  ],
+  "completedAt": "2027-01-02T09:03:58.259Z",
+  "package": {
+    "name": "@rcagent/mermaid-clinical-diagrams",
+    "version": "0.4.0",
+    "installedVersion": "0.4.0",
+    "private": true
+  },
+  "runtime": {
+    "node": "v24.24.0",
+    "mermaid": "13.0.0",
+    "@mermaid-js/core": "13.0.0",
+    "typescript": "7.1.2"
+  },
+  "artifact": {
+    "filename": "rcagent-mermaid-clinical-diagrams-0.4.0.tgz",
+    "bytes": 126866,
+    "sha256": "fecc2110634ade8a4db0c3bf5403a156aae040c07159edac2d091d514499bd09",
+    "integrity": "sha512-sQpj9i0uEe3oiaGV/9JrYtARg4XVTtp424az/zIu9KTPGdeCYcgw1Khyv8SylgYP78D+wfDxIWfzL/Mc/zUmaw==",
+    "files": [
+      {
+        "path": "LICENSE",
+        "bytes": 11358,
+        "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+      },
+      {
+        "path": "README.md",
+        "bytes": 9267,
+        "sha256": "b1d19680c7624d16a73cab15422b39fdc0aa2bf3da2adcfc525a0b6f0f5b40ea"
+      },
+      {
+        "path": "contract.json",
+        "bytes": 14503,
+        "sha256": "646803b039228606eb8d60118f5e97c290142f372da9292290e2feb1cace2b92"
+      },
+      {
+        "path": "distribution-contract.json",
+        "bytes": 3090,
+        "sha256": "0505d807c79d6f179fd4dd3e3b5160747eabcc59203995e51cabd3359af985bf"
+      },
+      {
+        "path": "docs/clinical-interpretation-exercise.md",
+        "bytes": 10120,
+        "sha256": "090906f1ea4f16d2d55f346713ee72ab9c90e63ffb6d165b7ab6ffea1ef4eb4d"
+      },
+      {
+        "path": "docs/contract-testing.md",
+        "bytes": 6651,
+        "sha256": "647997feeffd72187441ce6f981d57cf5a61e285d05d6e8582274ebf68582114"
+      },
+      {
+        "path": "docs/distribution.md",
+        "bytes": 6832,
+        "sha256": "570663f8d8b1d7bd4dbf29dfefc96a42d90cbf7e15c58e78c0a1870d0646bebb"
+      },
+      {
+        "path": "docs/interchange-and-admission.md",
+        "bytes": 18030,
+        "sha256": "70c8e06212b00a81a99695050ae0d4e244751268ca8af476c36fea8e53906abc"
+      },
+      {
+        "path": "docs/native-context.md",
+        "bytes": 5316,
+        "sha256": "b53b0f81df7bc42610f8f96a8303f7ef329a78cf372b6afbdf4f042a6b55a25a"
+      },
+      {
+        "path": "docs/normative-profile-v1.md",
+        "bytes": 12295,
+        "sha256": "2133792220b0c7c2158b2edef8af0963ab242424b0db8f1201c3f02eef7cea84"
+      },
+      {
+        "path": "docs/pedigree-v0.md",
+        "bytes": 13464,
+        "sha256": "3c99f3e8f492a9342ade27d2c33464f18fcab8cebef3e65881d721e6fe3bf23a"
+      },
+      {
+        "path": "docs/symbol-profile.md",
+        "bytes": 9814,
+        "sha256": "3b3d4df3ca6bd2bb135d28c7d434bcefeb78a730d228781cfe908b14d6ec7fd0"
+      },
+      {
+        "path": "docs/upstream-proposal.md",
+        "bytes": 5952,
+        "sha256": "fb50b5927e9febca007ed4a35b464fd6061baf1a1ecb71e8e7d6f01c6c62e0ee"
+      },
+      {
+        "path": "examples/adoption-and-fostering.mmd",
+        "bytes": 1230,
+        "sha256": "fd164198af61f00222793c20342a8251a9116cdefe83e4256ebe02e7a8165648"
+      },
+      {
+        "path": "examples/alternative-parentage.mmd",
+        "bytes": 616,
+        "sha256": "58e5794305658a67d04366f47ad2c207d7a008c2028c71bdac1d4e2e8a22d957"
+      },
+      {
+        "path": "examples/assisted-reproduction.mmd",
+        "bytes": 1165,
+        "sha256": "eccd77e42c1d38b8097448dff83da80ae0f52e430d7e3e439bb77a9294ad0cc0"
+      },
+      {
+        "path": "examples/basic.mmd",
+        "bytes": 1139,
+        "sha256": "07cf5aa64c2740f4a7290a20ba28dde71628d01eaf44a7cc095053394a153607"
+      },
+      {
+        "path": "examples/consanguinity.mmd",
+        "bytes": 1645,
+        "sha256": "f41d64e0bce5c2754e37830796b89b512ee9a371b4471caea78a6c979b0c5f8b"
+      },
+      {
+        "path": "examples/long-labels.mmd",
+        "bytes": 1030,
+        "sha256": "033d137b7524cd44723af7fae32122f21e06ba95a6debe791543f8aace5de790"
+      },
+      {
+        "path": "examples/multiple-births.mmd",
+        "bytes": 2462,
+        "sha256": "0a2ae12c713e1b2854d66166f111e06930980e9c751d1466aadbc3d6af772989"
+      },
+      {
+        "path": "examples/multiple-conditions.mmd",
+        "bytes": 2812,
+        "sha256": "ff24fc175051e7b788252f1ddc516e6a3f5363f461f2e267bc66635bc926b382"
+      },
+      {
+        "path": "examples/multiple-unions.mmd",
+        "bytes": 1041,
+        "sha256": "b4afdf4c69f868ef9beeac8f03571e984897a8d570b43639a5187d54ccfe83bf"
+      },
+      {
+        "path": "examples/pregnancy-outcomes.mmd",
+        "bytes": 2173,
+        "sha256": "c3848fbb74c2727c0ff7bd0cd0b6af363075d1689b14d6a34474eb8425e71684"
+      },
+      {
+        "path": "examples/relationship-history.mmd",
+        "bytes": 1324,
+        "sha256": "356c1af7ac75a9348928663c381e884833f1ea5a0ea3bb29d115951f05a9573e"
+      },
+      {
+        "path": "examples/unknown-parent.mmd",
+        "bytes": 800,
+        "sha256": "ab2d1078c1dab32194aba9c09072ccc551a66665d8ba1afe79983c9229673076"
+      },
+      {
+        "path": "index.d.ts",
+        "bytes": 12961,
+        "sha256": "11a77578e782548f16fd7a17838d57f3e5820d8649858df10e379f0006d199ff"
+      },
+      {
+        "path": "package.json",
+        "bytes": 2695,
+        "sha256": "7ce167f71ab359e8639d6e11be0e39a6b733037ca723ef858ca2a585e1a11127"
+      },
+      {
+        "path": "qualification/expected-readings.json",
+        "bytes": 5652,
+        "sha256": "f74c25300e3fe048693ec7e2e28665c77a634019805d0f10c2ad875f48d40e25"
+      },
+      {
+        "path": "qualification/interpretation-cases.json",
+        "bytes": 20890,
+        "sha256": "515d514de80e8b8e5ed33b455c24e533518b4b5c643cb9cd03dbfb745f553955"
+      },
+      {
+        "path": "qualification/interpretation-contract.json",
+        "bytes": 2368,
+        "sha256": "e166288d02a8511860f5101b97dec211bf6df1c9c0bce7a1c253900d91535e13"
+      },
+      {
+        "path": "qualification/notation-profile-v1.json",
+        "bytes": 6507,
+        "sha256": "65787260d98d24108e673baf18751ebf0e5d10b6d0a6b44c21fb7422d5729b6d"
+      },
+      {
+        "path": "qualification/standards-interchange/notation-contract.json",
+        "bytes": 5353,
+        "sha256": "12f079dd304a46920826ba1325c7a8b8d1b2df2176f29cbd8cb5c85f4e8a293c"
+      },
+      {
+        "path": "schema/pedigree.schema.json",
+        "bytes": 21582,
+        "sha256": "f74590a903b0f1c392d4a65b617304d1237523f33e8a5573bfb3d6fa70a73eef"
+      },
+      {
+        "path": "scripts/prepare-interpretation-review.mjs",
+        "bytes": 12764,
+        "sha256": "d91026b9dd659708ba11bc6a28cc695a38bd17c23225b6a89075dcbf97dec27e"
+      },
+      {
+        "path": "scripts/render.mjs",
+        "bytes": 1045,
+        "sha256": "f839861bdc9eff9e37e820ef699f76e1d844e8bcaaaaa17e9d3ff3384cd3d8ea"
+      },
+      {
+        "path": "src/admission.mjs",
+        "bytes": 2924,
+        "sha256": "a1d016f29bcb15aebea7cc2bf7a380d3634bc3df0d86de7c4222a864ac10aa11"
+      },
+      {
+        "path": "src/analysis-kinship2.d.mts",
+        "bytes": 6470,
+        "sha256": "30d54b8534c9b96178555fe16386f756d6310881806000bea7c05852838cd279"
+      },
+      {
+        "path": "src/analysis-kinship2.mjs",
+        "bytes": 15301,
+        "sha256": "87753e9be58ddbc9a95246c60e298a4ba86c304ae4fe30b6206e912da0e22286"
+      },
+      {
+        "path": "src/analysis.mjs",
+        "bytes": 12733,
+        "sha256": "bb2e2c947633015b86e70c27ba979712add54d17a3f90955aed1b661af663fe8"
+      },
+      {
+        "path": "src/annotations.mjs",
+        "bytes": 13360,
+        "sha256": "751a3e20febfad243edfbca35c160730416661c16067597fcf49d5b3b55b034f"
+      },
+      {
+        "path": "src/conformance.d.mts",
+        "bytes": 2615,
+        "sha256": "b4728a1f3febccfceff0513cf99f3439639dd543d9a001cb8c2bceefbb12afe7"
+      },
+      {
+        "path": "src/conformance.mjs",
+        "bytes": 13159,
+        "sha256": "41ce2aba823af47acb18ba711f1bf08a62dba08d6e9415a04c780499d5f9caed"
+      },
+      {
+        "path": "src/detector.mjs",
+        "bytes": 201,
+        "sha256": "4e2a00f4e039baeedbe042b30c0b8cfd41742f4ee20375ac7daa8e9ea4cc6013"
+      },
+      {
+        "path": "src/glyphs.mjs",
+        "bytes": 7084,
+        "sha256": "1fdb86e977b898d6600a3d4c07e7494bcd43fb7393e956982ecb9e3484032d21"
+      },
+      {
+        "path": "src/index.mjs",
+        "bytes": 1144,
+        "sha256": "8f2b350d6be5ebc1b723dd786d68b44f5c0e70560901c329f9b1eae524f850fd"
+      },
+      {
+        "path": "src/integration.mjs",
+        "bytes": 5172,
+        "sha256": "bee36190305aad5a3048dc67d18cfb3515bfa500bf3d21c417aaa5e7142bd39d"
+      },
+      {
+        "path": "src/interchange-profiles.d.mts",
+        "bytes": 7904,
+        "sha256": "af8d6375d56957b8fdd40711ae8c98f385fcd3a774fed79d7cd20eaa021eb7e9"
+      },
+      {
+        "path": "src/interchange-profiles.mjs",
+        "bytes": 20483,
+        "sha256": "dfcad1a8ba7ab7a9dfef9f06a76d17fb5b457279b306cdbdc3ec20db35e0611f"
+      },
+      {
+        "path": "src/interchange.mjs",
+        "bytes": 24175,
+        "sha256": "f2f8bcd140e56a3e5afeda705635a57cef58f9fcf75aca2f97e2004fc602c20f"
+      },
+      {
+        "path": "src/layout.mjs",
+        "bytes": 38242,
+        "sha256": "ef80c2cbb77a2f7e5f2b194fddd0cd1e7611b33245c4343a7eaa52267c4817bb"
+      },
+      {
+        "path": "src/parser.mjs",
+        "bytes": 23863,
+        "sha256": "e79874f03840d15b9eea327c7c1d7fc83e5c13d0946402e4f3d048a6ae71db3f"
+      },
+      {
+        "path": "src/pedigree.mjs",
+        "bytes": 32780,
+        "sha256": "1ff2fa1fd60511bee0bf16807903be54c18c5191abf16228d5074e613818c5fe"
+      },
+      {
+        "path": "src/renderer.mjs",
+        "bytes": 22305,
+        "sha256": "66bfe65a03b01ffc8cb77bef21fb3e0460153cff0d6cf78b5e2c19439bcd9a9c"
+      },
+      {
+        "path": "src/standalone.mjs",
+        "bytes": 2468,
+        "sha256": "a33d2308e4dc4834c73087da367f742368d98f78500d0fa445acc90142db6d01"
+      }
+    ]
+  },
+  "source": {
+    "algorithm": "sha256",
+    "files": [
+      {
+        "path": "LICENSE",
+        "bytes": 11358,
+        "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+      },
+      {
+        "path": "README.md",
+        "bytes": 9267,
+        "sha256": "b1d19680c7624d16a73cab15422b39fdc0aa2bf3da2adcfc525a0b6f0f5b40ea"
+      },
+      {
+        "path": "contract.json",
+        "bytes": 14503,
+        "sha256": "646803b039228606eb8d60118f5e97c290142f372da9292290e2feb1cace2b92"
+      },
+      {
+        "path": "distribution-contract.json",
+        "bytes": 3090,
+        "sha256": "0505d807c79d6f179fd4dd3e3b5160747eabcc59203995e51cabd3359af985bf"
+      },
+      {
+        "path": "docs/clinical-interpretation-exercise.md",
+        "bytes": 10120,
+        "sha256": "090906f1ea4f16d2d55f346713ee72ab9c90e63ffb6d165b7ab6ffea1ef4eb4d"
+      },
+      {
+        "path": "docs/contract-testing.md",
+        "bytes": 6651,
+        "sha256": "647997feeffd72187441ce6f981d57cf5a61e285d05d6e8582274ebf68582114"
+      },
+      {
+        "path": "docs/distribution.md",
+        "bytes": 6832,
+        "sha256": "570663f8d8b1d7bd4dbf29dfefc96a42d90cbf7e15c58e78c0a1870d0646bebb"
+      },
+      {
+        "path": "docs/interchange-and-admission.md",
+        "bytes": 18030,
+        "sha256": "70c8e06212b00a81a99695050ae0d4e244751268ca8af476c36fea8e53906abc"
+      },
+      {
+        "path": "docs/native-context.md",
+        "bytes": 5316,
+        "sha256": "b53b0f81df7bc42610f8f96a8303f7ef329a78cf372b6afbdf4f042a6b55a25a"
+      },
+      {
+        "path": "docs/normative-profile-v1.md",
+        "bytes": 12295,
+        "sha256": "2133792220b0c7c2158b2edef8af0963ab242424b0db8f1201c3f02eef7cea84"
+      },
+      {
+        "path": "docs/pedigree-v0.md",
+        "bytes": 13464,
+        "sha256": "3c99f3e8f492a9342ade27d2c33464f18fcab8cebef3e65881d721e6fe3bf23a"
+      },
+      {
+        "path": "docs/symbol-profile.md",
+        "bytes": 9814,
+        "sha256": "3b3d4df3ca6bd2bb135d28c7d434bcefeb78a730d228781cfe908b14d6ec7fd0"
+      },
+      {
+        "path": "docs/upstream-proposal.md",
+        "bytes": 5952,
+        "sha256": "fb50b5927e9febca007ed4a35b464fd6061baf1a1ecb71e8e7d6f01c6c62e0ee"
+      },
+      {
+        "path": "examples/adoption-and-fostering.mmd",
+        "bytes": 1230,
+        "sha256": "fd164198af61f00222793c20342a8251a9116cdefe83e4256ebe02e7a8165648"
+      },
+      {
+        "path": "examples/alternative-parentage.mmd",
+        "bytes": 616,
+        "sha256": "58e5794305658a67d04366f47ad2c207d7a008c2028c71bdac1d4e2e8a22d957"
+      },
+      {
+        "path": "examples/assisted-reproduction.mmd",
+        "bytes": 1165,
+        "sha256": "eccd77e42c1d38b8097448dff83da80ae0f52e430d7e3e439bb77a9294ad0cc0"
+      },
+      {
+        "path": "examples/basic.mmd",
+        "bytes": 1139,
+        "sha256": "07cf5aa64c2740f4a7290a20ba28dde71628d01eaf44a7cc095053394a153607"
+      },
+      {
+        "path": "examples/consanguinity.mmd",
+        "bytes": 1645,
+        "sha256": "f41d64e0bce5c2754e37830796b89b512ee9a371b4471caea78a6c979b0c5f8b"
+      },
+      {
+        "path": "examples/long-labels.mmd",
+        "bytes": 1030,
+        "sha256": "033d137b7524cd44723af7fae32122f21e06ba95a6debe791543f8aace5de790"
+      },
+      {
+        "path": "examples/multiple-births.mmd",
+        "bytes": 2462,
+        "sha256": "0a2ae12c713e1b2854d66166f111e06930980e9c751d1466aadbc3d6af772989"
+      },
+      {
+        "path": "examples/multiple-conditions.mmd",
+        "bytes": 2812,
+        "sha256": "ff24fc175051e7b788252f1ddc516e6a3f5363f461f2e267bc66635bc926b382"
+      },
+      {
+        "path": "examples/multiple-unions.mmd",
+        "bytes": 1041,
+        "sha256": "b4afdf4c69f868ef9beeac8f03571e984897a8d570b43639a5187d54ccfe83bf"
+      },
+      {
+        "path": "examples/pregnancy-outcomes.mmd",
+        "bytes": 2173,
+        "sha256": "c3848fbb74c2727c0ff7bd0cd0b6af363075d1689b14d6a34474eb8425e71684"
+      },
+      {
+        "path": "examples/relationship-history.mmd",
+        "bytes": 1324,
+        "sha256": "356c1af7ac75a9348928663c381e884833f1ea5a0ea3bb29d115951f05a9573e"
+      },
+      {
+        "path": "examples/unknown-parent.mmd",
+        "bytes": 800,
+        "sha256": "ab2d1078c1dab32194aba9c09072ccc551a66665d8ba1afe79983c9229673076"
+      },
+      {
+        "path": "index.d.ts",
+        "bytes": 12961,
+        "sha256": "11a77578e782548f16fd7a17838d57f3e5820d8649858df10e379f0006d199ff"
+      },
+      {
+        "path": "package-lock.json",
+        "bytes": 63240,
+        "sha256": "25139ea05444889a1e11ea89efa935e33c3b37ac6b9eacbf6be3fdba066c3d01"
+      },
+      {
+        "path": "package.json",
+        "bytes": 2695,
+        "sha256": "7ce167f71ab359e8639d6e11be0e39a6b733037ca723ef858ca2a585e1a11127"
+      },
+      {
+        "path": "qualification/expected-readings.json",
+        "bytes": 5652,
+        "sha256": "f74c25300e3fe048693ec7e2e28665c77a634019805d0f10c2ad875f48d40e25"
+      },
+      {
+        "path": "qualification/interpretation-cases.json",
+        "bytes": 20890,
+        "sha256": "515d514de80e8b8e5ed33b455c24e533518b4b5c643cb9cd03dbfb745f553955"
+      },
+      {
+        "path": "qualification/interpretation-contract.json",
+        "bytes": 2368,
+        "sha256": "e166288d02a8511860f5101b97dec211bf6df1c9c0bce7a1c253900d91535e13"
+      },
+      {
+        "path": "qualification/notation-profile-v1.json",
+        "bytes": 6507,
+        "sha256": "65787260d98d24108e673baf18751ebf0e5d10b6d0a6b44c21fb7422d5729b6d"
+      },
+      {
+        "path": "qualification/standards-interchange/notation-contract.json",
+        "bytes": 5353,
+        "sha256": "12f079dd304a46920826ba1325c7a8b8d1b2df2176f29cbd8cb5c85f4e8a293c"
+      },
+      {
+        "path": "schema/pedigree.schema.json",
+        "bytes": 21582,
+        "sha256": "f74590a903b0f1c392d4a65b617304d1237523f33e8a5573bfb3d6fa70a73eef"
+      },
+      {
+        "path": "scripts/prepare-interpretation-review.mjs",
+        "bytes": 12764,
+        "sha256": "d91026b9dd659708ba11bc6a28cc695a38bd17c23225b6a89075dcbf97dec27e"
+      },
+      {
+        "path": "scripts/render.mjs",
+        "bytes": 1045,
+        "sha256": "f839861bdc9eff9e37e820ef699f76e1d844e8bcaaaaa17e9d3ff3384cd3d8ea"
+      },
+      {
+        "path": "scripts/verify-package.mjs",
+        "bytes": 16385,
+        "sha256": "2e384061537fab64c5f371c72e9793a5b67f946e99505ae6e3cf55560bf94a5d"
+      },
+      {
+        "path": "src/admission.mjs",
+        "bytes": 2924,
+        "sha256": "a1d016f29bcb15aebea7cc2bf7a380d3634bc3df0d86de7c4222a864ac10aa11"
+      },
+      {
+        "path": "src/analysis-kinship2.d.mts",
+        "bytes": 6470,
+        "sha256": "30d54b8534c9b96178555fe16386f756d6310881806000bea7c05852838cd279"
+      },
+      {
+        "path": "src/analysis-kinship2.mjs",
+        "bytes": 15301,
+        "sha256": "87753e9be58ddbc9a95246c60e298a4ba86c304ae4fe30b6206e912da0e22286"
+      },
+      {
+        "path": "src/analysis.mjs",
+        "bytes": 12733,
+        "sha256": "bb2e2c947633015b86e70c27ba979712add54d17a3f90955aed1b661af663fe8"
+      },
+      {
+        "path": "src/annotations.mjs",
+        "bytes": 13360,
+        "sha256": "751a3e20febfad243edfbca35c160730416661c16067597fcf49d5b3b55b034f"
+      },
+      {
+        "path": "src/conformance.d.mts",
+        "bytes": 2615,
+        "sha256": "b4728a1f3febccfceff0513cf99f3439639dd543d9a001cb8c2bceefbb12afe7"
+      },
+      {
+        "path": "src/conformance.mjs",
+        "bytes": 13159,
+        "sha256": "41ce2aba823af47acb18ba711f1bf08a62dba08d6e9415a04c780499d5f9caed"
+      },
+      {
+        "path": "src/detector.mjs",
+        "bytes": 201,
+        "sha256": "4e2a00f4e039baeedbe042b30c0b8cfd41742f4ee20375ac7daa8e9ea4cc6013"
+      },
+      {
+        "path": "src/glyphs.mjs",
+        "bytes": 7084,
+        "sha256": "1fdb86e977b898d6600a3d4c07e7494bcd43fb7393e956982ecb9e3484032d21"
+      },
+      {
+        "path": "src/index.mjs",
+        "bytes": 1144,
+        "sha256": "8f2b350d6be5ebc1b723dd786d68b44f5c0e70560901c329f9b1eae524f850fd"
+      },
+      {
+        "path": "src/integration.mjs",
+        "bytes": 5172,
+        "sha256": "bee36190305aad5a3048dc67d18cfb3515bfa500bf3d21c417aaa5e7142bd39d"
+      },
+      {
+        "path": "src/interchange-profiles.d.mts",
+        "bytes": 7904,
+        "sha256": "af8d6375d56957b8fdd40711ae8c98f385fcd3a774fed79d7cd20eaa021eb7e9"
+      },
+      {
+        "path": "src/interchange-profiles.mjs",
+        "bytes": 20483,
+        "sha256": "dfcad1a8ba7ab7a9dfef9f06a76d17fb5b457279b306cdbdc3ec20db35e0611f"
+      },
+      {
+        "path": "src/interchange.mjs",
+        "bytes": 24175,
+        "sha256": "f2f8bcd140e56a3e5afeda705635a57cef58f9fcf75aca2f97e2004fc602c20f"
+      },
+      {
+        "path": "src/layout.mjs",
+        "bytes": 38242,
+        "sha256": "ef80c2cbb77a2f7e5f2b194fddd0cd1e7611b33245c4343a7eaa52267c4817bb"
+      },
+      {
+        "path": "src/parser.mjs",
+        "bytes": 23863,
+        "sha256": "e79874f03840d15b9eea327c7c1d7fc83e5c13d0946402e4f3d048a6ae71db3f"
+      },
+      {
+        "path": "src/pedigree.mjs",
+        "bytes": 32780,
+        "sha256": "1ff2fa1fd60511bee0bf16807903be54c18c5191abf16228d5074e613818c5fe"
+      },
+      {
+        "path": "src/renderer.mjs",
+        "bytes": 22305,
+        "sha256": "66bfe65a03b01ffc8cb77bef21fb3e0460153cff0d6cf78b5e2c19439bcd9a9c"
+      },
+      {
+        "path": "src/standalone.mjs",
+        "bytes": 2468,
+        "sha256": "a33d2308e4dc4834c73087da367f742368d98f78500d0fa445acc90142db6d01"
+      },
+      {
+        "path": "test/fixtures/packed-consumer.mjs",
+        "bytes": 7716,
+        "sha256": "f66e7e45c32a0cb89dc912c3f8a00ed8f36b6e1e60654a4a194599cc0487f9ce"
+      },
+      {
+        "path": "test/packaged-consumer.test.mjs",
+        "bytes": 7382,
+        "sha256": "c6c2b702a215af7c437efcbd5aa3524fb0894c71ab55eefc36fa148fae744b64"
+      },
+      {
+        "path": "test/types/consumer.mts",
+        "bytes": 17505,
+        "sha256": "725d0cc1653694ff85b4f93524a2dcaaf920551bd00469b16d007c030b48449a"
+      }
+    ],
+    "digest": "8b24bab754bacd281a3c9af3a1ba0b2e6be770a33f1431d52bcf21bc9df2805e",
+    "unchanged": true,
+    "authority": "content identities; Git receiving ancestry and release state are verified separately"
+  },
+  "verifier": {
+    "sha256": "2e384061537fab64c5f371c72e9793a5b67f946e99505ae6e3cf55560bf94a5d",
+    "authority": "executed verifier identity, which may be newer than the qualified package source"
+  },
+  "consumer": {
+    "isolated": true,
+    "installation": "offline npm ci with disabled lifecycle scripts",
+    "dependencyLockSha256": "9dc356a9250dd86d9d0fe43adc698aeed7b44dd98397475fbf196c64fecbe563",
+    "publicExports": [
+      "PEDIGREE_ANALYSIS_PROFILE",
+      "PEDIGREE_INTERCHANGE_PROFILES",
+      "PEDIGREE_NOTATION_PROFILE",
+      "PedigreeAnalysisError",
+      "PedigreeConformanceError",
+      "PedigreeInterchangeError",
+      "PedigreeSyntaxError",
+      "acceptKinship2Result",
+      "assertStandalonePedigreeSource",
+      "assertStandaloneSvg",
+      "assessGedcomParentageAssertion",
+      "assessPedigreeConformance",
+      "createKinship2Request",
+      "createPedigreeDiagram",
+      "deserializePedigree",
+      "exportPedigree",
+      "exportProfiledPedigree",
+      "getPedigreeInterchangeProfile",
+      "importPedigree",
+      "importProfiledPedigree",
+      "layoutPedigree",
+      "parsePedigree",
+      "pedigreeDiagram",
+      "pedigreeInverseLimit",
+      "projectPedigreeAnalysis",
+      "projectPedigreeForKinship2",
+      "reconstructPedigreeFromReceipt",
+      "registerClinicalDiagrams",
+      "renderPedigree",
+      "renderStandalonePedigree",
+      "serializePedigree",
+      "validatePedigree"
+    ],
+    "renders": [
+      {
+        "registration": "public-helper",
+        "theme": "default",
+        "svgBytes": 29976,
+        "warnings": 0
+      },
+      {
+        "registration": "public-helper",
+        "theme": "dark",
+        "svgBytes": 29961,
+        "warnings": 0
+      },
+      {
+        "registration": "manifest-declared-lazy",
+        "theme": "default",
+        "svgBytes": 30021,
+        "warnings": 0
+      },
+      {
+        "registration": "manifest-declared-lazy",
+        "theme": "dark",
+        "svgBytes": 30006,
+        "warnings": 0
+      }
+    ],
+    "strictTypes": "passed",
+    "standaloneCli": "passed",
+    "overwriteRefusal": "passed",
+    "nativeMermaidCli": "passed",
+    "documentationLinks": "passed",
+    "reviewPreparation": {
+      "receipt": "interpretation-preparation/receipt.json",
+      "sha256": "579534f4c5919d96a18f743b81bb8736fc38080bf7ec1fee888c72ea8f9a3ed4",
+      "status": "prepared",
+      "cases": 8,
+      "questions": 26,
+      "svgRenders": 16,
+      "warnings": 0,
+      "evidence": {
+        "preparation": "executed_native_rendering_only",
+        "readerObservations": "none_collected",
+        "clinicalQualification": "not_established",
+        "deploymentApproval": "not_granted",
+        "patientDataAuthority": "not_granted"
+      }
+    }
+  },
+  "authority": {
+    "public_release": "not established by package tests",
+    "registry_namespace": "not assumed",
+    "clinical_qualification": "not established by package tests",
+    "clinical_data_use": "not authorised by package tests",
+    "plugin_autoload": "separate optional package; the committed gate exercises native manifest-declared lazy registration without adding it as an undeclared dependency"
+  }
+}

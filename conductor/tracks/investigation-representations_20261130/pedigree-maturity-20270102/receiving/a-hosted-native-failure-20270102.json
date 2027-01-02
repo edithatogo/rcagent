@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "source_head": "7495672192d0c0c5fea158e988b7a18858b330bf",
+  "pr": 388,
+  "workflow": 53274603790,
+  "job": 164993514013,
+  "url": "https://github.com/edithatogo/rcagent/actions/runs/53274603790/job/164993514013",
+  "actual_executed_cases": 225,
+  "passed": 189,
+  "failed": 36,
+  "conclusion": "failure",
+  "failure_locus": "test/browser/native-presentation.spec.mjs:80",
+  "first_observation": {
+    "expected_font_sizes": [
+      "12px"
+    ],
+    "observed_font_sizes": [
+      "12px",
+      "14px"
+    ]
+  },
+  "affected_matrix": "All 36 theme/font/topology/viewport native presentation cases; 183 preceding cases plus six co-mounted/print cases pass.",
+  "assertions_after_font_check": "Not verified for failed cases; later attachment calls also not reached.",
+  "source_review_hypothesis": {
+    "observed_code": "The proband arrow calls text with marker:true and the default pedigree-label class. Marker typography retains the fixed PEDIGREE_FONT_SIZE (14), while the presentation oracle includes descendant text.pedigree-label within each person.",
+    "status": "Source-identified likely cause; browser element-role evidence and discriminating regression required before repair acceptance.",
+    "required_boundary": "Qualify body labels and fixed-size semantic markers by explicit role. Do not accept arbitrary font sets or remove the typography assertion."
+  },
+  "preserved_log": "receiving/a-hosted-native-failure-20270102.log",
+  "repair_owner": "Incumbent implementation/native-host lane coordinating through #397; D retains shared receiving records and merge gates.",
+  "merge_allowed": false,
+  "clinical_acceptance": false
+}

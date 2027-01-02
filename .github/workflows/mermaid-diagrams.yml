@@ -33,6 +33,8 @@ jobs:
           > "$RUNNER_TEMP/clinical-contract-tests.log" 2>&1
       - name: Check the public TypeScript consumer
         run: npm --prefix packages/mermaid-clinical-diagrams run check:types
+      - name: Check all production pedigree implementations against the pinned native API
+        run: npm --prefix packages/mermaid-clinical-diagrams run check:implementation
       - name: Install and qualify the actual pedigree package artifact
         run: npm --prefix packages/mermaid-clinical-diagrams run test:package
       - name: Prepare the version-bound synthetic interpretation review

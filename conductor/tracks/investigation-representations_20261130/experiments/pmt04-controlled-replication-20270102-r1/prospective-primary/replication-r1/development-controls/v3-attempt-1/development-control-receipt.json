@@ -1,0 +1,439 @@
+{
+  "schemaVersion": 1,
+  "recordedAt": "2027-01-02T09:28:06.091658+00:00",
+  "scope": "Synthetic analyser and preflight development controls; no product API, pilot or benchmark executed; test reviews are not actual approvals",
+  "productInvocations": 0,
+  "benchmarksExecuted": 0,
+  "status": "passed",
+  "instrumentDigests": {
+    "runner": "c611f72a6bae2357a9461bf28eddf148d7b74f123b0a1771d01f9292c87c953c",
+    "fixtures": "f8db69d6c08bc8857333680f873d044a26fa8a97ce651b284999710b7a814f74",
+    "analysis": "88d4b976e9d1140d712984b7cf76b52c9b509ab3a48258d7284159daa35bf29c",
+    "protocol": "963202b4e9c5c30c3d840a45c2f64e34c9ae92e79a7fae282b43b9bc88d48d22",
+    "plan": "d5458d7434e1e91e33dc4eff43b69f87b5587183fa045842b2386221f26611b3"
+  },
+  "results": [
+    {
+      "type": "analyser-synthetic-control",
+      "scenario": "valid",
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "/workspace/scratch/3dbb751abb4c/evidence/pmt04-recovery/replication-r1/analyse.py",
+        "/workspace/scratch/3dbb751abb4c/evidence/pmt04-recovery/replication-r1/development-controls/v3-attempt-1/analysis-valid/control-config.json",
+        "/workspace/scratch/3dbb751abb4c/evidence/pmt04-recovery/replication-r1/development-controls/v3-attempt-1/analysis-valid/synthetic-control-records",
+        "/workspace/scratch/3dbb751abb4c/evidence/pmt04-recovery/replication-r1/development-controls/v3-attempt-1/analysis-valid/analysis"
+      ],
+      "expected": {
+        "studyStatus": "passed",
+        "integrityStatus": "passed",
+        "exitCode": 0
+      },
+      "observed": {
+        "studyStatus": "passed",
+        "integrityStatus": "passed",
+        "exitCode": 0
+      },
+      "counts": {
+        "planned": 10,
+        "launchIntents": 10,
+        "confirmedStarts": 10,
+        "terminated": 10,
+        "functionalPasses": 10,
+        "qualificationPasses": 10,
+        "renderTrials": 10,
+        "renderFunctionalPasses": 10,
+        "renderMissingFullPipeline": 0,
+        "renderMissingRss": 0,
+        "observedRssBreaches": 0,
+        "observedFullPipelineBreaches": 0,
+        "boundaryTrials": 0,
+        "boundaryPasses": 0,
+        "boundaryAdmissions": 0,
+        "boundaryRejections": 0,
+        "not_run": 0,
+        "launch_status_unknown": 0,
+        "interrupted": 0,
+        "parent_completion_missing": 0,
+        "execution_error": 0,
+        "timeout": 0,
+        "failed": 0
+      },
+      "passed": true
+    },
+    {
+      "type": "analyser-synthetic-control",
+      "scenario": "rss-breach",
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "/workspace/scratch/3dbb751abb4c/evidence/pmt04-recovery/replication-r1/analyse.py",
+        "/workspace/scratch/3dbb751abb4c/evidence/pmt04-recovery/replication-r1/development-controls/v3-attempt-1/analysis-rss-breach/control-config.json",
+        "/workspace/scratch/3dbb751abb4c/evidence/pmt04-recovery/replication-r1/development-controls/v3-attempt-1/analysis-rss-breach/synthetic-control-records",
+        "/workspace/scratch/3dbb751abb4c/evidence/pmt04-recovery/replication-r1/development-controls/v3-attempt-1/analysis-rss-breach/analysis"
+      ],
+      "expected": {
+        "studyStatus": "failed",
+        "integrityStatus": "passed",
+        "exitCode": 1
+      },
+      "observed": {
+        "studyStatus": "failed",
+        "integrityStatus": "passed",
+        "exitCode": 1
+      },
+      "counts": {
+        "planned": 10,
+        "launchIntents": 10,
+        "confirmedStarts": 10,
+        "terminated": 10,
+        "functionalPasses": 10,
+        "qualificationPasses": 9,
+        "renderTrials": 10,
+        "renderFunctionalPasses": 10,
+        "renderMissingFullPipeline": 0,
+        "renderMissingRss": 0,
+        "observedRssBreaches": 1,
+        "observedFullPipelineBreaches": 0,
+        "boundaryTrials": 0,
+        "boundaryPasses": 0,
+        "boundaryAdmissions": 0,
+        "boundaryRejections": 0,
+        "not_run": 0,
+        "launch_status_unknown": 0,
+        "interrupted": 0,
+        "parent_completion_missing": 0,
+        "execution_error": 0,
+        "timeout": 0,
+        "failed": 0
+      },
+      "passed": true
+    },
+    {
+      "type": "analyser-synthetic-control",
+      "scenario": "missing-full-pipeline",
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "/workspace/scratch/3dbb751abb4c/evidence/pmt04-recovery/replication-r1/analyse.py",
+        "/workspace/scratch/3dbb751abb4c/evidence/pmt04-recovery/replication-r1/development-controls/v3-attempt-1/analysis-missing-full-pipeline/control-config.json",
+        "/workspace/scratch/3dbb751abb4c/evidence/pmt04-recovery/replication-r1/development-controls/v3-attempt-1/analysis-missing-full-pipeline/synthetic-control-records",
+        "/workspace/scratch/3dbb751abb4c/evidence/pmt04-recovery/replication-r1/development-controls/v3-attempt-1/analysis-missing-full-pipeline/analysis"
+      ],
+      "expected": {
+        "studyStatus": "failed",
+        "integrityStatus": "passed",
+        "exitCode": 1
+      },
+      "observed": {
+        "studyStatus": "failed",
+        "integrityStatus": "passed",
+        "exitCode": 1
+      },
+      "counts": {
+        "planned": 10,
+        "launchIntents": 10,
+        "confirmedStarts": 10,
+        "terminated": 10,
+        "functionalPasses": 9,
+        "qualificationPasses": 9,
+        "renderTrials": 10,
+        "renderFunctionalPasses": 9,
+        "renderMissingFullPipeline": 1,
+        "renderMissingRss": 0,
+        "observedRssBreaches": 0,
+        "observedFullPipelineBreaches": 0,
+        "boundaryTrials": 0,
+        "boundaryPasses": 0,
+        "boundaryAdmissions": 0,
+        "boundaryRejections": 0,
+        "not_run": 0,
+        "launch_status_unknown": 0,
+        "interrupted": 0,
+        "parent_completion_missing": 0,
+        "execution_error": 0,
+        "timeout": 0,
+        "failed": 1
+      },
+      "passed": true
+    },
+    {
+      "type": "analyser-synthetic-control",
+      "scenario": "interrupted",
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "/workspace/scratch/3dbb751abb4c/evidence/pmt04-recovery/replication-r1/analyse.py",
+        "/workspace/scratch/3dbb751abb4c/evidence/pmt04-recovery/replication-r1/development-controls/v3-attempt-1/analysis-interrupted/control-config.json",
+        "/workspace/scratch/3dbb751abb4c/evidence/pmt04-recovery/replication-r1/development-controls/v3-attempt-1/analysis-interrupted/synthetic-control-records",
+        "/workspace/scratch/3dbb751abb4c/evidence/pmt04-recovery/replication-r1/development-controls/v3-attempt-1/analysis-interrupted/analysis"
+      ],
+      "expected": {
+        "studyStatus": "incomplete",
+        "integrityStatus": "passed",
+        "exitCode": 1
+      },
+      "observed": {
+        "studyStatus": "incomplete",
+        "integrityStatus": "passed",
+        "exitCode": 1
+      },
+      "counts": {
+        "planned": 10,
+        "launchIntents": 10,
+        "confirmedStarts": 10,
+        "terminated": 9,
+        "functionalPasses": 9,
+        "qualificationPasses": 9,
+        "renderTrials": 10,
+        "renderFunctionalPasses": 9,
+        "renderMissingFullPipeline": 1,
+        "renderMissingRss": 1,
+        "observedRssBreaches": 0,
+        "observedFullPipelineBreaches": 0,
+        "boundaryTrials": 0,
+        "boundaryPasses": 0,
+        "boundaryAdmissions": 0,
+        "boundaryRejections": 0,
+        "not_run": 0,
+        "launch_status_unknown": 0,
+        "interrupted": 1,
+        "parent_completion_missing": 0,
+        "execution_error": 0,
+        "timeout": 0,
+        "failed": 0
+      },
+      "passed": true
+    },
+    {
+      "type": "analyser-synthetic-control",
+      "scenario": "missing-artifact-hash",
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "/workspace/scratch/3dbb751abb4c/evidence/pmt04-recovery/replication-r1/analyse.py",
+        "/workspace/scratch/3dbb751abb4c/evidence/pmt04-recovery/replication-r1/development-controls/v3-attempt-1/analysis-missing-artifact-hash/control-config.json",
+        "/workspace/scratch/3dbb751abb4c/evidence/pmt04-recovery/replication-r1/development-controls/v3-attempt-1/analysis-missing-artifact-hash/synthetic-control-records",
+        "/workspace/scratch/3dbb751abb4c/evidence/pmt04-recovery/replication-r1/development-controls/v3-attempt-1/analysis-missing-artifact-hash/analysis"
+      ],
+      "expected": {
+        "studyStatus": "failed",
+        "integrityStatus": "failed",
+        "exitCode": 1
+      },
+      "observed": {
+        "studyStatus": "failed",
+        "integrityStatus": "failed",
+        "exitCode": 1
+      },
+      "counts": {
+        "planned": 10,
+        "launchIntents": 10,
+        "confirmedStarts": 10,
+        "terminated": 10,
+        "functionalPasses": 9,
+        "qualificationPasses": 9,
+        "renderTrials": 10,
+        "renderFunctionalPasses": 9,
+        "renderMissingFullPipeline": 0,
+        "renderMissingRss": 0,
+        "observedRssBreaches": 0,
+        "observedFullPipelineBreaches": 0,
+        "boundaryTrials": 0,
+        "boundaryPasses": 0,
+        "boundaryAdmissions": 0,
+        "boundaryRejections": 0,
+        "not_run": 0,
+        "launch_status_unknown": 0,
+        "interrupted": 0,
+        "parent_completion_missing": 0,
+        "execution_error": 0,
+        "timeout": 0,
+        "failed": 1
+      },
+      "passed": true
+    },
+    {
+      "type": "analyser-synthetic-control",
+      "scenario": "contradictory-pass",
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "/workspace/scratch/3dbb751abb4c/evidence/pmt04-recovery/replication-r1/analyse.py",
+        "/workspace/scratch/3dbb751abb4c/evidence/pmt04-recovery/replication-r1/development-controls/v3-attempt-1/analysis-contradictory-pass/control-config.json",
+        "/workspace/scratch/3dbb751abb4c/evidence/pmt04-recovery/replication-r1/development-controls/v3-attempt-1/analysis-contradictory-pass/synthetic-control-records",
+        "/workspace/scratch/3dbb751abb4c/evidence/pmt04-recovery/replication-r1/development-controls/v3-attempt-1/analysis-contradictory-pass/analysis"
+      ],
+      "expected": {
+        "studyStatus": "failed",
+        "integrityStatus": "failed",
+        "exitCode": 1
+      },
+      "observed": {
+        "studyStatus": "failed",
+        "integrityStatus": "failed",
+        "exitCode": 1
+      },
+      "counts": {
+        "planned": 10,
+        "launchIntents": 10,
+        "confirmedStarts": 10,
+        "terminated": 10,
+        "functionalPasses": 10,
+        "qualificationPasses": 9,
+        "renderTrials": 10,
+        "renderFunctionalPasses": 10,
+        "renderMissingFullPipeline": 0,
+        "renderMissingRss": 0,
+        "observedRssBreaches": 1,
+        "observedFullPipelineBreaches": 0,
+        "boundaryTrials": 0,
+        "boundaryPasses": 0,
+        "boundaryAdmissions": 0,
+        "boundaryRejections": 0,
+        "not_run": 0,
+        "launch_status_unknown": 0,
+        "interrupted": 0,
+        "parent_completion_missing": 0,
+        "execution_error": 0,
+        "timeout": 0,
+        "failed": 0
+      },
+      "passed": true
+    },
+    {
+      "type": "preflight-validation-only-control",
+      "scenario": "valid",
+      "argv": [
+        "node",
+        "/workspace/scratch/3dbb751abb4c/evidence/pmt04-recovery/replication-r1/measure.mjs",
+        "check-bindings",
+        ".",
+        "/workspace/scratch/3dbb751abb4c/evidence/pmt04-recovery/replication-r1/development-controls/v3-attempt-1/bindings-valid/SYNTHETIC-bindings-NOT-EXECUTION-CONFIG.json"
+      ],
+      "expectedExitCode": 0,
+      "observedExitCode": 0,
+      "passed": true
+    },
+    {
+      "type": "preflight-validation-only-control",
+      "scenario": "changes-required",
+      "argv": [
+        "node",
+        "/workspace/scratch/3dbb751abb4c/evidence/pmt04-recovery/replication-r1/measure.mjs",
+        "check-bindings",
+        ".",
+        "/workspace/scratch/3dbb751abb4c/evidence/pmt04-recovery/replication-r1/development-controls/v3-attempt-1/bindings-changes-required/SYNTHETIC-bindings-NOT-EXECUTION-CONFIG.json"
+      ],
+      "expectedExitCode": 1,
+      "observedExitCode": 1,
+      "passed": true
+    },
+    {
+      "type": "preflight-validation-only-control",
+      "scenario": "wrong-phase",
+      "argv": [
+        "node",
+        "/workspace/scratch/3dbb751abb4c/evidence/pmt04-recovery/replication-r1/measure.mjs",
+        "check-bindings",
+        ".",
+        "/workspace/scratch/3dbb751abb4c/evidence/pmt04-recovery/replication-r1/development-controls/v3-attempt-1/bindings-wrong-phase/SYNTHETIC-bindings-NOT-EXECUTION-CONFIG.json"
+      ],
+      "expectedExitCode": 1,
+      "observedExitCode": 1,
+      "passed": true
+    },
+    {
+      "type": "preflight-validation-only-control",
+      "scenario": "source-drift",
+      "argv": [
+        "node",
+        "/workspace/scratch/3dbb751abb4c/evidence/pmt04-recovery/replication-r1/measure.mjs",
+        "check-bindings",
+        ".",
+        "/workspace/scratch/3dbb751abb4c/evidence/pmt04-recovery/replication-r1/development-controls/v3-attempt-1/bindings-source-drift/SYNTHETIC-bindings-NOT-EXECUTION-CONFIG.json"
+      ],
+      "expectedExitCode": 1,
+      "observedExitCode": 1,
+      "passed": true
+    },
+    {
+      "type": "preflight-validation-only-control",
+      "scenario": "analysis-drift",
+      "argv": [
+        "node",
+        "/workspace/scratch/3dbb751abb4c/evidence/pmt04-recovery/replication-r1/measure.mjs",
+        "check-bindings",
+        ".",
+        "/workspace/scratch/3dbb751abb4c/evidence/pmt04-recovery/replication-r1/development-controls/v3-attempt-1/bindings-analysis-drift/SYNTHETIC-bindings-NOT-EXECUTION-CONFIG.json"
+      ],
+      "expectedExitCode": 1,
+      "observedExitCode": 1,
+      "passed": true
+    },
+    {
+      "type": "preflight-validation-only-control",
+      "scenario": "protocol-drift",
+      "argv": [
+        "node",
+        "/workspace/scratch/3dbb751abb4c/evidence/pmt04-recovery/replication-r1/measure.mjs",
+        "check-bindings",
+        ".",
+        "/workspace/scratch/3dbb751abb4c/evidence/pmt04-recovery/replication-r1/development-controls/v3-attempt-1/bindings-protocol-drift/SYNTHETIC-bindings-NOT-EXECUTION-CONFIG.json"
+      ],
+      "expectedExitCode": 1,
+      "observedExitCode": 1,
+      "passed": true
+    },
+    {
+      "type": "preflight-validation-only-control",
+      "scenario": "plan-drift",
+      "argv": [
+        "node",
+        "/workspace/scratch/3dbb751abb4c/evidence/pmt04-recovery/replication-r1/measure.mjs",
+        "check-bindings",
+        ".",
+        "/workspace/scratch/3dbb751abb4c/evidence/pmt04-recovery/replication-r1/development-controls/v3-attempt-1/bindings-plan-drift/SYNTHETIC-bindings-NOT-EXECUTION-CONFIG.json"
+      ],
+      "expectedExitCode": 1,
+      "observedExitCode": 1,
+      "passed": true
+    },
+    {
+      "type": "preflight-validation-only-control",
+      "scenario": "slot-reorder",
+      "argv": [
+        "node",
+        "/workspace/scratch/3dbb751abb4c/evidence/pmt04-recovery/replication-r1/measure.mjs",
+        "check-bindings",
+        ".",
+        "/workspace/scratch/3dbb751abb4c/evidence/pmt04-recovery/replication-r1/development-controls/v3-attempt-1/bindings-slot-reorder/SYNTHETIC-bindings-NOT-EXECUTION-CONFIG.json"
+      ],
+      "expectedExitCode": 1,
+      "observedExitCode": 1,
+      "passed": true
+    },
+    {
+      "type": "preflight-validation-only-control",
+      "scenario": "review-runner-drift",
+      "argv": [
+        "node",
+        "/workspace/scratch/3dbb751abb4c/evidence/pmt04-recovery/replication-r1/measure.mjs",
+        "check-bindings",
+        ".",
+        "/workspace/scratch/3dbb751abb4c/evidence/pmt04-recovery/replication-r1/development-controls/v3-attempt-1/bindings-review-runner-drift/SYNTHETIC-bindings-NOT-EXECUTION-CONFIG.json"
+      ],
+      "expectedExitCode": 1,
+      "observedExitCode": 1,
+      "passed": true
+    },
+    {
+      "type": "preflight-validation-only-control",
+      "scenario": "unresolved-finding",
+      "argv": [
+        "node",
+        "/workspace/scratch/3dbb751abb4c/evidence/pmt04-recovery/replication-r1/measure.mjs",
+        "check-bindings",
+        ".",
+        "/workspace/scratch/3dbb751abb4c/evidence/pmt04-recovery/replication-r1/development-controls/v3-attempt-1/bindings-unresolved-finding/SYNTHETIC-bindings-NOT-EXECUTION-CONFIG.json"
+      ],
+      "expectedExitCode": 1,
+      "observedExitCode": 1,
+      "passed": true
+    }
+  ]
+}

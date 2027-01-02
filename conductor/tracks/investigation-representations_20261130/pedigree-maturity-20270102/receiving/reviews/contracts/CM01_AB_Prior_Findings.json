@@ -1,0 +1,111 @@
+{
+  "review_status": "stopped_at_shared_environment_offline_boundary",
+  "review_class": "agent_engineering_standards_analytical_reconciliation",
+  "sole_integrator": "D",
+  "owned_output_root": "/workspace/scratch/81e2bf711cca/review-contracts",
+  "aggregate_report_saved": false,
+  "production_or_shared_files_modified": false,
+  "new_node_tests_completed": false,
+  "new_typescript_checks_completed": false,
+  "new_numerical_runs_completed": false,
+  "merge_or_release_performed": false,
+  "candidate_A": {
+    "published_head": "2cb726ef8a58882d651c032b64a408ca42aab49c",
+    "published_tree": "d091379d8f91c58ca6d7781c26916c733f547a5e",
+    "local_repository": "/workspace/scratch/2ad9753960bb/rcagent",
+    "observed_local_head": "08ba6a0648cd60f0b0b126b30b7183be92c7b266",
+    "local_checkout_clean": true,
+    "package_files": 92,
+    "package_matches_published_head": true,
+    "repository_delta_paths": 723,
+    "runtime_exports": 18,
+    "notation_profile": "nsgc-2025corr-assertions-v1",
+    "notation_profile_version": "1.0.0",
+    "analysis_profile": "autosomal-dag-v1"
+  },
+  "candidate_B": {
+    "published_head": "0222376fac1cb635f79a106e873492996002213a",
+    "local_repository": "/workspace/scratch/4bd8fc3bd56e/rcagent",
+    "observed_local_head": "0b926370b54ffd61d5fa74f2733c4f905ac75d53",
+    "shared_tree": "32a2624800223ea3e30613412c5de3eff2af4f4d",
+    "local_checkout_clean": true,
+    "entire_tree_matches_published_head": true,
+    "runtime_exports_unpatched": 16,
+    "runtime_exports_in_retained_patched_candidate": 31,
+    "notation_profile": "nsgc-2025corr-source-assertions",
+    "notation_profile_revision": 1,
+    "analysis_profile": "explicit-diploid-autosomal-v1"
+  },
+  "user_reported_receiving_state": {
+    "A_merge_tree": "f3d854d3e0468e601648e7927d00aba65bcd9dff",
+    "local_merge_commit": "415ee22",
+    "A_proposals_applied_commit": "2e51354",
+    "declaration_red_control_unused_expect_errors": 3,
+    "npm_ci_exit": 137,
+    "subsequent_tests": "unobserved",
+    "independently_verified_by_this_reviewer": false
+  },
+  "patch_check": {
+    "operation": "git apply --check",
+    "target": "exact_A_snapshot",
+    "exit_code": 1,
+    "patch_sha256": "6cb0c2d324cbfee17a4b958b007ad85b32169d625708f38751c24b260ed32ae7",
+    "failed_files": [
+      "packages/mermaid-clinical-diagrams/src/index.mjs",
+      "packages/mermaid-clinical-diagrams/index.d.ts",
+      "packages/mermaid-clinical-diagrams/test/fixtures/packed-consumer.mjs"
+    ]
+  },
+  "E1": {
+    "A_rules": 12,
+    "A_nsgc_rules": 8,
+    "A_project_rules": 4,
+    "A_retained_tests": 17,
+    "A_retained_passes": 17,
+    "A_retained_failures": 0,
+    "A_additional_independent_observations_from_rerun": 0,
+    "B_rules": 14,
+    "B_nsgc_rules": 10,
+    "B_ga4gh_rules": 1,
+    "B_project_rules": 3,
+    "B_reported_combined_notation_analysis_interchange_groups": 44,
+    "B_E1_only_test_recount_completed": false,
+    "whole_standard_or_geometry_qualification": false
+  },
+  "E4_B": {
+    "retained_family_passes": 7,
+    "ordered_matrix_cells": 221,
+    "enumerated_transmission_configurations": 1189,
+    "count_arithmetic_independently_checked": true,
+    "retained_maximum_absolute_error": 0,
+    "absolute_tolerance": 1e-12,
+    "engine": "kinship2",
+    "engine_release": "1.9.6.2",
+    "archive_bytes": 496124,
+    "archive_sha256": "85b628c95b8b077e8ff329e5b84d7bc7ab48063f5f0f3da3300b886ab90aea4e",
+    "fresh_engine_execution_by_this_reviewer": false,
+    "complete_artifact_hash_reverification_by_this_reviewer": false,
+    "held_out_scientific_evaluation": false
+  },
+  "E4_A": {
+    "retained_supplement_declared_projection_cases": 6,
+    "retained_supplement_declared_numerical_checks": 48,
+    "retained_supplement_declared_genomic_checks": 30,
+    "later_aggregate_rejection_fixtures": 2,
+    "independent_record_by_record_recount_completed": false
+  },
+  "recommended_receipt": {
+    "preserve_A_existing_assessment_APIs": true,
+    "apply_B_handoff_patch_verbatim": false,
+    "preserve_both_profile_source_maps": true,
+    "keep_B_strict_projection_internal_to_engine_adapter": true,
+    "initially_use_separate_profiled_interchange_functions": true,
+    "proposed_new_runtime_exports": 11,
+    "proposed_total_runtime_exports": 29,
+    "combined_qualification_status": "not_observed"
+  },
+  "unexecuted_semantic_review_findings": [
+    "B projection lacks A's explicit unresolved-consanguinity guard.",
+    "A projection lacks B's explicit MZ-founder assumption-conflict guard."
+  ]
+}

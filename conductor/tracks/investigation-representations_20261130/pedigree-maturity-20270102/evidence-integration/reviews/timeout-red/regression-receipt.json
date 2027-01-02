@@ -1,0 +1,17 @@
+{
+  "scope": "Development regression, not a scientific or original integration rerun.",
+  "sourceSha256": "b2cd52d99ed2f833e31709ac53617d564c047b548f0b967ea5122215009cefc7",
+  "startedAt": "2027-01-02T07:27:34.373933+00:00",
+  "command": [
+    "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+    "-u",
+    "-c",
+    "import sys,time; print('retained stdout', flush=True); print('retained stderr', file=sys.stderr, flush=True); time.sleep(2)"
+  ],
+  "actualTimeoutSeconds": 0.4,
+  "timeoutPropagated": true,
+  "status": "failed",
+  "errorType": "FileNotFoundError",
+  "error": "[Errno 2] No such file or directory: 'conductor/tracks/investigation-representations_20261130/pedigree-maturity-20270102/evidence-integration/reviews/timeout-red/real-timeout.stdout'",
+  "completedAt": "2027-01-02T07:27:34.790597+00:00"
+}

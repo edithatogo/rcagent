@@ -1,0 +1,17 @@
+pedigree-beta
+data synthetic
+id FAMILY_UNKNOWN
+title "[Synthetic family] — supplied uncertainty and unidentified parent slots"
+accTitle "Two separate unidentified parent slots"
+accDescr "Uncertain identified parentage remains distinct from unidentified parent identity. The two unknown slots do not establish a shared person."
+source S1 "[Synthetic account]"
+person A "[Person A]" symbol=circle source=S1 life=unknown
+person C "[Child A]" symbol=diamond source=S1
+person D "[Child B]" symbol=square source=S1
+parent R_AC A -> C certainty=uncertain source=S1
+parent R_UNKNOWN_C ? -> C certainty=unknown source=S1
+parent R_AD A -> D certainty=reported source=S1
+parent R_UNKNOWN_D ? -> D certainty=unknown source=S1
+gender C unknown source=S1
+sexAssignedAtBirth C not-recorded source=S1
+consultand A

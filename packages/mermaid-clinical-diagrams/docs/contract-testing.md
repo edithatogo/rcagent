@@ -4,7 +4,7 @@ The package's [contract.json](../contract.json) is the machine-readable declarat
 of supported inputs, schema versions, public source entry points, runtime,
 capabilities and qualification boundaries. Canonical schema/contract version
 **0.3.0** remains compatible with the original 0.1 and 0.2 field contracts.
-`implementation_version` identifies package **0.3.2** independently of the data
+`implementation_version` identifies package **0.4.0** independently of the data
 format. A runtime repair does not itself change the canonical schema.
 
 Run the dedicated suite from this package in a source checkout, which includes

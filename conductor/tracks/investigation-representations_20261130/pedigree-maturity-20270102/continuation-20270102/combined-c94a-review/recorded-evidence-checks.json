@@ -1,0 +1,538 @@
+{
+  "schemaVersion": 1,
+  "recordedAt": "2027-01-02T10:20:57.516566+00:00",
+  "mode": "read-only receipt and source inspection; no product execution",
+  "nativeFontRepair": {
+    "candidateIdentitiesMatchTarget": true,
+    "logChecks": [
+      {
+        "name": "integration-green",
+        "exitCode": 0,
+        "recordedLogSha256": "1d86b237e79881ad43918d763f713c0765c1ab2eeec969c4a2c38cdc29fc60e8",
+        "actualLogSha256": "1d86b237e79881ad43918d763f713c0765c1ab2eeec969c4a2c38cdc29fc60e8",
+        "exactLog": true,
+        "tapSummary": {
+          "tests": "15",
+          "pass": "15",
+          "fail": "0",
+          "cancelled": "0",
+          "skipped": "0",
+          "todo": "0",
+          "duration_ms": "8588.952757"
+        },
+        "browserExecuted": false
+      },
+      {
+        "name": "browser-syntax",
+        "exitCode": 0,
+        "recordedLogSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "actualLogSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "exactLog": true,
+        "tapSummary": {},
+        "browserExecuted": false
+      },
+      {
+        "name": "browser-inventory",
+        "exitCode": 0,
+        "recordedLogSha256": "8ad727486f62f517674492fd7c0e79ee3c07bb8d7efe755732f4b215e1b60ee9",
+        "actualLogSha256": "8ad727486f62f517674492fd7c0e79ee3c07bb8d7efe755732f4b215e1b60ee9",
+        "exactLog": true,
+        "tapSummary": {},
+        "browserExecuted": false
+      },
+      {
+        "name": "marker-size-negative",
+        "exitCode": 1,
+        "recordedLogSha256": "7ee9c6b4f7cc4818fbdca6794de7f5146326d2ede3ea369b6b5764630f2a4304",
+        "actualLogSha256": "7ee9c6b4f7cc4818fbdca6794de7f5146326d2ede3ea369b6b5764630f2a4304",
+        "exactLog": true,
+        "tapSummary": {
+          "tests": "2",
+          "pass": "0",
+          "fail": "2",
+          "cancelled": "0",
+          "skipped": "0",
+          "todo": "0",
+          "duration_ms": "2367.669025"
+        },
+        "browserExecuted": false
+      },
+      {
+        "name": "regression-red-captured",
+        "exitCode": 1,
+        "recordedLogSha256": "db60638f2c90f9c69b9828335c7ab7ddb998cc327f22f47ac9278229c8ea3e21",
+        "actualLogSha256": "db60638f2c90f9c69b9828335c7ab7ddb998cc327f22f47ac9278229c8ea3e21",
+        "exactLog": true,
+        "tapSummary": {
+          "tests": "2",
+          "pass": "0",
+          "fail": "2",
+          "cancelled": "0",
+          "skipped": "0",
+          "todo": "0",
+          "duration_ms": "2506.590216"
+        },
+        "browserExecuted": false
+      }
+    ],
+    "traceObservationSource": {
+      "sourceHead": "7495672192d0c0c5fea158e988b7a18858b330bf",
+      "workflowRun": 53274603790,
+      "artifactId": 18458157211,
+      "archiveSha256": "e2e109b68a30a8706fb682c0d8702d14d0a7ed3ea89f55a8440fb8a070e78566",
+      "originalResults": {
+        "startTime": "2027-01-02T09:41:25.017Z",
+        "duration": 95214.513,
+        "expected": 189,
+        "skipped": 0,
+        "unexpected": 36,
+        "flaky": 0
+      },
+      "observedFailedTraces": 36,
+      "scope": "Read-only inspection of explicit elements in real hosted trace snapshots; no browser rerun or reconstruction of compressed nodes.",
+      "finding": "Each captured proband P is inside its explicit proband group, uses the body-label class and fixed14 font size. Body labels use the configured12 or24 size. This explains the observed mixed font set without changing the typography contract."
+    },
+    "traceSourceIsPriorARevisionNot4e2": true
+  },
+  "asciiReview": {
+    "reviewedRevision": "9bfe86e85aba85a89299e93fa9a2348aac072964",
+    "disposition": "accepted_bounded_source_correctness_pending_receiving_checks",
+    "patchRecordedSha256": "6bee33f35ecd946e8c6bd88288a721d8d926cf82e57447960f061d022b410b15",
+    "patchActualSha256": "6bee33f35ecd946e8c6bd88288a721d8d926cf82e57447960f061d022b410b15",
+    "patchExactRecordedDigest": true,
+    "patchExactGitDiff": true,
+    "inputsExactTarget": true,
+    "developmentEvidence": {
+      "independentAudit": "f273-independent-review.json",
+      "sha256": "b4e17227f4032bfeb05928186f789cf622e754d56499ca4c47230a2bf3b2b685",
+      "pairs": 4,
+      "inputAndSvgBytesIdentical": 4,
+      "unchangedOperationAndMeasurerCallCounts": 4,
+      "nativeMixed200RssKiB": 111928,
+      "rssBudgetKiB": 111616,
+      "rssBreachKiB": 312,
+      "appliesToRevision": "f273a99fc6cea2748d33c120981411fd86d1dab9",
+      "appliesTo9bfePerformance": false,
+      "primaryQualification": false
+    }
+  },
+  "old4e2HostedBrowser": {
+    "sourceHead": "4e2d82c7a52a1a910f44edd3fd07f1b03f94dc1a",
+    "workflowRun": 53278236475,
+    "jobId": 165000026875,
+    "artifactId": 18459450531,
+    "stats": {
+      "startTime": "2027-01-02T09:52:03.821Z",
+      "duration": 102778.70800000001,
+      "expected": 189,
+      "skipped": 0,
+      "unexpected": 36,
+      "flaky": 0
+    },
+    "summaryStatsExactRaw": true,
+    "rawTests": 225,
+    "rawStatusCounts": {
+      "expected": 189,
+      "unexpected": 36
+    },
+    "rawResultStatusCounts": {
+      "passed": 189,
+      "failed": 36
+    },
+    "failureSummaryCount": 36,
+    "errorLocations": [
+      {
+        "file": "/home/runner/work/rcagent/rcagent/packages/mermaid-clinical-diagrams/test/browser/native-presentation.spec.mjs",
+        "line": 131,
+        "column": 28,
+        "count": 36
+      }
+    ],
+    "qualificationPass": false
+  },
+  "oldNodeExecutionClosure": {
+    "providedRecord": {
+      "schemaVersion": 1,
+      "repository": "edithatogo/rcagent",
+      "candidateHead": "4e2d82c7a52a1a910f44edd3fd07f1b03f94dc1a",
+      "candidateTree": "f7ec22f93d22cbc9b58c42571bd19ec988596509",
+      "run": {
+        "id": 53278236475,
+        "event": "pull_request",
+        "headSha": "4e2d82c7a52a1a910f44edd3fd07f1b03f94dc1a",
+        "headBranch": "receiving/pedigree-profile-compatibility-20270102",
+        "runAttempt": 1,
+        "status": "in_progress",
+        "conclusion": null,
+        "url": "https://github.com/edithatogo/rcagent/actions/runs/53278236475"
+      },
+      "executedGitObject": {
+        "sha": "4fcf3e00315f531007cdf9d125b2b66c74a4fb3d",
+        "tree": "f7ec22f93d22cbc9b58c42571bd19ec988596509",
+        "parents": [
+          "4fd1e38c1613031d96b2d9f71171c1e33ab0bed5",
+          "4e2d82c7a52a1a910f44edd3fd07f1b03f94dc1a"
+        ],
+        "message": "Merge 4e2d82c7a52a1a910f44edd3fd07f1b03f94dc1a into 4fd1e38c1613031d96b2d9f71171c1e33ab0bed5",
+        "url": "https://api.github.com/repos/edithatogo/rcagent/git/commits/4fcf3e00315f531007cdf9d125b2b66c74a4fb3d"
+      },
+      "assertions": {
+        "candidateIsRecordedMergeParent": true,
+        "exactTreeMatchesCandidate": true,
+        "runHeadMatchesCandidate": true,
+        "runIsPullRequest": true
+      },
+      "scope": "Closes the independent Node audit's execution-ancestry question through native GitHub run and Git-commit APIs. Does not change original receipts or establish an actual protected merge."
+    },
+    "candidateTreeMatchesLocalGit": true,
+    "executedTreeMatchesLocalCandidate": true,
+    "candidateIsParent": true,
+    "priorAuditExecutionIdentity": {
+      "metadataHeadSha": "4e2d82c7a52a1a910f44edd3fd07f1b03f94dc1a",
+      "receiptGitHubSha": "4fcf3e00315f531007cdf9d125b2b66c74a4fb3d",
+      "sameLiteralCommit": false,
+      "allBoundPackageFileBytesMatchCandidate": true,
+      "localExecutionCommitObjectAvailable": false,
+      "interpretation": "A PR merge-context SHA is plausible with the default checkout workflow, but ancestry is not proved by this archive or the unavailable local object. Preserve both identifiers."
+    },
+    "liveApiRequeriedByThisReviewer": false,
+    "scope": "Independent consistency review of supplied native-API closure and prior archive observations; original audit unchanged."
+  },
+  "oldGeneratedHoldout": {
+    "candidateCommit": "4e2d82c7a52a1a910f44edd3fd07f1b03f94dc1a",
+    "classification": {
+      "primary": "overstrict-metamorphic-coordinate-expectation-relative-to-existing-layout-contract",
+      "secondary": "source-order-sensitive-layout-observed",
+      "sourceOrLedgerErrorEstablished": false,
+      "infrastructureErrorEstablished": false,
+      "productionSemanticOrGraphicalIntegrityDefectEstablished": false,
+      "frozenEndpointImplementationMatchesItsProtocol": true,
+      "frozenCoordinateCriterionMet": false,
+      "transformationAdmissibleForDeclaredFamilyAssertions": true,
+      "transformationEstablishedToPreserveAbsoluteCoordinates": false,
+      "preExistingSourceOrderDocumentationLimit": "Public documents specify identities, finite geometry, explicit family relationships and supplied sibling order; they do not explicitly promise universal declaration-order preservation or canonical coordinate invariance. Source-order tie-breaking is explicit in production code."
+    },
+    "unchangedPrimaryResult": {
+      "plannedSlots": 36,
+      "observedSlots": 36,
+      "primarySlots": {
+        "total": 24,
+        "pass": 18,
+        "fail": 6
+      },
+      "familyClusters": {
+        "total": 6,
+        "pass": 0,
+        "fail": 6
+      },
+      "boundarySlots": {
+        "total": 12,
+        "pass": 12,
+        "fail": 0
+      },
+      "endpointCounts": {
+        "pass": 252,
+        "fail": 6
+      },
+      "qualificationEligible": false,
+      "adjustedPassScore": null
+    }
+  },
+  "laterIntegratorRecords": {
+    "head": "e5b8527bb08dd96fa351c1fb0fe2a085cbb68ec8",
+    "records": {
+      "combined-c94a-qualification/qualification-summary.json": {
+        "schemaVersion": 1,
+        "sourceCommit": "c94a6f3e95cc1ab3d282f4762e10314b04f8f077",
+        "packageTree": "223169952cbf0c1fff5f62d469528825bf2d95a6",
+        "node": {
+          "tests": 670,
+          "passed": 670,
+          "failed": 0,
+          "skipped": 0,
+          "coveragePercent": {
+            "line": 99.84,
+            "branch": 96.96,
+            "function": 98.86
+          },
+          "unchangedFloors": {
+            "line": 90,
+            "branch": 85,
+            "function": 95
+          },
+          "heapLimitMiB": 512,
+          "workers": 1
+        },
+        "strictImplementation": "pass",
+        "strictPublicTypes": "pass",
+        "freshInstalledConsumer": {
+          "status": "passed",
+          "commands": 9,
+          "allExpectedOutcomes": true
+        },
+        "unchangedFromPriorQualifiedSource": [
+          {
+            "path": "packages/mermaid-clinical-diagrams/src/analysis-kinship2.mjs",
+            "sha256": "87753e9be58ddbc9a95246c60e298a4ba86c304ae4fe30b6206e912da0e22286"
+          },
+          {
+            "path": "packages/mermaid-clinical-diagrams/src/analysis.mjs",
+            "sha256": "bb2e2c947633015b86e70c27ba979712add54d17a3f90955aed1b661af663fe8"
+          },
+          {
+            "path": "packages/mermaid-clinical-diagrams/src/interchange.mjs",
+            "sha256": "f2f8bcd140e56a3e5afeda705635a57cef58f9fcf75aca2f97e2004fc602c20f"
+          },
+          {
+            "path": "packages/mermaid-clinical-diagrams/src/interchange-profiles.mjs",
+            "sha256": "dfcad1a8ba7ab7a9dfef9f06a76d17fb5b457279b306cdbdc3ec20db35e0611f"
+          },
+          {
+            "path": "packages/mermaid-clinical-diagrams/src/conformance.mjs",
+            "sha256": "41ce2aba823af47acb18ba711f1bf08a62dba08d6e9415a04c780499d5f9caed"
+          },
+          {
+            "path": "packages/mermaid-clinical-diagrams/qualification/standards-interchange/notation-contract.json",
+            "sha256": "12f079dd304a46920826ba1325c7a8b8d1b2df2176f29cbd8cb5c85f4e8a293c"
+          },
+          {
+            "path": "packages/mermaid-clinical-diagrams/schema/pedigree.schema.json",
+            "sha256": "f74590a903b0f1c392d4a65b617304d1237523f33e8a5573bfb3d6fa70a73eef"
+          }
+        ],
+        "notReexecutedOrClaimed": {
+          "e4RProducer": true,
+          "heldoutPrimary": true,
+          "currentResourcePrimary": true,
+          "repairedHostedBrowser": true
+        },
+        "earlierFailuresPreserved": true
+      },
+      "combined-c94a-qualification/receipt.json": {
+        "files": 50,
+        "archive": "qualification-evidence.zip",
+        "bytes": 264595,
+        "sha256": "0c6c905c90feda7fe2af4766d14d86e1cc8a3dfee8ac7127802c5cc0aa86666c"
+      },
+      "resource-r1/PRIMARY_REPORT.json": {
+        "studyId": "PM-T04-controlled-replication-20270102-r1",
+        "sourceRevision": "2cb726ef8a58882d651c032b64a408ca42aab49c",
+        "qualification": "failed",
+        "counts": {
+          "planned": 110,
+          "launchIntents": 110,
+          "confirmedStarts": 110,
+          "terminated": 110,
+          "functionalPasses": 110,
+          "qualificationPasses": 92,
+          "renderTrials": 90,
+          "renderFunctionalPasses": 90,
+          "renderMissingFullPipeline": 0,
+          "renderMissingRss": 0,
+          "observedRssBreaches": 18,
+          "observedFullPipelineBreaches": 0,
+          "boundaryTrials": 20,
+          "boundaryPasses": 20,
+          "boundaryAdmissions": 10,
+          "boundaryRejections": 10,
+          "not_run": 0,
+          "launch_status_unknown": 0,
+          "interrupted": 0,
+          "parent_completion_missing": 0,
+          "execution_error": 0,
+          "timeout": 0,
+          "failed": 0
+        },
+        "budgets": {
+          "pipelineMs": 29763,
+          "maxRssKiB": 111616,
+          "processTimeoutMs": 30000
+        },
+        "maximumPipeline": {
+          "id": "native-wide-200-1",
+          "milliseconds": 2635.214293
+        },
+        "maximumRss": {
+          "id": "native-mixed-200-1",
+          "KiB": 171928
+        }
+      },
+      "readiness-working.json": {
+        "schemaVersion": 1,
+        "recordedAt": "2027-01-02T10:17:45.390134+00:00",
+        "decision": "1.0_hold",
+        "decisionBasis": "Historical public beta independently verified. Combined candidate has passing local code/type/package checks; heldout and resource studies retain failed gates, and repaired-source hosted/current-resource confirmation remains pending.",
+        "baseline": {
+          "qualifiedBetaSource": "4531d71676ba3725297b7332cdabbc31e09f7857",
+          "betaVersion": "0.3.2",
+          "canonicalSchemaVersion": "0.3.0",
+          "historicalNodeTests": 477,
+          "historicalBrowserCases": 183,
+          "historicalFocusedContractChecks": 116,
+          "historicalNativeSvgs": 24,
+          "historicalCountsPooledWithNewRuns": false
+        },
+        "release": {
+          "state": "public_prerelease",
+          "tag": "mermaid-clinical-diagrams-v0.3.2",
+          "releaseId": 507225659,
+          "workflowRun": 53272847839,
+          "automationSource": "4b12b0b4db4240ddc09e11f78b5c1053dd6b24a3",
+          "threeAssetDigestsMatch": true,
+          "independentPostPublicationConsumer": "9/9 pass on third fresh attempt; two ENOTCACHED failures retained",
+          "publishedTarFilesVerified": 43,
+          "reviewArtifactsVerified": 29
+        },
+        "candidate": {
+          "localQualifiedSource": "c94a6f3e95cc1ab3d282f4762e10314b04f8f077",
+          "localEvidenceCheckpoint": "8edc1baa6a18ea3dd786de42724e9fef2a12444f",
+          "priorPublishedHead": "4e2d82c7a52a1a910f44edd3fd07f1b03f94dc1a",
+          "pr": 397,
+          "packageTree": "223169952cbf0c1fff5f62d469528825bf2d95a6",
+          "packageVersion": "0.4.0",
+          "private": true,
+          "canonicalSchemaUnchanged": true,
+          "nodePass": 670,
+          "nodeFail": 0,
+          "nodeSkipped": 0,
+          "coveragePercent": {
+            "line": 99.84,
+            "branch": 96.96,
+            "function": 98.86
+          },
+          "unchangedCoverageFloors": {
+            "line": 90,
+            "branch": 85,
+            "function": 95
+          },
+          "strictImplementation": "pass",
+          "strictPublic": "pass",
+          "freshInstalledConsumerOutcomes": 9,
+          "freshInstalledConsumerExpectedOutcomes": 9,
+          "tarballSha256": "ee09cc1b54dd86d46823e9218f331947dfaf3b1bd90881deafa37c84ead4b6f0",
+          "e4PriorReplay": {
+            "source": "c1293567f892f92efb4ebe8780d09771c0a41a7f",
+            "families": 7,
+            "matrixCells": 221,
+            "transmissionConfigurations": 1189,
+            "maximumAbsoluteError": 0,
+            "tolerance": 1e-12,
+            "analyticalSourceFilesUnchangedInNewCandidate": true,
+            "newRExecutionClaimed": false
+          },
+          "currentCorpus153PathsRestoredFromD": true,
+          "currentDSharedDocumentsReceivedFrom": "a5a25bfcbaf8baeefa067979de33f6b45d623039"
+        },
+        "ownership": {
+          "sharedConductorAndFinalReceiving": "Existing lane D / PR395",
+          "boundedCompatibilityAndQualification": "Programme-completion root / PR397",
+          "productionLaneBranchesModified": false,
+          "proposalOnly": [
+            "manuscript and claim-map reconciliation in stacked PR397"
+          ]
+        },
+        "internalGates": [
+          "Publish/retrieve the repaired candidate and receive its exact-head workflows",
+          "Execute repaired225-case hosted browser suite; preserve prior189/36 results",
+          "Resolve prospective layout-invariant choice without rescoring consumed heldout families",
+          "Freeze/review/run current-source110-slot resource confirmation with unchanged budgets",
+          "Resolve current C five privacy findings through exact-span trusted-producer review; no corpus or consumer override",
+          "Admit expanded E3/E5 only after CM01.9/10 acceptance and an explicit implementation slot",
+          "Reconcile latest experimental findings into D-owned single manuscript, supplement and claim map",
+          "Resolve PM-C05 distinct legal/guardian preservation limit without silently changing canonical0.3.0",
+          "Receive final independent programme panel and protected integration"
+        ],
+        "externalDecisions": [
+          "npm scope/package owner and trusted-publisher authority unverified",
+          "Upstream two-open-PR capacity occupied by9576/9577",
+          "Upstream8839 still vetting:needs human",
+          "Owner clinical assessment not supplied; no other human observations authorised"
+        ],
+        "upstream": {
+          "firstPartyIssue": 1589,
+          "umbrellaIssue": 8839,
+          "preservedCommunityCommit": "680d5514ce73bba29f6350348bb4cb5e1df375ab",
+          "capacityOpenPrs": [
+            9576,
+            9577
+          ],
+          "unrelatedPrsClosed": false
+        },
+        "scopeLimits": [
+          "Synthetic software evaluation only",
+          "No human cohort, clinical deployment or ethics approval claimed",
+          "No journal submission",
+          "No npm publication",
+          "No threshold reductions",
+          "Raw-loss report and successful/failed receipts retained separately",
+          "Current studies and repairs do not turn prior failed criteria into passes",
+          "The16development resource probes are exploratory and not110-slot qualification",
+          "No current genotype, browser, performance or human claim inferred from a different source"
+        ],
+        "completedStudies": {
+          "selectedMutations": {
+            "source": "da2760e8381bcb409c442703941c242c178e1768",
+            "baselines": 14,
+            "syntaxPass": 14,
+            "detected": 14,
+            "surviving": 0,
+            "independentResultReview": "accepted",
+            "scope": "Selected-fault sensitivity, not complete mutation coverage"
+          },
+          "generatedHoldout": {
+            "source": "4e2d82c7a52a1a910f44edd3fd07f1b03f94dc1a",
+            "slots": 36,
+            "endpoints": 258,
+            "pass": 252,
+            "fail": 6,
+            "primarySlotsPass": 18,
+            "primarySlotsTotal": 24,
+            "boundaryPass": 12,
+            "allPassFamilyClusters": 0,
+            "familyClusters": 6,
+            "qualificationEligible": false,
+            "adjustedPassScore": null,
+            "adjudication": "Post-outcome independent review found exact declaration-reversal coordinate invariance stricter than the existing order-sensitive layout contract; frozen failures remain failed.",
+            "prospectiveOwnerDecision": "requested; no answer recorded"
+          },
+          "resourceReplicationR1": {
+            "source": "2cb726ef8a58882d651c032b64a408ca42aab49c",
+            "prospectiveRemoteFreeze": "cdad1f6be5a7052132d4ce1616513724c961ca51",
+            "plannedAndCompleted": 110,
+            "functionalRendersPass": 90,
+            "boundariesPass": 20,
+            "qualifiedSlots": 92,
+            "rssBreaches": 18,
+            "rssCeilingKiB": 111616,
+            "maximumRssKiB": 171928,
+            "pipelineCeilingMs": 29763,
+            "maximumPipelineMs": 2635.214293,
+            "timeoutMs": 30000,
+            "timeouts": 0,
+            "signals": 0,
+            "missingMeasurements": 0,
+            "qualificationEligible": false,
+            "independentResultReview": "Accepted negative evidence; source-specific only"
+          }
+        },
+        "hostedPriorCandidate": {
+          "source": "4e2d82c7a52a1a910f44edd3fd07f1b03f94dc1a",
+          "run": 53278236475,
+          "nodePass": 664,
+          "packedConsumerOutcomes": 9,
+          "nativeSvgs": 24,
+          "browserPass": 189,
+          "browserFail": 36,
+          "failure": "Exact body-label font-size assertion; marker/body role corrected locally with red/green and independent review",
+          "repairedHeadResult": "not yet executed"
+        },
+        "closedInstrumentPreparationGates": [
+          "HPR01-03 corrected before generated holdout execution",
+          "Mutation classifier12controls and durable receipts before14-target replay",
+          "RPR01-05 corrected; pilot and110-slot freeze retrieved before primary"
+        ]
+      }
+    },
+    "auditScope": "Later records read for claim boundaries and source identity only; full local qualification archive not re-audited here."
+  }
+}

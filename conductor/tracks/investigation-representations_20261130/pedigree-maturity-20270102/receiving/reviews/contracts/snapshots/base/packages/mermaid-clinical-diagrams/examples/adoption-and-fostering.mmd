@@ -1,0 +1,24 @@
+pedigree-beta
+data synthetic
+id ADOPTION
+title "[Original synthetic family] ADOPTION"
+accTitle "Original synthetic pedigree: adoption-and-fostering"
+%% Original synthetic example; no patient information.
+source S "[Original synthetic source]"
+person G1 "[Person G1]" symbol=diamond source=S
+person G2 "[Person G2]" symbol=diamond source=S
+person A1 "[Person A1]" symbol=diamond source=S
+person A2 "[Person A2]" symbol=diamond source=S
+person F1 "[Person F1]" symbol=diamond source=S
+person S1 "[Person S1]" symbol=diamond source=S
+person CHILD "[Person CHILD]" symbol=circle source=S
+adoption CHILD status=adopted-in source=S
+person FOSTERED "[Person FOSTERED]" symbol=square source=S
+union GENETIC G1 G2 certainty=reported source=S
+union ADOPTIVE A1 A2 certainty=reported source=S
+parent G1C G1 -> CHILD kind=genetic certainty=reported union=GENETIC source=S
+parent G2C G2 -> CHILD kind=genetic certainty=reported union=GENETIC source=S
+parent A1C A1 -> CHILD kind=adoptive certainty=reported union=ADOPTIVE source=S
+parent A2C A2 -> CHILD kind=adoptive certainty=reported union=ADOPTIVE source=S
+parent F1C F1 -> FOSTERED kind=foster certainty=reported source=S
+parent S1C S1 -> FOSTERED kind=social certainty=reported source=S

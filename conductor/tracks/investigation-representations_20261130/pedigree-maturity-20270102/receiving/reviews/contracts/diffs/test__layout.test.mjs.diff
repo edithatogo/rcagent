@@ -1,0 +1,23 @@
+--- A/packages/mermaid-clinical-diagrams/test/layout.test.mjs
++++ B/packages/mermaid-clinical-diagrams/test/layout.test.mjs
+@@ -56,20 +56,6 @@
+   assert.ok(lines.every(line => line.length <= 22));
+ });
+ 
+-test('native measured wrapping retains literal whitespace and complete Unicode graphemes', () => {
+-  const segmenter = new Intl.Segmenter('und', { granularity: 'grapheme' });
+-  const width = text => [...segmenter.segment(text)].length * 9;
+-  const typography = { font: { family: 'monospace', size: 14, weight: 400 }, ascent: 14, descent: 6, lineHeight: 20,
+-    measurer: { id: 'synthetic-graphemes', width, metrics: () => ({ ascent: 14, descent: 6, lineHeight: 20 }) } };
+-  const source = 'alpha  👨‍👩‍👧‍👦 e\u0301β\tOmega';
+-  const lines = wrapPedigreeText(source, 72, typography);
+-  assert.equal(lines.join(''), source.replaceAll('\t', '    '));
+-  assert.ok(lines.every(line => width(line) <= 72));
+-  assert.ok(lines.some(line => line.includes('👨‍👩‍👧‍👦')));
+-  assert.ok(lines.some(line => line.includes('e\u0301')));
+-  assert.deepEqual(wrapPedigreeText('\r\n\r\n', 72, typography), ['', '', '']);
+-});
+-
+ test('glyph boundary geometry independently satisfies each supplied shape equation', () => {
+   for (const symbol of ['circle', 'square', 'diamond']) {
+     const node = { x: 20, y: 30, symbol };

@@ -1,0 +1,184 @@
+{
+  "schema_version": 1,
+  "source_commit": "7495672192d0c0c5fea158e988b7a18858b330bf",
+  "package_version": "0.4.0",
+  "implementation_and_public_types": "passed",
+  "node_tests": {
+    "tests": 631,
+    "passed": 631,
+    "failed": 0,
+    "skipped": 0,
+    "cancelled": 0,
+    "concurrency": 2,
+    "coverage_percent": {
+      "lines": 99.82,
+      "branches": 97.61,
+      "functions": 99.17
+    },
+    "coverage_floors_percent": {
+      "lines": 90,
+      "branches": 85,
+      "functions": 95
+    },
+    "difference_from_historical_625": "Six received release-automation tests; the older denominator remains preserved."
+  },
+  "installed_package": {
+    "status": "passed",
+    "expected_command_outcomes": 9,
+    "public_exports": 18,
+    "artifact": {
+      "filename": "rcagent-mermaid-clinical-diagrams-0.4.0.tgz",
+      "bytes": 108840,
+      "sha256": "89db3b24e91e9b7add718c95dda5a7c837ca7b15d0db96b5f15a88fba54a1489"
+    },
+    "actual_public_download": false
+  },
+  "prior_attempts": [
+    {
+      "phase": "pre-restart readonly declaration negative control",
+      "exit": 2,
+      "diagnostics": "Three unused @ts-expect-error directives; permits diagnostic writes before repair.",
+      "raw_transient_log_survived": false,
+      "durable_summary": "d-native-20270102.json"
+    },
+    {
+      "phase": "pre-restart npm ci",
+      "exit": 137,
+      "cause": "not_established",
+      "raw_transient_log_survived": false
+    },
+    {
+      "phase": "post-restart installed consumer attempt 1",
+      "exit": 1,
+      "cause": "ENOTCACHED typescript-7.1.2.tgz in reset default npm cache",
+      "retained_record": "a-current-source-qualification/distribution-attempt-1/03-consumer-install.json"
+    }
+  ],
+  "cache_recovery": "Reused existing dependency cache /tmp/pedigree-dependency-cache-3dbb; same offline verifier, unchanged package source and lock. No new provider or package dependency.",
+  "hosted_browser": "pending_not_run_locally",
+  "commands": [
+    {
+      "schema_version": 1,
+      "label": "public-types",
+      "cwd": "/home/agent/cm01-d/rcagent/packages/mermaid-clinical-diagrams",
+      "command": [
+        "npm",
+        "run",
+        "check:types"
+      ],
+      "started_at_utc": "2027-01-02T09:00:49.714560+00:00",
+      "elapsed_seconds": 3.245708866001223,
+      "exit_code": 0,
+      "timed_out": false,
+      "stdout": {
+        "path": "public-types.stdout.txt",
+        "bytes": 238,
+        "sha256": "fd74352130dd7fa80fbaf2890ecad538cbdaac0d6c6c8dc53f0b3e3d4085fdc4"
+      },
+      "stderr": {
+        "path": "public-types.stderr.txt",
+        "bytes": 150,
+        "sha256": "9aac3da9a7039a99c345545c32f286aa65c358d571bfce7e00d94625d095c829"
+      }
+    },
+    {
+      "schema_version": 1,
+      "label": "implementation-types",
+      "cwd": "/home/agent/cm01-d/rcagent/packages/mermaid-clinical-diagrams",
+      "command": [
+        "npm",
+        "run",
+        "check:implementation"
+      ],
+      "started_at_utc": "2027-01-02T09:00:49.828689+00:00",
+      "elapsed_seconds": 3.21499186699657,
+      "exit_code": 0,
+      "timed_out": false,
+      "stdout": {
+        "path": "implementation-types.stdout.txt",
+        "bytes": 253,
+        "sha256": "578ee13199f936d446faf937a5c4b13d01cf2b9612e6ebb65bdb05f1058a6fdc"
+      },
+      "stderr": {
+        "path": "implementation-types.stderr.txt",
+        "bytes": 150,
+        "sha256": "9aac3da9a7039a99c345545c32f286aa65c358d571bfce7e00d94625d095c829"
+      }
+    },
+    {
+      "schema_version": 1,
+      "label": "full-node-coverage",
+      "cwd": "/home/agent/cm01-d/rcagent/packages/mermaid-clinical-diagrams",
+      "command": [
+        "bash",
+        "-c",
+        "node --test-concurrency=2 --experimental-test-coverage --test-coverage-include='src/**/*.mjs' --test-coverage-lines=90 --test-coverage-branches=85 --test-coverage-functions=95 --test test/*.test.mjs"
+      ],
+      "started_at_utc": "2027-01-02T09:01:11.705121+00:00",
+      "elapsed_seconds": 56.21763897900382,
+      "exit_code": 0,
+      "timed_out": false,
+      "stdout": {
+        "path": "full-node-coverage.stdout.txt",
+        "bytes": 52869,
+        "sha256": "44df7729754779e0dc4b694ddf16eebb83968e9145b6d999182af3dd156e8b53"
+      },
+      "stderr": {
+        "path": "full-node-coverage.stderr.txt",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "schema_version": 1,
+      "label": "installed-consumer",
+      "cwd": "/home/agent/cm01-d/rcagent/packages/mermaid-clinical-diagrams",
+      "command": [
+        "node",
+        "scripts/verify-package.mjs",
+        "/home/agent/cm01-d/qualification-a-recovery/distribution-attempt-1"
+      ],
+      "started_at_utc": "2027-01-02T09:06:21.161139+00:00",
+      "elapsed_seconds": 10.096256762000849,
+      "exit_code": 1,
+      "timed_out": false,
+      "stdout": {
+        "path": "installed-consumer.stdout.txt",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr": {
+        "path": "installed-consumer.stderr.txt",
+        "bytes": 149,
+        "sha256": "6c3f46b971d45567566e460322b056e9ef333578a005bf4076c011f7b9fc29f7"
+      }
+    },
+    {
+      "schema_version": 1,
+      "label": "installed-consumer-retry",
+      "cwd": "/home/agent/cm01-d/rcagent/packages/mermaid-clinical-diagrams",
+      "command": [
+        "env",
+        "NPM_CONFIG_CACHE=/tmp/pedigree-dependency-cache-3dbb",
+        "node",
+        "scripts/verify-package.mjs",
+        "/home/agent/cm01-d/qualification-a-recovery/distribution-attempt-2"
+      ],
+      "started_at_utc": "2027-01-02T09:07:23.456962+00:00",
+      "elapsed_seconds": 14.416465689006145,
+      "exit_code": 0,
+      "timed_out": false,
+      "stdout": {
+        "path": "installed-consumer-retry.stdout.txt",
+        "bytes": 147,
+        "sha256": "2c260627c42aeec93f45bb6911863186b362720472dbf9d5b285e8d63e349acc"
+      },
+      "stderr": {
+        "path": "installed-consumer-retry.stderr.txt",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    }
+  ],
+  "scope": "Local source/package qualification only. Does not merge A or qualify a downloaded public release, clinical use, or the complete E2 programme."
+}

@@ -1,0 +1,29 @@
+TAP version 13
+# Subtest: non-genetic and mitochondrial assertions never enter an autosomal inheritance graph
+not ok 1 - non-genetic and mitochondrial assertions never enter an autosomal inheritance graph
+  ---
+  duration_ms: 41.349121
+  type: 'test'
+  location: '/tmp/pedigree-e2-mutation-2ad9753960bb/attempt-1/M06/isolated-package/test/analysis.test.mjs:62:1'
+  failureType: 'testCodeFailure'
+  error: 'The diploid autosomal profile admits at most two explicit genetic parental slots.'
+  code: 'ERR_TEST_FAILURE'
+  name: 'PedigreeInterchangeError'
+  stack: |-
+    fail (file:///tmp/pedigree-e2-mutation-2ad9753960bb/attempt-1/M06/isolated-package/src/analysis.mjs:8:44)
+    projectPedigreeAnalysis (file:///tmp/pedigree-e2-mutation-2ad9753960bb/attempt-1/M06/isolated-package/src/analysis.mjs:58:113)
+    TestContext.<anonymous> (file:///tmp/pedigree-e2-mutation-2ad9753960bb/attempt-1/M06/isolated-package/test/analysis.test.mjs:65:18)
+    Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+    Test.run (node:internal/test_runner/test:1432:25)
+    Test.start (node:internal/test_runner/test:1292:17)
+    startSubtestAfterBootstrap (node:internal/test_runner/harness:358:17)
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 0
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 372.701114

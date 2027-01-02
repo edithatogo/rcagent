@@ -1,0 +1,736 @@
+{
+  "schemaVersion": 1,
+  "references": {
+    "E1": [
+      {
+        "path": "/workspace/scratch/3dbb751abb4c/generated-v2-preparation/evaluation/pedigree/generated-v2/cases.mjs",
+        "sha256": "7edca1b7b22643d94c648c9f55b74d352f03183d0a0a33e4f0cdb6b0883ab649",
+        "bytes": 6666,
+        "selector": "permutation and primarySlots",
+        "startLine": 15,
+        "endLine": 33,
+        "excerpt": "export function permutation(source) {\n  const lines = source.split('\\n');\n  for (const prefix of ['person ', 'parent ']) {\n    const positions = lines.flatMap((line, number) => line.startsWith(prefix) ? [number] : []);\n    const replacement = positions.map(number => lines[number]).reverse();\n    positions.forEach((number, i) => { lines[number] = replacement[i]; });\n  }\n  return lines.join('\\n');\n}\nconst componentPeople = ['Z01', 'Z02', 'Z03'].map((id, i) => ({ id, label: `[Independent component ${id}]`, displaySymbol: ['square', 'circle', 'diamond'][i], sourceRefs: ['S'] }));\nconst componentEdges = ['Z01', 'Z02'].map((parentId, i) => ({ id: `ZR${i + 1}`, kind: 'genetic', parentId, childId: 'Z03', certainty: 'reported', sourceRefs: ['S'] }));\nconst componentSource = componentPeople.map(p => `person ${p.id} ${JSON.stringify(p.label)} symbol=${p.displaySymbol} source=S`).concat(componentEdges.map(p => `parent ${p.id} ${p.parentId} -> ${p.childId} certainty=reported source=S`)).join('\\n') + '\\n';\nexport function primarySlots() {\n  return index.cases.flatMap(entry => {\n    const source = read(entry.source); const oracle = JSON.parse(read(entry.oracle));\n    const rows = [{ id: `${entry.id}-original`, family: entry.id, transformation: 'original', source, oracle }];\n    rows.push({ id: `${entry.id}-renamed`, family: entry.id, transformation: 'renamed', source: renameSource(source), oracle: renameValue(oracle) });\n    const permuted = structuredClone(oracle); permuted.document.persons.reverse(); permuted.document.parentages.reverse();\n    rows.push({ id: `${entry.id}-permuted`, family: entry.id, transformation: 'permuted', source: permutation(source), oracle: permuted });"
+      },
+      {
+        "path": "/workspace/scratch/3dbb751abb4c/generated-v2-preparation/evaluation/pedigree/generated-v2/assertions.mjs",
+        "sha256": "05c4a55bbcbe7b4e3d96ac60276ee080a049f715c5dbcda48db580a8dfffc8e2",
+        "bytes": 22740,
+        "selector": "node geometry projection",
+        "startLine": 4,
+        "endLine": 7,
+        "excerpt": "export const ordered = values => [...values].sort();\nexport const sortedById = values => [...values].sort((a, b) => a.id < b.id ? -1 : a.id > b.id ? 1 : 0);\nexport const normalized = doc => ({ ...doc, persons: sortedById(doc.persons), parentages: sortedById(doc.parentages), unions: sortedById(doc.unions) });\nexport const geometry = layout => ({ nodes: sortedById(layout.nodes.map(({ id, x, y, radius, width, height, box, rank, symbol }) => ({ id, x, y, radius, width, height, box, rank, symbol }))), parentages: sortedById(layout.parentages), unions: sortedById(layout.unions), multipleBirths: sortedById(layout.multipleBirths) });"
+      },
+      {
+        "path": "/workspace/scratch/3dbb751abb4c/generated-v2-preparation/evaluation/pedigree/generated-v2/assertions.mjs",
+        "sha256": "05c4a55bbcbe7b4e3d96ac60276ee080a049f715c5dbcda48db580a8dfffc8e2",
+        "bytes": 22740,
+        "selector": "checkMetamorphic",
+        "startLine": 154,
+        "endLine": 162,
+        "excerpt": "export function checkMetamorphic(slot, base, layout, light) {\n  assert.ok(base?.layout && layout && base.light && light, 'Requires passed original and transformed graph observations');\n  if (slot.transformation === 'renamed') { assert.deepEqual(normalized(unrename(slot.oracle.document)), normalized(base.oracle.document)); assert.deepEqual(unrename(geometry(layout)), geometry(base.layout)); assert.deepEqual(unrename(light), base.light); }\n  if (slot.transformation === 'permuted') { assert.deepEqual(normalized(slot.oracle.document), normalized(base.oracle.document)); assert.deepEqual(geometry(layout).nodes, geometry(base.layout).nodes); assert.deepEqual(light.persons, base.light.persons); }\n  if (slot.transformation === 'disconnected') {\n    const originalIds = new Set(base.oracle.document.persons.map(person => person.id)); const retained = { ...slot.oracle.document, persons: slot.oracle.document.persons.filter(person => originalIds.has(person.id)), parentages: slot.oracle.document.parentages.filter(edge => !edge.id.startsWith('ZR')) };\n    assert.deepEqual(normalized(retained), normalized(base.oracle.document));\n    for (const node of base.layout.nodes) { const transformed = layout.nodes.find(item => item.id === node.id); assert.equal(transformed.rank, node.rank, `${node.id} generation survives disconnected addition`); assert.equal(transformed.symbol, node.symbol); }\n    const identity = edge => JSON.stringify([edge.id, edge.parentId, edge.childId, edge.kind, edge.certainty]); assert.deepEqual(ordered(light.parentages.filter(edge => !edge.id.startsWith('ZR')).map(identity)), ordered(base.light.parentages.map(identity)));"
+      },
+      {
+        "path": "/workspace/scratch/3dbb751abb4c/generated-v2-preparation/evaluation/pedigree/generated-v2/PROTOCOL.md",
+        "sha256": "1476f6bb5907aeb4025f4aedef05f4d89228ac545cb66d8da818ecbee5210c99",
+        "bytes": 17432,
+        "selector": "transformation contract",
+        "startLine": 114,
+        "endLine": 133,
+        "excerpt": "There are **24 primary slots in six family clusters**, in the following order\nwithin each family. All are prospectively expected to accept. A failure is kept\nin its scheduled slot; no replacement case or alternative seed is allowed.\n\n1. Original literal source and independent canonical ledger.\n2. Identity rename A01-A99 to B01-B99, preserving string length and identifier\n   order. Rename unquoted source identifiers and all ledger references/map keys;\n   preserve quoted labels and their original Unicode/spacing exactly.\n3. Reverse only person-declaration order and parentage-declaration order.\n   Preserve all meaningful condition, birth-group, member and observation order.\n4. Add a disconnected, explicitly authored trio Z01/Z02/Z03 with two genetic\n   edges and no inferred union. This remains a variant of the original family.\n\nFor renaming, normalize the inverse IDs and require semantic and graphical\ngeometry equality. For declaration permutation, require semantic equality and\nunchanged person glyph geometry/ranks; line-lane ordering may vary while each\nactual source edge must still pass its independent endpoint checks. For the\nadded component, require unchanged original semantic assertions, glyph kinds,\ngeneration ranks and supplied birth order; global translation/reflow is allowed.\nAll transformed cases independently undergo the complete source/graph checks."
+      },
+      {
+        "path": "/workspace/scratch/3dbb751abb4c/generated-v2-preparation/evaluation/pedigree/generated-v2/PROTOCOL.md",
+        "sha256": "1476f6bb5907aeb4025f4aedef05f4d89228ac545cb66d8da818ecbee5210c99",
+        "bytes": 17432,
+        "selector": "primary accounting gate",
+        "startLine": 195,
+        "endLine": 207,
+        "excerpt": "Run every planned slot exactly once, accounting for every endpoint. A failed\nendpoint is retained with its error, raw input, independent ledger and all\navailable output. A downstream paired endpoint lacking a valid observation is\nmarked **blocked**, rather than counted as an independent product failure.\nA slot passes only when every scheduled endpoint passes. A family passes only\nwhen its four primary variants all pass. Report raw counts, per-stratum counts,\nall six family results, and every failed/blocked endpoint. Do not report an\ninferential confidence interval, population rate or human usability statistic.\nThe engineering acceptance gate is 24/24 primary slots, 6/6 family clusters,\n12/12 boundary slots, no unaccounted attempt, no input mutation, unchanged final\nsource/dependency identities, and independent agent-panel resolution of material\nfindings. This adds evidence; it does not\nreplace existing acceptance thresholds or other programme gates."
+      },
+      {
+        "path": "/workspace/scratch/3dbb751abb4c/generated-v2-preparation/evaluation/pedigree/generated-v2/PROTOCOL.md",
+        "sha256": "1476f6bb5907aeb4025f4aedef05f4d89228ac545cb66d8da818ecbee5210c99",
+        "bytes": 17432,
+        "selector": "adjudication and development reduction",
+        "startLine": 225,
+        "endLine": 243,
+        "excerpt": "qualifies an attempt. Do not resume into or overwrite the same output directory.\nAny authorized rerun is a separate attempt, and the first attempt remains visible.\nOn a failure, classify source/ledger error, harness error, product behavior or\ninfrastructure error against the frozen contract before changing anything. An\nincorrect expected answer is not silently corrected into a primary success.\nA case that informs a repair is thereafter a consumed development/regression\ncase; a corrected rerun cannot be relabelled a fresh holdout success.\n\nTriggered reduction is a separately receipted development investigation. Start\nfrom the failing original input, preserve the smallest explicit failed semantic\nassertion, and consider unrelated terminal people in descending identifier order,\nthen unrelated annotation declarations in reverse source order. Try at most\n20 removals per failing family, retain every candidate/digest/result, and accept a\nremoval only when the same material failure and a coherent intended source\nassertion remain. Stop when no attempted removal preserves that failure or the\ncap is reached. Dependent declarations must be removed together and documented;\nno generated expected answer may replace the literal ledger. Report an unreduced\nfailure honestly if reduction cannot preserve the relevant construct. Primary\nscores never change because of reduction."
+      }
+    ],
+    "E2": [
+      {
+        "path": "/workspace/scratch/3dbb751abb4c/evidence/heldout-generated-v2-attempt-1/summary.json",
+        "sha256": "ae4869ed82a64a761abd09ded49b1b8688864d1193ed4d687d8376e7ae4c97dc",
+        "bytes": 46859,
+        "selector": "original retained receipt"
+      },
+      {
+        "path": "/workspace/scratch/3dbb751abb4c/evidence/heldout-generated-v2-attempt-1/attempt-accounting.json",
+        "sha256": "fc30ede6630db2ae49a1a71709fe5d35d2849a804247d428796cf80757645d35",
+        "bytes": 63229,
+        "selector": "original retained receipt"
+      },
+      {
+        "path": "/workspace/scratch/3dbb751abb4c/evidence/heldout-generated-v2-attempt-1/source-binding.json",
+        "sha256": "a47a0a1fbdfbff9a94490fa0f78fbf69b44f0b03969cfc78789db813907a9815",
+        "bytes": 1115,
+        "selector": "original retained receipt"
+      },
+      {
+        "path": "/workspace/scratch/3dbb751abb4c/evidence/heldout-generated-v2-attempt-1/binding-closure.json",
+        "sha256": "75d9bd70544c2306de3ed3af48f22ee8154beeb8235e2248ec6b3bdbcfe98dfb",
+        "bytes": 10869,
+        "selector": "original retained receipt"
+      },
+      {
+        "path": "/workspace/scratch/3dbb751abb4c/evidence/heldout-generated-v2-attempt-1/attempt-records/H01-permuted/metamorphic-semantic-and-graphical-invariance.completion.json",
+        "sha256": "43e21e99a9ec5c64354ab446d0e1c4f3f400fa7cce6db2c2ceb4fa548893e9ed",
+        "bytes": 7665,
+        "selector": "durable failure completion"
+      },
+      {
+        "path": "/workspace/scratch/3dbb751abb4c/evidence/heldout-generated-v2-attempt-1/attempt-records/H02-permuted/metamorphic-semantic-and-graphical-invariance.completion.json",
+        "sha256": "9b930d80be8899023c46cb4cb43aa569760ae95a742caebf08f5816d0ec227c3",
+        "bytes": 7129,
+        "selector": "durable failure completion"
+      },
+      {
+        "path": "/workspace/scratch/3dbb751abb4c/evidence/heldout-generated-v2-attempt-1/attempt-records/H03-permuted/metamorphic-semantic-and-graphical-invariance.completion.json",
+        "sha256": "42b89b18796981932105a1370a04e8642d74303c90f837d09816ba459295f57a",
+        "bytes": 7649,
+        "selector": "durable failure completion"
+      },
+      {
+        "path": "/workspace/scratch/3dbb751abb4c/evidence/heldout-generated-v2-attempt-1/attempt-records/H04-permuted/metamorphic-semantic-and-graphical-invariance.completion.json",
+        "sha256": "3b69902fef9155ba28e63f0eeeaf342774dde8ff0e14210821dbe845913962e6",
+        "bytes": 8191,
+        "selector": "durable failure completion"
+      },
+      {
+        "path": "/workspace/scratch/3dbb751abb4c/evidence/heldout-generated-v2-attempt-1/attempt-records/H05-permuted/metamorphic-semantic-and-graphical-invariance.completion.json",
+        "sha256": "bae2329c73ea919250d677e9b9bc45bbeeedb728a4e0aea3eaf0995cf24f0be8",
+        "bytes": 8215,
+        "selector": "durable failure completion"
+      },
+      {
+        "path": "/workspace/scratch/3dbb751abb4c/evidence/heldout-generated-v2-attempt-1/attempt-records/H06-permuted/metamorphic-semantic-and-graphical-invariance.completion.json",
+        "sha256": "036af6334f117a266baef209e1388fa0ac5e2f81c2c3efbcd9d1b7557f2bd39e",
+        "bytes": 6595,
+        "selector": "durable failure completion"
+      }
+    ],
+    "E3": [
+      {
+        "path": "/tmp/pedigree-evaluation-candidate-4e2/packages/mermaid-clinical-diagrams/contract.json",
+        "sha256": "646803b039228606eb8d60118f5e97c290142f372da9292290e2feb1cace2b92",
+        "bytes": 14503,
+        "selector": "PED-LAYOUT-001",
+        "startLine": 154,
+        "endLine": 162,
+        "excerpt": "        \"id\": \"PED-LAYOUT-001\",\n        \"verification_kind\": \"behavior\",\n        \"capabilities\": [\n          \"layout\"\n        ],\n        \"guarantee\": \"Layout preserves record identities and finite geometry with explicit family relationships.\",\n        \"positive\": \"Check independently specified parent-child placement and identity preservation.\",\n        \"negative\": \"Reject an invalid model before producing geometry.\"\n      },"
+      },
+      {
+        "path": "/tmp/pedigree-evaluation-candidate-4e2/packages/mermaid-clinical-diagrams/docs/contract-testing.md",
+        "sha256": "647997feeffd72187441ce6f981d57cf5a61e285d05d6e8582274ebf68582114",
+        "bytes": 6651,
+        "selector": "PED-LAYOUT-001",
+        "startLine": 37,
+        "endLine": 37,
+        "excerpt": "| `PED-LAYOUT-001` | Person identities, finite geometry and explicit family placement |"
+      },
+      {
+        "path": "/tmp/pedigree-evaluation-candidate-4e2/packages/mermaid-clinical-diagrams/docs/pedigree-v0.md",
+        "sha256": "3c99f3e8f492a9342ade27d2c33464f18fcab8cebef3e65881d721e6fe3bf23a",
+        "bytes": 13464,
+        "selector": "source classification independent of declaration order",
+        "startLine": 28,
+        "endLine": 32,
+        "excerpt": "Every document declares `data synthetic` or `data clinical`. Synthetic is a\nstatement about supplied input, not verified anonymisation. Clinical input\nrequires the explicit host policy described in\n[interchange and admission](interchange-and-admission.md). Source records are\nclassified consistently with the document, independent of declaration order."
+      },
+      {
+        "path": "/tmp/pedigree-evaluation-candidate-4e2/packages/mermaid-clinical-diagrams/docs/pedigree-v0.md",
+        "sha256": "3c99f3e8f492a9342ade27d2c33464f18fcab8cebef3e65881d721e6fe3bf23a",
+        "bytes": 13464,
+        "selector": "explicit family and supplied sibling-order contract",
+        "startLine": 199,
+        "endLine": 204,
+        "excerpt": "A union creates no child. Shared genetic descent requires complete explicit\nparentage with consistent union associations. Null slots, partial parents,\ndifferent unions and alternatives do not manufacture a second parent. Supplied\nsibling order applies within explicit genetic or reported adoptive parent sets.\nMissing order remains disclosed. Layout aligns compatible generations, routes\nintergenerational links and reserves space for long labels and all reading rows."
+      },
+      {
+        "path": "/tmp/pedigree-evaluation-candidate-4e2/packages/mermaid-clinical-diagrams/docs/symbol-profile.md",
+        "sha256": "3b3d4df3ca6bd2bb135d28c7d434bcefeb78a730d228781cfe908b14d6ec7fd0",
+        "bytes": 9814,
+        "selector": "Sibling order",
+        "startLine": 40,
+        "endLine": 40,
+        "excerpt": "| Sibling order | 2008 | Honour supplied order within declared family grouping; no inferred chronology |"
+      },
+      {
+        "path": "/tmp/pedigree-evaluation-candidate-4e2/packages/mermaid-clinical-diagrams/docs/interchange-and-admission.md",
+        "sha256": "70c8e06212b00a81a99695050ae0d4e244751268ca8af476c36fea8e53906abc",
+        "bytes": 18030,
+        "selector": "array order in canonical replay contract",
+        "startLine": 133,
+        "endLine": 138,
+        "excerpt": "`reconstructPedigreeFromReceipt(data, receipt, { admission })` validates the\ncanonical source and repeats the named projection. It requires target/receipt\nconsistency before returning a separate source copy. JSON object property order\nis immaterial, while array order and values are significant; FAM text is compared\nexactly. This is **replay consistency, not authentication**. A jointly altered\nsource, target and receipt are not independently verified historical evidence."
+      }
+    ],
+    "E4": [
+      {
+        "path": "/tmp/pedigree-evaluation-candidate-4e2/packages/mermaid-clinical-diagrams/src/layout.mjs",
+        "sha256": "ef80c2cbb77a2f7e5f2b194fddd0cd1e7611b33245c4343a7eaa52267c4817bb",
+        "bytes": 38242,
+        "selector": "explicit birth-order constraints and preference resolution",
+        "startLine": 249,
+        "endLine": 275,
+        "excerpt": "function orderRow(people, groups, preference) {\n  const ids = new Set(people.map(person => person.id));\n  /** @type {Map<string, Set<string>>} */\n  const before = new Map(people.map(person => [person.id, new Set()]));\n  const incoming = new Map(people.map(person => [person.id, 0]));\n  for (const members of groups.values()) {\n    const ordered = members.filter(person => ids.has(person.id) && person.birthOrder !== undefined)\n      .sort((a, b) => required(a.birthOrder, 'birth order') - required(b.birthOrder, 'birth order'));\n    for (let i = 1; i < ordered.length; i += 1) {\n      const previous = required(ordered[i - 1], 'previous sibling').id; const next = required(ordered[i], 'next sibling').id;\n      if (!required(before.get(previous), 'sibling ordering').has(next)) {\n        required(before.get(previous), 'sibling ordering').add(next); incoming.set(next, required(incoming.get(next), 'incoming ordering') + 1);\n      }\n    }\n  }\n  const byId = new Map(people.map(person => [person.id, person]));\n  const ready = people.filter(person => incoming.get(person.id) === 0);\n  const result = [];\n  while (ready.length) {\n    ready.sort((a, b) => required(preference.get(a.id), 'ordering preference') - required(preference.get(b.id), 'ordering preference'));\n    const person = required(ready.shift(), 'ready person'); result.push(person);\n    for (const id of required(before.get(person.id), 'sibling ordering')) {\n      incoming.set(id, required(incoming.get(id), 'incoming ordering') - 1);\n      if (incoming.get(id) === 0) ready.push(required(byId.get(id), 'ordered person'));\n    }\n  }\n  if (result.length !== people.length) throw new Error('Conflicting pedigree birth-order constraints.');"
+      },
+      {
+        "path": "/tmp/pedigree-evaluation-candidate-4e2/packages/mermaid-clinical-diagrams/src/layout.mjs",
+        "sha256": "ef80c2cbb77a2f7e5f2b194fddd0cd1e7611b33245c4343a7eaa52267c4817bb",
+        "bytes": 38242,
+        "selector": "rows initially select from person array",
+        "startLine": 315,
+        "endLine": 318,
+        "excerpt": "  const { ranks, components } = generationMap(document);\n  const { parents, groups } = completeSibships(document);\n  const count = Math.max(...ranks.values()) + 1;\n  const rows = Array.from({ length: count }, (_, rank) => ({ rank, busTop: 0, top: 0, bottom: 0, persons: document.persons.filter(person => ranks.get(person.id) === rank) }));"
+      },
+      {
+        "path": "/tmp/pedigree-evaluation-candidate-4e2/packages/mermaid-clinical-diagrams/src/layout.mjs",
+        "sha256": "ef80c2cbb77a2f7e5f2b194fddd0cd1e7611b33245c4343a7eaa52267c4817bb",
+        "bytes": 38242,
+        "selector": "originalOrder and component/person placement preferences",
+        "startLine": 363,
+        "endLine": 387,
+        "excerpt": "  const originalOrder = new Map(document.persons.map((person, index) => [person.id, index]));\n  for (const row of rows) {\n    const incomingCount = [...families.values()].filter(family => family.rank === row.rank).length\n      + document.parentages.filter(relation => ranks.get(relation.childId) === row.rank\n        && (!familyByChild.has(relation.childId) || relation.kind !== 'genetic' || relation.hypothesisId)).length;\n    const rowUnions = document.unions.filter(union => union.memberIds.every(id => ranks.get(id) === row.rank));\n    /** @type {Map<string, number>} */\n    const preference = new Map();\n    /** @type {Map<string, number[]>} */\n    const componentMean = new Map();\n    for (const person of row.persons) {\n      const stated = required(parents.get(person.id), 'person parentages').filter(relation => !relation.hypothesisId);\n      const adopted = stated.filter(relation => relation.kind === 'adoptive');\n      const values = (adopted.length ? adopted : stated).map(relation => relation.parentId === null ? undefined : byId.get(relation.parentId)?.x).filter(value => value !== undefined);\n      const key = required(components.get(person.id), 'component');\n      if (!componentMean.has(key)) componentMean.set(key, []);\n      required(componentMean.get(key), 'component positions').push(...values);\n    }\n    const sortedComponents = [...componentMean].sort(([a, av], [b, bv]) => {\n      /** @param {number[]} values @param {string} fallback */\n      const mean = (values, fallback) => values.length ? values.reduce((sum, value) => sum + value, 0) / values.length : required(originalOrder.get(fallback), 'original order') * (NODE_WIDTH + GAP);\n      return mean(av, a) - mean(bv, b) || required(originalOrder.get(a), 'original order') - required(originalOrder.get(b), 'original order');\n    }).map(([key]) => key);\n    for (const person of row.persons) preference.set(person.id, sortedComponents.indexOf(required(components.get(person.id), 'component')) * 1000 + required(originalOrder.get(person.id), 'original order'));\n    row.persons = orderRow(row.persons, groups, preference);"
+      },
+      {
+        "path": "/workspace/scratch/3dbb751abb4c/evidence/heldout-adjudication/git-line-origin-receipt.json",
+        "sha256": "93ab5f0ccee44bb9930904c0d883b600c5eeda2eb5fd85082b225781a2e5eb4d",
+        "bytes": 4929,
+        "selector": "local Git history of pre-existing code and documentation"
+      }
+    ],
+    "E5": [
+      {
+        "path": "/tmp/pedigree-evaluation-candidate-4e2/packages/mermaid-clinical-diagrams/test/generated-robustness.test.mjs",
+        "sha256": "b9c5471f47a60cd031e41ab8ad9af6773e92bacde46aa6a312f776491855acf2",
+        "bytes": 8244,
+        "selector": "distinct identity-renaming geometry and declaration-reversal analytical checks",
+        "startLine": 30,
+        "endLine": 65,
+        "excerpt": "    // Same-length, order-preserving IDs avoid conflating semantic renaming with\n    // changed text measurement. Compare outputs after applying the inverse map.\n    const mapping = new Map(document.persons.map(person => [person.id, `Q${person.id.slice(1)}`]));\n    const inverse = new Map([...mapping].map(([before, after]) => [after, before]));\n    const changed = renamed(document, mapping);\n    assert.equal(validatePedigree(changed).valid, true);\n    assert.deepEqual(deserializePedigree(serializePedigree(changed)), changed);\n    assert.deepEqual(renamed(projectPedigreeAnalysis(changed, projection).rows, inverse), projectPedigreeAnalysis(document, projection).rows);\n    assert.deepEqual(renamed(geometry(layoutPedigree(changed)), inverse), geometry(layoutPedigree(document)));\n    const reordered = structuredClone(document); reordered.persons.reverse(); reordered.parentages.reverse();\n    assert.equal(validatePedigree(reordered).valid, true);\n    assert.deepEqual(projectPedigreeAnalysis(reordered, projection).rows, projectPedigreeAnalysis(document, projection).rows);\n    for (const candidate of [document, changed, reordered]) {\n      const layout = layoutPedigree(candidate);\n      assert.ok(Number.isFinite(layout.width) && Number.isFinite(layout.height) && layout.width > 0 && layout.height > 0);\n      assert.deepEqual(sorted(layout.nodes.map(node => node.id)), sorted(candidate.persons.map(person => person.id)));\n      assert.deepEqual(sorted(layout.parentages.map(edge => edge.id)), sorted(candidate.parentages.map(edge => edge.id)));\n      for (const node of layout.nodes) {\n        assert.ok([node.x, node.y, node.box.x, node.box.y, node.box.width, node.box.height].every(Number.isFinite));\n        assert.ok(node.box.x >= 0 && node.box.y >= 0 && node.box.x + node.box.width <= layout.width && node.box.y + node.box.height <= layout.height);\n      }\n      for (let i = 0; i < layout.nodes.length; i += 1) for (let j = i + 1; j < layout.nodes.length; j += 1) {\n        const a = layout.nodes[i].box; const b = layout.nodes[j].box;\n        assert.equal(a.x < b.x + b.width && b.x < a.x + a.width && a.y < b.y + b.height && b.y < a.y + a.height, false, 'person annotation boxes overlap');\n      }\n      for (const edge of layout.parentages) {\n        assert.ok(edge.points.every(point => Number.isFinite(point.x) && Number.isFinite(point.y)));\n        const supplied = candidate.parentages.find(item => item.id === edge.id);\n        assert.ok(supplied, 'geometry edge must identify a supplied source assertion');\n        assert.equal(edge.childId, supplied.childId); assert.equal(edge.parentId, supplied.parentId); assert.equal(edge.kind, supplied.kind);\n        const child = layout.nodes.find(node => node.id === supplied.childId); const end = edge.points.at(-1);\n        assert.equal(end.x, child.x); assert.equal(end.y, child.y - child.radius);\n      }\n      const xml = dom(renderPedigree(candidate, { id: `e2-${topology}-${seed}` }));\n      assert.deepEqual(JSON.parse(xml.querySelector('.pedigree-source-metadata').textContent).source, candidate);\n      assert.deepEqual(sorted([...xml.querySelectorAll('.pedigree-person')].map(node => node.getAttribute('data-id'))), sorted(candidate.persons.map(person => person.id)));"
+      }
+    ],
+    "E6": [
+      {
+        "path": "/workspace/scratch/3dbb751abb4c/evidence/heldout-adjudication/recorded-observations.json",
+        "sha256": "b6ce3cdf35737674a6b25309a4d653d9b9bd2a5c0e465a08fc62b15140e4a166",
+        "bytes": 60636,
+        "selector": "read-only independent comparison"
+      },
+      {
+        "path": "/workspace/scratch/3dbb751abb4c/evidence/heldout-generated-v2-attempt-1/H01-original/input.mmd",
+        "sha256": "dc094135604f770d4aae4a893b8f9b07d732f16b38128aaaa6a60e2c95a9a9cd",
+        "bytes": 1844,
+        "selector": "retained primary observation"
+      },
+      {
+        "path": "/workspace/scratch/3dbb751abb4c/evidence/heldout-generated-v2-attempt-1/H01-original/parsed.json",
+        "sha256": "ea6cd0e18cc53cbf6ddbd9e67779809be9137c83fae96b1869df753709179424",
+        "bytes": 5918,
+        "selector": "retained primary observation"
+      },
+      {
+        "path": "/workspace/scratch/3dbb751abb4c/evidence/heldout-generated-v2-attempt-1/H01-original/layout.json",
+        "sha256": "e415016cbb0cfe5b4f8829808f2c056d9a1a8d2d1a599b20e76e78409e5af089",
+        "bytes": 34702,
+        "selector": "retained primary observation"
+      },
+      {
+        "path": "/workspace/scratch/3dbb751abb4c/evidence/heldout-generated-v2-attempt-1/H01-original/independent-oracle.json",
+        "sha256": "7c24940a11cc6df65b170dd5cd67ea1ff728f025f82f4d0a24239e1d21fab2c2",
+        "bytes": 6797,
+        "selector": "retained primary observation"
+      },
+      {
+        "path": "/workspace/scratch/3dbb751abb4c/evidence/heldout-generated-v2-attempt-1/H01-original/default-observations.json",
+        "sha256": "aa7b274f3beffc01cfff561e1d948b390902f66818bc06d47deb8ece596fe43b",
+        "bytes": 10206,
+        "selector": "retained primary observation"
+      },
+      {
+        "path": "/workspace/scratch/3dbb751abb4c/evidence/heldout-generated-v2-attempt-1/H01-original/receipt.json",
+        "sha256": "e3576ff2b49975536d67ccd24900ee925eb5133e66c51a3b8ac23abb72cbe732",
+        "bytes": 2662,
+        "selector": "retained primary observation"
+      },
+      {
+        "path": "/workspace/scratch/3dbb751abb4c/evidence/heldout-generated-v2-attempt-1/H01-permuted/input.mmd",
+        "sha256": "a9ea63c61d6e015914f0f3699bbf5a4ee21ca79638b21ccef76171a2b760e2c9",
+        "bytes": 1844,
+        "selector": "retained primary observation"
+      },
+      {
+        "path": "/workspace/scratch/3dbb751abb4c/evidence/heldout-generated-v2-attempt-1/H01-permuted/parsed.json",
+        "sha256": "3d5c88317a20f957225329bd7b5959515b50c5cb0ac1eb416c393d1d8b223941",
+        "bytes": 5918,
+        "selector": "retained primary observation"
+      },
+      {
+        "path": "/workspace/scratch/3dbb751abb4c/evidence/heldout-generated-v2-attempt-1/H01-permuted/layout.json",
+        "sha256": "313069dd0eca6fad27754dfc9ddc760eb9e425e767ed4f3dc7284047ec866b98",
+        "bytes": 34725,
+        "selector": "retained primary observation"
+      },
+      {
+        "path": "/workspace/scratch/3dbb751abb4c/evidence/heldout-generated-v2-attempt-1/H01-permuted/independent-oracle.json",
+        "sha256": "20be2fea306d420a565799e68cf64a857dcb73732510dee4dc6fb93d12be44aa",
+        "bytes": 6797,
+        "selector": "retained primary observation"
+      },
+      {
+        "path": "/workspace/scratch/3dbb751abb4c/evidence/heldout-generated-v2-attempt-1/H01-permuted/default-observations.json",
+        "sha256": "f3b624e4ee051611af8135465ad930c61c0489c9706f57173a68bf9163b1b38d",
+        "bytes": 10228,
+        "selector": "retained primary observation"
+      },
+      {
+        "path": "/workspace/scratch/3dbb751abb4c/evidence/heldout-generated-v2-attempt-1/H01-permuted/receipt.json",
+        "sha256": "ca553ec33d5ca8d226b01dc6c52dd22f9d04ff74223f1fd64cf228d3d6bc1996",
+        "bytes": 10330,
+        "selector": "retained primary observation"
+      },
+      {
+        "path": "/workspace/scratch/3dbb751abb4c/evidence/heldout-generated-v2-attempt-1/H02-original/input.mmd",
+        "sha256": "c7150fed0bc10f8444767c946d68bc1cebd237122487c2ce78c8f9bcb3eeab22",
+        "bytes": 1877,
+        "selector": "retained primary observation"
+      },
+      {
+        "path": "/workspace/scratch/3dbb751abb4c/evidence/heldout-generated-v2-attempt-1/H02-original/parsed.json",
+        "sha256": "bae22675c321a739e905886256550cb300f8ed4180c0d26dae8680c73ff15547",
+        "bytes": 5892,
+        "selector": "retained primary observation"
+      },
+      {
+        "path": "/workspace/scratch/3dbb751abb4c/evidence/heldout-generated-v2-attempt-1/H02-original/layout.json",
+        "sha256": "fb5b9d9c020d62b99da50ef7db9c8620000cd22937a26cd7320c05f6ff0bcad0",
+        "bytes": 34137,
+        "selector": "retained primary observation"
+      },
+      {
+        "path": "/workspace/scratch/3dbb751abb4c/evidence/heldout-generated-v2-attempt-1/H02-original/independent-oracle.json",
+        "sha256": "f58acd6ec6f17b8e80697b96a5e226ce7c1111f7a67218a6680c2bbe25d53513",
+        "bytes": 6663,
+        "selector": "retained primary observation"
+      },
+      {
+        "path": "/workspace/scratch/3dbb751abb4c/evidence/heldout-generated-v2-attempt-1/H02-original/default-observations.json",
+        "sha256": "460ba9ad73e1ba12716644046edef0f383f51fdb3d6e9635d57f18a8c7c5df09",
+        "bytes": 10368,
+        "selector": "retained primary observation"
+      },
+      {
+        "path": "/workspace/scratch/3dbb751abb4c/evidence/heldout-generated-v2-attempt-1/H02-original/receipt.json",
+        "sha256": "f12dc8be0772d32af196fe3179edc5d825a28c74cef1a6c8808eb4fc324dd829",
+        "bytes": 2662,
+        "selector": "retained primary observation"
+      },
+      {
+        "path": "/workspace/scratch/3dbb751abb4c/evidence/heldout-generated-v2-attempt-1/H02-permuted/input.mmd",
+        "sha256": "239ee5c5b5e1fa782d46f37c243b828b2ed6915da291a12227d86ea721d1e8ef",
+        "bytes": 1877,
+        "selector": "retained primary observation"
+      },
+      {
+        "path": "/workspace/scratch/3dbb751abb4c/evidence/heldout-generated-v2-attempt-1/H02-permuted/parsed.json",
+        "sha256": "cd82c8e237a48efcf22544fca56eb78e1e7529778b6b8465e77021ee436811f8",
+        "bytes": 5892,
+        "selector": "retained primary observation"
+      },
+      {
+        "path": "/workspace/scratch/3dbb751abb4c/evidence/heldout-generated-v2-attempt-1/H02-permuted/layout.json",
+        "sha256": "deece2f097177096e7b1495a90605fc2fc7d5e44e54293261366f9eab4c471f8",
+        "bytes": 34124,
+        "selector": "retained primary observation"
+      },
+      {
+        "path": "/workspace/scratch/3dbb751abb4c/evidence/heldout-generated-v2-attempt-1/H02-permuted/independent-oracle.json",
+        "sha256": "de56e2820a9799337894ebd4ed6fca9aa35f0148165ac97a4d591e2fac0b9b00",
+        "bytes": 6663,
+        "selector": "retained primary observation"
+      },
+      {
+        "path": "/workspace/scratch/3dbb751abb4c/evidence/heldout-generated-v2-attempt-1/H02-permuted/default-observations.json",
+        "sha256": "42ceb5a82d3b1301ee3fe98226b2b6b409742930cd1853678cea1d64dff385c4",
+        "bytes": 10361,
+        "selector": "retained primary observation"
+      },
+      {
+        "path": "/workspace/scratch/3dbb751abb4c/evidence/heldout-generated-v2-attempt-1/H02-permuted/receipt.json",
+        "sha256": "782a4bce7b69db8934a845a830c2341512a866eb5634ae4ee1493cdafc3fa1b8",
+        "bytes": 9794,
+        "selector": "retained primary observation"
+      },
+      {
+        "path": "/workspace/scratch/3dbb751abb4c/evidence/heldout-generated-v2-attempt-1/H03-original/input.mmd",
+        "sha256": "0d67216419993078850f58e7ea5337bff6fa827142bc68c1188201566a76d36d",
+        "bytes": 1917,
+        "selector": "retained primary observation"
+      },
+      {
+        "path": "/workspace/scratch/3dbb751abb4c/evidence/heldout-generated-v2-attempt-1/H03-original/parsed.json",
+        "sha256": "99ba1037cf981362bf878d85cac6ef57f18b223d468415bbbdf38a0e6de27189",
+        "bytes": 5536,
+        "selector": "retained primary observation"
+      },
+      {
+        "path": "/workspace/scratch/3dbb751abb4c/evidence/heldout-generated-v2-attempt-1/H03-original/layout.json",
+        "sha256": "efffea289850c5f90c7c519599e88d2c940d7df69d24fa7b0fece0d55de15204",
+        "bytes": 33607,
+        "selector": "retained primary observation"
+      },
+      {
+        "path": "/workspace/scratch/3dbb751abb4c/evidence/heldout-generated-v2-attempt-1/H03-original/independent-oracle.json",
+        "sha256": "a9459425f1d88e7b46afc275f756d6f6937d11e03fb684fd47ebe2267d023795",
+        "bytes": 6294,
+        "selector": "retained primary observation"
+      },
+      {
+        "path": "/workspace/scratch/3dbb751abb4c/evidence/heldout-generated-v2-attempt-1/H03-original/default-observations.json",
+        "sha256": "a4a8e9b94a3d182615b0ea6be3fde17389000808881c233d42f5f1981d0dd2a6",
+        "bytes": 9834,
+        "selector": "retained primary observation"
+      },
+      {
+        "path": "/workspace/scratch/3dbb751abb4c/evidence/heldout-generated-v2-attempt-1/H03-original/receipt.json",
+        "sha256": "bb2081901303c0e84d7dece44728c200af27cae09b7eac2e8a4f52de82cdc5fa",
+        "bytes": 2662,
+        "selector": "retained primary observation"
+      },
+      {
+        "path": "/workspace/scratch/3dbb751abb4c/evidence/heldout-generated-v2-attempt-1/H03-permuted/input.mmd",
+        "sha256": "650c6d24cffc7700e36624be8b9b5842687747b6c09aae973391c2fd1763b193",
+        "bytes": 1917,
+        "selector": "retained primary observation"
+      },
+      {
+        "path": "/workspace/scratch/3dbb751abb4c/evidence/heldout-generated-v2-attempt-1/H03-permuted/parsed.json",
+        "sha256": "4b8f45b37692c87c7b4d7043eea718ae6292ee747d913598c701192cee37e449",
+        "bytes": 5536,
+        "selector": "retained primary observation"
+      },
+      {
+        "path": "/workspace/scratch/3dbb751abb4c/evidence/heldout-generated-v2-attempt-1/H03-permuted/layout.json",
+        "sha256": "e588b4da2bb8da395a59145a17f8017f671f9a946c3a4f01dff15b7ce7c749f4",
+        "bytes": 33637,
+        "selector": "retained primary observation"
+      },
+      {
+        "path": "/workspace/scratch/3dbb751abb4c/evidence/heldout-generated-v2-attempt-1/H03-permuted/independent-oracle.json",
+        "sha256": "641e79d1dd7bfc079290319901fe7e122010a867fbaa462ef1e8a9ec2051fd0e",
+        "bytes": 6294,
+        "selector": "retained primary observation"
+      },
+      {
+        "path": "/workspace/scratch/3dbb751abb4c/evidence/heldout-generated-v2-attempt-1/H03-permuted/default-observations.json",
+        "sha256": "d842482d0dc297777616a24d2e8fbd85e02564ecaeec739f1942e887aa7458e7",
+        "bytes": 9864,
+        "selector": "retained primary observation"
+      },
+      {
+        "path": "/workspace/scratch/3dbb751abb4c/evidence/heldout-generated-v2-attempt-1/H03-permuted/receipt.json",
+        "sha256": "ad88858a9c0f7348112b20b935203b76f855bd72f881bb135c4852709fc32d30",
+        "bytes": 10314,
+        "selector": "retained primary observation"
+      },
+      {
+        "path": "/workspace/scratch/3dbb751abb4c/evidence/heldout-generated-v2-attempt-1/H04-original/input.mmd",
+        "sha256": "93fe2ed6ee6131e573c0ab306a714c8a742b5d24fa0e9332ef8e09c4f3ee730b",
+        "bytes": 2550,
+        "selector": "retained primary observation"
+      },
+      {
+        "path": "/workspace/scratch/3dbb751abb4c/evidence/heldout-generated-v2-attempt-1/H04-original/parsed.json",
+        "sha256": "a637f9b51d017d3ea08ba03a8eea47ad1c8cdb91c4bf836ed19a11fa617990d2",
+        "bytes": 8053,
+        "selector": "retained primary observation"
+      },
+      {
+        "path": "/workspace/scratch/3dbb751abb4c/evidence/heldout-generated-v2-attempt-1/H04-original/layout.json",
+        "sha256": "3566b9556cf9af5a9b10fb23e1606bbc0a087e208f053dea632cf7b05aa98fb7",
+        "bytes": 49989,
+        "selector": "retained primary observation"
+      },
+      {
+        "path": "/workspace/scratch/3dbb751abb4c/evidence/heldout-generated-v2-attempt-1/H04-original/independent-oracle.json",
+        "sha256": "c03ee9236b3cfa1a49163c8b08c9b193889a8bbde264673c30455d99663551ea",
+        "bytes": 9184,
+        "selector": "retained primary observation"
+      },
+      {
+        "path": "/workspace/scratch/3dbb751abb4c/evidence/heldout-generated-v2-attempt-1/H04-original/default-observations.json",
+        "sha256": "03360c6a482c778e62af9d04d8a315013f7a8a973b151d97015968c3eda8f9dc",
+        "bytes": 10800,
+        "selector": "retained primary observation"
+      },
+      {
+        "path": "/workspace/scratch/3dbb751abb4c/evidence/heldout-generated-v2-attempt-1/H04-original/receipt.json",
+        "sha256": "5d1c12f173600e7b34be4a2b6cc30f87df8f940760036e9b31699767f9aca9a2",
+        "bytes": 2662,
+        "selector": "retained primary observation"
+      },
+      {
+        "path": "/workspace/scratch/3dbb751abb4c/evidence/heldout-generated-v2-attempt-1/H04-permuted/input.mmd",
+        "sha256": "18b58166081fdc3f75c6116f2fcb38ab2d4d35667e8547bf0f4d159ae9384a38",
+        "bytes": 2550,
+        "selector": "retained primary observation"
+      },
+      {
+        "path": "/workspace/scratch/3dbb751abb4c/evidence/heldout-generated-v2-attempt-1/H04-permuted/parsed.json",
+        "sha256": "fd6c368db8a8593da2de2dcc9ed9ab0fe410436cf1e6830bec321626abc71d5d",
+        "bytes": 8053,
+        "selector": "retained primary observation"
+      },
+      {
+        "path": "/workspace/scratch/3dbb751abb4c/evidence/heldout-generated-v2-attempt-1/H04-permuted/layout.json",
+        "sha256": "83e64cdb680018b5216f60761a3254af8e80252acda3159c0d6b41bb045c8dab",
+        "bytes": 49984,
+        "selector": "retained primary observation"
+      },
+      {
+        "path": "/workspace/scratch/3dbb751abb4c/evidence/heldout-generated-v2-attempt-1/H04-permuted/independent-oracle.json",
+        "sha256": "da908cc2bfaf406adf694294f9ccca565b78528c037e1e5268c8a3cf6e4a4ed8",
+        "bytes": 9184,
+        "selector": "retained primary observation"
+      },
+      {
+        "path": "/workspace/scratch/3dbb751abb4c/evidence/heldout-generated-v2-attempt-1/H04-permuted/default-observations.json",
+        "sha256": "c654b8ba4438187e7659224a685933ef61c8ab79c28076f1af287e98bc3fc187",
+        "bytes": 10792,
+        "selector": "retained primary observation"
+      },
+      {
+        "path": "/workspace/scratch/3dbb751abb4c/evidence/heldout-generated-v2-attempt-1/H04-permuted/receipt.json",
+        "sha256": "d3fea806cfb5cdf99d018639caac1e8f681907df699e2bb6a060e3d46acf47f0",
+        "bytes": 10856,
+        "selector": "retained primary observation"
+      },
+      {
+        "path": "/workspace/scratch/3dbb751abb4c/evidence/heldout-generated-v2-attempt-1/H05-original/input.mmd",
+        "sha256": "6c7344605bfde8068742301ba32d5b199482cade281087d63c297c059859e611",
+        "bytes": 2486,
+        "selector": "retained primary observation"
+      },
+      {
+        "path": "/workspace/scratch/3dbb751abb4c/evidence/heldout-generated-v2-attempt-1/H05-original/parsed.json",
+        "sha256": "2698cd580ec573596c9789f2544cffe2432970d6a7975981328c723726af422c",
+        "bytes": 7897,
+        "selector": "retained primary observation"
+      },
+      {
+        "path": "/workspace/scratch/3dbb751abb4c/evidence/heldout-generated-v2-attempt-1/H05-original/layout.json",
+        "sha256": "b28d10378afb44889df9ebd0f1e9050d8c8a9610125fab1785f77559ab13d31d",
+        "bytes": 51787,
+        "selector": "retained primary observation"
+      },
+      {
+        "path": "/workspace/scratch/3dbb751abb4c/evidence/heldout-generated-v2-attempt-1/H05-original/independent-oracle.json",
+        "sha256": "5c937027b15bfaeafafff68923b7fbf338c3b9296d8d774713d6f7d1bbbc1bdf",
+        "bytes": 8918,
+        "selector": "retained primary observation"
+      },
+      {
+        "path": "/workspace/scratch/3dbb751abb4c/evidence/heldout-generated-v2-attempt-1/H05-original/default-observations.json",
+        "sha256": "831dc02a2b03dc36bbf27c5999290d4fc2a3e1ba01ff3a4652149f1a4dc22aac",
+        "bytes": 9787,
+        "selector": "retained primary observation"
+      },
+      {
+        "path": "/workspace/scratch/3dbb751abb4c/evidence/heldout-generated-v2-attempt-1/H05-original/receipt.json",
+        "sha256": "8ad38cbdaa72e167ad1e9449a146bc3dfc2dc091b4540c94ade9bc0a613e36bb",
+        "bytes": 2662,
+        "selector": "retained primary observation"
+      },
+      {
+        "path": "/workspace/scratch/3dbb751abb4c/evidence/heldout-generated-v2-attempt-1/H05-permuted/input.mmd",
+        "sha256": "d1589751768f5e2662959b4134d40486f69cdb6e5ea4ea20cedc63654dfb2fbb",
+        "bytes": 2486,
+        "selector": "retained primary observation"
+      },
+      {
+        "path": "/workspace/scratch/3dbb751abb4c/evidence/heldout-generated-v2-attempt-1/H05-permuted/parsed.json",
+        "sha256": "f1f634c6b21c414570f7484aa25b3faf95011d2162b996e6e2efd5c853298ced",
+        "bytes": 7897,
+        "selector": "retained primary observation"
+      },
+      {
+        "path": "/workspace/scratch/3dbb751abb4c/evidence/heldout-generated-v2-attempt-1/H05-permuted/layout.json",
+        "sha256": "5f8ab484812482b10253eeeb557c8848ddc5d6a935e22fcbf4fc06924c083627",
+        "bytes": 51786,
+        "selector": "retained primary observation"
+      },
+      {
+        "path": "/workspace/scratch/3dbb751abb4c/evidence/heldout-generated-v2-attempt-1/H05-permuted/independent-oracle.json",
+        "sha256": "5bfd4dc62cc88067d941bd7486f5b323278bf737b6e6c03a86c2aadda9958b15",
+        "bytes": 8918,
+        "selector": "retained primary observation"
+      },
+      {
+        "path": "/workspace/scratch/3dbb751abb4c/evidence/heldout-generated-v2-attempt-1/H05-permuted/default-observations.json",
+        "sha256": "cd66a7a7b98266627d245656fa6445f1b961e03e649e88b370a513db449b6e87",
+        "bytes": 9790,
+        "selector": "retained primary observation"
+      },
+      {
+        "path": "/workspace/scratch/3dbb751abb4c/evidence/heldout-generated-v2-attempt-1/H05-permuted/receipt.json",
+        "sha256": "d3c5bc2fb9bd84d540b07ec1784873cae08d5bb95cdb18b227c42ecfced5fe1e",
+        "bytes": 10880,
+        "selector": "retained primary observation"
+      },
+      {
+        "path": "/workspace/scratch/3dbb751abb4c/evidence/heldout-generated-v2-attempt-1/H06-original/input.mmd",
+        "sha256": "fd14bd5381a1c3f607ea9c45285ed039336295d9e62fa8a60c5592d4fa768126",
+        "bytes": 1916,
+        "selector": "retained primary observation"
+      },
+      {
+        "path": "/workspace/scratch/3dbb751abb4c/evidence/heldout-generated-v2-attempt-1/H06-original/parsed.json",
+        "sha256": "0854af8df5dd96b035d2876ef7fd8a192ff653b2aaa6d4621b2e386c6b96defb",
+        "bytes": 6178,
+        "selector": "retained primary observation"
+      },
+      {
+        "path": "/workspace/scratch/3dbb751abb4c/evidence/heldout-generated-v2-attempt-1/H06-original/layout.json",
+        "sha256": "f95aa2468dfb265b39f0def2bfa7740192a19f4a8ec5d25c6a6f9056ea6cd33c",
+        "bytes": 31324,
+        "selector": "retained primary observation"
+      },
+      {
+        "path": "/workspace/scratch/3dbb751abb4c/evidence/heldout-generated-v2-attempt-1/H06-original/independent-oracle.json",
+        "sha256": "bac3ccc958c42eb1a32f5d5d5fa582b5c5ae85a2fb40b6ac66556fc9e54583c0",
+        "bytes": 7014,
+        "selector": "retained primary observation"
+      },
+      {
+        "path": "/workspace/scratch/3dbb751abb4c/evidence/heldout-generated-v2-attempt-1/H06-original/default-observations.json",
+        "sha256": "ed98fa932c86ace56d1225ac495c9f00709ea27b29679a38c9db9d70c8447bfe",
+        "bytes": 8497,
+        "selector": "retained primary observation"
+      },
+      {
+        "path": "/workspace/scratch/3dbb751abb4c/evidence/heldout-generated-v2-attempt-1/H06-original/receipt.json",
+        "sha256": "52168a2ff97f153bf5e5b82655f53a95541a95be191e12915959b99b6ea8a12c",
+        "bytes": 2662,
+        "selector": "retained primary observation"
+      },
+      {
+        "path": "/workspace/scratch/3dbb751abb4c/evidence/heldout-generated-v2-attempt-1/H06-permuted/input.mmd",
+        "sha256": "baf0a29ce0b74c0271dce1aca72eddca0b7ab49060c9bd31cbd32beab8d9da59",
+        "bytes": 1916,
+        "selector": "retained primary observation"
+      },
+      {
+        "path": "/workspace/scratch/3dbb751abb4c/evidence/heldout-generated-v2-attempt-1/H06-permuted/parsed.json",
+        "sha256": "1f016f8b342f8ce6ebf18892e20d69ea9ad10803c9f787b750cd9c453fc5c3b0",
+        "bytes": 6178,
+        "selector": "retained primary observation"
+      },
+      {
+        "path": "/workspace/scratch/3dbb751abb4c/evidence/heldout-generated-v2-attempt-1/H06-permuted/layout.json",
+        "sha256": "a8a7413691a9eb7ec41ddf814ae0f2ed9a15b279d24b5e6261b702398468638d",
+        "bytes": 31324,
+        "selector": "retained primary observation"
+      },
+      {
+        "path": "/workspace/scratch/3dbb751abb4c/evidence/heldout-generated-v2-attempt-1/H06-permuted/independent-oracle.json",
+        "sha256": "80e3900041191774cdc1e5402413113a48f14b550134f99e7b5eecdbf03908ad",
+        "bytes": 7014,
+        "selector": "retained primary observation"
+      },
+      {
+        "path": "/workspace/scratch/3dbb751abb4c/evidence/heldout-generated-v2-attempt-1/H06-permuted/default-observations.json",
+        "sha256": "5527da2b21a423c1a6c249527c18db5147e0fb2f3bd1add06376287c5079185f",
+        "bytes": 8497,
+        "selector": "retained primary observation"
+      },
+      {
+        "path": "/workspace/scratch/3dbb751abb4c/evidence/heldout-generated-v2-attempt-1/H06-permuted/receipt.json",
+        "sha256": "2a8329f089035ef926f397b1b723b42a42e5796fc07ee53ee4854cd27e847d77",
+        "bytes": 9260,
+        "selector": "retained primary observation"
+      }
+    ],
+    "E7": [
+      {
+        "path": "/tmp/pedigree-receiving-recovery-3dbb/conductor/tracks/investigation-representations_20261130/pedigree-maturity-20270102/protocol.md",
+        "sha256": "0ba308f4736e2b233bd0d06d5976ce80a96e1e108d506b0624be8be052d85561",
+        "bytes": 11275,
+        "selector": "common freeze and semantic equivalence",
+        "startLine": 45,
+        "endLine": 57,
+        "excerpt": "\n1. Pin source/lock/runtime, comparator revisions/licences, requirement editions,\n   generators/seeds, case families, endpoints, analysis and model configuration\n   before held-out evaluation. Retain freeze timestamps and amendments. A later\n   protocol document is not retrospective preregistration.\n2. Split development and evaluation at family/topology-template level. Renaming,\n   recolouring and annotation variants of one family stay in the same split.\n   Keep a distinct stress set and disclose case-generation assumptions.\n3. Write expected semantic assertions and small numerical oracles independently\n   of production code. Comparator-generated SVGs are comparison outputs, not\n   automatically correct references. Pixel identity is not semantic equivalence.\n4. Maintain task-by-tool eligibility. Report both common-supported-task results\n   and feature coverage across the full benchmark. Do not silently discard or"
+      },
+      {
+        "path": "/tmp/pedigree-receiving-recovery-3dbb/conductor/tracks/investigation-representations_20261130/pedigree-maturity-20270102/protocol.md",
+        "sha256": "0ba308f4736e2b233bd0d06d5976ce80a96e1e108d506b0624be8be052d85561",
+        "bytes": 11275,
+        "selector": "E2 permutation restrictions",
+        "startLine": 83,
+        "endLine": 91,
+        "excerpt": "Cover multiple unions, disconnected components, shared ancestors, consanguinity,\nmultiple births, adoption, donation/gestation, uncertain/conflicting assertions,\nselective findings, long Unicode labels and admitted count/byte boundaries.\nDirected ancestry cycles are invalid; consanguineous reconnections alone are not.\nRecord the feature-combination strategy. No finite test suite proves all cases.\n\nMetamorphic checks include identity-preserving renaming, permutations where order\nis not semantic, a disconnected component, theme changes and canonical round trips.\nPreserve explicit birth order and authored layout constraints."
+      },
+      {
+        "path": "/tmp/pedigree-receiving-recovery-3dbb/conductor/tracks/investigation-representations_20261130/pedigree-maturity-20270102/requirements.json",
+        "sha256": "2cbaadb2e668eb75c30971dea0d809464ecf587a11e928beb04ae4aa186fbf27",
+        "bytes": 14522,
+        "selector": "PM-T01"
+      }
+    ],
+    "E8": [
+      {
+        "path": "/workspace/scratch/3dbb751abb4c/evidence/heldout-adjudication/development-reproducer.mjs",
+        "sha256": "2536a50cf932a891a588f79606274650989c5efa8567020967d5b405dad7b590",
+        "bytes": 4582,
+        "selector": "separate development mechanism probe"
+      },
+      {
+        "path": "/workspace/scratch/3dbb751abb4c/evidence/heldout-adjudication/development-original.mmd",
+        "sha256": "d8b9b9d7ab7b1f3360991bd6ea6636c71046a8431cee3ef4e496668e6a9ab022",
+        "bytes": 225,
+        "selector": "separate development mechanism probe"
+      },
+      {
+        "path": "/workspace/scratch/3dbb751abb4c/evidence/heldout-adjudication/development-reversed.mmd",
+        "sha256": "f7f639ad27c71dc34db27ef230f2557e93d59f6f7ebaf6674e17972ee24bf171",
+        "bytes": 225,
+        "selector": "separate development mechanism probe"
+      },
+      {
+        "path": "/workspace/scratch/3dbb751abb4c/evidence/heldout-adjudication/development-original-layout.json",
+        "sha256": "522bf4453915e31cdc141fd09b48fe521d41184127176bddfaa17015f3c92784",
+        "bytes": 6914,
+        "selector": "separate development mechanism probe"
+      },
+      {
+        "path": "/workspace/scratch/3dbb751abb4c/evidence/heldout-adjudication/development-reversed-layout.json",
+        "sha256": "f9aa608069ba62204195afa454f0a7b9f9febc3c8a7fbf791c1671a278924886",
+        "bytes": 6914,
+        "selector": "separate development mechanism probe"
+      },
+      {
+        "path": "/workspace/scratch/3dbb751abb4c/evidence/heldout-adjudication/development-reproducer-receipt.json",
+        "sha256": "e7bcb7f058661f3783a39c22ace422236ca8fe44a3594d1922110a2991c4a470",
+        "bytes": 3071,
+        "selector": "separate development mechanism probe"
+      },
+      {
+        "path": "/workspace/scratch/3dbb751abb4c/evidence/heldout-adjudication/development-reproducer-command.json",
+        "sha256": "15e6b21b9a22da60b810f6b91d2ce7fe071b2d085a906c3a3797f53202922420",
+        "bytes": 748,
+        "selector": "separate development mechanism probe"
+      }
+    ]
+  },
+  "citationMethod": "Exact local file path, SHA-256, selector and line-bound excerpt where bounded. Raw observations are identified separately from interpretation."
+}

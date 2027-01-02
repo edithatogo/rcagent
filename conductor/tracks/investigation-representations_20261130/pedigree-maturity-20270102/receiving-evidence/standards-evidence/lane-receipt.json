@@ -1,0 +1,226 @@
+{
+  "schemaVersion": 1,
+  "lane": "CM01.8 / CM01.10 standards, conformance and bounded analysis",
+  "recordedAt": "2027-01-02T07:03:23.471384+00:00",
+  "inputRevision": "420e989666e28370d2a694aef4072bb82345a821",
+  "outputRevision": "f8d92e36e86561f60a92813a9a1f56be09c1ee6f",
+  "commits": [
+    "5daeb2e96f6fbc2cf8f0e41662226d51ddaffae9",
+    "f8d92e36e86561f60a92813a9a1f56be09c1ee6f"
+  ],
+  "qualifiedBetaSourcePreserved": "4531d71676ba3725297b7332cdabbc31e09f7857",
+  "runtime": {
+    "node": "v24.24.0",
+    "npm": "11.21.3"
+  },
+  "files": [
+    {
+      "path": "packages/mermaid-clinical-diagrams/docs/interchange-and-admission.md",
+      "sha256": "24d2d87622a9a54c693e5332cd7879534a33a1c1a0b1da9ef0d8b0364e06f331"
+    },
+    {
+      "path": "packages/mermaid-clinical-diagrams/docs/normative-profile-v1.md",
+      "sha256": "c0b28c12df24b839fe346d0306d13bc1d029d94bb631a6a579dcfd665f2e83a5"
+    },
+    {
+      "path": "packages/mermaid-clinical-diagrams/docs/symbol-profile.md",
+      "sha256": "d66d458129ca01c45aa7fd11c430f3381c7ca345d253674495f7a255d331ddef"
+    },
+    {
+      "path": "packages/mermaid-clinical-diagrams/qualification/notation-profile-v1.json",
+      "sha256": "65787260d98d24108e673baf18751ebf0e5d10b6d0a6b44c21fb7422d5729b6d"
+    },
+    {
+      "path": "packages/mermaid-clinical-diagrams/src/analysis.mjs",
+      "sha256": "86468a051c34ecaa4005d28a2914855b8c55072c6c2d81948416b7ca4752917d"
+    },
+    {
+      "path": "packages/mermaid-clinical-diagrams/src/conformance.mjs",
+      "sha256": "e0ac7fe2c6d86b06122189ed0e16d351a24e0b6cc4efd9edb4a71c305088bd1a"
+    },
+    {
+      "path": "packages/mermaid-clinical-diagrams/src/interchange.mjs",
+      "sha256": "de3fbaa18529b32af60f89458d152f96dc92364c53abf8370135cc4eec312fd6"
+    },
+    {
+      "path": "packages/mermaid-clinical-diagrams/test/analysis.test.mjs",
+      "sha256": "7cdfa5a21aa76c0f9ea5ea380b734d0bb39daabd43a4b7828923ad43d534c955"
+    },
+    {
+      "path": "packages/mermaid-clinical-diagrams/test/conformance.test.mjs",
+      "sha256": "37f37ec0ce3e0d5f991953715326d77d8bfd793a78f8e8b92002fbc15a3cb85b"
+    },
+    {
+      "path": "packages/mermaid-clinical-diagrams/test/interchange.test.mjs",
+      "sha256": "6e3640395b2b97a184d5b773cd6b7dad2c528c78274f8ca716de5fe8f06903c8"
+    }
+  ],
+  "execution": {
+    "finalCoverage": {
+      "command": "npm run test:coverage",
+      "log": "package-coverage-aggregate-fix.log",
+      "tests": 513,
+      "passed": 513,
+      "failed": 0,
+      "skipped": 0,
+      "cancelled": 0,
+      "todo": 0,
+      "coverage": {
+        "lines": 99.78,
+        "branches": 98.35,
+        "functions": 98.87
+      },
+      "unchangedThresholds": {
+        "lines": 90,
+        "branches": 85,
+        "functions": 95
+      }
+    },
+    "targetedAnalysis": {
+      "log": "aggregate-review-green.log",
+      "passed": 18,
+      "tests": 18
+    },
+    "e1": {
+      "protocol": "e1-protocol.json",
+      "receipt": "e1-result.json",
+      "kind": "Same17 package tests rerun as bounded automated conformance; not additional independent observations"
+    }
+  },
+  "negativeEvidence": [
+    {
+      "log": "conformance-red.log",
+      "cause": "New feature absent before implementation"
+    },
+    {
+      "log": "analysis-red.log",
+      "cause": "New feature absent before implementation"
+    },
+    {
+      "log": "analysis-edge-red.log",
+      "cause": "Undefined hypothesis selection and unspecified-role loss regression"
+    },
+    {
+      "log": "aggregate-review-red.log",
+      "cause": "Peer identified aggregate sibling glyph projected as one individual; fixed f8d92e3"
+    },
+    {
+      "cause": "Shared filesystem filled during documentation patch; write failed and file was truncated. Repaired from exact HEAD original plus additions, verified complete original admission section unchanged. No scientific result discarded.",
+      "rawObservedError": "Failed to write file .../docs/interchange-and-admission.md",
+      "rawObservedDisk": "/dev/vdb 20G used19G available0 100% /workspace"
+    }
+  ],
+  "independentReview": {
+    "reviewer": "/root/release_engineering (agent, not a human)",
+    "candidate": "5daeb2e96f6fbc2cf8f0e41662226d51ddaffae9",
+    "materialFindings": 1,
+    "finding": "Aggregate identity may not become one analytical individual",
+    "disposition": "Fixed f8d92e3; independent reviewer original specified4/unspecifiednull regressions2/2 pass; R1 closed",
+    "reviewEvidenceDirectory": "/workspace/scratch/2ad9753960bb/release-evidence/standards-review-5daeb2e",
+    "fixedAnalysisSha256": "86468a051c34ecaa4005d28a2914855b8c55072c6c2d81948416b7ca4752917d"
+  },
+  "scopeLimits": [
+    "No schema0.3.0 change, production numerical engine or speculative FHIR/GEDCOM/genomics adapter",
+    "No copied source figures or external patient datasets",
+    "No hosted receiving workflow or public publication executed by this lane",
+    "Public exports/types and next package version belong to receiving integrator",
+    "Full NSGC rendering, clinical truth and human clinical assessment are not established by source conformance"
+  ],
+  "evidenceFiles": [
+    {
+      "path": "aggregate-review-green.log",
+      "bytes": 1761,
+      "sha256": "aad50f83e95f0a0a35e352a98fb6f52bc2fffc009635fdb084d750751ed57d3b"
+    },
+    {
+      "path": "aggregate-review-red.log",
+      "bytes": 2658,
+      "sha256": "cbcd5c24993b1d1d3e523d6d222063db9b6a00b291a6e7b7dc10b909de5a7107"
+    },
+    {
+      "path": "analysis-edge-red.log",
+      "bytes": 3565,
+      "sha256": "c7e4f0a26ec07a08820b84b22994177b98453c257df93d8af19ee7e7ad8391c9"
+    },
+    {
+      "path": "analysis-green-initial.log",
+      "bytes": 1493,
+      "sha256": "d1b8358fbdadd12807c4033356236ed626ab5464db028bc2be0a35d1f9a940b8"
+    },
+    {
+      "path": "analysis-green.log",
+      "bytes": 1582,
+      "sha256": "058fe84cc6576b9aa4a8da0fe62eb6277350ef5ef744b651a8f3552b46640a58"
+    },
+    {
+      "path": "analysis-red.log",
+      "bytes": 1515,
+      "sha256": "ba580caa3a0ca9c055bd8073dfd85c96439bfd1b8ac8d2ed1edbd21b60328d86"
+    },
+    {
+      "path": "conformance-green.log",
+      "bytes": 1454,
+      "sha256": "9219baaff7d430d6a6f0c6476ae2fc0ba22fd36898a610c3f2fbee904ba1482f"
+    },
+    {
+      "path": "conformance-red.log",
+      "bytes": 1533,
+      "sha256": "4b1acfe058b9d87134ec64cfb10ad4ec4b9d2666e6c5868336a475e1c47ccc41"
+    },
+    {
+      "path": "e1-protocol.json",
+      "bytes": 2047,
+      "sha256": "1b4f3d59142d9841be25e1d26d2541d69c7fe86e154279d96bf702158cdfeb43"
+    },
+    {
+      "path": "e1-result.json",
+      "bytes": 1152,
+      "sha256": "03f4eec14643d5618fd98894dccef5c340ebfcc04c53de4c4df10c7535f2495d"
+    },
+    {
+      "path": "e1.stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "e1.stdout.tap",
+      "bytes": 3622,
+      "sha256": "0e64f2195196aecbde29ae299a58dbff56e809647f90a6bd1fb1fd330c854fb5"
+    },
+    {
+      "path": "focused-final.log",
+      "bytes": 8534,
+      "sha256": "2f7e02811ac05e6bf9164fd76722d8b3f8f594462bf305a20bcb2a8fa4f77319"
+    },
+    {
+      "path": "focused-green.log",
+      "bytes": 8329,
+      "sha256": "98fb6b97ebc6af1d27c3a06fc1a16ea410a1889da3f65c8fa9d032d79103703a"
+    },
+    {
+      "path": "native-peer-review.log",
+      "bytes": 855,
+      "sha256": "39e32d256264bf5cd717aba4892ce72cfd4c22f65f96a03356d0cf0f2de72422"
+    },
+    {
+      "path": "package-coverage-aggregate-fix.log",
+      "bytes": 41476,
+      "sha256": "664dcd4acbe9013dc6c993033548f46045f4280ddc14c4f7bb33b1d801087862"
+    },
+    {
+      "path": "package-coverage-final.log",
+      "bytes": 41455,
+      "sha256": "cdb2da2f6397b5bc1aaecfbbbe1fca679d3c1c7c922cd40898a02ad75d2b9603"
+    },
+    {
+      "path": "package-coverage.log",
+      "bytes": 41158,
+      "sha256": "ee747d0a8135d9c62dc28d6145c4a68a2ed2f8fea30119e933605a37f887bc9f"
+    },
+    {
+      "path": "public-types-fragment.d.ts",
+      "bytes": 3025,
+      "sha256": "db15c9f5a87a2c61fed62b95b90d9c52bb7811e3e5381bab26bc482a57e25cdc"
+    }
+  ]
+}

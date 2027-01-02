@@ -1,0 +1,1515 @@
+{
+  "schemaVersion": 1,
+  "scope": "Bounded applicability rerun on the integrated candidate; original frozen corpora and findings remain retained. No independent cohort or new comparator result.",
+  "sourceRevision": "5b1849dd56059c9b2ac2d155174824d413445c43",
+  "researchExecutionRevision": "f4e9da8038148e9af2de50a20302ac778c4392cb",
+  "freezeSha256": "91b785781bcdb0041ae723ecf13e7b002d10ad498a5866a15ba0d415cba9afaa",
+  "evaluatedAt": "2027-01-02T07:40:35.560661+00:00",
+  "packageVersion": "0.4.0",
+  "canonicalSchemaVersion": "0.3.0",
+  "E3": {
+    "toolsNewlyExecuted": [
+      "rcagent"
+    ],
+    "caseSlots": 12,
+    "coldProcessAttempts": 36,
+    "passedSlots": 12,
+    "failedSlots": 0,
+    "completedAttempts": 36,
+    "commonPassed": 6,
+    "boundaryPassed": 6,
+    "records": [
+      {
+        "caseId": "E3-01",
+        "templateId": "six-unrelated-founders",
+        "stratum": "common",
+        "tool": "rcagent",
+        "attempts": [
+          {
+            "attempt": 1,
+            "calls": [
+              {
+                "command": [
+                  "node",
+                  "/workspace/scratch/2ad9753960bb/rcagent-research/conductor/tracks/investigation-representations_20261130/pedigree-maturity-20270102/experiments/e3/rcagent-run.mjs",
+                  "/tmp/pedigree-evaluation-5b1849dd5605/packages/mermaid-clinical-diagrams",
+                  "/workspace/scratch/2ad9753960bb/pedigree-integrated-e3-v1-E3-01/E3-01/input.fam",
+                  "/workspace/scratch/2ad9753960bb/pedigree-integrated-e3-v1-E3-01/E3-01/rcagent/attempt-1"
+                ],
+                "exitCode": 0,
+                "wallSeconds": 0.3069959080021363,
+                "resource": {
+                  "maxRssKiB": 51912,
+                  "userSeconds": 0.23,
+                  "systemSeconds": 0.1,
+                  "elapsedSeconds": 0.29
+                }
+              }
+            ],
+            "wallSeconds": 0.3069959080021363,
+            "outcome": "completed",
+            "maxProcessRssKiB": 51912
+          },
+          {
+            "attempt": 2,
+            "calls": [
+              {
+                "command": [
+                  "node",
+                  "/workspace/scratch/2ad9753960bb/rcagent-research/conductor/tracks/investigation-representations_20261130/pedigree-maturity-20270102/experiments/e3/rcagent-run.mjs",
+                  "/tmp/pedigree-evaluation-5b1849dd5605/packages/mermaid-clinical-diagrams",
+                  "/workspace/scratch/2ad9753960bb/pedigree-integrated-e3-v1-E3-01/E3-01/input.fam",
+                  "/workspace/scratch/2ad9753960bb/pedigree-integrated-e3-v1-E3-01/E3-01/rcagent/attempt-2"
+                ],
+                "exitCode": 0,
+                "wallSeconds": 0.31968523399700643,
+                "resource": {
+                  "maxRssKiB": 52308,
+                  "userSeconds": 0.27,
+                  "systemSeconds": 0.11,
+                  "elapsedSeconds": 0.31
+                }
+              }
+            ],
+            "wallSeconds": 0.31968523399700643,
+            "outcome": "completed",
+            "maxProcessRssKiB": 52308
+          },
+          {
+            "attempt": 3,
+            "calls": [
+              {
+                "command": [
+                  "node",
+                  "/workspace/scratch/2ad9753960bb/rcagent-research/conductor/tracks/investigation-representations_20261130/pedigree-maturity-20270102/experiments/e3/rcagent-run.mjs",
+                  "/tmp/pedigree-evaluation-5b1849dd5605/packages/mermaid-clinical-diagrams",
+                  "/workspace/scratch/2ad9753960bb/pedigree-integrated-e3-v1-E3-01/E3-01/input.fam",
+                  "/workspace/scratch/2ad9753960bb/pedigree-integrated-e3-v1-E3-01/E3-01/rcagent/attempt-3"
+                ],
+                "exitCode": 0,
+                "wallSeconds": 0.9840902500000084,
+                "resource": {
+                  "maxRssKiB": 52168,
+                  "userSeconds": 1.01,
+                  "systemSeconds": 0.22,
+                  "elapsedSeconds": 0.98
+                }
+              }
+            ],
+            "wallSeconds": 0.9840902500000084,
+            "outcome": "completed",
+            "maxProcessRssKiB": 52168
+          }
+        ],
+        "outcome": "passed",
+        "semanticChecks": {
+          "persons": {
+            "expectedCount": 6,
+            "observedCount": 6,
+            "missing": [],
+            "extra": [],
+            "preserved": true
+          },
+          "geneticEdges": {
+            "expectedCount": 0,
+            "observedCount": 0,
+            "missing": [],
+            "extra": [],
+            "preserved": true
+          },
+          "findings": {
+            "expectedCount": 6,
+            "observedCount": 6,
+            "missing": [],
+            "extra": [],
+            "preserved": true
+          }
+        },
+        "graphicalChecks": {
+          "finitePositiveViewBox": true,
+          "sourceGlyphPresence": {
+            "expectedCount": 6,
+            "observedCount": 6,
+            "missing": [],
+            "extra": [],
+            "preserved": true
+          },
+          "coincidentSourceCentres": [],
+          "criticalErrorCount": 0,
+          "scope": "Limited deterministic graphical checks, not complete geometric or clinical interpretation validation"
+        },
+        "medianWallSeconds": 0.31968523399700643,
+        "maximumProcessRssKiB": 52308
+      },
+      {
+        "caseId": "E3-02",
+        "templateId": "five-child-sibship",
+        "stratum": "common",
+        "tool": "rcagent",
+        "attempts": [
+          {
+            "attempt": 1,
+            "calls": [
+              {
+                "command": [
+                  "node",
+                  "/workspace/scratch/2ad9753960bb/rcagent-research/conductor/tracks/investigation-representations_20261130/pedigree-maturity-20270102/experiments/e3/rcagent-run.mjs",
+                  "/tmp/pedigree-evaluation-5b1849dd5605/packages/mermaid-clinical-diagrams",
+                  "/workspace/scratch/2ad9753960bb/pedigree-integrated-e3-v1-E3-02/E3-02/input.fam",
+                  "/workspace/scratch/2ad9753960bb/pedigree-integrated-e3-v1-E3-02/E3-02/rcagent/attempt-1"
+                ],
+                "exitCode": 0,
+                "wallSeconds": 0.3945833549951203,
+                "resource": {
+                  "maxRssKiB": 54604,
+                  "userSeconds": 0.28,
+                  "systemSeconds": 0.2,
+                  "elapsedSeconds": 0.39
+                }
+              }
+            ],
+            "wallSeconds": 0.3945833549951203,
+            "outcome": "completed",
+            "maxProcessRssKiB": 54604
+          },
+          {
+            "attempt": 2,
+            "calls": [
+              {
+                "command": [
+                  "node",
+                  "/workspace/scratch/2ad9753960bb/rcagent-research/conductor/tracks/investigation-representations_20261130/pedigree-maturity-20270102/experiments/e3/rcagent-run.mjs",
+                  "/tmp/pedigree-evaluation-5b1849dd5605/packages/mermaid-clinical-diagrams",
+                  "/workspace/scratch/2ad9753960bb/pedigree-integrated-e3-v1-E3-02/E3-02/input.fam",
+                  "/workspace/scratch/2ad9753960bb/pedigree-integrated-e3-v1-E3-02/E3-02/rcagent/attempt-2"
+                ],
+                "exitCode": 0,
+                "wallSeconds": 0.5525398280005902,
+                "resource": {
+                  "maxRssKiB": 54980,
+                  "userSeconds": 0.41,
+                  "systemSeconds": 0.14,
+                  "elapsedSeconds": 0.54
+                }
+              }
+            ],
+            "wallSeconds": 0.5525398280005902,
+            "outcome": "completed",
+            "maxProcessRssKiB": 54980
+          },
+          {
+            "attempt": 3,
+            "calls": [
+              {
+                "command": [
+                  "node",
+                  "/workspace/scratch/2ad9753960bb/rcagent-research/conductor/tracks/investigation-representations_20261130/pedigree-maturity-20270102/experiments/e3/rcagent-run.mjs",
+                  "/tmp/pedigree-evaluation-5b1849dd5605/packages/mermaid-clinical-diagrams",
+                  "/workspace/scratch/2ad9753960bb/pedigree-integrated-e3-v1-E3-02/E3-02/input.fam",
+                  "/workspace/scratch/2ad9753960bb/pedigree-integrated-e3-v1-E3-02/E3-02/rcagent/attempt-3"
+                ],
+                "exitCode": 0,
+                "wallSeconds": 0.5369051029992988,
+                "resource": {
+                  "maxRssKiB": 54344,
+                  "userSeconds": 0.46,
+                  "systemSeconds": 0.19,
+                  "elapsedSeconds": 0.52
+                }
+              }
+            ],
+            "wallSeconds": 0.5369051029992988,
+            "outcome": "completed",
+            "maxProcessRssKiB": 54344
+          }
+        ],
+        "outcome": "passed",
+        "semanticChecks": {
+          "persons": {
+            "expectedCount": 7,
+            "observedCount": 7,
+            "missing": [],
+            "extra": [],
+            "preserved": true
+          },
+          "geneticEdges": {
+            "expectedCount": 10,
+            "observedCount": 10,
+            "missing": [],
+            "extra": [],
+            "preserved": true
+          },
+          "findings": {
+            "expectedCount": 7,
+            "observedCount": 7,
+            "missing": [],
+            "extra": [],
+            "preserved": true
+          }
+        },
+        "graphicalChecks": {
+          "finitePositiveViewBox": true,
+          "sourceGlyphPresence": {
+            "expectedCount": 7,
+            "observedCount": 7,
+            "missing": [],
+            "extra": [],
+            "preserved": true
+          },
+          "coincidentSourceCentres": [],
+          "criticalErrorCount": 0,
+          "scope": "Limited deterministic graphical checks, not complete geometric or clinical interpretation validation"
+        },
+        "medianWallSeconds": 0.5369051029992988,
+        "maximumProcessRssKiB": 54980
+      },
+      {
+        "caseId": "E3-03",
+        "templateId": "two-descendant-branches",
+        "stratum": "common",
+        "tool": "rcagent",
+        "attempts": [
+          {
+            "attempt": 1,
+            "calls": [
+              {
+                "command": [
+                  "node",
+                  "/workspace/scratch/2ad9753960bb/rcagent-research/conductor/tracks/investigation-representations_20261130/pedigree-maturity-20270102/experiments/e3/rcagent-run.mjs",
+                  "/tmp/pedigree-evaluation-5b1849dd5605/packages/mermaid-clinical-diagrams",
+                  "/workspace/scratch/2ad9753960bb/pedigree-integrated-e3-v1-E3-03/E3-03/input.fam",
+                  "/workspace/scratch/2ad9753960bb/pedigree-integrated-e3-v1-E3-03/E3-03/rcagent/attempt-1"
+                ],
+                "exitCode": 0,
+                "wallSeconds": 0.6786569109972334,
+                "resource": {
+                  "maxRssKiB": 55252,
+                  "userSeconds": 0.32,
+                  "systemSeconds": 0.4,
+                  "elapsedSeconds": 0.67
+                }
+              }
+            ],
+            "wallSeconds": 0.6786569109972334,
+            "outcome": "completed",
+            "maxProcessRssKiB": 55252
+          },
+          {
+            "attempt": 2,
+            "calls": [
+              {
+                "command": [
+                  "node",
+                  "/workspace/scratch/2ad9753960bb/rcagent-research/conductor/tracks/investigation-representations_20261130/pedigree-maturity-20270102/experiments/e3/rcagent-run.mjs",
+                  "/tmp/pedigree-evaluation-5b1849dd5605/packages/mermaid-clinical-diagrams",
+                  "/workspace/scratch/2ad9753960bb/pedigree-integrated-e3-v1-E3-03/E3-03/input.fam",
+                  "/workspace/scratch/2ad9753960bb/pedigree-integrated-e3-v1-E3-03/E3-03/rcagent/attempt-2"
+                ],
+                "exitCode": 0,
+                "wallSeconds": 0.3834198580007069,
+                "resource": {
+                  "maxRssKiB": 55024,
+                  "userSeconds": 0.28,
+                  "systemSeconds": 0.11,
+                  "elapsedSeconds": 0.37
+                }
+              }
+            ],
+            "wallSeconds": 0.3834198580007069,
+            "outcome": "completed",
+            "maxProcessRssKiB": 55024
+          },
+          {
+            "attempt": 3,
+            "calls": [
+              {
+                "command": [
+                  "node",
+                  "/workspace/scratch/2ad9753960bb/rcagent-research/conductor/tracks/investigation-representations_20261130/pedigree-maturity-20270102/experiments/e3/rcagent-run.mjs",
+                  "/tmp/pedigree-evaluation-5b1849dd5605/packages/mermaid-clinical-diagrams",
+                  "/workspace/scratch/2ad9753960bb/pedigree-integrated-e3-v1-E3-03/E3-03/input.fam",
+                  "/workspace/scratch/2ad9753960bb/pedigree-integrated-e3-v1-E3-03/E3-03/rcagent/attempt-3"
+                ],
+                "exitCode": 0,
+                "wallSeconds": 0.49954082899785135,
+                "resource": {
+                  "maxRssKiB": 54848,
+                  "userSeconds": 0.4,
+                  "systemSeconds": 0.17,
+                  "elapsedSeconds": 0.49
+                }
+              }
+            ],
+            "wallSeconds": 0.49954082899785135,
+            "outcome": "completed",
+            "maxProcessRssKiB": 54848
+          }
+        ],
+        "outcome": "passed",
+        "semanticChecks": {
+          "persons": {
+            "expectedCount": 10,
+            "observedCount": 10,
+            "missing": [],
+            "extra": [],
+            "preserved": true
+          },
+          "geneticEdges": {
+            "expectedCount": 12,
+            "observedCount": 12,
+            "missing": [],
+            "extra": [],
+            "preserved": true
+          },
+          "findings": {
+            "expectedCount": 10,
+            "observedCount": 10,
+            "missing": [],
+            "extra": [],
+            "preserved": true
+          }
+        },
+        "graphicalChecks": {
+          "finitePositiveViewBox": true,
+          "sourceGlyphPresence": {
+            "expectedCount": 10,
+            "observedCount": 10,
+            "missing": [],
+            "extra": [],
+            "preserved": true
+          },
+          "coincidentSourceCentres": [],
+          "criticalErrorCount": 0,
+          "scope": "Limited deterministic graphical checks, not complete geometric or clinical interpretation validation"
+        },
+        "medianWallSeconds": 0.49954082899785135,
+        "maximumProcessRssKiB": 55252
+      },
+      {
+        "caseId": "E3-04",
+        "templateId": "five-generation-alternating-chain",
+        "stratum": "common",
+        "tool": "rcagent",
+        "attempts": [
+          {
+            "attempt": 1,
+            "calls": [
+              {
+                "command": [
+                  "node",
+                  "/workspace/scratch/2ad9753960bb/rcagent-research/conductor/tracks/investigation-representations_20261130/pedigree-maturity-20270102/experiments/e3/rcagent-run.mjs",
+                  "/tmp/pedigree-evaluation-5b1849dd5605/packages/mermaid-clinical-diagrams",
+                  "/workspace/scratch/2ad9753960bb/pedigree-integrated-e3-v1-E3-04/E3-04/input.fam",
+                  "/workspace/scratch/2ad9753960bb/pedigree-integrated-e3-v1-E3-04/E3-04/rcagent/attempt-1"
+                ],
+                "exitCode": 0,
+                "wallSeconds": 2.0079724860042916,
+                "resource": {
+                  "maxRssKiB": 55376,
+                  "userSeconds": 1.91,
+                  "systemSeconds": 0.44,
+                  "elapsedSeconds": 1.99
+                }
+              }
+            ],
+            "wallSeconds": 2.0079724860042916,
+            "outcome": "completed",
+            "maxProcessRssKiB": 55376
+          },
+          {
+            "attempt": 2,
+            "calls": [
+              {
+                "command": [
+                  "node",
+                  "/workspace/scratch/2ad9753960bb/rcagent-research/conductor/tracks/investigation-representations_20261130/pedigree-maturity-20270102/experiments/e3/rcagent-run.mjs",
+                  "/tmp/pedigree-evaluation-5b1849dd5605/packages/mermaid-clinical-diagrams",
+                  "/workspace/scratch/2ad9753960bb/pedigree-integrated-e3-v1-E3-04/E3-04/input.fam",
+                  "/workspace/scratch/2ad9753960bb/pedigree-integrated-e3-v1-E3-04/E3-04/rcagent/attempt-2"
+                ],
+                "exitCode": 0,
+                "wallSeconds": 0.577471616998082,
+                "resource": {
+                  "maxRssKiB": 54852,
+                  "userSeconds": 0.47,
+                  "systemSeconds": 0.26,
+                  "elapsedSeconds": 0.57
+                }
+              }
+            ],
+            "wallSeconds": 0.577471616998082,
+            "outcome": "completed",
+            "maxProcessRssKiB": 54852
+          },
+          {
+            "attempt": 3,
+            "calls": [
+              {
+                "command": [
+                  "node",
+                  "/workspace/scratch/2ad9753960bb/rcagent-research/conductor/tracks/investigation-representations_20261130/pedigree-maturity-20270102/experiments/e3/rcagent-run.mjs",
+                  "/tmp/pedigree-evaluation-5b1849dd5605/packages/mermaid-clinical-diagrams",
+                  "/workspace/scratch/2ad9753960bb/pedigree-integrated-e3-v1-E3-04/E3-04/input.fam",
+                  "/workspace/scratch/2ad9753960bb/pedigree-integrated-e3-v1-E3-04/E3-04/rcagent/attempt-3"
+                ],
+                "exitCode": 0,
+                "wallSeconds": 0.37436342400178546,
+                "resource": {
+                  "maxRssKiB": 55112,
+                  "userSeconds": 0.32,
+                  "systemSeconds": 0.14,
+                  "elapsedSeconds": 0.37
+                }
+              }
+            ],
+            "wallSeconds": 0.37436342400178546,
+            "outcome": "completed",
+            "maxProcessRssKiB": 55112
+          }
+        ],
+        "outcome": "passed",
+        "semanticChecks": {
+          "persons": {
+            "expectedCount": 11,
+            "observedCount": 11,
+            "missing": [],
+            "extra": [],
+            "preserved": true
+          },
+          "geneticEdges": {
+            "expectedCount": 10,
+            "observedCount": 10,
+            "missing": [],
+            "extra": [],
+            "preserved": true
+          },
+          "findings": {
+            "expectedCount": 11,
+            "observedCount": 11,
+            "missing": [],
+            "extra": [],
+            "preserved": true
+          }
+        },
+        "graphicalChecks": {
+          "finitePositiveViewBox": true,
+          "sourceGlyphPresence": {
+            "expectedCount": 11,
+            "observedCount": 11,
+            "missing": [],
+            "extra": [],
+            "preserved": true
+          },
+          "coincidentSourceCentres": [],
+          "criticalErrorCount": 0,
+          "scope": "Limited deterministic graphical checks, not complete geometric or clinical interpretation validation"
+        },
+        "medianWallSeconds": 0.577471616998082,
+        "maximumProcessRssKiB": 55376
+      },
+      {
+        "caseId": "E3-05",
+        "templateId": "two-independent-components",
+        "stratum": "common",
+        "tool": "rcagent",
+        "attempts": [
+          {
+            "attempt": 1,
+            "calls": [
+              {
+                "command": [
+                  "node",
+                  "/workspace/scratch/2ad9753960bb/rcagent-research/conductor/tracks/investigation-representations_20261130/pedigree-maturity-20270102/experiments/e3/rcagent-run.mjs",
+                  "/tmp/pedigree-evaluation-5b1849dd5605/packages/mermaid-clinical-diagrams",
+                  "/workspace/scratch/2ad9753960bb/pedigree-integrated-e3-v1-E3-05/E3-05/input.fam",
+                  "/workspace/scratch/2ad9753960bb/pedigree-integrated-e3-v1-E3-05/E3-05/rcagent/attempt-1"
+                ],
+                "exitCode": 0,
+                "wallSeconds": 1.3435619529991527,
+                "resource": {
+                  "maxRssKiB": 55240,
+                  "userSeconds": 1.52,
+                  "systemSeconds": 0.36,
+                  "elapsedSeconds": 1.32
+                }
+              }
+            ],
+            "wallSeconds": 1.3435619529991527,
+            "outcome": "completed",
+            "maxProcessRssKiB": 55240
+          },
+          {
+            "attempt": 2,
+            "calls": [
+              {
+                "command": [
+                  "node",
+                  "/workspace/scratch/2ad9753960bb/rcagent-research/conductor/tracks/investigation-representations_20261130/pedigree-maturity-20270102/experiments/e3/rcagent-run.mjs",
+                  "/tmp/pedigree-evaluation-5b1849dd5605/packages/mermaid-clinical-diagrams",
+                  "/workspace/scratch/2ad9753960bb/pedigree-integrated-e3-v1-E3-05/E3-05/input.fam",
+                  "/workspace/scratch/2ad9753960bb/pedigree-integrated-e3-v1-E3-05/E3-05/rcagent/attempt-2"
+                ],
+                "exitCode": 0,
+                "wallSeconds": 0.5852206790004857,
+                "resource": {
+                  "maxRssKiB": 55112,
+                  "userSeconds": 0.43,
+                  "systemSeconds": 0.39,
+                  "elapsedSeconds": 0.58
+                }
+              }
+            ],
+            "wallSeconds": 0.5852206790004857,
+            "outcome": "completed",
+            "maxProcessRssKiB": 55112
+          },
+          {
+            "attempt": 3,
+            "calls": [
+              {
+                "command": [
+                  "node",
+                  "/workspace/scratch/2ad9753960bb/rcagent-research/conductor/tracks/investigation-representations_20261130/pedigree-maturity-20270102/experiments/e3/rcagent-run.mjs",
+                  "/tmp/pedigree-evaluation-5b1849dd5605/packages/mermaid-clinical-diagrams",
+                  "/workspace/scratch/2ad9753960bb/pedigree-integrated-e3-v1-E3-05/E3-05/input.fam",
+                  "/workspace/scratch/2ad9753960bb/pedigree-integrated-e3-v1-E3-05/E3-05/rcagent/attempt-3"
+                ],
+                "exitCode": 0,
+                "wallSeconds": 0.8109854840004118,
+                "resource": {
+                  "maxRssKiB": 55240,
+                  "userSeconds": 0.64,
+                  "systemSeconds": 0.3,
+                  "elapsedSeconds": 0.8
+                }
+              }
+            ],
+            "wallSeconds": 0.8109854840004118,
+            "outcome": "completed",
+            "maxProcessRssKiB": 55240
+          }
+        ],
+        "outcome": "passed",
+        "semanticChecks": {
+          "persons": {
+            "expectedCount": 9,
+            "observedCount": 9,
+            "missing": [],
+            "extra": [],
+            "preserved": true
+          },
+          "geneticEdges": {
+            "expectedCount": 10,
+            "observedCount": 10,
+            "missing": [],
+            "extra": [],
+            "preserved": true
+          },
+          "findings": {
+            "expectedCount": 9,
+            "observedCount": 9,
+            "missing": [],
+            "extra": [],
+            "preserved": true
+          }
+        },
+        "graphicalChecks": {
+          "finitePositiveViewBox": true,
+          "sourceGlyphPresence": {
+            "expectedCount": 9,
+            "observedCount": 9,
+            "missing": [],
+            "extra": [],
+            "preserved": true
+          },
+          "coincidentSourceCentres": [],
+          "criticalErrorCount": 0,
+          "scope": "Limited deterministic graphical checks, not complete geometric or clinical interpretation validation"
+        },
+        "medianWallSeconds": 0.8109854840004118,
+        "maximumProcessRssKiB": 55240
+      },
+      {
+        "caseId": "E3-06",
+        "templateId": "three-sibling-descendant-branches",
+        "stratum": "common",
+        "tool": "rcagent",
+        "attempts": [
+          {
+            "attempt": 1,
+            "calls": [
+              {
+                "command": [
+                  "node",
+                  "/workspace/scratch/2ad9753960bb/rcagent-research/conductor/tracks/investigation-representations_20261130/pedigree-maturity-20270102/experiments/e3/rcagent-run.mjs",
+                  "/tmp/pedigree-evaluation-5b1849dd5605/packages/mermaid-clinical-diagrams",
+                  "/workspace/scratch/2ad9753960bb/pedigree-integrated-e3-v1-E3-06/E3-06/input.fam",
+                  "/workspace/scratch/2ad9753960bb/pedigree-integrated-e3-v1-E3-06/E3-06/rcagent/attempt-1"
+                ],
+                "exitCode": 0,
+                "wallSeconds": 0.33814527800132055,
+                "resource": {
+                  "maxRssKiB": 55624,
+                  "userSeconds": 0.23,
+                  "systemSeconds": 0.16,
+                  "elapsedSeconds": 0.32
+                }
+              }
+            ],
+            "wallSeconds": 0.33814527800132055,
+            "outcome": "completed",
+            "maxProcessRssKiB": 55624
+          },
+          {
+            "attempt": 2,
+            "calls": [
+              {
+                "command": [
+                  "node",
+                  "/workspace/scratch/2ad9753960bb/rcagent-research/conductor/tracks/investigation-representations_20261130/pedigree-maturity-20270102/experiments/e3/rcagent-run.mjs",
+                  "/tmp/pedigree-evaluation-5b1849dd5605/packages/mermaid-clinical-diagrams",
+                  "/workspace/scratch/2ad9753960bb/pedigree-integrated-e3-v1-E3-06/E3-06/input.fam",
+                  "/workspace/scratch/2ad9753960bb/pedigree-integrated-e3-v1-E3-06/E3-06/rcagent/attempt-2"
+                ],
+                "exitCode": 0,
+                "wallSeconds": 0.5115469559968915,
+                "resource": {
+                  "maxRssKiB": 55620,
+                  "userSeconds": 0.25,
+                  "systemSeconds": 0.35,
+                  "elapsedSeconds": 0.5
+                }
+              }
+            ],
+            "wallSeconds": 0.5115469559968915,
+            "outcome": "completed",
+            "maxProcessRssKiB": 55620
+          },
+          {
+            "attempt": 3,
+            "calls": [
+              {
+                "command": [
+                  "node",
+                  "/workspace/scratch/2ad9753960bb/rcagent-research/conductor/tracks/investigation-representations_20261130/pedigree-maturity-20270102/experiments/e3/rcagent-run.mjs",
+                  "/tmp/pedigree-evaluation-5b1849dd5605/packages/mermaid-clinical-diagrams",
+                  "/workspace/scratch/2ad9753960bb/pedigree-integrated-e3-v1-E3-06/E3-06/input.fam",
+                  "/workspace/scratch/2ad9753960bb/pedigree-integrated-e3-v1-E3-06/E3-06/rcagent/attempt-3"
+                ],
+                "exitCode": 0,
+                "wallSeconds": 0.4410200519996579,
+                "resource": {
+                  "maxRssKiB": 55624,
+                  "userSeconds": 0.33,
+                  "systemSeconds": 0.22,
+                  "elapsedSeconds": 0.43
+                }
+              }
+            ],
+            "wallSeconds": 0.4410200519996579,
+            "outcome": "completed",
+            "maxProcessRssKiB": 55624
+          }
+        ],
+        "outcome": "passed",
+        "semanticChecks": {
+          "persons": {
+            "expectedCount": 13,
+            "observedCount": 13,
+            "missing": [],
+            "extra": [],
+            "preserved": true
+          },
+          "geneticEdges": {
+            "expectedCount": 16,
+            "observedCount": 16,
+            "missing": [],
+            "extra": [],
+            "preserved": true
+          },
+          "findings": {
+            "expectedCount": 13,
+            "observedCount": 13,
+            "missing": [],
+            "extra": [],
+            "preserved": true
+          }
+        },
+        "graphicalChecks": {
+          "finitePositiveViewBox": true,
+          "sourceGlyphPresence": {
+            "expectedCount": 13,
+            "observedCount": 13,
+            "missing": [],
+            "extra": [],
+            "preserved": true
+          },
+          "coincidentSourceCentres": [],
+          "criticalErrorCount": 0,
+          "scope": "Limited deterministic graphical checks, not complete geometric or clinical interpretation validation"
+        },
+        "medianWallSeconds": 0.4410200519996579,
+        "maximumProcessRssKiB": 55624
+      },
+      {
+        "caseId": "E3-07",
+        "templateId": "single-known-parent-with-unrelated-founder",
+        "stratum": "boundary",
+        "tool": "rcagent",
+        "attempts": [
+          {
+            "attempt": 1,
+            "calls": [
+              {
+                "command": [
+                  "node",
+                  "/workspace/scratch/2ad9753960bb/rcagent-research/conductor/tracks/investigation-representations_20261130/pedigree-maturity-20270102/experiments/e3/rcagent-run.mjs",
+                  "/tmp/pedigree-evaluation-5b1849dd5605/packages/mermaid-clinical-diagrams",
+                  "/workspace/scratch/2ad9753960bb/pedigree-integrated-e3-v1-E3-07/E3-07/input.fam",
+                  "/workspace/scratch/2ad9753960bb/pedigree-integrated-e3-v1-E3-07/E3-07/rcagent/attempt-1"
+                ],
+                "exitCode": 0,
+                "wallSeconds": 0.29394867299561156,
+                "resource": {
+                  "maxRssKiB": 51784,
+                  "userSeconds": 0.23,
+                  "systemSeconds": 0.14,
+                  "elapsedSeconds": 0.29
+                }
+              }
+            ],
+            "wallSeconds": 0.29394867299561156,
+            "outcome": "completed",
+            "maxProcessRssKiB": 51784
+          },
+          {
+            "attempt": 2,
+            "calls": [
+              {
+                "command": [
+                  "node",
+                  "/workspace/scratch/2ad9753960bb/rcagent-research/conductor/tracks/investigation-representations_20261130/pedigree-maturity-20270102/experiments/e3/rcagent-run.mjs",
+                  "/tmp/pedigree-evaluation-5b1849dd5605/packages/mermaid-clinical-diagrams",
+                  "/workspace/scratch/2ad9753960bb/pedigree-integrated-e3-v1-E3-07/E3-07/input.fam",
+                  "/workspace/scratch/2ad9753960bb/pedigree-integrated-e3-v1-E3-07/E3-07/rcagent/attempt-2"
+                ],
+                "exitCode": 0,
+                "wallSeconds": 0.21626036299858242,
+                "resource": {
+                  "maxRssKiB": 52292,
+                  "userSeconds": 0.19,
+                  "systemSeconds": 0.07,
+                  "elapsedSeconds": 0.21
+                }
+              }
+            ],
+            "wallSeconds": 0.21626036299858242,
+            "outcome": "completed",
+            "maxProcessRssKiB": 52292
+          },
+          {
+            "attempt": 3,
+            "calls": [
+              {
+                "command": [
+                  "node",
+                  "/workspace/scratch/2ad9753960bb/rcagent-research/conductor/tracks/investigation-representations_20261130/pedigree-maturity-20270102/experiments/e3/rcagent-run.mjs",
+                  "/tmp/pedigree-evaluation-5b1849dd5605/packages/mermaid-clinical-diagrams",
+                  "/workspace/scratch/2ad9753960bb/pedigree-integrated-e3-v1-E3-07/E3-07/input.fam",
+                  "/workspace/scratch/2ad9753960bb/pedigree-integrated-e3-v1-E3-07/E3-07/rcagent/attempt-3"
+                ],
+                "exitCode": 0,
+                "wallSeconds": 0.19625257199368207,
+                "resource": {
+                  "maxRssKiB": 51272,
+                  "userSeconds": 0.17,
+                  "systemSeconds": 0.04,
+                  "elapsedSeconds": 0.19
+                }
+              }
+            ],
+            "wallSeconds": 0.19625257199368207,
+            "outcome": "completed",
+            "maxProcessRssKiB": 51272
+          }
+        ],
+        "outcome": "passed",
+        "semanticChecks": {
+          "persons": {
+            "expectedCount": 5,
+            "observedCount": 5,
+            "missing": [],
+            "extra": [],
+            "preserved": true
+          },
+          "geneticEdges": {
+            "expectedCount": 3,
+            "observedCount": 3,
+            "missing": [],
+            "extra": [],
+            "preserved": true
+          },
+          "findings": {
+            "expectedCount": 5,
+            "observedCount": 5,
+            "missing": [],
+            "extra": [],
+            "preserved": true
+          }
+        },
+        "graphicalChecks": {
+          "finitePositiveViewBox": true,
+          "sourceGlyphPresence": {
+            "expectedCount": 5,
+            "observedCount": 5,
+            "missing": [],
+            "extra": [],
+            "preserved": true
+          },
+          "coincidentSourceCentres": [],
+          "criticalErrorCount": 0,
+          "scope": "Limited deterministic graphical checks, not complete geometric or clinical interpretation validation"
+        },
+        "medianWallSeconds": 0.21626036299858242,
+        "maximumProcessRssKiB": 52292
+      },
+      {
+        "caseId": "E3-08",
+        "templateId": "unknown-and-negative-finding-sibship",
+        "stratum": "boundary",
+        "tool": "rcagent",
+        "attempts": [
+          {
+            "attempt": 1,
+            "calls": [
+              {
+                "command": [
+                  "node",
+                  "/workspace/scratch/2ad9753960bb/rcagent-research/conductor/tracks/investigation-representations_20261130/pedigree-maturity-20270102/experiments/e3/rcagent-run.mjs",
+                  "/tmp/pedigree-evaluation-5b1849dd5605/packages/mermaid-clinical-diagrams",
+                  "/workspace/scratch/2ad9753960bb/pedigree-integrated-e3-v1-E3-08/E3-08/input.fam",
+                  "/workspace/scratch/2ad9753960bb/pedigree-integrated-e3-v1-E3-08/E3-08/rcagent/attempt-1"
+                ],
+                "exitCode": 0,
+                "wallSeconds": 0.6645146040027612,
+                "resource": {
+                  "maxRssKiB": 53960,
+                  "userSeconds": 0.54,
+                  "systemSeconds": 0.23,
+                  "elapsedSeconds": 0.65
+                }
+              }
+            ],
+            "wallSeconds": 0.6645146040027612,
+            "outcome": "completed",
+            "maxProcessRssKiB": 53960
+          },
+          {
+            "attempt": 2,
+            "calls": [
+              {
+                "command": [
+                  "node",
+                  "/workspace/scratch/2ad9753960bb/rcagent-research/conductor/tracks/investigation-representations_20261130/pedigree-maturity-20270102/experiments/e3/rcagent-run.mjs",
+                  "/tmp/pedigree-evaluation-5b1849dd5605/packages/mermaid-clinical-diagrams",
+                  "/workspace/scratch/2ad9753960bb/pedigree-integrated-e3-v1-E3-08/E3-08/input.fam",
+                  "/workspace/scratch/2ad9753960bb/pedigree-integrated-e3-v1-E3-08/E3-08/rcagent/attempt-2"
+                ],
+                "exitCode": 0,
+                "wallSeconds": 0.43537119800021173,
+                "resource": {
+                  "maxRssKiB": 53952,
+                  "userSeconds": 0.36,
+                  "systemSeconds": 0.2,
+                  "elapsedSeconds": 0.42
+                }
+              }
+            ],
+            "wallSeconds": 0.43537119800021173,
+            "outcome": "completed",
+            "maxProcessRssKiB": 53952
+          },
+          {
+            "attempt": 3,
+            "calls": [
+              {
+                "command": [
+                  "node",
+                  "/workspace/scratch/2ad9753960bb/rcagent-research/conductor/tracks/investigation-representations_20261130/pedigree-maturity-20270102/experiments/e3/rcagent-run.mjs",
+                  "/tmp/pedigree-evaluation-5b1849dd5605/packages/mermaid-clinical-diagrams",
+                  "/workspace/scratch/2ad9753960bb/pedigree-integrated-e3-v1-E3-08/E3-08/input.fam",
+                  "/workspace/scratch/2ad9753960bb/pedigree-integrated-e3-v1-E3-08/E3-08/rcagent/attempt-3"
+                ],
+                "exitCode": 0,
+                "wallSeconds": 0.3262537379996502,
+                "resource": {
+                  "maxRssKiB": 53448,
+                  "userSeconds": 0.29,
+                  "systemSeconds": 0.12,
+                  "elapsedSeconds": 0.32
+                }
+              }
+            ],
+            "wallSeconds": 0.3262537379996502,
+            "outcome": "completed",
+            "maxProcessRssKiB": 53448
+          }
+        ],
+        "outcome": "passed",
+        "semanticChecks": {
+          "persons": {
+            "expectedCount": 6,
+            "observedCount": 6,
+            "missing": [],
+            "extra": [],
+            "preserved": true
+          },
+          "geneticEdges": {
+            "expectedCount": 8,
+            "observedCount": 8,
+            "missing": [],
+            "extra": [],
+            "preserved": true
+          },
+          "findings": {
+            "expectedCount": 6,
+            "observedCount": 6,
+            "missing": [],
+            "extra": [],
+            "preserved": true
+          }
+        },
+        "graphicalChecks": {
+          "finitePositiveViewBox": true,
+          "sourceGlyphPresence": {
+            "expectedCount": 6,
+            "observedCount": 6,
+            "missing": [],
+            "extra": [],
+            "preserved": true
+          },
+          "coincidentSourceCentres": [],
+          "criticalErrorCount": 0,
+          "scope": "Limited deterministic graphical checks, not complete geometric or clinical interpretation validation"
+        },
+        "medianWallSeconds": 0.43537119800021173,
+        "maximumProcessRssKiB": 53960
+      },
+      {
+        "caseId": "E3-09",
+        "templateId": "three-explicit-parent-pairs",
+        "stratum": "boundary",
+        "tool": "rcagent",
+        "attempts": [
+          {
+            "attempt": 1,
+            "calls": [
+              {
+                "command": [
+                  "node",
+                  "/workspace/scratch/2ad9753960bb/rcagent-research/conductor/tracks/investigation-representations_20261130/pedigree-maturity-20270102/experiments/e3/rcagent-run.mjs",
+                  "/tmp/pedigree-evaluation-5b1849dd5605/packages/mermaid-clinical-diagrams",
+                  "/workspace/scratch/2ad9753960bb/pedigree-integrated-e3-v1-E3-09/E3-09/input.fam",
+                  "/workspace/scratch/2ad9753960bb/pedigree-integrated-e3-v1-E3-09/E3-09/rcagent/attempt-1"
+                ],
+                "exitCode": 0,
+                "wallSeconds": 0.3077953320025699,
+                "resource": {
+                  "maxRssKiB": 55368,
+                  "userSeconds": 0.3,
+                  "systemSeconds": 0.1,
+                  "elapsedSeconds": 0.3
+                }
+              }
+            ],
+            "wallSeconds": 0.3077953320025699,
+            "outcome": "completed",
+            "maxProcessRssKiB": 55368
+          },
+          {
+            "attempt": 2,
+            "calls": [
+              {
+                "command": [
+                  "node",
+                  "/workspace/scratch/2ad9753960bb/rcagent-research/conductor/tracks/investigation-representations_20261130/pedigree-maturity-20270102/experiments/e3/rcagent-run.mjs",
+                  "/tmp/pedigree-evaluation-5b1849dd5605/packages/mermaid-clinical-diagrams",
+                  "/workspace/scratch/2ad9753960bb/pedigree-integrated-e3-v1-E3-09/E3-09/input.fam",
+                  "/workspace/scratch/2ad9753960bb/pedigree-integrated-e3-v1-E3-09/E3-09/rcagent/attempt-2"
+                ],
+                "exitCode": 0,
+                "wallSeconds": 0.40376080100395484,
+                "resource": {
+                  "maxRssKiB": 54860,
+                  "userSeconds": 0.4,
+                  "systemSeconds": 0.12,
+                  "elapsedSeconds": 0.4
+                }
+              }
+            ],
+            "wallSeconds": 0.40376080100395484,
+            "outcome": "completed",
+            "maxProcessRssKiB": 54860
+          },
+          {
+            "attempt": 3,
+            "calls": [
+              {
+                "command": [
+                  "node",
+                  "/workspace/scratch/2ad9753960bb/rcagent-research/conductor/tracks/investigation-representations_20261130/pedigree-maturity-20270102/experiments/e3/rcagent-run.mjs",
+                  "/tmp/pedigree-evaluation-5b1849dd5605/packages/mermaid-clinical-diagrams",
+                  "/workspace/scratch/2ad9753960bb/pedigree-integrated-e3-v1-E3-09/E3-09/input.fam",
+                  "/workspace/scratch/2ad9753960bb/pedigree-integrated-e3-v1-E3-09/E3-09/rcagent/attempt-3"
+                ],
+                "exitCode": 0,
+                "wallSeconds": 0.8803129580046516,
+                "resource": {
+                  "maxRssKiB": 55496,
+                  "userSeconds": 0.52,
+                  "systemSeconds": 0.54,
+                  "elapsedSeconds": 0.87
+                }
+              }
+            ],
+            "wallSeconds": 0.8803129580046516,
+            "outcome": "completed",
+            "maxProcessRssKiB": 55496
+          }
+        ],
+        "outcome": "passed",
+        "semanticChecks": {
+          "persons": {
+            "expectedCount": 9,
+            "observedCount": 9,
+            "missing": [],
+            "extra": [],
+            "preserved": true
+          },
+          "geneticEdges": {
+            "expectedCount": 10,
+            "observedCount": 10,
+            "missing": [],
+            "extra": [],
+            "preserved": true
+          },
+          "findings": {
+            "expectedCount": 9,
+            "observedCount": 9,
+            "missing": [],
+            "extra": [],
+            "preserved": true
+          }
+        },
+        "graphicalChecks": {
+          "finitePositiveViewBox": true,
+          "sourceGlyphPresence": {
+            "expectedCount": 9,
+            "observedCount": 9,
+            "missing": [],
+            "extra": [],
+            "preserved": true
+          },
+          "coincidentSourceCentres": [],
+          "criticalErrorCount": 0,
+          "scope": "Limited deterministic graphical checks, not complete geometric or clinical interpretation validation"
+        },
+        "medianWallSeconds": 0.40376080100395484,
+        "maximumProcessRssKiB": 55496
+      },
+      {
+        "caseId": "E3-10",
+        "templateId": "first-cousin-reunion-with-two-children",
+        "stratum": "boundary",
+        "tool": "rcagent",
+        "attempts": [
+          {
+            "attempt": 1,
+            "calls": [
+              {
+                "command": [
+                  "node",
+                  "/workspace/scratch/2ad9753960bb/rcagent-research/conductor/tracks/investigation-representations_20261130/pedigree-maturity-20270102/experiments/e3/rcagent-run.mjs",
+                  "/tmp/pedigree-evaluation-5b1849dd5605/packages/mermaid-clinical-diagrams",
+                  "/workspace/scratch/2ad9753960bb/pedigree-integrated-e3-v1-E3-10/E3-10/input.fam",
+                  "/workspace/scratch/2ad9753960bb/pedigree-integrated-e3-v1-E3-10/E3-10/rcagent/attempt-1"
+                ],
+                "exitCode": 0,
+                "wallSeconds": 0.26626506699540187,
+                "resource": {
+                  "maxRssKiB": 54904,
+                  "userSeconds": 0.23,
+                  "systemSeconds": 0.1,
+                  "elapsedSeconds": 0.26
+                }
+              }
+            ],
+            "wallSeconds": 0.26626506699540187,
+            "outcome": "completed",
+            "maxProcessRssKiB": 54904
+          },
+          {
+            "attempt": 2,
+            "calls": [
+              {
+                "command": [
+                  "node",
+                  "/workspace/scratch/2ad9753960bb/rcagent-research/conductor/tracks/investigation-representations_20261130/pedigree-maturity-20270102/experiments/e3/rcagent-run.mjs",
+                  "/tmp/pedigree-evaluation-5b1849dd5605/packages/mermaid-clinical-diagrams",
+                  "/workspace/scratch/2ad9753960bb/pedigree-integrated-e3-v1-E3-10/E3-10/input.fam",
+                  "/workspace/scratch/2ad9753960bb/pedigree-integrated-e3-v1-E3-10/E3-10/rcagent/attempt-2"
+                ],
+                "exitCode": 0,
+                "wallSeconds": 0.272525829001097,
+                "resource": {
+                  "maxRssKiB": 55108,
+                  "userSeconds": 0.21,
+                  "systemSeconds": 0.1,
+                  "elapsedSeconds": 0.26
+                }
+              }
+            ],
+            "wallSeconds": 0.272525829001097,
+            "outcome": "completed",
+            "maxProcessRssKiB": 55108
+          },
+          {
+            "attempt": 3,
+            "calls": [
+              {
+                "command": [
+                  "node",
+                  "/workspace/scratch/2ad9753960bb/rcagent-research/conductor/tracks/investigation-representations_20261130/pedigree-maturity-20270102/experiments/e3/rcagent-run.mjs",
+                  "/tmp/pedigree-evaluation-5b1849dd5605/packages/mermaid-clinical-diagrams",
+                  "/workspace/scratch/2ad9753960bb/pedigree-integrated-e3-v1-E3-10/E3-10/input.fam",
+                  "/workspace/scratch/2ad9753960bb/pedigree-integrated-e3-v1-E3-10/E3-10/rcagent/attempt-3"
+                ],
+                "exitCode": 0,
+                "wallSeconds": 0.4185079289964051,
+                "resource": {
+                  "maxRssKiB": 54728,
+                  "userSeconds": 0.32,
+                  "systemSeconds": 0.14,
+                  "elapsedSeconds": 0.41
+                }
+              }
+            ],
+            "wallSeconds": 0.4185079289964051,
+            "outcome": "completed",
+            "maxProcessRssKiB": 54728
+          }
+        ],
+        "outcome": "passed",
+        "semanticChecks": {
+          "persons": {
+            "expectedCount": 10,
+            "observedCount": 10,
+            "missing": [],
+            "extra": [],
+            "preserved": true
+          },
+          "geneticEdges": {
+            "expectedCount": 12,
+            "observedCount": 12,
+            "missing": [],
+            "extra": [],
+            "preserved": true
+          },
+          "findings": {
+            "expectedCount": 10,
+            "observedCount": 10,
+            "missing": [],
+            "extra": [],
+            "preserved": true
+          }
+        },
+        "graphicalChecks": {
+          "finitePositiveViewBox": true,
+          "sourceGlyphPresence": {
+            "expectedCount": 10,
+            "observedCount": 10,
+            "missing": [],
+            "extra": [],
+            "preserved": true
+          },
+          "coincidentSourceCentres": [],
+          "criticalErrorCount": 0,
+          "scope": "Limited deterministic graphical checks, not complete geometric or clinical interpretation validation"
+        },
+        "medianWallSeconds": 0.272525829001097,
+        "maximumProcessRssKiB": 55108
+      },
+      {
+        "caseId": "E3-11",
+        "templateId": "nine-child-wide-sibship",
+        "stratum": "boundary",
+        "tool": "rcagent",
+        "attempts": [
+          {
+            "attempt": 1,
+            "calls": [
+              {
+                "command": [
+                  "node",
+                  "/workspace/scratch/2ad9753960bb/rcagent-research/conductor/tracks/investigation-representations_20261130/pedigree-maturity-20270102/experiments/e3/rcagent-run.mjs",
+                  "/tmp/pedigree-evaluation-5b1849dd5605/packages/mermaid-clinical-diagrams",
+                  "/workspace/scratch/2ad9753960bb/pedigree-integrated-e3-v1-E3-11/E3-11/input.fam",
+                  "/workspace/scratch/2ad9753960bb/pedigree-integrated-e3-v1-E3-11/E3-11/rcagent/attempt-1"
+                ],
+                "exitCode": 0,
+                "wallSeconds": 0.3410185319953598,
+                "resource": {
+                  "maxRssKiB": 55300,
+                  "userSeconds": 0.26,
+                  "systemSeconds": 0.13,
+                  "elapsedSeconds": 0.33
+                }
+              }
+            ],
+            "wallSeconds": 0.3410185319953598,
+            "outcome": "completed",
+            "maxProcessRssKiB": 55300
+          },
+          {
+            "attempt": 2,
+            "calls": [
+              {
+                "command": [
+                  "node",
+                  "/workspace/scratch/2ad9753960bb/rcagent-research/conductor/tracks/investigation-representations_20261130/pedigree-maturity-20270102/experiments/e3/rcagent-run.mjs",
+                  "/tmp/pedigree-evaluation-5b1849dd5605/packages/mermaid-clinical-diagrams",
+                  "/workspace/scratch/2ad9753960bb/pedigree-integrated-e3-v1-E3-11/E3-11/input.fam",
+                  "/workspace/scratch/2ad9753960bb/pedigree-integrated-e3-v1-E3-11/E3-11/rcagent/attempt-2"
+                ],
+                "exitCode": 0,
+                "wallSeconds": 0.34922603799350327,
+                "resource": {
+                  "maxRssKiB": 55368,
+                  "userSeconds": 0.32,
+                  "systemSeconds": 0.12,
+                  "elapsedSeconds": 0.34
+                }
+              }
+            ],
+            "wallSeconds": 0.34922603799350327,
+            "outcome": "completed",
+            "maxProcessRssKiB": 55368
+          },
+          {
+            "attempt": 3,
+            "calls": [
+              {
+                "command": [
+                  "node",
+                  "/workspace/scratch/2ad9753960bb/rcagent-research/conductor/tracks/investigation-representations_20261130/pedigree-maturity-20270102/experiments/e3/rcagent-run.mjs",
+                  "/tmp/pedigree-evaluation-5b1849dd5605/packages/mermaid-clinical-diagrams",
+                  "/workspace/scratch/2ad9753960bb/pedigree-integrated-e3-v1-E3-11/E3-11/input.fam",
+                  "/workspace/scratch/2ad9753960bb/pedigree-integrated-e3-v1-E3-11/E3-11/rcagent/attempt-3"
+                ],
+                "exitCode": 0,
+                "wallSeconds": 0.546653167999466,
+                "resource": {
+                  "maxRssKiB": 55492,
+                  "userSeconds": 0.48,
+                  "systemSeconds": 0.18,
+                  "elapsedSeconds": 0.54
+                }
+              }
+            ],
+            "wallSeconds": 0.546653167999466,
+            "outcome": "completed",
+            "maxProcessRssKiB": 55492
+          }
+        ],
+        "outcome": "passed",
+        "semanticChecks": {
+          "persons": {
+            "expectedCount": 11,
+            "observedCount": 11,
+            "missing": [],
+            "extra": [],
+            "preserved": true
+          },
+          "geneticEdges": {
+            "expectedCount": 18,
+            "observedCount": 18,
+            "missing": [],
+            "extra": [],
+            "preserved": true
+          },
+          "findings": {
+            "expectedCount": 11,
+            "observedCount": 11,
+            "missing": [],
+            "extra": [],
+            "preserved": true
+          }
+        },
+        "graphicalChecks": {
+          "finitePositiveViewBox": true,
+          "sourceGlyphPresence": {
+            "expectedCount": 11,
+            "observedCount": 11,
+            "missing": [],
+            "extra": [],
+            "preserved": true
+          },
+          "coincidentSourceCentres": [],
+          "criticalErrorCount": 0,
+          "scope": "Limited deterministic graphical checks, not complete geometric or clinical interpretation validation"
+        },
+        "medianWallSeconds": 0.34922603799350327,
+        "maximumProcessRssKiB": 55492
+      },
+      {
+        "caseId": "E3-12",
+        "templateId": "literal-hyphenated-identifiers",
+        "stratum": "boundary",
+        "tool": "rcagent",
+        "attempts": [
+          {
+            "attempt": 1,
+            "calls": [
+              {
+                "command": [
+                  "node",
+                  "/workspace/scratch/2ad9753960bb/rcagent-research/conductor/tracks/investigation-representations_20261130/pedigree-maturity-20270102/experiments/e3/rcagent-run.mjs",
+                  "/tmp/pedigree-evaluation-5b1849dd5605/packages/mermaid-clinical-diagrams",
+                  "/workspace/scratch/2ad9753960bb/pedigree-integrated-e3-v1-E3-12/E3-12/input.fam",
+                  "/workspace/scratch/2ad9753960bb/pedigree-integrated-e3-v1-E3-12/E3-12/rcagent/attempt-1"
+                ],
+                "exitCode": 0,
+                "wallSeconds": 0.28219126199837774,
+                "resource": {
+                  "maxRssKiB": 53572,
+                  "userSeconds": 0.21,
+                  "systemSeconds": 0.14,
+                  "elapsedSeconds": 0.28
+                }
+              }
+            ],
+            "wallSeconds": 0.28219126199837774,
+            "outcome": "completed",
+            "maxProcessRssKiB": 53572
+          },
+          {
+            "attempt": 2,
+            "calls": [
+              {
+                "command": [
+                  "node",
+                  "/workspace/scratch/2ad9753960bb/rcagent-research/conductor/tracks/investigation-representations_20261130/pedigree-maturity-20270102/experiments/e3/rcagent-run.mjs",
+                  "/tmp/pedigree-evaluation-5b1849dd5605/packages/mermaid-clinical-diagrams",
+                  "/workspace/scratch/2ad9753960bb/pedigree-integrated-e3-v1-E3-12/E3-12/input.fam",
+                  "/workspace/scratch/2ad9753960bb/pedigree-integrated-e3-v1-E3-12/E3-12/rcagent/attempt-2"
+                ],
+                "exitCode": 0,
+                "wallSeconds": 0.4619254030039883,
+                "resource": {
+                  "maxRssKiB": 53460,
+                  "userSeconds": 0.33,
+                  "systemSeconds": 0.2,
+                  "elapsedSeconds": 0.45
+                }
+              }
+            ],
+            "wallSeconds": 0.4619254030039883,
+            "outcome": "completed",
+            "maxProcessRssKiB": 53460
+          },
+          {
+            "attempt": 3,
+            "calls": [
+              {
+                "command": [
+                  "node",
+                  "/workspace/scratch/2ad9753960bb/rcagent-research/conductor/tracks/investigation-representations_20261130/pedigree-maturity-20270102/experiments/e3/rcagent-run.mjs",
+                  "/tmp/pedigree-evaluation-5b1849dd5605/packages/mermaid-clinical-diagrams",
+                  "/workspace/scratch/2ad9753960bb/pedigree-integrated-e3-v1-E3-12/E3-12/input.fam",
+                  "/workspace/scratch/2ad9753960bb/pedigree-integrated-e3-v1-E3-12/E3-12/rcagent/attempt-3"
+                ],
+                "exitCode": 0,
+                "wallSeconds": 0.4806463600034476,
+                "resource": {
+                  "maxRssKiB": 53832,
+                  "userSeconds": 0.38,
+                  "systemSeconds": 0.17,
+                  "elapsedSeconds": 0.47
+                }
+              }
+            ],
+            "wallSeconds": 0.4806463600034476,
+            "outcome": "completed",
+            "maxProcessRssKiB": 53832
+          }
+        ],
+        "outcome": "passed",
+        "semanticChecks": {
+          "persons": {
+            "expectedCount": 6,
+            "observedCount": 6,
+            "missing": [],
+            "extra": [],
+            "preserved": true
+          },
+          "geneticEdges": {
+            "expectedCount": 6,
+            "observedCount": 6,
+            "missing": [],
+            "extra": [],
+            "preserved": true
+          },
+          "findings": {
+            "expectedCount": 6,
+            "observedCount": 6,
+            "missing": [],
+            "extra": [],
+            "preserved": true
+          }
+        },
+        "graphicalChecks": {
+          "finitePositiveViewBox": true,
+          "sourceGlyphPresence": {
+            "expectedCount": 6,
+            "observedCount": 6,
+            "missing": [],
+            "extra": [],
+            "preserved": true
+          },
+          "coincidentSourceCentres": [],
+          "criticalErrorCount": 0,
+          "scope": "Limited deterministic graphical checks, not complete geometric or clinical interpretation validation"
+        },
+        "medianWallSeconds": 0.4619254030039883,
+        "maximumProcessRssKiB": 53832
+      }
+    ],
+    "comparatorScope": "Original pinned pypedigree and ped_draw results are unchanged prior observations, not newly executed in this applicability rerun."
+  },
+  "E4": {
+    "projectionRecords": 9,
+    "projectionAndIdentityChecks": 86,
+    "projectionChecks": 54,
+    "aggregateRejectionChecks": 2,
+    "genomicSidecarChecks": 30,
+    "allProjectionAndIdentityChecksPassed": true,
+    "supportedNumericalCases": 5,
+    "numericalChecks": 48,
+    "allNumericalChecksPassed": true,
+    "unsupportedNumericalCases": 1,
+    "unsupportedReason": "Unknown-sex MZ constructor input is explicitly unsupported; no sex mapping invented.",
+    "kinship2Revision": "4fd94a14fd334a375788974d8cee6e5b86c923fb",
+    "absoluteTolerance": 1e-12,
+    "inverseWitness": "passed"
+  },
+  "commands": {
+    "count": 15,
+    "allCompletedSuccessfully": true
+  },
+  "limitations": [
+    "Applicability evidence for previously inspected frozen cases, not a fresh held-out test.",
+    "E3 checks limited source fidelity, glyph presence, finite bounds and noncoincident centres; no complete clinical layout conformance claim.",
+    "Pipeline timings are retained but are not combined with historical comparator timings into a renderer-speed ranking.",
+    "No hosted qualification, publication or owner clinical assessment is established by these local checks."
+  ]
+}

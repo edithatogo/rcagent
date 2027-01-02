@@ -75,6 +75,10 @@ selects an exact capability. The source implementation also provides
 Root exports and declaration overloads are supplied as an integration patch for
 the programme's single receiving writer; they are not yet claimed as received.
 
+The candidate public API includes these named-profile operations and explicit
+declarations. Their qualification is bound to the actual installed-consumer and
+receiving receipts; the historical lane package is a separate artifact.
+
 | Profile ID | Capability and boundary |
 | --- | --- |
 | `plink-fam-categorical-v1` | Six columns and one categorical finding; checked canonical sidecar |
@@ -158,6 +162,42 @@ reviewer is not a file parser; it accepts only its bounded synthetic record.
 
 The source module `analysis.mjs` implements the versioned
 `explicit-diploid-autosomal-v1` projection. It requires explicit diploid-autosomal
+
+## Two explicit analytical profiles
+
+The candidate exposes two different models. Their names, assumptions and
+source-bound numerical results MUST remain distinct.
+
+| API and module | Profile identity | Missing-parent policy |
+| --- | --- | --- |
+| `projectPedigreeAnalysisDag` in `analysis-dag.mjs` | `autosomal-dag-v1`, version 1.0.0 | Explicitly assumes unrelated unobserved parents. |
+| `projectPedigreeForKinship2` in `analysis-kinship2.mjs` | `explicit-diploid-autosomal-v1`, revision 1 | Abstains on missing represented nuclear parents. |
+
+### Assumed unobserved-parent projection
+
+`projectPedigreeAnalysis` requires `assumptions` with exactly
+`inheritance: 'diploid-autosomal'`, `founders: 'unrelated-noninbred'` and
+`missingParents: 'unrelated-unobserved'`, plus `allowLoss: true` after the caller
+has reviewed losses. These are explicit modelling choices. They do not add an
+observed person, parentage assertion or sex value to canonical source.
+
+Reported one-parent and unknown-parent cases may be admitted under this model.
+Monozygotic subgroups additionally require both common genetic parents to be
+represented: equal missing slots do not establish shared parent identity, and
+monozygotic founders contradict the unrelated-founder assumption. This extra
+restriction does not remove the ordinary unrelated-unobserved parent model.
+Parent slots use supplied roles or checked `parentSlots` mappings; optional
+`sexByPerson` mapping leaves unmapped sex unknown with a loss diagnostic.
+When alternatives exist, `hypothesisId` must explicitly select a declared
+hypothesis or `null` for the base graph. The output retains original source,
+scenario identity, conditional/excluded assertions and field-specific losses.
+The historical generated/mutation and five-supported-case E4 evidence uses
+this profile. It cannot qualify a different missing-parent assumption.
+
+### Complete-parent kinship2 projection
+
+`projectPedigreeForKinship2` in `analysis-kinship2.mjs` implements
+`explicit-diploid-autosomal-v1` revision 1. It requires explicit diploid-autosomal
 inheritance and unrelated, noninbred founder assumptions. These assumptions are
 model choices, not observed facts. Only supported explicit nuclear genetic
 assertions and one explicitly selected scenario enter the DAG. Unselected
@@ -167,11 +207,20 @@ unresolved base uncertainty and embryo contributions cause abstention.
 Mitochondrial contribution is excluded from this autosomal projection.
 
 Directed genetic cycles fail; consanguineous reconnection is admissible.
+
+Directed genetic cycles fail; consanguineous reconnection is admissible when
+connecting ancestry is represented in the selected scenario. An assertion of
+consanguinity without that connection is rejected as
+`UNRESOLVED_CONSANGUINITY`; the unrelated-founder model cannot erase it.
 Monozygotic sharing requires explicit matching genetic parents; MZ founders
 would conflict with the unrelated-founder assumption and are rejected. Unknown
 zygosity is not silently interpreted as independent meioses.
 
 `createKinship2Request` is a thin external-engine adapter. It requires explicit
+
+`createKinship2Request` uses the complete-parent projection above; it does not
+accept the assumed-unobserved-parent result as an interchangeable request.
+It is a thin external-engine adapter and requires explicit
 sex mappings and compatible paternal/maternal slots; it neither infers these
 from glyphs nor invents missing parents. Supplied slot maps must contain both
 nonempty IDs. The engine's required male-father/female-mother mapping is an
@@ -196,6 +245,13 @@ neither genotype-based relatedness nor clinical relationships.
 Source-only E1/E4 development evidence, exact numerical oracles, failed attempts
 and the synthetic genomic demonstration are retained in the programme's
 `evidence/cm01-b-standards-interchange` directory. They are not distributed with
+
+`evidence/cm01-b-standards-interchange` directory. That historical B lane used
+the function name `projectPedigreeAnalysis` in its own source tree. The
+receiving candidate names that strict model `projectPedigreeForKinship2` to
+avoid silently replacing the different A model. Historical runners and their
+source hashes are retained unchanged; a combined-source replay must bind the
+new public function and its exact source explicitly. They are not distributed with
 the runtime package and do not establish held-out scientific performance,
 human comprehension, clinical validity or 1.0 readiness.
 

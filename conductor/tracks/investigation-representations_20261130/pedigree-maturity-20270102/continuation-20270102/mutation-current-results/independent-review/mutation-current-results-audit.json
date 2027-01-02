@@ -1,0 +1,499 @@
+{
+  "schemaVersion": 1,
+  "scope": "Independent read-only audit; no product or mutation rerun",
+  "recordedAtUtc": "2027-01-02T09:40:41.673955+00:00",
+  "status": "pass",
+  "productionRevision": "da2760e8381bcb409c442703941c242c178e1768",
+  "freezeSha256": "604c4c6115ea2e76ca0b2e1e0221f8a94863095bf2cdb23fc9b553f3cdf488d8",
+  "runnerSha256": "dd6132ae4cd9e6257caf6dfa5da760eb6384f0db20e9b8a0e095b0c61156e243",
+  "frozenGitFilesRehashed": 102,
+  "rawFilesRehashedAndZipCompared": 161,
+  "archiveBytes": 163013,
+  "archiveSha256": "722716cbde02d063efd881a4ff3ca3316c42c67b1add79623530a2bd9086367e",
+  "processReceiptsRehashed": 42,
+  "targets": [
+    {
+      "id": "M01",
+      "group": "original_protocol",
+      "classificationReconciled": "killed",
+      "processes": {
+        "baseline": {
+          "exitCode": 0,
+          "pid": 8,
+          "namedResult": {
+            "passed": true,
+            "labels": []
+          },
+          "elapsedSeconds": 0.6847942400054308
+        },
+        "syntax": {
+          "exitCode": 0,
+          "pid": 23,
+          "namedResult": null,
+          "elapsedSeconds": 0.2264014969987329
+        },
+        "mutant": {
+          "exitCode": 1,
+          "pid": 31,
+          "namedResult": {
+            "passed": false,
+            "labels": [
+              "ERR_ASSERTION",
+              "AssertionError"
+            ]
+          },
+          "elapsedSeconds": 0.5432614910023403
+        }
+      }
+    },
+    {
+      "id": "M02",
+      "group": "original_protocol",
+      "classificationReconciled": "killed",
+      "processes": {
+        "baseline": {
+          "exitCode": 0,
+          "pid": 46,
+          "namedResult": {
+            "passed": true,
+            "labels": []
+          },
+          "elapsedSeconds": 0.44497047099866904
+        },
+        "syntax": {
+          "exitCode": 0,
+          "pid": 61,
+          "namedResult": null,
+          "elapsedSeconds": 0.17080653399898438
+        },
+        "mutant": {
+          "exitCode": 1,
+          "pid": 69,
+          "namedResult": {
+            "passed": false,
+            "labels": [
+              "ERR_ASSERTION",
+              "AssertionError"
+            ]
+          },
+          "elapsedSeconds": 0.38323288499668706
+        }
+      }
+    },
+    {
+      "id": "M03",
+      "group": "original_protocol",
+      "classificationReconciled": "killed",
+      "processes": {
+        "baseline": {
+          "exitCode": 0,
+          "pid": 84,
+          "namedResult": {
+            "passed": true,
+            "labels": []
+          },
+          "elapsedSeconds": 0.594941409995954
+        },
+        "syntax": {
+          "exitCode": 0,
+          "pid": 99,
+          "namedResult": null,
+          "elapsedSeconds": 0.6000716940034181
+        },
+        "mutant": {
+          "exitCode": 1,
+          "pid": 107,
+          "namedResult": {
+            "passed": false,
+            "labels": [
+              "ERR_ASSERTION",
+              "AssertionError"
+            ]
+          },
+          "elapsedSeconds": 0.9072054999996908
+        }
+      }
+    },
+    {
+      "id": "M04",
+      "group": "original_protocol",
+      "classificationReconciled": "killed",
+      "processes": {
+        "baseline": {
+          "exitCode": 0,
+          "pid": 122,
+          "namedResult": {
+            "passed": true,
+            "labels": []
+          },
+          "elapsedSeconds": 0.7959779119992163
+        },
+        "syntax": {
+          "exitCode": 0,
+          "pid": 137,
+          "namedResult": null,
+          "elapsedSeconds": 0.42285234299924923
+        },
+        "mutant": {
+          "exitCode": 1,
+          "pid": 145,
+          "namedResult": {
+            "passed": false,
+            "labels": [
+              "ERR_ASSERTION",
+              "AssertionError"
+            ]
+          },
+          "elapsedSeconds": 0.746950217995618
+        }
+      }
+    },
+    {
+      "id": "M05",
+      "group": "original_protocol",
+      "classificationReconciled": "killed",
+      "processes": {
+        "baseline": {
+          "exitCode": 0,
+          "pid": 160,
+          "namedResult": {
+            "passed": true,
+            "labels": []
+          },
+          "elapsedSeconds": 0.8261816009980976
+        },
+        "syntax": {
+          "exitCode": 0,
+          "pid": 175,
+          "namedResult": null,
+          "elapsedSeconds": 0.6487866980023682
+        },
+        "mutant": {
+          "exitCode": 1,
+          "pid": 183,
+          "namedResult": {
+            "passed": false,
+            "labels": [
+              "ERR_ASSERTION",
+              "AssertionError"
+            ]
+          },
+          "elapsedSeconds": 1.0794967529946007
+        }
+      }
+    },
+    {
+      "id": "M06",
+      "group": "original_protocol",
+      "classificationReconciled": "killed",
+      "processes": {
+        "baseline": {
+          "exitCode": 0,
+          "pid": 198,
+          "namedResult": {
+            "passed": true,
+            "labels": []
+          },
+          "elapsedSeconds": 1.061950158997206
+        },
+        "syntax": {
+          "exitCode": 0,
+          "pid": 213,
+          "namedResult": null,
+          "elapsedSeconds": 0.173400338004285
+        },
+        "mutant": {
+          "exitCode": 1,
+          "pid": 221,
+          "namedResult": {
+            "passed": false,
+            "labels": [
+              "ERR_TEST_FAILURE",
+              "PedigreeInterchangeError"
+            ]
+          },
+          "elapsedSeconds": 0.5265829400013899
+        }
+      }
+    },
+    {
+      "id": "M07",
+      "group": "original_protocol",
+      "classificationReconciled": "killed",
+      "processes": {
+        "baseline": {
+          "exitCode": 0,
+          "pid": 236,
+          "namedResult": {
+            "passed": true,
+            "labels": []
+          },
+          "elapsedSeconds": 0.7055569980002474
+        },
+        "syntax": {
+          "exitCode": 0,
+          "pid": 251,
+          "namedResult": null,
+          "elapsedSeconds": 0.28404569400299806
+        },
+        "mutant": {
+          "exitCode": 1,
+          "pid": 259,
+          "namedResult": {
+            "passed": false,
+            "labels": [
+              "ERR_ASSERTION",
+              "AssertionError"
+            ]
+          },
+          "elapsedSeconds": 1.0127517210057704
+        }
+      }
+    },
+    {
+      "id": "M08",
+      "group": "original_protocol",
+      "classificationReconciled": "killed",
+      "processes": {
+        "baseline": {
+          "exitCode": 0,
+          "pid": 274,
+          "namedResult": {
+            "passed": true,
+            "labels": []
+          },
+          "elapsedSeconds": 0.5532843670007423
+        },
+        "syntax": {
+          "exitCode": 0,
+          "pid": 289,
+          "namedResult": null,
+          "elapsedSeconds": 0.23339682100049686
+        },
+        "mutant": {
+          "exitCode": 1,
+          "pid": 297,
+          "namedResult": {
+            "passed": false,
+            "labels": [
+              "ERR_ASSERTION",
+              "AssertionError"
+            ]
+          },
+          "elapsedSeconds": 0.6484956540007261
+        }
+      }
+    },
+    {
+      "id": "M09",
+      "group": "original_protocol",
+      "classificationReconciled": "killed",
+      "processes": {
+        "baseline": {
+          "exitCode": 0,
+          "pid": 312,
+          "namedResult": {
+            "passed": true,
+            "labels": []
+          },
+          "elapsedSeconds": 0.8765671529981773
+        },
+        "syntax": {
+          "exitCode": 0,
+          "pid": 327,
+          "namedResult": null,
+          "elapsedSeconds": 0.1960143899996183
+        },
+        "mutant": {
+          "exitCode": 1,
+          "pid": 335,
+          "namedResult": {
+            "passed": false,
+            "labels": [
+              "ERR_ASSERTION",
+              "AssertionError"
+            ]
+          },
+          "elapsedSeconds": 0.7409827149967896
+        }
+      }
+    },
+    {
+      "id": "M10",
+      "group": "original_protocol",
+      "classificationReconciled": "killed",
+      "processes": {
+        "baseline": {
+          "exitCode": 0,
+          "pid": 350,
+          "namedResult": {
+            "passed": true,
+            "labels": []
+          },
+          "elapsedSeconds": 4.1629563870010315
+        },
+        "syntax": {
+          "exitCode": 0,
+          "pid": 378,
+          "namedResult": null,
+          "elapsedSeconds": 0.22418815299897688
+        },
+        "mutant": {
+          "exitCode": 1,
+          "pid": 386,
+          "namedResult": {
+            "passed": false,
+            "labels": [
+              "ERR_ASSERTION",
+              "AssertionError"
+            ]
+          },
+          "elapsedSeconds": 4.7286611419986
+        }
+      }
+    },
+    {
+      "id": "M11",
+      "group": "original_protocol",
+      "classificationReconciled": "killed",
+      "processes": {
+        "baseline": {
+          "exitCode": 0,
+          "pid": 414,
+          "namedResult": {
+            "passed": true,
+            "labels": []
+          },
+          "elapsedSeconds": 5.398546500000521
+        },
+        "syntax": {
+          "exitCode": 0,
+          "pid": 442,
+          "namedResult": null,
+          "elapsedSeconds": 0.2837746639997931
+        },
+        "mutant": {
+          "exitCode": 1,
+          "pid": 450,
+          "namedResult": {
+            "passed": false,
+            "labels": [
+              "ERR_ASSERTION",
+              "AssertionError"
+            ]
+          },
+          "elapsedSeconds": 4.430223606999789
+        }
+      }
+    },
+    {
+      "id": "M12",
+      "group": "original_protocol",
+      "classificationReconciled": "killed",
+      "processes": {
+        "baseline": {
+          "exitCode": 0,
+          "pid": 478,
+          "namedResult": {
+            "passed": true,
+            "labels": []
+          },
+          "elapsedSeconds": 3.4559261379981763
+        },
+        "syntax": {
+          "exitCode": 0,
+          "pid": 506,
+          "namedResult": null,
+          "elapsedSeconds": 0.18256217399903107
+        },
+        "mutant": {
+          "exitCode": 1,
+          "pid": 514,
+          "namedResult": {
+            "passed": false,
+            "labels": [
+              "ERR_ASSERTION",
+              "AssertionError"
+            ]
+          },
+          "elapsedSeconds": 3.6731032370007597
+        }
+      }
+    },
+    {
+      "id": "M13",
+      "group": "oracle_control",
+      "classificationReconciled": "killed",
+      "processes": {
+        "baseline": {
+          "exitCode": 0,
+          "pid": 542,
+          "namedResult": {
+            "passed": true,
+            "labels": []
+          },
+          "elapsedSeconds": 6.1571451620038715
+        },
+        "syntax": {
+          "exitCode": 0,
+          "pid": 566,
+          "namedResult": null,
+          "elapsedSeconds": 1.2123602829960873
+        },
+        "mutant": {
+          "exitCode": 1,
+          "pid": 574,
+          "namedResult": {
+            "passed": false,
+            "labels": [
+              "ERR_ASSERTION",
+              "AssertionError"
+            ]
+          },
+          "elapsedSeconds": 4.489010550001694
+        }
+      }
+    },
+    {
+      "id": "M14",
+      "group": "oracle_control",
+      "classificationReconciled": "killed",
+      "processes": {
+        "baseline": {
+          "exitCode": 0,
+          "pid": 598,
+          "namedResult": {
+            "passed": true,
+            "labels": []
+          },
+          "elapsedSeconds": 3.401488634000998
+        },
+        "syntax": {
+          "exitCode": 0,
+          "pid": 622,
+          "namedResult": null,
+          "elapsedSeconds": 0.22843590800039237
+        },
+        "mutant": {
+          "exitCode": 1,
+          "pid": 630,
+          "namedResult": {
+            "passed": false,
+            "labels": [
+              "ERR_ASSERTION",
+              "AssertionError"
+            ]
+          },
+          "elapsedSeconds": 2.308390136997332
+        }
+      }
+    }
+  ],
+  "failures": [],
+  "productInvocationsByAudit": 0,
+  "limits": [
+    "Hand-selected functional-fault sensitivity only; not general mutation coverage.",
+    "Thirteen accepted failures are assertion errors; the non-genetic analytical exclusion target is an accepted domain exception.",
+    "Results do not erase separate held-out failures or establish 1.0, human or clinical acceptance."
+  ]
+}

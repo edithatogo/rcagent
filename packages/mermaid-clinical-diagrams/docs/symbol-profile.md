@@ -5,12 +5,25 @@
 The profile `nsgc-pedigree-2008-2022-2025corr` is project-owned. Its source order is
 [Bennett et al. 2008](https://doi.org/10.1007/s10897-008-9169-9),
 [Bennett et al. 2022](https://doi.org/10.1002/jgc4.1621), then
-[French et al. 2025 correction](https://doi.org/10.1002/jgc4.2020).
-The latter corrects reproductive nomenclature as well as figure details.
+[Steinhaus French et al. 2025 correction](https://doi.org/10.1002/jgc4.2020).
+The 2025 correction overrides the affected 2022 material; unchanged earlier
+conventions remain applicable. This chronological list does not give the
+uncorrected source priority over its correction.
 These resources do not certify software or authorise patient-data use.
 Original SVG geometry implements the recorded conventions. No publisher figure
 plate is copied or adapted; the correction's CC BY-NC-ND artwork licence is not
 the Apache-2.0 software licence.
+
+The [versioned application profile](normative-profile-v1.md) separates canonical
+validity from source-assertion diagnostics, rendered geometry and clinical truth.
+The current 14-rule source-to-rule map is
+[notation-contract.json](../qualification/standards-interchange/notation-contract.json),
+`nsgc-2025corr-source-assertions` revision 1. The earlier
+[12-rule profile](../qualification/notation-profile-v1.json) is retained for
+historical reports and is not an alias of this diagnostic contract.
+Preserving a supplied symbol does not certify that it follows the notation
+recommendation. The optional assessor reports conflicts without changing source;
+it never converts unknown findings into globally unaffected status.
 
 ## Source-to-implementation matrix
 
@@ -89,6 +102,10 @@ records exact editions, correction precedence and source locators. The separate
 diagnostic profile does not change canonical schema 0.3.0 or the supplied
 `notationProfile`. Public-entry receiving is tracked in the lane B handoff.
 
+`notationProfile`. The candidate API supersedes the earlier unreleased
+conformance report shape; historical source/result identities remain unchanged.
+Combined-source qualification is established only by its actual receiving receipts.
+
 `assessPedigreeConformance` first enforces canonical validity and the existing
 **export** admission operation, since its report discloses source values. It
 then returns source-linked JSON-pointer diagnostics with expected/observed
@@ -101,6 +118,15 @@ The bounded literal gender vocabulary covers man/boy, woman/girl and
 nonbinary/non-binary/gender-diverse. Other free text is ambiguous. Missing
 identity is never filled from a symbol or assigned sex. Explicit unknown gender
 is compared with the diamond convention; a conflict preserves both fields.
+
+The bounded literal gender vocabulary covers man/boy/trans man,
+woman/girl/trans woman and nonbinary/non-binary/gender diverse/gender-diverse,
+ignoring surrounding whitespace and letter case. Other free text is ambiguous. Missing
+identity is never filled from a symbol or assigned sex. Explicit unknown gender
+is compared with the diamond convention; a conflict preserves both fields.
+Spontaneous loss, termination and ectopic outcomes own their special glyphs:
+the ordinary-symbol gender comparison is inapplicable, while outcome-specific
+assertion and rendering requirements remain separate.
 Proband assessment requires a caller-selected `probandConditionId`: a supplied
 absent finding conflicts with affected-proband meaning for that condition;
 unknown, uncertain and unrecorded findings remain ambiguous. Consultand status

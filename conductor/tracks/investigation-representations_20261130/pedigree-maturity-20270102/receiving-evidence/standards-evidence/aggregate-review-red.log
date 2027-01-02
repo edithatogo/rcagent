@@ -1,0 +1,45 @@
+✔ analytical projection preserves exact IDs, source relations and independent topological order (17.863635ms)
+✔ unions, shapes and sex cannot invent parent roles or parentage (3.555529ms)
+✖ an aggregate sibling glyph cannot become one analytical individual (2.881709ms)
+✔ analytical modelling assumptions and loss acknowledgement are mandatory (7.439832ms)
+✔ non-genetic and mitochondrial assertions never enter an autosomal inheritance graph (2.476533ms)
+✔ uncertain base parents and embryo contributors require a different analytical profile (1.637905ms)
+✔ a hypothesis must be selected or excluded explicitly and retains source uncertainty (4.664532ms)
+✔ the analytical loss ledger retains unspecified roles and unmapped external sex (2.832656ms)
+✔ unknown-parent slots remain unrepresented and distinguish recorded from missing source (0.848422ms)
+✔ conflicting, omitted or invented mapped slots are rejected (1.670314ms)
+✔ consanguineous reconnection is supported when ancestry is explicit (2.519446ms)
+✔ directed cycles are rejected by the canonical validator before analysis (0.255003ms)
+✔ monozygotic groups and caller sex mappings are preserved, never computed (4.933273ms)
+✔ mono-zygotic siblings cannot silently use discordant parents (1.25409ms)
+✔ mixed births preserve each disjoint monozygotic subgroup and its identity (2.406337ms)
+✔ permutations leave rows and parent identities invariant (1.682862ms)
+✔ clinical analytical output requires export admission, never validate-only permission (1.126348ms)
+✔ unsupported analytical options and matrix/image inverses fail explicitly (0.444066ms)
+ℹ tests 18
+ℹ suites 0
+ℹ pass 17
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 221.688341
+
+✖ failing tests:
+
+test at test/analysis.test.mjs:41:1
+✖ an aggregate sibling glyph cannot become one analytical individual (2.881709ms)
+  AssertionError [ERR_ASSERTION]: Missing expected exception.
+      at TestContext.<anonymous> (file:///workspace/scratch/2ad9753960bb/rcagent-standards/packages/mermaid-clinical-diagrams/test/analysis.test.mjs:48:12)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1004:18)
+      at Test.postRun (node:internal/test_runner/test:1572:19)
+      at Test.run (node:internal/test_runner/test:1497:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1004:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    operator: 'throws',
+    diff: 'simple'
+  }

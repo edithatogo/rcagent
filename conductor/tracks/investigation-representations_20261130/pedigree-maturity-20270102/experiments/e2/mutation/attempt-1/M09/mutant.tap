@@ -1,0 +1,36 @@
+TAP version 13
+# Subtest: source preservation can conform while supplied woman/square conflicts with notation
+not ok 1 - source preservation can conform while supplied woman/square conflicts with notation
+  ---
+  duration_ms: 10.828309
+  type: 'test'
+  location: '/tmp/pedigree-e2-mutation-2ad9753960bb/attempt-1/M09/isolated-package/test/conformance.test.mjs:40:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    + actual - expected
+    
+    + 'partial'
+    - 'violation'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 'violation'
+  actual: 'partial'
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///tmp/pedigree-e2-mutation-2ad9753960bb/attempt-1/M09/isolated-package/test/conformance.test.mjs:47:10)
+    Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+    Test.run (node:internal/test_runner/test:1432:25)
+    Test.start (node:internal/test_runner/test:1292:17)
+    startSubtestAfterBootstrap (node:internal/test_runner/harness:358:17)
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 0
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 233.662085

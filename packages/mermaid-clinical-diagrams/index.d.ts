@@ -1,7 +1,7 @@
 import type { DiagramPlugin, Mermaid, Warning } from 'mermaid';
 
 export interface PedigreeDiagnostic { code: string; path: string; message: string }
-export interface PedigreeValidation { valid: boolean; diagnostics: PedigreeDiagnostic[] }
+export interface PedigreeValidation { readonly valid: boolean; readonly diagnostics: readonly Readonly<PedigreeDiagnostic>[] }
 export interface PedigreeSource { id: string; label: string; kind: 'synthetic-fixture' | 'supplied-record' }
 export interface PedigreeObservation {
   status: 'reported' | 'unknown' | 'not-recorded'; value?: string; sourceRefs: string[];
@@ -87,7 +87,8 @@ export interface PedigreeDocument {
 /** Geometry is plain serialisable data; its documented width/height bound the complete SVG. */
 export interface PedigreeLayout { width: number; height: number; [key: string]: unknown }
 export class PedigreeSyntaxError extends Error {
-  readonly line: number; readonly column: number; readonly code: string; readonly diagnostics: PedigreeDiagnostic[];
+  constructor(message: string, line?: number, column?: number, diagnostics?: readonly PedigreeDiagnostic[]);
+  readonly line: number; readonly column: number; readonly code: string; readonly diagnostics: readonly PedigreeDiagnostic[];
 }
 export function validatePedigree(document: unknown, options?: PedigreeInputOptions): PedigreeValidation;
 export function parsePedigree(source: string, options?: PedigreeInputOptions): PedigreeDocument;
@@ -139,8 +140,57 @@ export interface PedigreeImportResult {
   format: PedigreeInterchangeFormat; document: PedigreeDocument; mappings: PedigreeInterchangeMappings;
   losses: PedigreeDiagnostic[]; lossless: false;
 }
-export class PedigreeInterchangeError extends Error { readonly diagnostics: PedigreeDiagnostic[] }
+export class PedigreeInterchangeError extends Error {
+  constructor(message: string, diagnostics?: readonly PedigreeDiagnostic[]);
+  readonly diagnostics: readonly PedigreeDiagnostic[];
+}
 export function serializePedigree(document: PedigreeDocument, options?: PedigreeHostOptions): string;
 export function deserializePedigree(source: string, options?: PedigreeHostOptions): PedigreeDocument;
+export function exportPedigree(document: PedigreeDocument, options: import('./src/interchange-profiles.mjs').ProfileOptions): import('./src/interchange-profiles.mjs').ProfiledExportResult;
 export function exportPedigree(document: PedigreeDocument, options: PedigreeExportOptions): PedigreeExportResult;
+export function importPedigree(input: unknown, options: import('./src/interchange-profiles.mjs').ProfileOptions & Pick<PedigreeImportOptions, 'dataClassification'>): import('./src/interchange-profiles.mjs').ProfiledImportResult;
 export function importPedigree(input: unknown, options: PedigreeImportOptions): PedigreeImportResult;
+
+export { assessPedigreeConformance, PEDIGREE_NOTATION_PROFILE, PedigreeConformanceError } from './src/conformance.mjs';
+export type { State as PedigreeConformanceState, ProfileDiagnostic as PedigreeProfileDiagnostic, Options as PedigreeConformanceOptions } from './src/conformance.mjs';
+export type PedigreeConformanceResult = ReturnType<typeof import('./src/conformance.mjs').assessPedigreeConformance>;
+
+export interface PedigreeAnalysisAssumptions {
+  inheritance: 'diploid-autosomal';
+  founders: 'unrelated-noninbred';
+  missingParents: 'unrelated-unobserved';
+}
+export interface PedigreeAnalysisOptions extends PedigreeHostOptions, Pick<PedigreeInterchangeMappings, 'parentSlots' | 'sexByPerson'> {
+  assumptions: PedigreeAnalysisAssumptions;
+  allowLoss?: boolean;
+  hypothesisId?: string | null;
+}
+export interface PedigreeAnalysisRow {
+  individualId: string;
+  paternalId: string | null;
+  maternalId: string | null;
+  sex: 'male' | 'female' | 'unknown' | 'other';
+  sourceParentageIds: string[];
+}
+export interface PedigreeAnalysisResult {
+  profileId: 'autosomal-dag-v1';
+  profileVersion: '1.0.0';
+  sourceSchemaVersion: PedigreeDocument['schemaVersion'];
+  sourceDocumentId: string;
+  scenarioId: string | null;
+  assumptions: PedigreeAnalysisAssumptions;
+  rows: PedigreeAnalysisRow[];
+  monozygoticGroups: { id: string; memberIds: string[]; sourceRefs: string[]; subgroupIndex?: number }[];
+  excludedAssertions: { code: 'ASSERTION_NOT_IN_ANALYTICAL_DAG'; path: string; sourceId: string; reason: string }[];
+  conditionalAssertions: { code: 'CONDITIONAL_GENETIC_ASSERTION'; path: string; sourceId: string; hypothesisId: string; certainty: PedigreeParentage['certainty'] }[];
+  losses: PedigreeDiagnostic[];
+  lossless: false;
+  retainedSource: PedigreeDocument;
+  inverse: string;
+}
+export function projectPedigreeAnalysis(document: PedigreeDocument, options: PedigreeAnalysisOptions): PedigreeAnalysisResult;
+
+export { projectPedigreeForKinship2, PEDIGREE_ANALYSIS_PROFILE, PedigreeAnalysisError, createKinship2Request, acceptKinship2Result, pedigreeInverseLimit } from './src/analysis-kinship2.mjs';
+export type { AnalysisOptions as PedigreeKinship2AnalysisOptions, EngineOptions as PedigreeEngineOptions, EngineResult as PedigreeEngineResult } from './src/analysis-kinship2.mjs';
+export { PEDIGREE_INTERCHANGE_PROFILES, getPedigreeInterchangeProfile, exportProfiledPedigree, importProfiledPedigree, reconstructPedigreeFromReceipt, assessGedcomParentageAssertion } from './src/interchange-profiles.mjs';
+export type { ProfileOptions as PedigreeProfileOptions, ConversionReceipt as PedigreeConversionReceipt, ProfiledExportResult as PedigreeProfiledExportResult, ProfiledImportResult as PedigreeProfiledImportResult } from './src/interchange-profiles.mjs';

@@ -1,0 +1,36 @@
+--- A/packages/mermaid-clinical-diagrams/contract.json
++++ B/packages/mermaid-clinical-diagrams/contract.json
+@@ -109,9 +109,9 @@
+   },
+   "interchange_path": "src/interchange.mjs",
+   "admission_path": "src/admission.mjs",
+-  "implementation_version": "0.4.0",
++  "implementation_version": "0.3.2",
+   "acceptance": {
+-    "revision": 2,
++    "revision": 1,
+     "test_path": "test/contract.test.mjs",
+     "command": "npm run test:contracts",
+     "requirements": [
+@@ -281,7 +281,6 @@
+     "required_gates": [
+       "npm run test:coverage",
+       "npm run check:types",
+-      "npm run check:implementation",
+       "npm run render:examples",
+       "npm run test:browser"
+     ]
+@@ -300,13 +299,6 @@
+       "test_path": "test/interpretation-review.test.mjs",
+       "command": "npm run review:prepare",
+       "claim": "synthetic review preparation; no human clinical observations or deployment authority"
+-    },
+-    {
+-      "id": "pedigree-source-and-analysis-v1",
+-      "contract_path": "qualification/notation-profile-v1.json",
+-      "test_path": "test/public-profiles.test.mjs",
+-      "command": "npm run test:profiles",
+-      "claim": "bounded source diagnostics and assumed analytical rows; no full rendered nomenclature or numerical calculation"
+     }
+   ]
+ }

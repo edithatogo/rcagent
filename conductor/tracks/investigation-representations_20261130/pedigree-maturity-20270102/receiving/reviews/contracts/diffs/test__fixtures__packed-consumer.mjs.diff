@@ -1,0 +1,34 @@
+--- A/packages/mermaid-clinical-diagrams/test/fixtures/packed-consumer.mjs
++++ B/packages/mermaid-clinical-diagrams/test/fixtures/packed-consumer.mjs
+@@ -7,30 +7,12 @@
+ const packageUrl = new URL(import.meta.resolve('@rcagent/mermaid-clinical-diagrams/package.json'));
+ const metadata = JSON.parse(await readFile(packageUrl, 'utf8'));
+ assert.equal(metadata.version, process.argv[2]);
+-const names = ['PedigreeInterchangeError', 'PedigreeSyntaxError', 'assertStandalonePedigreeSource', 'assertStandaloneSvg', 'assessPedigreeConformance', 'createPedigreeDiagram', 'deserializePedigree', 'exportPedigree', 'importPedigree', 'layoutPedigree', 'parsePedigree', 'pedigreeDiagram', 'projectPedigreeAnalysis', 'registerClinicalDiagrams', 'renderPedigree', 'renderStandalonePedigree', 'serializePedigree', 'validatePedigree'];
++const names = ['PedigreeInterchangeError', 'PedigreeSyntaxError', 'assertStandalonePedigreeSource', 'assertStandaloneSvg', 'createPedigreeDiagram', 'deserializePedigree', 'exportPedigree', 'importPedigree', 'layoutPedigree', 'parsePedigree', 'pedigreeDiagram', 'registerClinicalDiagrams', 'renderPedigree', 'renderStandalonePedigree', 'serializePedigree', 'validatePedigree'];
+ assert.deepEqual(Object.keys(api).sort(), names.sort());
+ const source = await readFile(new URL('examples/basic.mmd', packageUrl), 'utf8');
+ const document = api.parsePedigree(source);
+ assert.deepEqual(api.deserializePedigree(api.serializePedigree(document)), document);
+ assert.throws(() => api.parsePedigree(source.replace('data synthetic', 'data clinical')));
+-const sourceProfile = api.assessPedigreeConformance(document, { profile: 'source-preserving-canonical-v1' });
+-assert.equal(sourceProfile.status, 'conformant');
+-const notationProfile = api.assessPedigreeConformance(document);
+-assert.equal(notationProfile.status, 'partial');
+-assert.equal(notationProfile.results.find(result => result.requirementId === 'NP-GEOMETRY').state, 'not-assessed');
+-const analyticalOptions = {
+-  assumptions: { inheritance: 'diploid-autosomal', founders: 'unrelated-noninbred', missingParents: 'unrelated-unobserved' },
+-  parentSlots: { C: { paternal: 'A', maternal: 'B' }, D: { paternal: 'A', maternal: 'B' } },
+-};
+-assert.throws(() => api.projectPedigreeAnalysis(document, analyticalOptions), api.PedigreeInterchangeError);
+-const analysis = api.projectPedigreeAnalysis(document, { ...analyticalOptions, allowLoss: true });
+-assert.equal(analysis.profileId, 'autosomal-dag-v1');
+-assert.equal(analysis.lossless, false);
+-assert.deepEqual(analysis.rows.find(row => row.individualId === 'C'), {
+-  individualId: 'C', paternalId: 'A', maternalId: 'B', sex: 'unknown', sourceParentageIds: ['AC', 'BC'],
+-});
+-assert.deepEqual(analysis.retainedSource, document);
+-assert.ok(analysis.losses.length > 0);
+ 
+ const direct = createMermaid();
+ await api.registerClinicalDiagrams(direct);

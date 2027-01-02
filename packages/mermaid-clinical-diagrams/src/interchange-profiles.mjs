@@ -1,6 +1,6 @@
 // @ts-check
 import { validatePedigree } from './pedigree.mjs';
-import { exportPedigree, importPedigree, PedigreeInterchangeError } from './interchange.mjs';
+import { exportPedigree, importPedigree, decodeReducedImport, PedigreeInterchangeError } from './interchange.mjs';
 /** @typedef {import('../index.d.ts').PedigreeDocument} Document */
 /** @typedef {import('../index.d.ts').PedigreeHostOptions} HostOptions */
 /** @typedef {import('../index.d.ts').PedigreeExportOptions} ExportOptions */
@@ -9,6 +9,7 @@ import { exportPedigree, importPedigree, PedigreeInterchangeError } from './inte
 /** @typedef {import('../index.d.ts').PedigreeImportResult} ImportResult */
 /** @typedef {{traitId:string,unit:string,missingValue:number,valuesByPerson?:Record<string,number|null>,sourceRefs?:string[]}} Quantitative */
 /** @typedef {Partial<ExportOptions & ImportOptions> & {profile:string,revision?:number,quantitative?:Quantitative}} ProfileOptions */
+/** @typedef {ProfileOptions & Pick<ImportOptions,'dataClassification'>} ProfileImportOptions */
 /** @typedef {{schemaVersion:string,profile:string,profileRevision:number,sourceSchemaVersion:string,nativeTargetLossless:boolean,equality:string,canonicalSource:Document,mappings:Partial<ExportOptions>,quantitative?:Quantitative,losses:import('../index.d.ts').PedigreeDiagnostic[]}} ConversionReceipt */
 /** @typedef {ExportResult & {profile:string,profileRevision:number,receipt:ConversionReceipt}} ProfiledExportResult */
 /** @typedef {ImportResult & {profile:string,profileRevision:number,sourcePreserved:unknown,limits:string,quantitative?:Quantitative}} ProfiledImportResult */
@@ -26,7 +27,7 @@ function record(value, name) {
 }
 /** @param {Document} document @param {HostOptions['admission']} admission @param {'import'|'export'} operation */
 function checked(document, admission, operation) {
-  const validation = validatePedigree(document, { admission, operation });
+  const validation = validatePedigree(document, { ...(admission === undefined ? {} : { admission }), operation });
   if (!validation.valid) throw new PedigreeInterchangeError('Invalid canonical pedigree', validation.diagnostics);
   if (new TextEncoder().encode(JSON.stringify(document)).length > maxBytes) throw new PedigreeInterchangeError('Canonical receipt exceeds UTF-8 interchange bounds');
 }
@@ -85,11 +86,13 @@ function profileOptions(options, operation) {
   return { profile, base, quantitative, isQuantitative };
 }
 
-/** Canonical sidecar permits source reconstruction; the native target stays lossy. @param {Document} document @param {ProfileOptions} options @returns {ProfiledExportResult} */
-export function exportProfiledPedigree(document, options) {
+/** Canonical sidecar permits source reconstruction; the native target stays lossy. @param {unknown} input @param {ProfileOptions} options @returns {ProfiledExportResult} */
+export function exportProfiledPedigree(input, options) {
   const { profile, base, quantitative, isQuantitative } = profileOptions(options, 'export');
   if (base.allowLoss !== undefined && typeof base.allowLoss !== 'boolean') throw new PedigreeInterchangeError('allowLoss must be boolean');
-  const result = /** @type {ExportResult} */ (exportPedigree(document, { ...base, allowLoss: true }));
+  const result = /** @type {ExportResult} */ (exportPedigree(input, { ...base, allowLoss: true }));
+  // The legacy adapter has validated and admitted the complete canonical source.
+  const document = /** @type {Document} */ (input);
   const unsupported = document.parentages.flatMap((relation, index) => relation.kind === 'genetic' && relation.certainty === 'reported' && !relation.hypothesisId
     && ['mitochondrial', 'embryo'].includes(relation.contribution ?? '')
     ? [diagnostic('UNSUPPORTED_GENETIC_CONTRIBUTION', `/parentages/${index}/contribution`, 'This named reduced profile abstains: mitochondrial-only or embryo contribution must not become an ordinary nuclear parent slot. Preserve the canonical assertion.')] : []);
@@ -123,7 +126,7 @@ export function exportProfiledPedigree(document, options) {
   return profiled;
 }
 
-/** @param {unknown} input @param {ProfileOptions} options @returns {ProfiledImportResult} */
+/** @param {unknown} input @param {ProfileImportOptions} options @returns {ProfiledImportResult} */
 export function importProfiledPedigree(input, options) {
   const { profile, base, quantitative, isQuantitative } = profileOptions(options, 'import');
   let source = input;
@@ -146,7 +149,8 @@ export function importProfiledPedigree(input, options) {
       fields[5] = '0'; return fields.join('\t');
     }).join('\n');
   }
-  const result = /** @type {ImportResult} */ (importPedigree(source, base));
+  // A quantitative transformation must finish before the one public admission.
+  const result = /** @type {ImportResult} */ (isQuantitative ? decodeReducedImport(source, base) : importPedigree(source, base));
   /** @type {Quantitative|undefined} */ let quantitativeResult;
   if (isQuantitative) {
     // Remove legacy categorical placeholders: numbers are not condition findings.

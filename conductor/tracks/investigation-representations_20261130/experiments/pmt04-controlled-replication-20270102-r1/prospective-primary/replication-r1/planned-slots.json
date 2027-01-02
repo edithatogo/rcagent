@@ -1,0 +1,1002 @@
+{
+  "schemaVersion": 1,
+  "studyId": "PM-T04-controlled-replication-20270102-r1",
+  "status": "draft_plan_for_review; not_a_freeze_or_execution_authorization",
+  "sourceRevision": "2cb726ef8a58882d651c032b64a408ca42aab49c",
+  "sourceManifestSha256": "29dad0e937f3c0b85ddf6059be369d404e97a93b8c885046abcecf4486eb60f1",
+  "processTimeoutMs": 30000,
+  "budgets": {
+    "canonical": {
+      "pipelineMs": 29763,
+      "maxRssKiB": 111616
+    },
+    "native": {
+      "pipelineMs": 29763,
+      "maxRssKiB": 111616
+    }
+  },
+  "primarySlots": [
+    {
+      "id": "native-consanguineous-50-2",
+      "kind": "render",
+      "path": "native",
+      "stratum": "consanguineous",
+      "count": 50,
+      "repetition": 2
+    },
+    {
+      "id": "native-consanguineous-200-2",
+      "kind": "render",
+      "path": "native",
+      "stratum": "consanguineous",
+      "count": 200,
+      "repetition": 2
+    },
+    {
+      "id": "native-multiple-unions-200-2",
+      "kind": "render",
+      "path": "native",
+      "stratum": "multiple-unions",
+      "count": 200,
+      "repetition": 2
+    },
+    {
+      "id": "canonical-consanguineous-50-3",
+      "kind": "render",
+      "path": "canonical",
+      "stratum": "consanguineous",
+      "count": 50,
+      "repetition": 3
+    },
+    {
+      "id": "native-multiple-unions-50-2",
+      "kind": "render",
+      "path": "native",
+      "stratum": "multiple-unions",
+      "count": 50,
+      "repetition": 2
+    },
+    {
+      "id": "native-wide-200-2",
+      "kind": "render",
+      "path": "native",
+      "stratum": "wide",
+      "count": 200,
+      "repetition": 2
+    },
+    {
+      "id": "native-multiple-unions-50-3",
+      "kind": "render",
+      "path": "native",
+      "stratum": "multiple-unions",
+      "count": 50,
+      "repetition": 3
+    },
+    {
+      "id": "native-consanguineous-10-3",
+      "kind": "render",
+      "path": "native",
+      "stratum": "consanguineous",
+      "count": 10,
+      "repetition": 3
+    },
+    {
+      "id": "canonical-wide-50-3",
+      "kind": "render",
+      "path": "canonical",
+      "stratum": "wide",
+      "count": 50,
+      "repetition": 3
+    },
+    {
+      "id": "native-wide-50-2",
+      "kind": "render",
+      "path": "native",
+      "stratum": "wide",
+      "count": 50,
+      "repetition": 2
+    },
+    {
+      "id": "native-wide-10-2",
+      "kind": "render",
+      "path": "native",
+      "stratum": "wide",
+      "count": 10,
+      "repetition": 2
+    },
+    {
+      "id": "native-deep-200-3",
+      "kind": "render",
+      "path": "native",
+      "stratum": "deep",
+      "count": 200,
+      "repetition": 3
+    },
+    {
+      "id": "native-deep-50-1",
+      "kind": "render",
+      "path": "native",
+      "stratum": "deep",
+      "count": 50,
+      "repetition": 1
+    },
+    {
+      "id": "canonical-deep-200-3",
+      "kind": "render",
+      "path": "canonical",
+      "stratum": "deep",
+      "count": 200,
+      "repetition": 3
+    },
+    {
+      "id": "canonical-wide-200-2",
+      "kind": "render",
+      "path": "canonical",
+      "stratum": "wide",
+      "count": 200,
+      "repetition": 2
+    },
+    {
+      "id": "canonical-multiple-unions-200-2",
+      "kind": "render",
+      "path": "canonical",
+      "stratum": "multiple-unions",
+      "count": 200,
+      "repetition": 2
+    },
+    {
+      "id": "native-wide-50-3",
+      "kind": "render",
+      "path": "native",
+      "stratum": "wide",
+      "count": 50,
+      "repetition": 3
+    },
+    {
+      "id": "canonical-wide-10-2",
+      "kind": "render",
+      "path": "canonical",
+      "stratum": "wide",
+      "count": 10,
+      "repetition": 2
+    },
+    {
+      "id": "native-deep-50-3",
+      "kind": "render",
+      "path": "native",
+      "stratum": "deep",
+      "count": 50,
+      "repetition": 3
+    },
+    {
+      "id": "canonical-multiple-unions-50-1",
+      "kind": "render",
+      "path": "canonical",
+      "stratum": "multiple-unions",
+      "count": 50,
+      "repetition": 1
+    },
+    {
+      "id": "native-multiple-unions-10-1",
+      "kind": "render",
+      "path": "native",
+      "stratum": "multiple-unions",
+      "count": 10,
+      "repetition": 1
+    },
+    {
+      "id": "canonical-wide-10-1",
+      "kind": "render",
+      "path": "canonical",
+      "stratum": "wide",
+      "count": 10,
+      "repetition": 1
+    },
+    {
+      "id": "native-mixed-50-1",
+      "kind": "render",
+      "path": "native",
+      "stratum": "mixed",
+      "count": 50,
+      "repetition": 1
+    },
+    {
+      "id": "canonical-mixed-10-3",
+      "kind": "render",
+      "path": "canonical",
+      "stratum": "mixed",
+      "count": 10,
+      "repetition": 3
+    },
+    {
+      "id": "canonical-mixed-10-1",
+      "kind": "render",
+      "path": "canonical",
+      "stratum": "mixed",
+      "count": 10,
+      "repetition": 1
+    },
+    {
+      "id": "native-deep-50-2",
+      "kind": "render",
+      "path": "native",
+      "stratum": "deep",
+      "count": 50,
+      "repetition": 2
+    },
+    {
+      "id": "canonical-mixed-200-1",
+      "kind": "render",
+      "path": "canonical",
+      "stratum": "mixed",
+      "count": 200,
+      "repetition": 1
+    },
+    {
+      "id": "canonical-consanguineous-200-3",
+      "kind": "render",
+      "path": "canonical",
+      "stratum": "consanguineous",
+      "count": 200,
+      "repetition": 3
+    },
+    {
+      "id": "native-mixed-10-1",
+      "kind": "render",
+      "path": "native",
+      "stratum": "mixed",
+      "count": 10,
+      "repetition": 1
+    },
+    {
+      "id": "canonical-wide-200-1",
+      "kind": "render",
+      "path": "canonical",
+      "stratum": "wide",
+      "count": 200,
+      "repetition": 1
+    },
+    {
+      "id": "native-multiple-unions-200-3",
+      "kind": "render",
+      "path": "native",
+      "stratum": "multiple-unions",
+      "count": 200,
+      "repetition": 3
+    },
+    {
+      "id": "canonical-deep-50-3",
+      "kind": "render",
+      "path": "canonical",
+      "stratum": "deep",
+      "count": 50,
+      "repetition": 3
+    },
+    {
+      "id": "native-multiple-unions-50-1",
+      "kind": "render",
+      "path": "native",
+      "stratum": "multiple-unions",
+      "count": 50,
+      "repetition": 1
+    },
+    {
+      "id": "canonical-deep-10-1",
+      "kind": "render",
+      "path": "canonical",
+      "stratum": "deep",
+      "count": 10,
+      "repetition": 1
+    },
+    {
+      "id": "native-consanguineous-50-1",
+      "kind": "render",
+      "path": "native",
+      "stratum": "consanguineous",
+      "count": 50,
+      "repetition": 1
+    },
+    {
+      "id": "canonical-deep-10-2",
+      "kind": "render",
+      "path": "canonical",
+      "stratum": "deep",
+      "count": 10,
+      "repetition": 2
+    },
+    {
+      "id": "native-mixed-50-3",
+      "kind": "render",
+      "path": "native",
+      "stratum": "mixed",
+      "count": 50,
+      "repetition": 3
+    },
+    {
+      "id": "native-deep-200-1",
+      "kind": "render",
+      "path": "native",
+      "stratum": "deep",
+      "count": 200,
+      "repetition": 1
+    },
+    {
+      "id": "canonical-mixed-10-2",
+      "kind": "render",
+      "path": "canonical",
+      "stratum": "mixed",
+      "count": 10,
+      "repetition": 2
+    },
+    {
+      "id": "native-consanguineous-200-1",
+      "kind": "render",
+      "path": "native",
+      "stratum": "consanguineous",
+      "count": 200,
+      "repetition": 1
+    },
+    {
+      "id": "canonical-deep-200-2",
+      "kind": "render",
+      "path": "canonical",
+      "stratum": "deep",
+      "count": 200,
+      "repetition": 2
+    },
+    {
+      "id": "native-wide-10-1",
+      "kind": "render",
+      "path": "native",
+      "stratum": "wide",
+      "count": 10,
+      "repetition": 1
+    },
+    {
+      "id": "canonical-multiple-unions-10-1",
+      "kind": "render",
+      "path": "canonical",
+      "stratum": "multiple-unions",
+      "count": 10,
+      "repetition": 1
+    },
+    {
+      "id": "canonical-consanguineous-50-2",
+      "kind": "render",
+      "path": "canonical",
+      "stratum": "consanguineous",
+      "count": 50,
+      "repetition": 2
+    },
+    {
+      "id": "native-consanguineous-10-1",
+      "kind": "render",
+      "path": "native",
+      "stratum": "consanguineous",
+      "count": 10,
+      "repetition": 1
+    },
+    {
+      "id": "native-deep-10-1",
+      "kind": "render",
+      "path": "native",
+      "stratum": "deep",
+      "count": 10,
+      "repetition": 1
+    },
+    {
+      "id": "canonical-mixed-50-2",
+      "kind": "render",
+      "path": "canonical",
+      "stratum": "mixed",
+      "count": 50,
+      "repetition": 2
+    },
+    {
+      "id": "native-wide-200-1",
+      "kind": "render",
+      "path": "native",
+      "stratum": "wide",
+      "count": 200,
+      "repetition": 1
+    },
+    {
+      "id": "canonical-multiple-unions-10-3",
+      "kind": "render",
+      "path": "canonical",
+      "stratum": "multiple-unions",
+      "count": 10,
+      "repetition": 3
+    },
+    {
+      "id": "canonical-consanguineous-10-3",
+      "kind": "render",
+      "path": "canonical",
+      "stratum": "consanguineous",
+      "count": 10,
+      "repetition": 3
+    },
+    {
+      "id": "native-wide-10-3",
+      "kind": "render",
+      "path": "native",
+      "stratum": "wide",
+      "count": 10,
+      "repetition": 3
+    },
+    {
+      "id": "native-wide-50-1",
+      "kind": "render",
+      "path": "native",
+      "stratum": "wide",
+      "count": 50,
+      "repetition": 1
+    },
+    {
+      "id": "native-deep-10-2",
+      "kind": "render",
+      "path": "native",
+      "stratum": "deep",
+      "count": 10,
+      "repetition": 2
+    },
+    {
+      "id": "native-multiple-unions-10-3",
+      "kind": "render",
+      "path": "native",
+      "stratum": "multiple-unions",
+      "count": 10,
+      "repetition": 3
+    },
+    {
+      "id": "canonical-consanguineous-200-2",
+      "kind": "render",
+      "path": "canonical",
+      "stratum": "consanguineous",
+      "count": 200,
+      "repetition": 2
+    },
+    {
+      "id": "canonical-deep-10-3",
+      "kind": "render",
+      "path": "canonical",
+      "stratum": "deep",
+      "count": 10,
+      "repetition": 3
+    },
+    {
+      "id": "native-deep-200-2",
+      "kind": "render",
+      "path": "native",
+      "stratum": "deep",
+      "count": 200,
+      "repetition": 2
+    },
+    {
+      "id": "canonical-consanguineous-200-1",
+      "kind": "render",
+      "path": "canonical",
+      "stratum": "consanguineous",
+      "count": 200,
+      "repetition": 1
+    },
+    {
+      "id": "native-mixed-10-2",
+      "kind": "render",
+      "path": "native",
+      "stratum": "mixed",
+      "count": 10,
+      "repetition": 2
+    },
+    {
+      "id": "canonical-deep-50-2",
+      "kind": "render",
+      "path": "canonical",
+      "stratum": "deep",
+      "count": 50,
+      "repetition": 2
+    },
+    {
+      "id": "native-mixed-200-3",
+      "kind": "render",
+      "path": "native",
+      "stratum": "mixed",
+      "count": 200,
+      "repetition": 3
+    },
+    {
+      "id": "canonical-consanguineous-10-2",
+      "kind": "render",
+      "path": "canonical",
+      "stratum": "consanguineous",
+      "count": 10,
+      "repetition": 2
+    },
+    {
+      "id": "canonical-wide-200-3",
+      "kind": "render",
+      "path": "canonical",
+      "stratum": "wide",
+      "count": 200,
+      "repetition": 3
+    },
+    {
+      "id": "canonical-multiple-unions-10-2",
+      "kind": "render",
+      "path": "canonical",
+      "stratum": "multiple-unions",
+      "count": 10,
+      "repetition": 2
+    },
+    {
+      "id": "native-mixed-50-2",
+      "kind": "render",
+      "path": "native",
+      "stratum": "mixed",
+      "count": 50,
+      "repetition": 2
+    },
+    {
+      "id": "native-multiple-unions-200-1",
+      "kind": "render",
+      "path": "native",
+      "stratum": "multiple-unions",
+      "count": 200,
+      "repetition": 1
+    },
+    {
+      "id": "native-consanguineous-50-3",
+      "kind": "render",
+      "path": "native",
+      "stratum": "consanguineous",
+      "count": 50,
+      "repetition": 3
+    },
+    {
+      "id": "canonical-deep-200-1",
+      "kind": "render",
+      "path": "canonical",
+      "stratum": "deep",
+      "count": 200,
+      "repetition": 1
+    },
+    {
+      "id": "canonical-consanguineous-50-1",
+      "kind": "render",
+      "path": "canonical",
+      "stratum": "consanguineous",
+      "count": 50,
+      "repetition": 1
+    },
+    {
+      "id": "canonical-multiple-unions-200-1",
+      "kind": "render",
+      "path": "canonical",
+      "stratum": "multiple-unions",
+      "count": 200,
+      "repetition": 1
+    },
+    {
+      "id": "native-consanguineous-200-3",
+      "kind": "render",
+      "path": "native",
+      "stratum": "consanguineous",
+      "count": 200,
+      "repetition": 3
+    },
+    {
+      "id": "canonical-multiple-unions-200-3",
+      "kind": "render",
+      "path": "canonical",
+      "stratum": "multiple-unions",
+      "count": 200,
+      "repetition": 3
+    },
+    {
+      "id": "canonical-multiple-unions-50-3",
+      "kind": "render",
+      "path": "canonical",
+      "stratum": "multiple-unions",
+      "count": 50,
+      "repetition": 3
+    },
+    {
+      "id": "canonical-wide-50-1",
+      "kind": "render",
+      "path": "canonical",
+      "stratum": "wide",
+      "count": 50,
+      "repetition": 1
+    },
+    {
+      "id": "native-mixed-200-2",
+      "kind": "render",
+      "path": "native",
+      "stratum": "mixed",
+      "count": 200,
+      "repetition": 2
+    },
+    {
+      "id": "native-multiple-unions-10-2",
+      "kind": "render",
+      "path": "native",
+      "stratum": "multiple-unions",
+      "count": 10,
+      "repetition": 2
+    },
+    {
+      "id": "canonical-wide-10-3",
+      "kind": "render",
+      "path": "canonical",
+      "stratum": "wide",
+      "count": 10,
+      "repetition": 3
+    },
+    {
+      "id": "canonical-mixed-200-2",
+      "kind": "render",
+      "path": "canonical",
+      "stratum": "mixed",
+      "count": 200,
+      "repetition": 2
+    },
+    {
+      "id": "canonical-mixed-200-3",
+      "kind": "render",
+      "path": "canonical",
+      "stratum": "mixed",
+      "count": 200,
+      "repetition": 3
+    },
+    {
+      "id": "canonical-wide-50-2",
+      "kind": "render",
+      "path": "canonical",
+      "stratum": "wide",
+      "count": 50,
+      "repetition": 2
+    },
+    {
+      "id": "native-consanguineous-10-2",
+      "kind": "render",
+      "path": "native",
+      "stratum": "consanguineous",
+      "count": 10,
+      "repetition": 2
+    },
+    {
+      "id": "native-deep-10-3",
+      "kind": "render",
+      "path": "native",
+      "stratum": "deep",
+      "count": 10,
+      "repetition": 3
+    },
+    {
+      "id": "canonical-mixed-50-3",
+      "kind": "render",
+      "path": "canonical",
+      "stratum": "mixed",
+      "count": 50,
+      "repetition": 3
+    },
+    {
+      "id": "native-mixed-10-3",
+      "kind": "render",
+      "path": "native",
+      "stratum": "mixed",
+      "count": 10,
+      "repetition": 3
+    },
+    {
+      "id": "canonical-multiple-unions-50-2",
+      "kind": "render",
+      "path": "canonical",
+      "stratum": "multiple-unions",
+      "count": 50,
+      "repetition": 2
+    },
+    {
+      "id": "native-wide-200-3",
+      "kind": "render",
+      "path": "native",
+      "stratum": "wide",
+      "count": 200,
+      "repetition": 3
+    },
+    {
+      "id": "canonical-deep-50-1",
+      "kind": "render",
+      "path": "canonical",
+      "stratum": "deep",
+      "count": 50,
+      "repetition": 1
+    },
+    {
+      "id": "canonical-mixed-50-1",
+      "kind": "render",
+      "path": "canonical",
+      "stratum": "mixed",
+      "count": 50,
+      "repetition": 1
+    },
+    {
+      "id": "canonical-consanguineous-10-1",
+      "kind": "render",
+      "path": "canonical",
+      "stratum": "consanguineous",
+      "count": 10,
+      "repetition": 1
+    },
+    {
+      "id": "native-mixed-200-1",
+      "kind": "render",
+      "path": "native",
+      "stratum": "mixed",
+      "count": 200,
+      "repetition": 1
+    },
+    {
+      "id": "boundary-validate-persons-200",
+      "kind": "boundary",
+      "path": "canonical",
+      "entry": "validate",
+      "boundary": "persons-200",
+      "expected": "admitted",
+      "diagnostic": null
+    },
+    {
+      "id": "boundary-validate-persons-201",
+      "kind": "boundary",
+      "path": "canonical",
+      "entry": "validate",
+      "boundary": "persons-201",
+      "expected": "rejected",
+      "diagnostic": "ARRAY_SIZE.*persons"
+    },
+    {
+      "id": "boundary-prepare-persons-200",
+      "kind": "boundary",
+      "path": "native",
+      "entry": "prepare",
+      "boundary": "persons-200",
+      "expected": "admitted",
+      "diagnostic": null
+    },
+    {
+      "id": "boundary-prepare-persons-201",
+      "kind": "boundary",
+      "path": "native",
+      "entry": "prepare",
+      "boundary": "persons-201",
+      "expected": "rejected",
+      "diagnostic": "ARRAY_SIZE.*persons"
+    },
+    {
+      "id": "boundary-validate-parentages-400",
+      "kind": "boundary",
+      "path": "canonical",
+      "entry": "validate",
+      "boundary": "parentages-400",
+      "expected": "admitted",
+      "diagnostic": null
+    },
+    {
+      "id": "boundary-validate-parentages-401",
+      "kind": "boundary",
+      "path": "canonical",
+      "entry": "validate",
+      "boundary": "parentages-401",
+      "expected": "rejected",
+      "diagnostic": "ARRAY_SIZE.*parentages"
+    },
+    {
+      "id": "boundary-prepare-parentages-400",
+      "kind": "boundary",
+      "path": "native",
+      "entry": "prepare",
+      "boundary": "parentages-400",
+      "expected": "admitted",
+      "diagnostic": null
+    },
+    {
+      "id": "boundary-prepare-parentages-401",
+      "kind": "boundary",
+      "path": "native",
+      "entry": "prepare",
+      "boundary": "parentages-401",
+      "expected": "rejected",
+      "diagnostic": "ARRAY_SIZE.*parentages"
+    },
+    {
+      "id": "boundary-prepare-native-chars-50000",
+      "kind": "boundary",
+      "path": "native",
+      "entry": "prepare",
+      "boundary": "native-chars-50000",
+      "expected": "admitted",
+      "diagnostic": null
+    },
+    {
+      "id": "boundary-prepare-native-chars-50001",
+      "kind": "boundary",
+      "path": "native",
+      "entry": "prepare",
+      "boundary": "native-chars-50001",
+      "expected": "rejected",
+      "diagnostic": "maxSourceLength|SOURCE_LIMIT|over the limit of 50000"
+    },
+    {
+      "id": "boundary-parse-parser-chars-100000",
+      "kind": "boundary",
+      "path": "canonical",
+      "entry": "parse",
+      "boundary": "parser-chars-100000",
+      "expected": "admitted",
+      "diagnostic": null
+    },
+    {
+      "id": "boundary-parse-parser-chars-100001",
+      "kind": "boundary",
+      "path": "canonical",
+      "entry": "parse",
+      "boundary": "parser-chars-100001",
+      "expected": "rejected",
+      "diagnostic": "Source exceeds 100000 UTF-16 code units"
+    },
+    {
+      "id": "boundary-standalone-standalone-bytes-262144",
+      "kind": "boundary",
+      "path": "canonical",
+      "entry": "standalone",
+      "boundary": "standalone-bytes-262144",
+      "expected": "admitted",
+      "diagnostic": null
+    },
+    {
+      "id": "boundary-standalone-standalone-bytes-262145",
+      "kind": "boundary",
+      "path": "canonical",
+      "entry": "standalone",
+      "boundary": "standalone-bytes-262145",
+      "expected": "rejected",
+      "diagnostic": "Invalid or oversized standalone pedigree source"
+    },
+    {
+      "id": "boundary-deserialize-json-bytes-1048576",
+      "kind": "boundary",
+      "path": "canonical",
+      "entry": "deserialize",
+      "boundary": "json-bytes-1048576",
+      "expected": "admitted",
+      "diagnostic": null
+    },
+    {
+      "id": "boundary-deserialize-json-bytes-1048577",
+      "kind": "boundary",
+      "path": "canonical",
+      "entry": "deserialize",
+      "boundary": "json-bytes-1048577",
+      "expected": "rejected",
+      "diagnostic": "Canonical JSON must be bounded UTF-8 text"
+    },
+    {
+      "id": "boundary-parse-parser-line-8192",
+      "kind": "boundary",
+      "path": "canonical",
+      "entry": "parse",
+      "boundary": "parser-line-8192",
+      "expected": "admitted",
+      "diagnostic": null
+    },
+    {
+      "id": "boundary-parse-parser-line-8193",
+      "kind": "boundary",
+      "path": "canonical",
+      "entry": "parse",
+      "boundary": "parser-line-8193",
+      "expected": "rejected",
+      "diagnostic": "Line exceeds 8192 UTF-16 code units"
+    },
+    {
+      "id": "boundary-parse-parser-lines-1200",
+      "kind": "boundary",
+      "path": "canonical",
+      "entry": "parse",
+      "boundary": "parser-lines-1200",
+      "expected": "admitted",
+      "diagnostic": null
+    },
+    {
+      "id": "boundary-parse-parser-lines-1201",
+      "kind": "boundary",
+      "path": "canonical",
+      "entry": "parse",
+      "boundary": "parser-lines-1201",
+      "expected": "rejected",
+      "diagnostic": "Source exceeds 1200 lines"
+    }
+  ],
+  "pilotSlots": [
+    {
+      "id": "pilot-canonical-wide-18-1",
+      "kind": "render",
+      "path": "canonical",
+      "stratum": "wide",
+      "count": 18,
+      "repetition": 1
+    },
+    {
+      "id": "pilot-native-wide-18-1",
+      "kind": "render",
+      "path": "native",
+      "stratum": "wide",
+      "count": 18,
+      "repetition": 1
+    },
+    {
+      "id": "pilot-canonical-deep-18-1",
+      "kind": "render",
+      "path": "canonical",
+      "stratum": "deep",
+      "count": 18,
+      "repetition": 1
+    },
+    {
+      "id": "pilot-native-deep-18-1",
+      "kind": "render",
+      "path": "native",
+      "stratum": "deep",
+      "count": 18,
+      "repetition": 1
+    },
+    {
+      "id": "pilot-canonical-multiple-unions-18-1",
+      "kind": "render",
+      "path": "canonical",
+      "stratum": "multiple-unions",
+      "count": 18,
+      "repetition": 1
+    },
+    {
+      "id": "pilot-native-multiple-unions-18-1",
+      "kind": "render",
+      "path": "native",
+      "stratum": "multiple-unions",
+      "count": 18,
+      "repetition": 1
+    },
+    {
+      "id": "pilot-canonical-consanguineous-18-1",
+      "kind": "render",
+      "path": "canonical",
+      "stratum": "consanguineous",
+      "count": 18,
+      "repetition": 1
+    },
+    {
+      "id": "pilot-native-consanguineous-18-1",
+      "kind": "render",
+      "path": "native",
+      "stratum": "consanguineous",
+      "count": 18,
+      "repetition": 1
+    },
+    {
+      "id": "pilot-canonical-mixed-18-1",
+      "kind": "render",
+      "path": "canonical",
+      "stratum": "mixed",
+      "count": 18,
+      "repetition": 1
+    },
+    {
+      "id": "pilot-native-mixed-18-1",
+      "kind": "render",
+      "path": "native",
+      "stratum": "mixed",
+      "count": 18,
+      "repetition": 1
+    }
+  ]
+}

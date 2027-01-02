@@ -1,0 +1,313 @@
+{
+  "schema_version": 1,
+  "id": "pedigree-maturity-requirements-v1",
+  "date": "2027-01-02",
+  "status": "prospective_project_contract_not_executed_qualification",
+  "external_basis": {
+    "MERMAID13": "https://github.com/mermaid-js/mermaid/blob/mermaid%4013.0.0/packages/core/src/pipeline/types.ts",
+    "PROJECT": "Owner-authorised project acceptance requirement, not attributed to an external standard.",
+    "standards_registry": "standards-registry.json"
+  },
+  "requirements": [
+    {
+      "id": "PM-N01",
+      "task": "CM01.7",
+      "basis": "MERMAID13",
+      "requirement": "Use supplied native text measurement and font metrics.",
+      "acceptance": "A custom measurer is called and changes bounds; retain a built-in type positive control.",
+      "status": "candidate_requirement",
+      "execution": "not_run_by_registration",
+      "case_bindings": "freeze_before_qualification"
+    },
+    {
+      "id": "PM-N02",
+      "task": "CM01.7",
+      "basis": "MERMAID13",
+      "requirement": "Prefix every non-root SVG ID with RenderContext.idPrefix.",
+      "acceptance": "Distinct prefixes give disjoint correctly prefixed child IDs and resolved references.",
+      "status": "candidate_requirement",
+      "execution": "not_run_by_registration",
+      "case_bindings": "freeze_before_qualification"
+    },
+    {
+      "id": "PM-N03",
+      "task": "CM01.7",
+      "basis": "MERMAID13",
+      "requirement": "Respect admitted native preprocessing and frontmatter.",
+      "acceptance": "Public native rendering succeeds while the separate standalone admission policy remains enforced.",
+      "status": "candidate_requirement",
+      "execution": "not_run_by_registration",
+      "case_bindings": "freeze_before_qualification"
+    },
+    {
+      "id": "PM-N04",
+      "task": "CM01.7",
+      "basis": "MERMAID13",
+      "requirement": "Honour supported theme/font options; diagnose unsupported settings.",
+      "acceptance": "Custom settings change intended geometry/style or yield explicit unsupported diagnostics; defaults remain qualified.",
+      "status": "candidate_requirement",
+      "execution": "not_run_by_registration",
+      "case_bindings": "freeze_before_qualification"
+    },
+    {
+      "id": "PM-N05",
+      "task": "CM01.7",
+      "basis": "PROJECT",
+      "requirement": "Type-check implementation against the pinned native API.",
+      "acceptance": "Checked production implementation and public declarations both pass without weakened floors or Any allowances.",
+      "status": "candidate_requirement",
+      "execution": "not_run_by_registration",
+      "case_bindings": "freeze_before_qualification"
+    },
+    {
+      "id": "PM-C01",
+      "task": "CM01.8",
+      "basis": "nsgc-pedigree",
+      "requirement": "Map atomic notation assertions to exact editions and corrections.",
+      "acceptance": "Independent positive/negative cases and source locators; ambiguity and correction handling explicit.",
+      "status": "candidate_requirement",
+      "execution": "not_run_by_registration",
+      "case_bindings": "freeze_before_qualification"
+    },
+    {
+      "id": "PM-C02",
+      "task": "CM01.8",
+      "basis": "nsgc-pedigree",
+      "requirement": "Separate structural validity, notation conformance and clinical truth.",
+      "acceptance": "Preserve supplied identity/symbols and diagnose profile conflict; unrecorded findings never imply globally unaffected.",
+      "status": "candidate_requirement",
+      "execution": "not_run_by_registration",
+      "case_bindings": "freeze_before_qualification"
+    },
+    {
+      "id": "PM-C03",
+      "task": "CM01.8",
+      "basis": "nsgc-pedigree",
+      "requirement": "Distinguish proband/consultand and condition-specific states.",
+      "acceptance": "Independent affected/absent/unknown cases and historical/corrected symbol cases; no disease or identity inference.",
+      "status": "candidate_requirement",
+      "execution": "not_run_by_registration",
+      "case_bindings": "freeze_before_qualification"
+    },
+    {
+      "id": "PM-C04",
+      "task": "CM01.8",
+      "basis": "PROJECT",
+      "requirement": "Report exact-profile conformant, partial, unsupported, ambiguous, inapplicable, violation and not-assessed states.",
+      "acceptance": "Profile revision, requirement/source locator, path, expected/observed, severity, reason and loss action accompany results.",
+      "status": "candidate_requirement",
+      "execution": "not_run_by_registration",
+      "case_bindings": "freeze_before_qualification"
+    },
+    {
+      "id": "PM-C05",
+      "task": "CM01.8",
+      "basis": "ga4gh-pedigree",
+      "requirement": "Preserve distinct genetic, gamete, gestational, adoptive, legal and social assertions.",
+      "acceptance": "No union/shape/sex/role alias creates genetic parentage; hypotheses retain provenance and uncertainty.",
+      "status": "candidate_requirement",
+      "execution": "not_run_by_registration",
+      "case_bindings": "freeze_before_qualification"
+    },
+    {
+      "id": "PM-T01",
+      "task": "CM01.9",
+      "basis": "PROJECT",
+      "requirement": "Use seeded generated and metamorphic tests with family-disjoint holdouts.",
+      "acceptance": "Record distributions, seeds and minimized failures; respect semantic birth order and authored layout constraints.",
+      "status": "candidate_requirement",
+      "execution": "not_run_by_registration",
+      "case_bindings": "freeze_before_qualification"
+    },
+    {
+      "id": "PM-T02",
+      "task": "CM01.9",
+      "basis": "PROJECT",
+      "requirement": "Measure production-code mutations separately from invalid-input tests.",
+      "acceptance": "Report scope, operators, baseline, all mutants, kills, survivors, invalids, timeouts, noncoverage and equivalent review; never narrow post hoc.",
+      "status": "candidate_requirement",
+      "execution": "not_run_by_registration",
+      "case_bindings": "freeze_before_qualification"
+    },
+    {
+      "id": "PM-T03",
+      "task": "CM01.9",
+      "basis": "PROJECT",
+      "requirement": "Qualify each declared host/browser/font/theme/zoom/accessibility scope.",
+      "acceptance": "Actual environment tuples and receipts; Chromium CSS zoom does not establish other engines, native zoom or human accessibility.",
+      "status": "candidate_requirement",
+      "execution": "not_run_by_registration",
+      "case_bindings": "freeze_before_qualification"
+    },
+    {
+      "id": "PM-T04",
+      "task": "CM01.9",
+      "basis": "PROJECT",
+      "requirement": "Measure resource bounds on defined family complexity strata.",
+      "acceptance": "Freeze budgets after a development pilot; preserve raw timings, memory method, host identity and failures.",
+      "status": "candidate_requirement",
+      "execution": "not_run_by_registration",
+      "case_bindings": "freeze_before_qualification"
+    },
+    {
+      "id": "PM-I01",
+      "task": "CM01.10",
+      "basis": "PROJECT",
+      "requirement": "Retain canonical round trips and explicit field/assertion losses for reduced formats.",
+      "acceptance": "Independent source/projection equality; require loss acknowledgement; no silent unknown-value coercion.",
+      "status": "candidate_requirement",
+      "execution": "not_run_by_registration",
+      "case_bindings": "freeze_before_qualification"
+    },
+    {
+      "id": "PM-I02",
+      "task": "CM01.10",
+      "basis": "plink-ped-fam",
+      "requirement": "Separate categorical FAM, quantitative FAM, genotype-bearing PED/MAP and full Phenopackets capabilities.",
+      "acceptance": "Exact sex/parent/sample mappings and enum differences tested; current six-column support is not called complete PED.",
+      "status": "candidate_requirement",
+      "execution": "not_run_by_registration",
+      "case_bindings": "freeze_before_qualification"
+    },
+    {
+      "id": "PM-I03",
+      "task": "CM01.10",
+      "basis": "gedcom7",
+      "requirement": "Do not infer genetic parentage or sex from GEDCOM BIRTH/HUSB/WIFE.",
+      "acceptance": "Ambiguous BIRTH fixture creates no analytical genetic edge without additional explicit evidence.",
+      "status": "candidate_requirement",
+      "execution": "not_run_by_registration",
+      "case_bindings": "freeze_before_qualification"
+    },
+    {
+      "id": "PM-I04",
+      "task": "CM01.10",
+      "basis": "ga4gh-fhir-pedigree",
+      "requirement": "Version optional genealogy/FHIR/GA4GH profiles and disclose maturity.",
+      "acceptance": "Supported subsets, unsupported states and losses explicit; a draft mapping is not universal normative conformance.",
+      "status": "candidate_requirement",
+      "execution": "not_run_by_registration",
+      "case_bindings": "freeze_before_qualification"
+    },
+    {
+      "id": "PM-A01",
+      "task": "CM01.10",
+      "basis": "PROJECT",
+      "requirement": "Derive an analytical DAG only from supported explicit genetic assertions and selected hypotheses.",
+      "acceptance": "Independent graph oracle; reject directed cycles, admit consanguineous reconnection; distinguish social/gestational edges.",
+      "status": "candidate_requirement",
+      "execution": "not_run_by_registration",
+      "case_bindings": "freeze_before_qualification"
+    },
+    {
+      "id": "PM-A02",
+      "task": "CM01.10",
+      "basis": "kinship2",
+      "requirement": "Validate kinship/inbreeding under declared inheritance and founder assumptions.",
+      "acceptance": "Hand-derived small oracles plus maintained comparator; fixed tolerances and twin handling; distinguish expected and genotype-estimated relatedness.",
+      "status": "candidate_requirement",
+      "execution": "not_run_by_registration",
+      "case_bindings": "freeze_before_qualification"
+    },
+    {
+      "id": "PM-A03",
+      "task": "CM01.10",
+      "basis": "phenopackets-v2",
+      "requirement": "Preserve family/person/sample/genotype/phenotype identities in analytical exchange.",
+      "acceptance": "Known-truth synthetic segregation demonstration retains assembly and provenance; no genotype is inferred from a glyph.",
+      "status": "candidate_requirement",
+      "execution": "not_run_by_registration",
+      "case_bindings": "freeze_before_qualification"
+    },
+    {
+      "id": "PM-A04",
+      "task": "CM01.10",
+      "basis": "PROJECT",
+      "requirement": "State non-identifiable inverse conversions from matrices or images.",
+      "acceptance": "Independent counterexample and explicit unsupported inverse; canonical source plus mappings round-trips representable meaning.",
+      "status": "candidate_requirement",
+      "execution": "not_run_by_registration",
+      "case_bindings": "freeze_before_qualification"
+    },
+    {
+      "id": "PM-B01",
+      "task": "CM01.11",
+      "basis": "PROJECT",
+      "requirement": "Admit comparators and fixture assets by pin, rights and synthetic provenance.",
+      "acceptance": "Inspected licences/provenance; observed executions distinct from feature claims; comparator images not treated as clinical gold.",
+      "status": "candidate_requirement",
+      "execution": "not_run_by_registration",
+      "case_bindings": "freeze_before_qualification"
+    },
+    {
+      "id": "PM-B02",
+      "task": "CM01.11",
+      "basis": "PROJECT",
+      "requirement": "Compare common supported tasks and complete capability coverage.",
+      "acceptance": "Paired family-level cases; unsupported/excluded denominator, losses, semantic/geometry endpoints and all observed outcomes.",
+      "status": "candidate_requirement",
+      "execution": "not_run_by_registration",
+      "case_bindings": "freeze_before_qualification"
+    },
+    {
+      "id": "PM-R01",
+      "task": "CM01.12",
+      "basis": "PROJECT",
+      "requirement": "Freeze agent identity/modality/prompts/cases/rubric and preserve every outcome slot.",
+      "acceptance": "Blinded graphical-only/text-inclusive conditions; hidden answers removed; missing hashes disclosed; failures and abstentions retained.",
+      "status": "candidate_requirement",
+      "execution": "not_run_by_registration",
+      "case_bindings": "freeze_before_qualification"
+    },
+    {
+      "id": "PM-R02",
+      "task": "CM01.12",
+      "basis": "PROJECT",
+      "requirement": "Use agents without relabelling their results human or clinical validation.",
+      "acceptance": "Three frozen scoring submissions then separate adjudication; reviewer class, correlated errors and owner developer role disclosed.",
+      "status": "candidate_requirement",
+      "execution": "not_run_by_registration",
+      "case_bindings": "freeze_before_qualification"
+    },
+    {
+      "id": "PM-R03",
+      "task": "CM01.13",
+      "basis": "PROJECT",
+      "requirement": "Execute and report all E1–E5 in one publication with nonhuman synthetic scope.",
+      "acceptance": "Actual manifests/results/supplements; all negative results; no new human recruitment or patient analysis; current journal rules checked.",
+      "status": "candidate_requirement",
+      "execution": "not_run_by_registration",
+      "case_bindings": "freeze_before_qualification"
+    },
+    {
+      "id": "PM-R04",
+      "task": "CM01.13",
+      "basis": "PROJECT",
+      "requirement": "Reuse Align and canonical research evidence through compatible offline adapters.",
+      "acceptance": "Verify actual API/pin compatibility; no fake edition splits/model hashes; documentary coverage is not kinship or clinical accuracy.",
+      "status": "candidate_requirement",
+      "execution": "not_run_by_registration",
+      "case_bindings": "freeze_before_qualification"
+    },
+    {
+      "id": "PM-D01",
+      "task": "CM01.14",
+      "basis": "PROJECT",
+      "requirement": "Cover visible and hidden content in export disclosure policy.",
+      "acceptance": "Synthetic examples for all export profiles, including source metadata and reading alternatives; operation-specific host admission.",
+      "status": "candidate_requirement",
+      "execution": "not_run_by_registration",
+      "case_bindings": "freeze_before_qualification"
+    },
+    {
+      "id": "PM-D02",
+      "task": "CM01.14",
+      "basis": "PROJECT",
+      "requirement": "Qualify actual downloaded releases and define maintenance/compatibility windows.",
+      "acceptance": "Artifact/source hashes, isolated consumer checks, notices, support/deprecation records and receiving receipt; draft is not release.",
+      "status": "candidate_requirement",
+      "execution": "not_run_by_registration",
+      "case_bindings": "freeze_before_qualification"
+    }
+  ]
+}

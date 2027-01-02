@@ -1,0 +1,81 @@
+{
+  "schemaVersion": 1,
+  "reviewId": "PMT04-lazy-segmenter-source-evidence-panel-2-20270102",
+  "recordedAt": "2027-01-02T11:29:41.147066+00:00",
+  "reviewer": "/root/release_upstream",
+  "reviewerType": "Agent source and saved-evidence reviewer, not a human observation",
+  "independence": "Separate inspection and audit from standards_research. Its report/findings were not read. Integrator disclosed first-panel accepted status before this panel completed; this is not a blinded human or statistically independent evaluation.",
+  "disposition": "accepted-for-bounded-source-receiving",
+  "scope": "Exact source correctness and integrity/scope of eight saved development observations; no resource qualification or new execution authority.",
+  "baseRevision": "ef04a29820a27c9ef3d6d9c2db517e1679867b7c",
+  "testsFirstRevision": "185e93f2863d343a5f066ad49f452c8a9d2407b9",
+  "candidateRevision": "66531baea1025c23bd011ba42874606f8766758d",
+  "candidatePackageTree": "176a59209c7b8436581c981887a166dbe51fe6fc",
+  "archiveSha256": "4abaeec85a8154cf62c5cd31cb28cbc324228a8c076987fd0e68af4325ac6e44",
+  "archiveBytes": 1075108,
+  "archiveEntriesVerified": 109,
+  "manifestFilesVerified": 108,
+  "uniqueSourceRevisionsVerified": 3,
+  "filesPerSourceRevision": 103,
+  "peerFilesVerified": 968,
+  "savedCommandsVerified": 11,
+  "savedDevelopmentObservationsVerified": 8,
+  "fullBytePairsVerified": 4,
+  "savedTestCounts": {
+    "unchangedProductionSemanticControls": 6,
+    "candidateLayoutAndSemanticControls": 16,
+    "strictImplementationTypeGate": "exit 0"
+  },
+  "checksPassed": 47,
+  "materialFindings": [],
+  "sourceFindings": [
+    "The only production change defers the same und/grapheme Intl.Segmenter construction until a non-printable-ASCII token requires the existing streaming iterator. The instance is local to one measuredLines call; no global segmenter or measurement cache is introduced.",
+    "ASCII detection, whitespace/CR/tab normalization, paragraph/token iteration, regular-then-bold measurement, full-prefix and per-grapheme calls, non-finite/negative rejection and oversized-grapheme rejection are byte-identical outside the two intended edits.",
+    "Unicode combining marks, astral/ZWJ emoji and non-printable controls remain in the Intl fallback. Its streaming iteration is preserved; the candidate does not materialize a grapheme array.",
+    "New literal callback-order and late-invalid regular-width controls passed on unchanged production before the implementation. Their expected 20 callback sequence is consistent with manual control-flow tracing, including the paired bold call before rejection. No monotonicity or stateless-measurer assumption is added.",
+    "The canonical wrapper branch, schema, parser, resource limits, metadata output, renderer, dependencies and Node flags are unchanged."
+  ],
+  "candidateNativeMixed200": {
+    "maxRssKiB": 111028,
+    "unchangedLimitKiB": 111616,
+    "marginKiB": 588,
+    "pipelineMs": 1866.304662,
+    "classification": "single development observation; not qualified"
+  },
+  "negativeEvidencePreserved": [
+    {
+      "revision": "2370fed355dd2492a90643068eec600a1f9b237a",
+      "scope": "Earlier module-shared Segmenter development experiment; two native 200-person RSS breaches remain in its original comparison record."
+    },
+    {
+      "revision": "ef04a29820a27c9ef3d6d9c2db517e1679867b7c",
+      "resultsSha256": "67956943320d175065c7153c2346cd217939b06f5f2f731dde825c565e481dda",
+      "scope": "Completed 110-slot primary remains failed with three native-mixed-200 RSS breaches; initial zero-child setup failure remains separate."
+    },
+    {
+      "scope": "Earlier 2cb controlled negative replication and original lost-raw report remain separate and untouched."
+    }
+  ],
+  "limitations": [
+    "All four candidate observations are descriptive. No repeatability, causal memory effect, stable safety margin, browser-font behavior or current public-source resource qualification follows from one observation per slot.",
+    "Dependency rehash covers the 968 files in Mermaid and @mermaid-js/core 13.0.0, not the whole host or every transitive/dev dependency.",
+    "Saved process receipts and logs are verified records of previous execution; this reviewer did not rerun them. Complete SVG/input pairs and parsed source/person/parentage inventories were independently compared.",
+    "The development supervisor persists completed receipts after termination. The separately required primary orchestrator supplies prospective write-ahead lifecycle accounting; this development harness must not substitute for it.",
+    "A reviewer-only count-scope mistake was retained in audit-command-1 and saved-byte-audit-attempt-1. It counted only 19 src files against a 21-file production identity scope; attempt 2 explicitly includes package.json and index.d.ts and independently verifies that only the one test file changed at the tests-first commit."
+  ],
+  "requiredNextGates": [
+    "Root combined-source qualification and exact public source/package proof",
+    "Separately scoped prospective review of unchanged 110-slot resource instrument and new public binding",
+    "Public prospective freeze independently retrieved before measurement",
+    "Fresh exclusive root execution window and unchanged storage gates"
+  ],
+  "acceptedExecutionPhases": [],
+  "productInvocationsByReviewer": 0,
+  "resourceQualification": "not established; preceding primary failure remains open",
+  "audit": {
+    "path": "/workspace/scratch/3dbb751abb4c/evidence/pmt04-lazy-segmenter-e/panel-2/saved-byte-audit.json",
+    "sha256": "296d92243a8dbead3902f588abc6826a909af13f1c5b95965067f4b51e1cb47f"
+  },
+  "auditScriptSha256": "90439ab88bda31e8f9ea2d91820ca119610cd431dbc7d28685eb306b679ed948",
+  "commandReceiptSha256": "d3bbea96ceeadf767fe0a39aeb849361eb7146346f527b6d886c24f68546225d"
+}

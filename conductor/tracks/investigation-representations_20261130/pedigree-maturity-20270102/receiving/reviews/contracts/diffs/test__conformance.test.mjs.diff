@@ -1,0 +1,345 @@
+--- A/packages/mermaid-clinical-diagrams/test/conformance.test.mjs
++++ B/packages/mermaid-clinical-diagrams/test/conformance.test.mjs
+@@ -1,198 +1,151 @@
+ import assert from 'node:assert/strict';
+-import { readFileSync } from 'node:fs';
+-import { test } from 'node:test';
+-import { assessPedigreeConformance } from '../src/conformance.mjs';
+-import { validatePedigree } from '../src/pedigree.mjs';
+-import { extendedDocument as family, extendedPerson as person, extendedRelation as relation } from './expanded-domain-cases.mjs';
++import test from 'node:test';
++import { assessPedigreeConformance as assess, PedigreeConformanceError, PEDIGREE_NOTATION_PROFILE } from '../src/conformance.mjs';
++import { extendedDocument as doc, extendedPerson as person, extendedRelation as edge, EXPANDED_DOMAIN_CASES } from './expanded-domain-cases.mjs';
++import contract from '../qualification/standards-interchange/notation-contract.json' with { type: 'json' };
+ 
+-const known = value => ({ status: 'reported', value, sourceRefs: ['S'] });
+-const single = () => family('NOTATION', [person('A', 'circle', { gender: known('woman') })]);
+-const row = (result, id, path) => result.results.find(item => item.requirementId === id && (path === undefined || item.path === path));
+-const conditionCase = status => family('FOCUS', [person('A', 'diamond', {
+-  ...(status ? { findings: [{ id: 'F', label: '[Condition]', conditionId: 'C', status, sourceRefs: ['S'] }] } : {}),
+-})], { probandId: 'A', consultandId: 'A', conditions: [{ id: 'C', label: '[Condition]', sourceRefs: ['S'] }], shadingConditions: ['C'] });
++const gender = (value, status = 'reported') => ({ status, ...(status === 'reported' ? { value } : {}), sourceRefs: ['S'] });
++const finding = status => ({ id: 'F', conditionId: 'K', label: '[Synthetic condition]', status, sourceRefs: ['S'] });
++const one = (extra = {}) => doc('FAMILY', [person('P', 'circle', { gender: gender('woman'), ...extra })], {
++  conditions: [{ id: 'K', label: '[Synthetic condition]', sourceRefs: ['S'] }], shadingConditions: ['K'], probandId: 'P', consultandId: 'P',
++});
++const rules = (result, ruleId) => result.diagnostics.filter(d => d.ruleId === ruleId);
++const check = (document, options) => {
++  const before = JSON.stringify(document);
++  const result = assess(document, options);
++  assert.equal(JSON.stringify(document), before);
++  for (const d of result.diagnostics) {
++    assert.equal(d.profileId, result.profileId); assert.equal(d.profileRevision, result.profileRevision);
++    for (const key of ['requirementId', 'ruleId', 'sourceId', 'sourceEdition', 'sourceUrl', 'sourceLocator', 'state', 'severity', 'reason']) assert.ok(d[key], key);
++    assert.equal(typeof d.path, 'string');
++    let pointed = document;
++    for (const token of d.path === '' ? [] : d.path.slice(1).split('/').map(t => t.replaceAll('~1', '/').replaceAll('~0', '~'))) pointed = pointed?.[token];
++    if (d.path === '') assert.equal(pointed, document);
++    assert.ok(Object.hasOwn(d, 'observed')); assert.ok(Object.hasOwn(d, 'expected'));
++    assert.equal(d.lossAction, 'preserve-source');
++  }
++  assert.equal(result.clinicalTruth, 'not-assessed'); assert.equal(result.renderedGeometry, 'not-assessed');
++  return result;
++};
+ 
+-test('notation profile has independently frozen source and requirement bindings', () => {
+-  const profile = JSON.parse(readFileSync(new URL('../qualification/notation-profile-v1.json', import.meta.url)));
+-  assert.equal(profile.version, '1.0.0');
+-  assert.deepEqual(profile.states, ['conformant', 'partial', 'unsupported', 'ambiguous', 'inapplicable', 'violation', 'not-assessed']);
+-  assert.deepEqual(profile.rules.map(item => item.id), ['NP-STRUCTURE', 'NP-GENDER', 'NP-ASSIGNED-SEX', 'NP-PROBAND', 'NP-CONSULTAND', 'NP-FINDING', 'NP-CARRIER', 'NP-GESTATION', 'NP-DONOR', 'NP-OUTCOME', 'NP-EXTENSION', 'NP-GEOMETRY']);
+-  assert.equal(profile.sources.nsgc2025.doi, '10.1002/jgc4.2020');
+-  assert.equal(profile.sources.nsgc2022.doi, '10.1002/jgc4.1621');
+-  assert.equal(profile.sources.nsgc2008.doi, '10.1007/s10897-008-9169-9');
+-  assert.equal(profile.rules.find(item => item.id === 'NP-GESTATION').sourceId, 'nsgc2025');
+-  assert.equal(profile.rules.find(item => item.id === 'NP-OUTCOME').sourceId, 'nsgc2025');
++test('N01 woman/circle versus square preserves contradictory identity', () => {
++  const source = one(); assert.equal(rules(check(source), 'N01')[0].state, 'conformant');
++  source.persons[0].displaySymbol = 'square';
++  const report = check(source); assert.equal(rules(report, 'N01')[0].state, 'violation');
++  rules(report, 'N01')[0].observed.gender.value = 'changed report';
++  assert.equal(source.persons[0].gender.value, 'woman'); assert.equal(source.persons[0].displaySymbol, 'square');
++});
++test('N01 unknown and unmapped literal gender never infer identity', () => {
++  for (const [value, symbol, expected] of [
++    [gender('', 'unknown'), 'diamond', 'conformant'], [gender('', 'unknown'), 'square', 'violation'],
++    [gender('[Supplied literal identity]'), 'square', 'ambiguous'], [gender('', 'not-recorded'), 'circle', 'ambiguous'],
++    [gender('man'), 'square', 'conformant'], [gender('nonbinary'), 'diamond', 'conformant'],
++  ]) assert.equal(rules(check(doc('FAMILY', [person('P', symbol, { gender: value })])), 'N01')[0].state, expected);
++  const source = doc('FAMILY', [person('P', 'circle', { sexAssignedAtBirth: gender('female') })]);
++  assert.equal(rules(check(source), 'N01')[0].state, 'ambiguous'); assert.equal(source.persons[0].gender, undefined);
++});
++test('N03 selected proband affectedness and N04 consultand are independent', () => {
++  for (const [status, expected] of [['present', 'conformant'], ['absent', 'violation'], ['unknown', 'ambiguous'], ['uncertain', 'ambiguous']]) {
++    const source = one({ findings: [finding(status)] });
++    const result = check(source, { probandConditionId: 'K' });
++    assert.equal(rules(result, 'N03')[0].state, expected); assert.equal(rules(result, 'N04')[0].state, 'conformant');
++    assert.equal(rules(check(source), 'N03')[0].state, 'ambiguous', 'No condition automatically selected');
++  }
++  assert.equal(rules(check(one(), { probandConditionId: 'K' }), 'N03')[0].observed.status, 'unrecorded');
++});
++test('N05 absence, unknown, uncertainty and unrecorded remain distinguishable', () => {
++  for (const status of ['present', 'absent', 'unknown', 'uncertain', 'unrecorded']) {
++    const source = one(status === 'unrecorded' ? {} : { findings: [finding(status)] });
++    assert.equal(rules(check(source), 'N05')[0].observed.status, status);
++  }
++  const legacy = one({ findings: [finding('absent')] }); delete legacy.shadingConditions; legacy.shadingFinding = '[Synthetic condition]';
++  assert.equal(rules(check(legacy), 'N05')[0].observed.status, 'absent');
++});
++test('N06 carrier state cannot certify its rendered pattern', () => {
++  const result = check(one({ findings: [{ ...finding('present'), carrierStatus: 'carrier', clinicalStatus: 'asymptomatic' }] }));
++  assert.equal(rules(result, 'N06')[0].state, 'partial');
++});
++test('N07 G requires explicit carrier status; N08 donation is explicit', () => {
++  for (const [role, expected] of [['carrier', 'conformant'], ['unknown', 'ambiguous'], [undefined, 'ambiguous']]) {
++    const source = doc('FAMILY', ['G', 'D', 'I', 'C'].map(id => person(id)), { parentages: [
++      edge('GEST', 'G', 'C', { kind: 'gestational', ...(role ? { gestationalRole: role } : {}) }),
++      edge('GEN', 'D', 'C', { donor: true, contribution: 'oocyte' }), edge('INT', 'I', 'C', { kind: 'social' }),
++    ] });
++    const result = check(source); assert.equal(rules(result, 'N07')[0].state, expected);
++    assert.equal(rules(result, 'N08').length, 1); assert.equal(rules(result, 'N08')[0].observed.donor, true);
++    assert.equal(rules(result, 'N09').find(d => d.path === '/parentages/2').state, 'unsupported');
++  }
++});
++test('N09-N12 retain typed relations, hypotheses, MZ membership and outcomes', () => {
++  const expected = new Set();
++  for (const fixture of EXPANDED_DOMAIN_CASES) {
++    const result = check(fixture.document);
++    for (const item of result.diagnostics) expected.add(item.state);
++  }
++  assert.ok(expected.has('ambiguous')); assert.ok(expected.has('partial')); assert.ok(expected.has('unsupported'));
++  const source = doc('FAMILY', [person('A'), person('B'), person('C')], {
++    multipleBirths: [{ id: 'T', memberIds: ['A', 'B', 'C'], zygosity: 'mixed', monozygoticSubgroups: [['A', 'C']], sourceRefs: ['S'] }],
++  });
++  assert.deepEqual(rules(check(source), 'N10')[0].observed.monozygoticSubgroups, [['A', 'C']]);
++  source.multipleBirths[0] = { id: 'T', memberIds: ['A', 'B'], zygosity: 'unknown', sourceRefs: ['S'] };
++  assert.equal(rules(check(source), 'N10')[0].state, 'ambiguous'); assert.equal(source.multipleBirths[0].zygosity, 'unknown');
++});
++test('N13-N14 seven-state exact-profile diagnostic contract', () => {
++  const seen = new Set();
++  for (const fixture of EXPANDED_DOMAIN_CASES) for (const d of check(fixture.document).diagnostics) seen.add(d.state);
++  for (const d of check(one({ displaySymbol: 'square', findings: [finding('present')] }), { probandConditionId: 'K', requestedCapabilities: ['legal-parentage', 'source-assertions', 'rendered-geometry', 'clinical-truth'] }).diagnostics) seen.add(d.state);
++  assert.deepEqual([...seen].sort(), ['conformant', 'partial', 'unsupported', 'ambiguous', 'inapplicable', 'violation', 'not-assessed'].sort());
++  assert.equal(check(one(), { profile: 'unimplemented' }).state, 'unsupported');
++  assert.equal(check(one(), { revision: 2 }).state, 'unsupported');
++  assert.deepEqual(PEDIGREE_NOTATION_PROFILE, { id: 'nsgc-2025corr-source-assertions', revision: 1 });
++});
++test('invalid inputs/options fail before diagnostics disclose source', () => {
++  for (const options of [null, [], { ignored: true }, { revision: 0 }, { profile: 4 }, { requestedCapabilities: 'all' }, { requestedCapabilities: [''] }, { probandConditionId: 'MISSING' }]) assert.throws(() => assess(one(), options), PedigreeConformanceError);
++  assert.throws(() => assess({}), /Canonical validity/u);
++  const clinical = one(); clinical.dataClassification = 'clinical'; clinical.sources[0].kind = 'supplied-record';
++  assert.throws(() => assess(clinical), /admission/u);
++  const calls = [];
++  check(clinical, { admission: { authority: '[Synthetic authority]', purpose: '[Synthetic boundary test]', authorize: (_, context) => { calls.push(context.operation); return true; } } });
++  assert.deepEqual(calls, ['export']);
+ });
+ 
+-test('mixed birth and relationship-history extensions remain outside the bounded notation subset', () => {
+-  const document = family('EXTENSIONS', ['A', 'B', 'C', 'D'].map(id => person(id)), {
+-    multipleBirths: [{ id: 'M', memberIds: ['A', 'B', 'C', 'D'], zygosity: 'mixed', monozygoticSubgroups: [['A', 'B']], sourceRefs: ['S'] }],
+-    unions: [{ id: 'U', memberIds: ['A', 'B'], certainty: 'reported', sourceRefs: ['S'], episodes: [{ id: 'E', label: '[Supplied episode]', sourceRefs: ['S'] }] }],
+-  });
+-  const result = assessPedigreeConformance(document);
+-  assert.equal(result.structuralValid, true);
+-  assert.equal(row(result, 'NP-EXTENSION', '/multipleBirths/0').state, 'unsupported');
+-  assert.equal(row(result, 'NP-EXTENSION', '/unions/0/episodes').state, 'unsupported');
+-  assert.equal(result.status, 'partial');
+-  assert.equal(assessPedigreeConformance(document, { profile: 'source-preserving-canonical-v1' }).status, 'conformant');
++test('independent source inventory binds each notation rule to its owner and locator', () => {
++  const bindings = [
++    ['N01', 'PM-C01', 'NSGC2022', 'Box 1 item 1'], ['N02', 'PM-C02', 'NSGC2022', 'section 4.4'],
++    ['N03', 'PM-C03', 'NSGC2025CORR', '2008 Figure 1 row 7'], ['N04', 'PM-C03', 'NSGC2025CORR', '2008 Figure 1 row 6'],
++    ['N05', 'PM-C02', 'PROJECT', 'PM-C02'], ['N06', 'PM-C01', 'NSGC2022', 'section 4.5'],
++    ['N07', 'PM-C05', 'NSGC2025CORR', 'Figure 5'], ['N08', 'PM-C05', 'NSGC2025CORR', 'Figure 5'],
++    ['N09', 'PM-C05', 'GA4GH', 'relationships'], ['N10', 'PM-C01', 'NSGC2025CORR', 'Figure 3'],
++    ['N11', 'PM-C01', 'NSGC2025CORR', 'adoption'], ['N12', 'PM-C01', 'NSGC2025CORR', 'Figure 4'],
++    ['N13', 'PM-C04', 'PROJECT', 'E1'], ['N14', 'PM-C04', 'PROJECT', 'PM-C02'],
++  ];
++  assert.deepEqual(contract.rules.map(r => r.id), bindings.map(b => b[0]));
++  for (const [id, owner, source, locator] of bindings) {
++    const rule = contract.rules.find(r => r.id === id);
++    assert.equal(rule.requirement, owner); assert.equal(rule.source, source); assert.ok(rule.locator.includes(locator));
++  }
++  assert.equal(contract.sources.NSGC2025CORR.edition, '2025 correction');
++  assert.equal(contract.sources.NSGC2025CORR.corrects, 'NSGC2022');
++  const seen = new Set(EXPANDED_DOMAIN_CASES.flatMap(f => assess(f.document).diagnostics.map(d => d.ruleId)));
++  assert.deepEqual([...seen].sort(), bindings.map(b => b[0]).sort());
+ });
+-
+-test('source preservation can conform while supplied woman/square conflicts with notation', () => {
+-  const document = single(); document.persons[0].displaySymbol = 'square';
+-  document.persons[0].sexAssignedAtBirth = known('male');
+-  const original = structuredClone(document);
+-  assert.equal(validatePedigree(document).valid, true);
+-  assert.equal(assessPedigreeConformance(document, { profile: 'source-preserving-canonical-v1' }).status, 'conformant');
+-  const result = assessPedigreeConformance(document);
+-  assert.equal(result.status, 'violation');
+-  const finding = row(result, 'NP-GENDER', '/persons/0/displaySymbol');
+-  assert.equal(finding.state, 'violation');
+-  assert.equal(finding.expected, 'circle');
+-  assert.equal(finding.observed, 'square');
+-  assert.equal(finding.lossAction, 'preserve-source-and-report');
+-  assert.deepEqual(document, original);
++test('reproductive diagnostics retain uncertainty and marker eligibility independently', () => {
++  for (const certainty of ['reported', 'uncertain']) for (const hypothesis of [false, true]) {
++    const source = doc('FAMILY', ['G', 'D', 'C'].map(id => person(id)), {
++      ...(hypothesis ? { parentageHypotheses: [{ id: 'H', label: '[Candidate]', sourceRefs: ['S'] }] } : {}),
++      parentages: [edge('GEST', 'G', 'C', { kind: 'gestational', gestationalRole: 'carrier', certainty, ...(hypothesis ? { hypothesisId: 'H' } : {}) }),
++        edge('DONOR', 'D', 'C', { donor: true, contribution: 'oocyte', certainty, ...(hypothesis ? { hypothesisId: 'H' } : {}) })],
++    });
++    const result = assess(source);
++    for (const rule of ['N07', 'N08']) {
++      const item = rules(result, rule)[0];
++      assert.equal(item.state, certainty === 'reported' && !hypothesis ? 'conformant' : 'ambiguous');
++      assert.equal(item.observed.certainty, certainty); assert.equal(item.observed.hypothesisId, hypothesis ? 'H' : null);
++    }
++  }
++  const dual = doc('FAMILY', ['G', 'C'].map(id => person(id)), { parentages: [edge('GEN', 'G', 'C'), edge('GEST', 'G', 'C', { kind: 'gestational', gestationalRole: 'genetic-and-gestational' })] });
++  assert.equal(rules(assess(dual), 'N07')[0].state, 'inapplicable');
++  assert.equal(rules(assess(dual), 'N08')[0].state, 'ambiguous');
++  dual.parentages[0].donor = false;
++  assert.equal(rules(assess(dual), 'N08')[0].state, 'conformant');
+ });
+-
+-test('known identities use bounded exact terms without assigned-sex inference', () => {
+-  for (const [gender, symbol] of [['man', 'square'], ['boy', 'square'], ['trans man', 'square'], ['woman', 'circle'], ['girl', 'circle'], ['trans woman', 'circle'], ['nonbinary', 'diamond'], ['non-binary', 'diamond'], ['gender diverse', 'diamond']]) {
+-    const document = family('IDENTITY', [person('A', symbol, { gender: known(gender), sexAssignedAtBirth: known('unassigned') })]);
+-    assert.equal(row(assessPedigreeConformance(document), 'NP-GENDER').state, 'conformant', gender);
+-  }
+-  const document = single(); document.persons[0].gender = known('[Self-described identity]');
+-  assert.equal(row(assessPedigreeConformance(document), 'NP-GENDER').state, 'not-assessed');
+-  delete document.persons[0].gender; document.persons[0].sexAssignedAtBirth = known('female');
+-  assert.equal(row(assessPedigreeConformance(document), 'NP-GENDER').state, 'ambiguous');
+-  document.persons[0].displaySymbol = 'diamond';
+-  assert.equal(row(assessPedigreeConformance(document), 'NP-GENDER').state, 'conformant');
+-});
+-
+-test('assigned-sex observations retain their separate state', () => {
+-  const document = family('IDENTITY', [person('A', 'diamond', { gender: known('nonbinary') })]);
+-  assert.equal(row(assessPedigreeConformance(document), 'NP-ASSIGNED-SEX').state, 'partial');
+-  document.persons[0].sexAssignedAtBirth = { status: 'unknown', sourceRefs: ['S'] };
+-  assert.equal(row(assessPedigreeConformance(document), 'NP-ASSIGNED-SEX').observed, 'unknown');
+-  document.persons[0].sexAssignedAtBirth = known('female');
+-  assert.equal(row(assessPedigreeConformance(document), 'NP-ASSIGNED-SEX').state, 'conformant');
+-  document.persons[0].sexAssignedAtBirth = known('[Supplied literal]');
+-  assert.equal(row(assessPedigreeConformance(document), 'NP-ASSIGNED-SEX').state, 'not-assessed');
+-});
+-
+-test('proband focus is explicit and does not imply globally-unaffected status', () => {
+-  const document = conditionCase('absent'); const original = structuredClone(document);
+-  assert.equal(validatePedigree(document).valid, true);
+-  assert.equal(row(assessPedigreeConformance(document), 'NP-PROBAND').state, 'not-assessed');
+-  const result = assessPedigreeConformance(document, { probandConditionId: 'C' });
+-  assert.equal(row(result, 'NP-PROBAND').state, 'violation');
+-  assert.equal(row(result, 'NP-CONSULTAND').state, 'conformant');
+-  assert.deepEqual(document, original);
+-  for (const [status, expected] of [['present', 'conformant'], ['unknown', 'ambiguous'], ['uncertain', 'ambiguous'], [undefined, 'ambiguous']]) {
+-    assert.equal(row(assessPedigreeConformance(conditionCase(status), { probandConditionId: 'C' }), 'NP-PROBAND').state, expected);
+-  }
+-});
+-
+-test('selected finding missingness remains distinct and condition-specific', () => {
+-  for (const status of ['present', 'absent', 'uncertain', 'unknown', undefined]) {
+-    const finding = row(assessPedigreeConformance(conditionCase(status)), 'NP-FINDING');
+-    assert.equal(finding.observed, status ?? 'not-recorded');
+-    assert.equal(finding.state, 'conformant');
+-    assert.ok(finding.reason.includes('condition-specific'));
+-  }
+-  const legacy = conditionCase('absent'); delete legacy.shadingConditions; legacy.shadingFinding = '[Condition]';
+-  assert.equal(row(assessPedigreeConformance(legacy), 'NP-FINDING').observed, 'absent');
+-});
+-
+-test('carrier and manifestation remain separate observations', () => {
+-  const document = conditionCase('present');
+-  Object.assign(document.persons[0].findings[0], { carrierStatus: 'carrier', clinicalStatus: 'symptomatic' });
+-  const result = assessPedigreeConformance(document);
+-  assert.deepEqual(row(result, 'NP-CARRIER').observed, { carrierStatus: 'carrier', clinicalStatus: 'symptomatic' });
+-  assert.equal(row(result, 'NP-CARRIER').state, 'conformant');
+-  assert.equal(row(result, 'NP-GEOMETRY').state, 'not-assessed');
+-});
+-
+-test('corrected carrier and donor requirements use explicit typed roles', () => {
+-  const document = family('REPRODUCTION', ['A', 'B', 'C'].map(id => person(id)), {
+-    parentages: [relation('G', 'A', 'C', { kind: 'gestational', gestationalRole: 'carrier' }), relation('D', 'B', 'C', { donor: true, contribution: 'oocyte' })],
+-  });
+-  assert.equal(row(assessPedigreeConformance(document), 'NP-GESTATION').state, 'conformant');
+-  assert.equal(row(assessPedigreeConformance(document), 'NP-DONOR').state, 'conformant');
+-  delete document.parentages[0].gestationalRole;
+-  assert.equal(row(assessPedigreeConformance(document), 'NP-GESTATION').state, 'ambiguous');
+-  document.parentages[1].certainty = 'uncertain';
+-  assert.equal(row(assessPedigreeConformance(document), 'NP-DONOR').state, 'ambiguous');
+-});
+-
+-test('dual genetic/gestational status and unknown donor do not acquire G or D evidence', () => {
+-  const document = family('DUAL', [person('A'), person('C')], {
+-    parentages: [relation('R1', 'A', 'C'), relation('R2', 'A', 'C', { kind: 'gestational', gestationalRole: 'genetic-and-gestational' })],
+-  });
+-  assert.equal(row(assessPedigreeConformance(document), 'NP-GESTATION').expected, 'no non-genetic G assertion');
+-  assert.equal(row(assessPedigreeConformance(document), 'NP-DONOR').state, 'inapplicable');
+-});
+-
+-test('outcome expectations do not claim a rendered check', () => {
+-  const expectations = { ongoing: 'P', 'live-birth': 'ordinary person glyph', stillbirth: 'ordinary glyph, slash and SB', 'spontaneous-loss': 'unslashed triangle', termination: 'slashed triangle', ectopic: 'slashed triangle and ECT', unknown: 'no inferred outcome glyph' };
+-  for (const [status, expected] of Object.entries(expectations)) {
+-    const document = family('OUTCOME', [person('A', 'square', { reproductiveOutcome: { status, sourceRefs: ['S'] } })]);
+-    const result = assessPedigreeConformance(document);
+-    assert.equal(row(result, 'NP-OUTCOME').expected, expected);
+-    assert.equal(row(result, 'NP-OUTCOME').state, 'not-assessed');
+-    assert.equal(row(result, 'NP-GENDER').state, ['spontaneous-loss', 'termination', 'ectopic'].includes(status) ? 'inapplicable' : 'ambiguous');
+-  }
+-});
+-
+-test('project extensions are preserved and outside the notation subset', () => {
+-  const document = family('EXTENSIONS', [person('A'), person('B')], { parentages: [relation('SOCIAL', 'A', 'B', { kind: 'social' })] });
+-  const original = structuredClone(document);
+-  const result = assessPedigreeConformance(document);
+-  assert.equal(row(result, 'NP-EXTENSION').state, 'unsupported');
+-  assert.equal(result.status, 'partial');
+-  assert.equal(assessPedigreeConformance(document, { profile: 'source-preserving-canonical-v1' }).status, 'conformant');
+-  assert.deepEqual(document, original);
+-});
+-
+-test('legal parent aliases remain explicit structural rejections', () => {
+-  const document = family('LEGAL', [person('A'), person('B')], { parentages: [relation('R', 'A', 'B', { kind: 'legal' })] });
+-  const result = assessPedigreeConformance(document);
+-  assert.equal(result.structuralValid, false);
+-  assert.equal(result.status, 'violation');
+-  assert.ok(result.validationDiagnostics.some(item => item.code === 'INVALID_ENUM'));
+-  assert.equal(result.results.length, 1);
+-});
+-
+-test('invalid inputs fail before semantic observations are disclosed', () => {
+-  for (const input of [null, undefined, {}, [], 'pedigree-beta']) {
+-    const result = assessPedigreeConformance(input);
+-    assert.equal(result.structuralValid, false);
+-    assert.equal(result.status, 'violation');
+-    assert.equal(result.results.length, 1);
+-  }
+-});
+-
+-test('every result carries stable diagnostics and excludes geometry and clinical truth', () => {
+-  const result = assessPedigreeConformance(single());
+-  assert.equal(result.profileVersion, '1.0.0');
+-  assert.equal(result.status, 'partial');
+-  assert.deepEqual(result.notAssessed, ['rendered geometry and presentation', 'clinical truth', 'complete NSGC nomenclature']);
+-  for (const finding of result.results) {
+-    for (const key of ['profileId', 'profileVersion', 'requirementId', 'source', 'path', 'expected', 'observed', 'state', 'severity', 'reason', 'lossAction']) assert.ok(Object.hasOwn(finding, key), key);
+-    assert.ok(finding.source.url.startsWith('https://'));
+-  }
+-  assert.equal(Object.values(result.counts).reduce((sum, count) => sum + count, 0), result.results.length);
+-});
+-
+-test('clinical conformance requires validate-specific synchronous admission', () => {
+-  const document = single(); document.dataClassification = 'clinical'; document.sources[0].kind = 'supplied-record';
+-  assert.equal(assessPedigreeConformance(document).structuralValid, false);
+-  const seen = [];
+-  const admission = { authority: '[Host]', purpose: '[QA]', authorize: (source, context) => { seen.push(context.operation); return context.operation === 'validate'; } };
+-  assert.equal(assessPedigreeConformance(document, { admission }).structuralValid, true);
+-  assert.deepEqual(seen, ['validate']);
+-  assert.equal(assessPedigreeConformance(document, { admission: { ...admission, authorize: async () => true } }).structuralValid, false);
+-});
+-
+-test('unsupported profiles, focus and options are rejected', () => {
+-  for (const options of [{ profile: 'nsgc-2008-only' }, { profile: null }, { probandConditionId: 'MISSING' }, { inferGender: true }, null, []]) {
+-    assert.throws(() => assessPedigreeConformance(single(), options), TypeError);
+-  }
+-});

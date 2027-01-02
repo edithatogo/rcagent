@@ -1,0 +1,200 @@
+{
+  "schema_version": 1,
+  "receiving_id": "CM01-D-20270102",
+  "date": "2027-01-02",
+  "timezone": "Australia/Brisbane",
+  "sole_integrator": "D",
+  "registration_is_preserved": true,
+  "registration_programme_path": "programme.json",
+  "registration_sha256": "9f7998e167d20a06660aa3b636ee9cc1bde60dade585252927c07a926f3147ac",
+  "registration_pr": {
+    "number": 386,
+    "head": "4e0cdf234dd07ef649bba0189ef6ed601071409e",
+    "merged": true,
+    "merge": "5f4bc0cffb901cb0b666224dc27ca46ec7719128",
+    "current_head_checks": {
+      "success": 25,
+      "guarded_study_skips": 2
+    },
+    "already_merged_before_D": true
+  },
+  "preserved_pr_383": {
+    "merged": true,
+    "head": "af9f5a596a7eb2241ae95be00aba543762f11d0e",
+    "merge": "fba5fb4e60b7c90e3e8930f888af702acb4606a8",
+    "workspace_gitlink": "33247f05f47633f23fcce7fa0c489fc497085911"
+  },
+  "observed_master": "4b12b0b4db4240ddc09e11f78b5c1053dd6b24a3",
+  "A": {
+    "pr": 388,
+    "prior_head": "2cb726ef8a58882d651c032b64a408ca42aab49c",
+    "master_receiving_commit": "c21eb84606de36b25266af5f7f3bc5cc19351a27",
+    "head": "7495672192d0c0c5fea158e988b7a18858b330bf",
+    "merged": false,
+    "independent_audit_pr": 394,
+    "fresh_local_qualification": "receiving/a-current-source-qualification/summary.json",
+    "fresh_local_tests": 631,
+    "hosted_browser_result": {
+      "cases": 225,
+      "passed": 189,
+      "failed": 36,
+      "job": 164993514013,
+      "receipt": "receiving/a-hosted-native-failure-20270102.json"
+    }
+  },
+  "B": {
+    "pr": 391,
+    "head": "0222376fac1cb635f79a106e873492996002213a",
+    "merged": false,
+    "same_name_API_conflicts": true,
+    "evidence_receiving": "exact_blobs_staged_in_D_and_distinct_compatible_candidate_PR397_reviewed_not_merged"
+  },
+  "C": {
+    "pr": 392,
+    "head": "638fa439b3e2af54dd68bda87558e9ecea2af436",
+    "merged": false,
+    "evidence_receiving": "copied_exact_blobs_expanded_execution_not_run",
+    "privacy_gate": {
+      "status": "failed_at_current_head",
+      "job": 164981259930,
+      "receipt": "receiving/c-privacy-gate-20270102.json",
+      "next": "Exact-span trusted producer review; no consumer override or corpus rewrite"
+    }
+  },
+  "D": {
+    "pr": 395,
+    "branch": "receiving/cm01-d-evidence-publication-20270102",
+    "historical_preservation_commit": "50e0cbdb1a0530d054480a71826d1701d2deb1af",
+    "historical_tree": "9369a0ef2de907bbcc6091ee3dc0b0999a4f5413",
+    "original_local_source": "08ba6a0648cd60f0b0b126b30b7183be92c7b266",
+    "historical_paths_added": 723,
+    "production_changes_in_D": false,
+    "B_C_evidence_commit": "4fd1e38c1613031d96b2d9f71171c1e33ab0bed5",
+    "B_evidence_paths": 537,
+    "C_evidence_paths": 153
+  },
+  "merge_order": [
+    "Already received: #383 then #386; preserve both.",
+    "Receive A #388 to master only after current-head required and applicable hosted gates; retain #394 audit.",
+    "Receive B through the separate #397 compatibility candidate into D after restoring C history, reconciling shared records and passing its current-head gates. Its additional B parent must remain explicit; do not separately overwrite A with #391.",
+    "Receive C #392 with its preserved evidence; expanded C execution still requires CM01.9/10 acceptance and an explicitly released implementation slot.",
+    "Reconcile/retarget D #395 to the current master and receive only after the relevant dependency and exact-head gates. Evidence/document receiving does not itself close prospective scientific tasks."
+  ],
+  "required_repository_checks": [
+    "dependency-review",
+    "validate (ubuntu-latest)",
+    "validate (macos-latest)",
+    "validate (windows-latest)"
+  ],
+  "additional_acceptance": [
+    "strict public and production types",
+    "complete unchanged Node/coverage and installed-consumer contracts",
+    "actual hosted native/browser rendering",
+    "source-specific scientific receipts and role/admission gates"
+  ],
+  "bypass_checks": false,
+  "force_push": false,
+  "implementation_lanes_maximum": 2,
+  "slot_policy": "Preserve incumbent A and B production ownership. D owns shared contracts/records. C preparation is free; C execution requires accepted CM01.9/10 and a recorded released implementation slot. No third implementation writer is started.",
+  "tasks": [
+    {
+      "id": "CM01.7",
+      "depends_on": [],
+      "status": "in_progress",
+      "observed_disposition": "A implemented; fresh local and current-head hosted receiving recorded separately",
+      "complete": false
+    },
+    {
+      "id": "CM01.8",
+      "depends_on": [],
+      "status": "in_progress",
+      "observed_disposition": "Incoming #397 selects B14 for unreleased 0.4 conformance; A12 source reports retained; locator and protected-receiving gates open",
+      "complete": false
+    },
+    {
+      "id": "CM01.9",
+      "depends_on": [
+        "CM01.7",
+        "CM01.8"
+      ],
+      "status": "in_progress",
+      "observed_disposition": "Bounded generated/mutation results retained; full feature/stress, hosted and current-source resource acceptance open",
+      "complete": false
+    },
+    {
+      "id": "CM01.10",
+      "depends_on": [
+        "CM01.8"
+      ],
+      "status": "in_progress",
+      "observed_disposition": "Distinct analytical APIs qualified in #397; current-source 7-family/221-cell replay verified as retained evidence; receiving not merged",
+      "complete": false
+    },
+    {
+      "id": "CM01.11",
+      "depends_on": [
+        "CM01.9",
+        "CM01.10"
+      ],
+      "status": "in_progress",
+      "observed_disposition": "Original E3 actual results retained; expanded priority comparison prepared, zero admitted holdouts, not_run",
+      "complete": false
+    },
+    {
+      "id": "CM01.12",
+      "depends_on": [
+        "CM01.9",
+        "CM01.10"
+      ],
+      "status": "in_progress",
+      "observed_disposition": "Actual E5 scores reproduced; distinct adjudicator, scoring-role, blinding and dependency/lineage acceptance open",
+      "complete": false
+    },
+    {
+      "id": "CM01.13",
+      "depends_on": [
+        "CM01.9",
+        "CM01.10",
+        "CM01.11",
+        "CM01.12"
+      ],
+      "status": "in_progress",
+      "observed_disposition": "One author-review manuscript and supplement updated; full programme and submission acceptance open",
+      "complete": false
+    },
+    {
+      "id": "CM01.14",
+      "depends_on": [
+        "CM01.9",
+        "CM01.10"
+      ],
+      "status": "in_progress",
+      "observed_disposition": "Historical 0.3.2 published with three matching API digests and successful public-download/consumer workflow; durable raw workflow receipts and later candidate gates remain separate",
+      "complete": false
+    }
+  ],
+  "states_file": "receiving/artifact-disclosure-maintenance.json",
+  "contracts_file": "receiving/shared-contracts-v2.json",
+  "publication": {
+    "count": 1,
+    "manuscript": "manuscript/Manuscript.md",
+    "supplement": "manuscript/Supplementary_materials.md",
+    "target": "BMC Bioinformatics provisional",
+    "submitted": false
+  },
+  "full_E1_E5_acceptance": false,
+  "clinical_deployment": false,
+  "incoming_compatibility": {
+    "pr": 397,
+    "head": "da2760e8381bcb409c442703941c242c178e1768",
+    "qualified_source": "c1293567f892f92efb4ebe8780d09771c0a41a7f",
+    "additional_parent_B": "0222376fac1cb635f79a106e873492996002213a",
+    "merged": false,
+    "source_parity": "102/102",
+    "local_tests_recorded": 664,
+    "D_audit": "receiving/incoming-pr397-audit.json",
+    "preservation_blocker": "153 C paths absent at observed head; retained unchanged in D",
+    "latest_observed_head": "4e2d82c7a52a1a910f44edd3fd07f1b03f94dc1a",
+    "latest_delta": "40 new evidence files and one native browser test update; 225 planned browser cases, no browser execution inferred; C subtree still absent"
+  }
+}

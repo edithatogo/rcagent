@@ -1,0 +1,1279 @@
+{
+  "schemaVersion": 1,
+  "candidateRevision": "f8d92e36e86561f60a92813a9a1f56be09c1ee6f",
+  "cases": [
+    {
+      "id": "E4-01",
+      "document": {
+        "schemaVersion": "0.3.0",
+        "kind": "pedigree",
+        "notationProfile": "nsgc-pedigree-2008-2022-2025corr",
+        "dataClassification": "synthetic",
+        "id": "E4-01",
+        "title": "[Original artificial analytical family] E4-01",
+        "sources": [
+          {
+            "id": "S",
+            "label": "[Original artificial source]",
+            "kind": "synthetic-fixture"
+          }
+        ],
+        "persons": [
+          {
+            "id": "A",
+            "label": "[Synthetic subject A]",
+            "displaySymbol": "diamond",
+            "sourceRefs": [
+              "S"
+            ]
+          },
+          {
+            "id": "B",
+            "label": "[Synthetic subject B]",
+            "displaySymbol": "diamond",
+            "sourceRefs": [
+              "S"
+            ]
+          },
+          {
+            "id": "C",
+            "label": "[Synthetic subject C]",
+            "displaySymbol": "diamond",
+            "sourceRefs": [
+              "S"
+            ]
+          },
+          {
+            "id": "D",
+            "label": "[Synthetic subject D]",
+            "displaySymbol": "diamond",
+            "sourceRefs": [
+              "S"
+            ]
+          }
+        ],
+        "unions": [],
+        "parentages": [
+          {
+            "id": "paternal_A_C",
+            "kind": "genetic",
+            "parentId": "A",
+            "childId": "C",
+            "role": "paternal",
+            "certainty": "reported",
+            "sourceRefs": [
+              "S"
+            ]
+          },
+          {
+            "id": "maternal_B_C",
+            "kind": "genetic",
+            "parentId": "B",
+            "childId": "C",
+            "role": "maternal",
+            "certainty": "reported",
+            "sourceRefs": [
+              "S"
+            ]
+          },
+          {
+            "id": "paternal_A_D",
+            "kind": "genetic",
+            "parentId": "A",
+            "childId": "D",
+            "role": "paternal",
+            "certainty": "reported",
+            "sourceRefs": [
+              "S"
+            ]
+          },
+          {
+            "id": "maternal_B_D",
+            "kind": "genetic",
+            "parentId": "B",
+            "childId": "D",
+            "role": "maternal",
+            "certainty": "reported",
+            "sourceRefs": [
+              "S"
+            ]
+          }
+        ]
+      },
+      "options": {
+        "assumptions": {
+          "inheritance": "diploid-autosomal",
+          "founders": "unrelated-noninbred",
+          "missingParents": "unrelated-unobserved"
+        },
+        "allowLoss": true,
+        "sexByPerson": {
+          "A": "male",
+          "B": "female",
+          "C": "male",
+          "D": "female"
+        }
+      },
+      "expectedRows": [
+        {
+          "individualId": "A",
+          "paternalId": null,
+          "maternalId": null,
+          "sex": "male"
+        },
+        {
+          "individualId": "B",
+          "paternalId": null,
+          "maternalId": null,
+          "sex": "female"
+        },
+        {
+          "individualId": "C",
+          "paternalId": "A",
+          "maternalId": "B",
+          "sex": "male"
+        },
+        {
+          "individualId": "D",
+          "paternalId": "A",
+          "maternalId": "B",
+          "sex": "female"
+        }
+      ]
+    },
+    {
+      "id": "E4-02",
+      "document": {
+        "schemaVersion": "0.3.0",
+        "kind": "pedigree",
+        "notationProfile": "nsgc-pedigree-2008-2022-2025corr",
+        "dataClassification": "synthetic",
+        "id": "E4-02",
+        "title": "[Original artificial analytical family] E4-02",
+        "sources": [
+          {
+            "id": "S",
+            "label": "[Original artificial source]",
+            "kind": "synthetic-fixture"
+          }
+        ],
+        "persons": [
+          {
+            "id": "A",
+            "label": "[Synthetic subject A]",
+            "displaySymbol": "diamond",
+            "sourceRefs": [
+              "S"
+            ]
+          },
+          {
+            "id": "B",
+            "label": "[Synthetic subject B]",
+            "displaySymbol": "diamond",
+            "sourceRefs": [
+              "S"
+            ]
+          },
+          {
+            "id": "C",
+            "label": "[Synthetic subject C]",
+            "displaySymbol": "diamond",
+            "sourceRefs": [
+              "S"
+            ]
+          },
+          {
+            "id": "D",
+            "label": "[Synthetic subject D]",
+            "displaySymbol": "diamond",
+            "sourceRefs": [
+              "S"
+            ]
+          },
+          {
+            "id": "E",
+            "label": "[Synthetic subject E]",
+            "displaySymbol": "diamond",
+            "sourceRefs": [
+              "S"
+            ]
+          }
+        ],
+        "unions": [],
+        "parentages": [
+          {
+            "id": "paternal_A_D",
+            "kind": "genetic",
+            "parentId": "A",
+            "childId": "D",
+            "role": "paternal",
+            "certainty": "reported",
+            "sourceRefs": [
+              "S"
+            ]
+          },
+          {
+            "id": "maternal_B_D",
+            "kind": "genetic",
+            "parentId": "B",
+            "childId": "D",
+            "role": "maternal",
+            "certainty": "reported",
+            "sourceRefs": [
+              "S"
+            ]
+          },
+          {
+            "id": "paternal_A_E",
+            "kind": "genetic",
+            "parentId": "A",
+            "childId": "E",
+            "role": "paternal",
+            "certainty": "reported",
+            "sourceRefs": [
+              "S"
+            ]
+          },
+          {
+            "id": "maternal_C_E",
+            "kind": "genetic",
+            "parentId": "C",
+            "childId": "E",
+            "role": "maternal",
+            "certainty": "reported",
+            "sourceRefs": [
+              "S"
+            ]
+          }
+        ]
+      },
+      "options": {
+        "assumptions": {
+          "inheritance": "diploid-autosomal",
+          "founders": "unrelated-noninbred",
+          "missingParents": "unrelated-unobserved"
+        },
+        "allowLoss": true,
+        "sexByPerson": {
+          "A": "male",
+          "B": "female",
+          "C": "female",
+          "D": "unknown",
+          "E": "unknown"
+        }
+      },
+      "expectedRows": [
+        {
+          "individualId": "A",
+          "paternalId": null,
+          "maternalId": null,
+          "sex": "male"
+        },
+        {
+          "individualId": "B",
+          "paternalId": null,
+          "maternalId": null,
+          "sex": "female"
+        },
+        {
+          "individualId": "C",
+          "paternalId": null,
+          "maternalId": null,
+          "sex": "female"
+        },
+        {
+          "individualId": "D",
+          "paternalId": "A",
+          "maternalId": "B",
+          "sex": "unknown"
+        },
+        {
+          "individualId": "E",
+          "paternalId": "A",
+          "maternalId": "C",
+          "sex": "unknown"
+        }
+      ]
+    },
+    {
+      "id": "E4-03",
+      "document": {
+        "schemaVersion": "0.3.0",
+        "kind": "pedigree",
+        "notationProfile": "nsgc-pedigree-2008-2022-2025corr",
+        "dataClassification": "synthetic",
+        "id": "E4-03",
+        "title": "[Original artificial analytical family] E4-03",
+        "sources": [
+          {
+            "id": "S",
+            "label": "[Original artificial source]",
+            "kind": "synthetic-fixture"
+          }
+        ],
+        "persons": [
+          {
+            "id": "A",
+            "label": "[Synthetic subject A]",
+            "displaySymbol": "diamond",
+            "sourceRefs": [
+              "S"
+            ]
+          },
+          {
+            "id": "B",
+            "label": "[Synthetic subject B]",
+            "displaySymbol": "diamond",
+            "sourceRefs": [
+              "S"
+            ]
+          },
+          {
+            "id": "C",
+            "label": "[Synthetic subject C]",
+            "displaySymbol": "diamond",
+            "sourceRefs": [
+              "S"
+            ]
+          },
+          {
+            "id": "D",
+            "label": "[Synthetic subject D]",
+            "displaySymbol": "diamond",
+            "sourceRefs": [
+              "S"
+            ]
+          },
+          {
+            "id": "E",
+            "label": "[Synthetic subject E]",
+            "displaySymbol": "diamond",
+            "sourceRefs": [
+              "S"
+            ]
+          },
+          {
+            "id": "F",
+            "label": "[Synthetic subject F]",
+            "displaySymbol": "diamond",
+            "sourceRefs": [
+              "S"
+            ]
+          },
+          {
+            "id": "G",
+            "label": "[Synthetic subject G]",
+            "displaySymbol": "diamond",
+            "sourceRefs": [
+              "S"
+            ]
+          },
+          {
+            "id": "H",
+            "label": "[Synthetic subject H]",
+            "displaySymbol": "diamond",
+            "sourceRefs": [
+              "S"
+            ]
+          },
+          {
+            "id": "I",
+            "label": "[Synthetic subject I]",
+            "displaySymbol": "diamond",
+            "sourceRefs": [
+              "S"
+            ]
+          },
+          {
+            "id": "J",
+            "label": "[Synthetic subject J]",
+            "displaySymbol": "diamond",
+            "sourceRefs": [
+              "S"
+            ]
+          }
+        ],
+        "unions": [],
+        "parentages": [
+          {
+            "id": "paternal_A_C",
+            "kind": "genetic",
+            "parentId": "A",
+            "childId": "C",
+            "role": "paternal",
+            "certainty": "reported",
+            "sourceRefs": [
+              "S"
+            ]
+          },
+          {
+            "id": "maternal_B_C",
+            "kind": "genetic",
+            "parentId": "B",
+            "childId": "C",
+            "role": "maternal",
+            "certainty": "reported",
+            "sourceRefs": [
+              "S"
+            ]
+          },
+          {
+            "id": "paternal_A_D",
+            "kind": "genetic",
+            "parentId": "A",
+            "childId": "D",
+            "role": "paternal",
+            "certainty": "reported",
+            "sourceRefs": [
+              "S"
+            ]
+          },
+          {
+            "id": "maternal_B_D",
+            "kind": "genetic",
+            "parentId": "B",
+            "childId": "D",
+            "role": "maternal",
+            "certainty": "reported",
+            "sourceRefs": [
+              "S"
+            ]
+          },
+          {
+            "id": "paternal_C_G",
+            "kind": "genetic",
+            "parentId": "C",
+            "childId": "G",
+            "role": "paternal",
+            "certainty": "reported",
+            "sourceRefs": [
+              "S"
+            ]
+          },
+          {
+            "id": "maternal_E_G",
+            "kind": "genetic",
+            "parentId": "E",
+            "childId": "G",
+            "role": "maternal",
+            "certainty": "reported",
+            "sourceRefs": [
+              "S"
+            ]
+          },
+          {
+            "id": "paternal_F_H",
+            "kind": "genetic",
+            "parentId": "F",
+            "childId": "H",
+            "role": "paternal",
+            "certainty": "reported",
+            "sourceRefs": [
+              "S"
+            ]
+          },
+          {
+            "id": "maternal_D_H",
+            "kind": "genetic",
+            "parentId": "D",
+            "childId": "H",
+            "role": "maternal",
+            "certainty": "reported",
+            "sourceRefs": [
+              "S"
+            ]
+          },
+          {
+            "id": "paternal_G_I",
+            "kind": "genetic",
+            "parentId": "G",
+            "childId": "I",
+            "role": "paternal",
+            "certainty": "reported",
+            "sourceRefs": [
+              "S"
+            ]
+          },
+          {
+            "id": "maternal_H_I",
+            "kind": "genetic",
+            "parentId": "H",
+            "childId": "I",
+            "role": "maternal",
+            "certainty": "reported",
+            "sourceRefs": [
+              "S"
+            ]
+          },
+          {
+            "id": "paternal_G_J",
+            "kind": "genetic",
+            "parentId": "G",
+            "childId": "J",
+            "role": "paternal",
+            "certainty": "reported",
+            "sourceRefs": [
+              "S"
+            ]
+          },
+          {
+            "id": "maternal_H_J",
+            "kind": "genetic",
+            "parentId": "H",
+            "childId": "J",
+            "role": "maternal",
+            "certainty": "reported",
+            "sourceRefs": [
+              "S"
+            ]
+          }
+        ]
+      },
+      "options": {
+        "assumptions": {
+          "inheritance": "diploid-autosomal",
+          "founders": "unrelated-noninbred",
+          "missingParents": "unrelated-unobserved"
+        },
+        "allowLoss": true,
+        "sexByPerson": {
+          "A": "unknown",
+          "B": "unknown",
+          "C": "unknown",
+          "D": "unknown",
+          "E": "unknown",
+          "F": "unknown",
+          "G": "unknown",
+          "H": "unknown",
+          "I": "unknown",
+          "J": "unknown"
+        }
+      },
+      "expectedRows": [
+        {
+          "individualId": "A",
+          "paternalId": null,
+          "maternalId": null,
+          "sex": "unknown"
+        },
+        {
+          "individualId": "B",
+          "paternalId": null,
+          "maternalId": null,
+          "sex": "unknown"
+        },
+        {
+          "individualId": "C",
+          "paternalId": "A",
+          "maternalId": "B",
+          "sex": "unknown"
+        },
+        {
+          "individualId": "D",
+          "paternalId": "A",
+          "maternalId": "B",
+          "sex": "unknown"
+        },
+        {
+          "individualId": "E",
+          "paternalId": null,
+          "maternalId": null,
+          "sex": "unknown"
+        },
+        {
+          "individualId": "F",
+          "paternalId": null,
+          "maternalId": null,
+          "sex": "unknown"
+        },
+        {
+          "individualId": "G",
+          "paternalId": "C",
+          "maternalId": "E",
+          "sex": "unknown"
+        },
+        {
+          "individualId": "H",
+          "paternalId": "F",
+          "maternalId": "D",
+          "sex": "unknown"
+        },
+        {
+          "individualId": "I",
+          "paternalId": "G",
+          "maternalId": "H",
+          "sex": "unknown"
+        },
+        {
+          "individualId": "J",
+          "paternalId": "G",
+          "maternalId": "H",
+          "sex": "unknown"
+        }
+      ]
+    },
+    {
+      "id": "E4-04",
+      "document": {
+        "schemaVersion": "0.3.0",
+        "kind": "pedigree",
+        "notationProfile": "nsgc-pedigree-2008-2022-2025corr",
+        "dataClassification": "synthetic",
+        "id": "E4-04",
+        "title": "[Original artificial analytical family] E4-04",
+        "sources": [
+          {
+            "id": "S",
+            "label": "[Original artificial source]",
+            "kind": "synthetic-fixture"
+          }
+        ],
+        "persons": [
+          {
+            "id": "A",
+            "label": "[Synthetic subject A]",
+            "displaySymbol": "diamond",
+            "sourceRefs": [
+              "S"
+            ]
+          },
+          {
+            "id": "B",
+            "label": "[Synthetic subject B]",
+            "displaySymbol": "diamond",
+            "sourceRefs": [
+              "S"
+            ]
+          },
+          {
+            "id": "C",
+            "label": "[Synthetic subject C]",
+            "displaySymbol": "diamond",
+            "sourceRefs": [
+              "S"
+            ]
+          },
+          {
+            "id": "D",
+            "label": "[Synthetic subject D]",
+            "displaySymbol": "diamond",
+            "sourceRefs": [
+              "S"
+            ]
+          }
+        ],
+        "unions": [],
+        "parentages": [
+          {
+            "id": "paternal_A_C",
+            "kind": "genetic",
+            "parentId": "A",
+            "childId": "C",
+            "role": "paternal",
+            "certainty": "reported",
+            "sourceRefs": [
+              "S"
+            ]
+          },
+          {
+            "id": "maternal_B_C",
+            "kind": "genetic",
+            "parentId": "B",
+            "childId": "C",
+            "role": "maternal",
+            "certainty": "reported",
+            "sourceRefs": [
+              "S"
+            ]
+          },
+          {
+            "id": "paternal_A_D",
+            "kind": "genetic",
+            "parentId": "A",
+            "childId": "D",
+            "role": "paternal",
+            "certainty": "reported",
+            "sourceRefs": [
+              "S"
+            ]
+          },
+          {
+            "id": "maternal_B_D",
+            "kind": "genetic",
+            "parentId": "B",
+            "childId": "D",
+            "role": "maternal",
+            "certainty": "reported",
+            "sourceRefs": [
+              "S"
+            ]
+          }
+        ],
+        "multipleBirths": [
+          {
+            "id": "MZ",
+            "memberIds": [
+              "C",
+              "D"
+            ],
+            "zygosity": "monozygotic",
+            "sourceRefs": [
+              "S"
+            ]
+          }
+        ]
+      },
+      "options": {
+        "assumptions": {
+          "inheritance": "diploid-autosomal",
+          "founders": "unrelated-noninbred",
+          "missingParents": "unrelated-unobserved"
+        },
+        "allowLoss": true,
+        "sexByPerson": {
+          "A": "male",
+          "B": "female",
+          "C": "female",
+          "D": "female"
+        }
+      },
+      "expectedRows": [
+        {
+          "individualId": "A",
+          "paternalId": null,
+          "maternalId": null,
+          "sex": "male"
+        },
+        {
+          "individualId": "B",
+          "paternalId": null,
+          "maternalId": null,
+          "sex": "female"
+        },
+        {
+          "individualId": "C",
+          "paternalId": "A",
+          "maternalId": "B",
+          "sex": "female"
+        },
+        {
+          "individualId": "D",
+          "paternalId": "A",
+          "maternalId": "B",
+          "sex": "female"
+        }
+      ]
+    },
+    {
+      "id": "E4-05",
+      "document": {
+        "schemaVersion": "0.3.0",
+        "kind": "pedigree",
+        "notationProfile": "nsgc-pedigree-2008-2022-2025corr",
+        "dataClassification": "synthetic",
+        "id": "E4-05",
+        "title": "[Original artificial analytical family] E4-05",
+        "sources": [
+          {
+            "id": "S",
+            "label": "[Original artificial source]",
+            "kind": "synthetic-fixture"
+          }
+        ],
+        "persons": [
+          {
+            "id": "A",
+            "label": "[Synthetic subject A]",
+            "displaySymbol": "diamond",
+            "sourceRefs": [
+              "S"
+            ]
+          },
+          {
+            "id": "B",
+            "label": "[Synthetic subject B]",
+            "displaySymbol": "diamond",
+            "sourceRefs": [
+              "S"
+            ]
+          },
+          {
+            "id": "C",
+            "label": "[Synthetic subject C]",
+            "displaySymbol": "diamond",
+            "sourceRefs": [
+              "S"
+            ]
+          },
+          {
+            "id": "D",
+            "label": "[Synthetic subject D]",
+            "displaySymbol": "diamond",
+            "sourceRefs": [
+              "S"
+            ]
+          }
+        ],
+        "unions": [],
+        "parentages": [
+          {
+            "id": "paternal_A_B",
+            "kind": "genetic",
+            "parentId": "A",
+            "childId": "B",
+            "role": "paternal",
+            "certainty": "reported",
+            "sourceRefs": [
+              "S"
+            ]
+          },
+          {
+            "id": "paternal_A_C",
+            "kind": "genetic",
+            "parentId": "A",
+            "childId": "C",
+            "role": "paternal",
+            "certainty": "reported",
+            "sourceRefs": [
+              "S"
+            ]
+          }
+        ]
+      },
+      "options": {
+        "assumptions": {
+          "inheritance": "diploid-autosomal",
+          "founders": "unrelated-noninbred",
+          "missingParents": "unrelated-unobserved"
+        },
+        "allowLoss": true,
+        "sexByPerson": {
+          "A": "unknown",
+          "B": "unknown",
+          "C": "unknown",
+          "D": "unknown"
+        }
+      },
+      "expectedRows": [
+        {
+          "individualId": "A",
+          "paternalId": null,
+          "maternalId": null,
+          "sex": "unknown"
+        },
+        {
+          "individualId": "B",
+          "paternalId": "A",
+          "maternalId": null,
+          "sex": "unknown"
+        },
+        {
+          "individualId": "C",
+          "paternalId": "A",
+          "maternalId": null,
+          "sex": "unknown"
+        },
+        {
+          "individualId": "D",
+          "paternalId": null,
+          "maternalId": null,
+          "sex": "unknown"
+        }
+      ]
+    },
+    {
+      "id": "E4-06",
+      "document": {
+        "schemaVersion": "0.3.0",
+        "kind": "pedigree",
+        "notationProfile": "nsgc-pedigree-2008-2022-2025corr",
+        "dataClassification": "synthetic",
+        "id": "E4-06",
+        "title": "[Original artificial analytical family] E4-06",
+        "sources": [
+          {
+            "id": "S",
+            "label": "[Original artificial source]",
+            "kind": "synthetic-fixture"
+          }
+        ],
+        "persons": [
+          {
+            "id": "A",
+            "label": "[Synthetic subject A]",
+            "displaySymbol": "diamond",
+            "sourceRefs": [
+              "S"
+            ]
+          },
+          {
+            "id": "B",
+            "label": "[Synthetic subject B]",
+            "displaySymbol": "diamond",
+            "sourceRefs": [
+              "S"
+            ]
+          },
+          {
+            "id": "C",
+            "label": "[Synthetic subject C]",
+            "displaySymbol": "diamond",
+            "sourceRefs": [
+              "S"
+            ]
+          },
+          {
+            "id": "D",
+            "label": "[Synthetic subject D]",
+            "displaySymbol": "diamond",
+            "sourceRefs": [
+              "S"
+            ]
+          }
+        ],
+        "unions": [],
+        "parentages": [
+          {
+            "id": "paternal_A_C",
+            "kind": "genetic",
+            "parentId": "A",
+            "childId": "C",
+            "role": "paternal",
+            "certainty": "reported",
+            "sourceRefs": [
+              "S"
+            ]
+          },
+          {
+            "id": "maternal_B_C",
+            "kind": "genetic",
+            "parentId": "B",
+            "childId": "C",
+            "role": "maternal",
+            "certainty": "reported",
+            "sourceRefs": [
+              "S"
+            ]
+          },
+          {
+            "id": "paternal_A_D",
+            "kind": "genetic",
+            "parentId": "A",
+            "childId": "D",
+            "role": "paternal",
+            "certainty": "reported",
+            "sourceRefs": [
+              "S"
+            ]
+          },
+          {
+            "id": "maternal_B_D",
+            "kind": "genetic",
+            "parentId": "B",
+            "childId": "D",
+            "role": "maternal",
+            "certainty": "reported",
+            "sourceRefs": [
+              "S"
+            ]
+          }
+        ],
+        "multipleBirths": [
+          {
+            "id": "MZ",
+            "memberIds": [
+              "C",
+              "D"
+            ],
+            "zygosity": "monozygotic",
+            "sourceRefs": [
+              "S"
+            ]
+          }
+        ]
+      },
+      "options": {
+        "assumptions": {
+          "inheritance": "diploid-autosomal",
+          "founders": "unrelated-noninbred",
+          "missingParents": "unrelated-unobserved"
+        },
+        "allowLoss": true,
+        "sexByPerson": {
+          "A": "male",
+          "B": "female",
+          "C": "unknown",
+          "D": "unknown"
+        }
+      },
+      "expectedRows": [
+        {
+          "individualId": "A",
+          "paternalId": null,
+          "maternalId": null,
+          "sex": "male"
+        },
+        {
+          "individualId": "B",
+          "paternalId": null,
+          "maternalId": null,
+          "sex": "female"
+        },
+        {
+          "individualId": "C",
+          "paternalId": "A",
+          "maternalId": "B",
+          "sex": "unknown"
+        },
+        {
+          "individualId": "D",
+          "paternalId": "A",
+          "maternalId": "B",
+          "sex": "unknown"
+        }
+      ]
+    }
+  ],
+  "rejectionCases": [
+    {
+      "id": "E4-R01",
+      "document": {
+        "schemaVersion": "0.3.0",
+        "kind": "pedigree",
+        "notationProfile": "nsgc-pedigree-2008-2022-2025corr",
+        "dataClassification": "synthetic",
+        "id": "E4-01",
+        "title": "[Original artificial analytical family] E4-01",
+        "sources": [
+          {
+            "id": "S",
+            "label": "[Original artificial source]",
+            "kind": "synthetic-fixture"
+          }
+        ],
+        "persons": [
+          {
+            "id": "A",
+            "label": "[Synthetic subject A]",
+            "displaySymbol": "diamond",
+            "sourceRefs": [
+              "S"
+            ]
+          },
+          {
+            "id": "B",
+            "label": "[Synthetic subject B]",
+            "displaySymbol": "diamond",
+            "sourceRefs": [
+              "S"
+            ]
+          },
+          {
+            "id": "C",
+            "label": "[Synthetic subject C]",
+            "displaySymbol": "diamond",
+            "sourceRefs": [
+              "S"
+            ],
+            "groupCount": {
+              "value": 4,
+              "sourceRefs": [
+                "S"
+              ]
+            }
+          },
+          {
+            "id": "D",
+            "label": "[Synthetic subject D]",
+            "displaySymbol": "diamond",
+            "sourceRefs": [
+              "S"
+            ]
+          }
+        ],
+        "unions": [],
+        "parentages": [
+          {
+            "id": "paternal_A_C",
+            "kind": "genetic",
+            "parentId": "A",
+            "childId": "C",
+            "role": "paternal",
+            "certainty": "reported",
+            "sourceRefs": [
+              "S"
+            ]
+          },
+          {
+            "id": "maternal_B_C",
+            "kind": "genetic",
+            "parentId": "B",
+            "childId": "C",
+            "role": "maternal",
+            "certainty": "reported",
+            "sourceRefs": [
+              "S"
+            ]
+          },
+          {
+            "id": "paternal_A_D",
+            "kind": "genetic",
+            "parentId": "A",
+            "childId": "D",
+            "role": "paternal",
+            "certainty": "reported",
+            "sourceRefs": [
+              "S"
+            ]
+          },
+          {
+            "id": "maternal_B_D",
+            "kind": "genetic",
+            "parentId": "B",
+            "childId": "D",
+            "role": "maternal",
+            "certainty": "reported",
+            "sourceRefs": [
+              "S"
+            ]
+          }
+        ]
+      },
+      "options": {
+        "assumptions": {
+          "inheritance": "diploid-autosomal",
+          "founders": "unrelated-noninbred",
+          "missingParents": "unrelated-unobserved"
+        },
+        "allowLoss": true,
+        "sexByPerson": {
+          "A": "male",
+          "B": "female",
+          "C": "male",
+          "D": "female"
+        }
+      },
+      "expectedCode": "UNSUPPORTED_AGGREGATE_IDENTITY"
+    },
+    {
+      "id": "E4-R02",
+      "document": {
+        "schemaVersion": "0.3.0",
+        "kind": "pedigree",
+        "notationProfile": "nsgc-pedigree-2008-2022-2025corr",
+        "dataClassification": "synthetic",
+        "id": "E4-01",
+        "title": "[Original artificial analytical family] E4-01",
+        "sources": [
+          {
+            "id": "S",
+            "label": "[Original artificial source]",
+            "kind": "synthetic-fixture"
+          }
+        ],
+        "persons": [
+          {
+            "id": "A",
+            "label": "[Synthetic subject A]",
+            "displaySymbol": "diamond",
+            "sourceRefs": [
+              "S"
+            ]
+          },
+          {
+            "id": "B",
+            "label": "[Synthetic subject B]",
+            "displaySymbol": "diamond",
+            "sourceRefs": [
+              "S"
+            ]
+          },
+          {
+            "id": "C",
+            "label": "[Synthetic subject C]",
+            "displaySymbol": "diamond",
+            "sourceRefs": [
+              "S"
+            ],
+            "groupCount": {
+              "value": null,
+              "sourceRefs": [
+                "S"
+              ]
+            }
+          },
+          {
+            "id": "D",
+            "label": "[Synthetic subject D]",
+            "displaySymbol": "diamond",
+            "sourceRefs": [
+              "S"
+            ]
+          }
+        ],
+        "unions": [],
+        "parentages": [
+          {
+            "id": "paternal_A_C",
+            "kind": "genetic",
+            "parentId": "A",
+            "childId": "C",
+            "role": "paternal",
+            "certainty": "reported",
+            "sourceRefs": [
+              "S"
+            ]
+          },
+          {
+            "id": "maternal_B_C",
+            "kind": "genetic",
+            "parentId": "B",
+            "childId": "C",
+            "role": "maternal",
+            "certainty": "reported",
+            "sourceRefs": [
+              "S"
+            ]
+          },
+          {
+            "id": "paternal_A_D",
+            "kind": "genetic",
+            "parentId": "A",
+            "childId": "D",
+            "role": "paternal",
+            "certainty": "reported",
+            "sourceRefs": [
+              "S"
+            ]
+          },
+          {
+            "id": "maternal_B_D",
+            "kind": "genetic",
+            "parentId": "B",
+            "childId": "D",
+            "role": "maternal",
+            "certainty": "reported",
+            "sourceRefs": [
+              "S"
+            ]
+          }
+        ]
+      },
+      "options": {
+        "assumptions": {
+          "inheritance": "diploid-autosomal",
+          "founders": "unrelated-noninbred",
+          "missingParents": "unrelated-unobserved"
+        },
+        "allowLoss": true,
+        "sexByPerson": {
+          "A": "male",
+          "B": "female",
+          "C": "male",
+          "D": "female"
+        }
+      },
+      "expectedCode": "UNSUPPORTED_AGGREGATE_IDENTITY"
+    }
+  ]
+}

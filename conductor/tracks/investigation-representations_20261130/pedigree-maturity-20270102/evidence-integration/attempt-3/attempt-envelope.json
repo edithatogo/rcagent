@@ -1,0 +1,201 @@
+{
+  "schema_version": 1,
+  "experiment_id": "pedigree-offline-evidence-integration",
+  "record_mode": "retrospective",
+  "definition": {
+    "repository": "edithatogo/rcagent",
+    "source_revision": "5daeb2e96f6fbc2cf8f0e41662226d51ddaffae9",
+    "protocol": {
+      "role": "protocol",
+      "locator": "protocol.json",
+      "revision": "PM-R04-content-v1",
+      "sha256": "8cf777cb958fb48cf96827a2b874ca41a5facdfd747c3a44a05d77401f10fef3",
+      "retention": "retained"
+    },
+    "inputs": [
+      {
+        "role": "requirements",
+        "locator": "requirements.json",
+        "revision": "5daeb2e96f6fbc2cf8f0e41662226d51ddaffae9",
+        "sha256": "2cbaadb2e668eb75c30971dea0d809464ecf587a11e928beb04ae4aa186fbf27",
+        "retention": "retained"
+      },
+      {
+        "role": "canonical-producer",
+        "locator": "current-producer.py",
+        "revision": "c977621e6246766c6d4c2d4f30b1fc3088dd8fb7",
+        "sha256": "732f59124c9aaaed029fe9b111b5fad40c06ec8dc0708a38c1e8799bec06e0e6",
+        "retention": "retained"
+      },
+      {
+        "role": "align-consumer-source",
+        "locator": "consume-align.rs",
+        "revision": "PM-R04-content-v1",
+        "sha256": "2857e913e01918be3c80d1845fcd7add7b6dae687298bb6929a59d0374f63be3",
+        "retention": "retained"
+      },
+      {
+        "role": "adapter-source",
+        "locator": "run-integration.py",
+        "revision": "PM-R04-content-v1",
+        "sha256": "b2cd52d99ed2f833e31709ac53617d564c047b548f0b967ea5122215009cefc7",
+        "retention": "retained"
+      }
+    ],
+    "pipeline": {
+      "role": "pipeline",
+      "locator": "pipeline.json",
+      "revision": "PM-R04-content-v1",
+      "sha256": "94ececdd1d92770b64f195aa29bdaa330f35e1fc1a089590a944ba7eb8bd0d09",
+      "retention": "retained"
+    },
+    "environment": {
+      "role": "environment",
+      "locator": "environment.json",
+      "revision": "PM-R04-content-v1",
+      "sha256": "ccdf2261487bcc640227ccda4991f9aa2fbea81fbe0355a589c8bb551648bf67",
+      "retention": "retained"
+    },
+    "parameters": {
+      "role": "parameters",
+      "locator": "configuration.json",
+      "revision": "PM-R04-content-v1",
+      "sha256": "90ca998b3a8d24865fa30e40703b63183b1c58bcdc13ffbe4a74ad3324ed32e7",
+      "retention": "retained"
+    }
+  },
+  "run_id": "sha256:c7a226b2d159ba24ac71c2b615cd93f94762df65834d6a267b265c24affffac0",
+  "attempt": {
+    "id": "attempt-3",
+    "observed_at": "2027-01-02T07:11:02.090165+00:00",
+    "execution_status": "passed",
+    "scientific_status": "not_assessed",
+    "publication_status": "not_published",
+    "evidence": [
+      {
+        "role": "align-contracts",
+        "locator": "align-contracts.json",
+        "revision": "PM-R04-content-v1",
+        "sha256": "74803f3dff460c2fa266c39cfc76ac941a2d5c061d09959c441b7ec51ddc1382",
+        "retention": "retained"
+      },
+      {
+        "role": "align-contracts-output",
+        "locator": "align-contracts.stdout",
+        "revision": "PM-R04-content-v1",
+        "sha256": "a4598726b6a8e378e800676be5e6a184e981224bdfbab1ad5494a0ef55cd7936",
+        "retention": "retained"
+      },
+      {
+        "role": "historical-consumer",
+        "locator": "historical-consumer.json",
+        "revision": "PM-R04-content-v1",
+        "sha256": "3c9aac0d8767630a461887ae6eac70645f2602613ce4ce9cd91dc4c94d2a4f15",
+        "retention": "retained"
+      },
+      {
+        "role": "current-pin-refusal",
+        "locator": "current-pin-refusal.json",
+        "revision": "PM-R04-content-v1",
+        "sha256": "1000d8a2c08e5514fa720c18030b3cca8dc84a828b99be373874f166bbeeb8b4",
+        "retention": "retained"
+      },
+      {
+        "role": "current-producer-tests",
+        "locator": "current-producer-tests.stderr",
+        "revision": "PM-R04-content-v1",
+        "sha256": "5892c94701738517b498c8fd0d5d36521667ffd15c19af9d1c46a908d1660878",
+        "retention": "retained"
+      },
+      {
+        "role": "prior-extraction-failure",
+        "locator": "prior-rust-extraction-failure.json",
+        "revision": "PM-R04-content-v1",
+        "sha256": "7c887c61277f9f838140c9c46e129d8dad3c29f4d3d3210eeb17e8342a53e560",
+        "retention": "retained"
+      },
+      {
+        "role": "release-asset-check",
+        "locator": "release-asset-verification.json",
+        "revision": "PM-R04-content-v1",
+        "sha256": "894ccaedb046a53f13d6fefe2f694545edff72b728054b870f11cb6df45f56b0",
+        "retention": "retained"
+      },
+      {
+        "role": "release-rehearsal",
+        "locator": "release-rehearsal-4.json",
+        "revision": "PM-R04-content-v1",
+        "sha256": "3791db6d14a8d52e509493418c68f36a32b8b501bca41802ce9a20259df08973",
+        "retention": "retained"
+      },
+      {
+        "role": "release-consumer-manifest",
+        "locator": "release-consumer-manifest.json",
+        "revision": "PM-R04-content-v1",
+        "sha256": "333041ca8ea5997ca5609b526b80e65f7e293af4895835b427cb91e302534bb6",
+        "retention": "retained"
+      }
+    ],
+    "outputs": [
+      {
+        "role": "alignment-proposals",
+        "locator": "alignment-document.json",
+        "revision": "PM-R04-content-v1",
+        "sha256": "d044d8b579644ad121cc0a6491e924578e7b147bbecfaae289b943179c2e78db",
+        "retention": "retained"
+      },
+      {
+        "role": "source-context",
+        "locator": "source-material.json",
+        "revision": "PM-R04-content-v1",
+        "sha256": "8bf4491159db921a646ffeac28d28ed1ad410fd4090ad8537a4e63e39845eaa7",
+        "retention": "retained"
+      },
+      {
+        "role": "observations",
+        "locator": "observations.json",
+        "revision": "PM-R04-content-v1",
+        "sha256": "d3c67d5dbf494c0c38d95c6f1cf61055cbd29277fcb1171fa72eb4593f0a1c13",
+        "retention": "retained"
+      },
+      {
+        "role": "align-assessment",
+        "locator": "alignment-assessment.json",
+        "revision": "PM-R04-content-v1",
+        "sha256": "6d3a627f780e4dea8dd88c29fffc887bb8c95b3a5a55fda1d0c0a43bd41ff238",
+        "retention": "retained"
+      }
+    ],
+    "limitations": [
+      "Retrospective engineering receipt integration; no scientific protocol or clinical approval is inferred.",
+      "Requirements source is an immutable input revision; new adapter source identity is content-hash bound and receiving commit is recorded separately.",
+      "The historical Align consumer rejects the current producer pin. The new adapter uses the separately checked current producer without changing that consumer.",
+      "The retained release rehearsal was not a public download; no fresh consumer run or publication is claimed here.",
+      "No trusted reviewer, model revision, calibration record or fabricated standard edition is supplied.",
+      "Small public artifacts are retained in the receiving repository candidate; durable remote preservation is not established by local verification."
+    ]
+  },
+  "diagrams": {
+    "bpmn": {
+      "role": "bpmn",
+      "locator": "pipeline.bpmn",
+      "revision": "PM-R04-content-v1",
+      "sha256": "370078c26704aebcde0668ebc45d3393d7ed49fe88cd709c81675501e0873ccb",
+      "retention": "retained"
+    },
+    "mermaid": {
+      "role": "mermaid",
+      "locator": "pipeline.mmd",
+      "revision": "PM-R04-content-v1",
+      "sha256": "aed4b7ec03c8de5c014227af4375a413aaaaa097c970bac52f2c56fc169320c9",
+      "retention": "retained"
+    },
+    "erd": {
+      "role": "erd",
+      "locator": "lineage.mmd",
+      "revision": "PM-R04-content-v1",
+      "sha256": "908d5ef1dae2a8bc9b0bdcf5b5fa2fc1dddba2b5ef73cf22253fbb36888ab836",
+      "retention": "retained"
+    }
+  }
+}

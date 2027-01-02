@@ -1,0 +1,50 @@
+{
+  "schemaVersion": 1,
+  "task": "PM-T02-current-functional-mutation-replay",
+  "reviewer": "/root/standards_research",
+  "reviewClass": "agent-panel-engineering",
+  "reviewDisposition": "accepted-bounded-saved-results",
+  "recordedAtUtc": "2027-01-02T09:41:11.855473+00:00",
+  "productionCommit": "da2760e8381bcb409c442703941c242c178e1768",
+  "resultsCommit": "1bc0e9d38813d47195f65d1f1b0f7f3d7134e209",
+  "freezeSha256": "604c4c6115ea2e76ca0b2e1e0221f8a94863095bf2cdb23fc9b553f3cdf488d8",
+  "archiveSha256": "722716cbde02d063efd881a4ff3ca3316c42c67b1add79623530a2bd9086367e",
+  "counts": {
+    "plannedTargets": 14,
+    "passingBaselines": 14,
+    "passingSyntaxChecks": 14,
+    "qualifyingNamedFailures": 14,
+    "originalTargetsKilled": 12,
+    "oracleControlsKilled": 2,
+    "assertionFailures": 13,
+    "acceptedDomainExceptions": 1
+  },
+  "rawFilesRehashed": 161,
+  "frozenGitFilesRehashed": 102,
+  "processReceiptsRehashed": 42,
+  "productInvocationsByReviewer": 0,
+  "openMaterialDiscrepancies": [],
+  "evidence": [
+    {
+      "path": "mutation-current-results-review.md",
+      "sha256": "2ac285e1e4dc93c57469ae6f80542f7195fccdcbea6cc8f006bde45b1d47b1d5"
+    },
+    {
+      "path": "mutation-current-results-audit.py",
+      "sha256": "4cef8d121dd5a5c9226e0335929eafd8bdcfae3e76957662a48d6db236ea5ba7"
+    },
+    {
+      "path": "mutation-current-results-audit.json",
+      "sha256": "c5d7812a99705dd68588888eb2581659537860282acc2f78075061ab58ec008a"
+    },
+    {
+      "path": "mutation-current-results-audit-execution.json",
+      "sha256": "f1823c16f053debb949a8c728d4023482d8d42cc05d72d8e12089888d6075f09"
+    }
+  ],
+  "limits": [
+    "Selected functional-fault sensitivity only.",
+    "Does not revise separate heldout failures or final programme gates.",
+    "No clinical or human evidence."
+  ]
+}

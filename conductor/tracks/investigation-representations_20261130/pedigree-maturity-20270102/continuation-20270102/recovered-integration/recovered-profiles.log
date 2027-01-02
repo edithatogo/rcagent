@@ -1,0 +1,128 @@
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> @rcagent/mermaid-clinical-diagrams@0.4.0 test:profiles
+> node --test test/conformance.test.mjs test/analysis.test.mjs test/analysis-kinship2.test.mjs test/interchange-profiles.test.mjs test/profile-integration-regression.test.mjs test/public-profiles.test.mjs
+
+✔ analytical projection needs explicit assumptions and source admission (35.922605ms)
+✔ only explicit nuclear genetic assertions enter the DAG and canonical source stays intact (3.23395ms)
+✔ uncertainty, missing parent, unsupported contribution and aggregate identities abstain (1.689889ms)
+✔ hypothesis selection is explicit, conditional and source preserving (2.852629ms)
+✔ directed cycles fail, while consanguineous reconnection remains valid (20.874159ms)
+✔ explicit MZ sharing is preserved and unknown zygosity is never DZ (39.284213ms)
+✔ kinship2 restrictions never invent parental slots or sex (40.036849ms)
+✔ engine results align by identity and retain estimand/convention limitations (75.25341ms)
+✔ matrix/image/genotype inverse is explicitly non-identifiable (0.441551ms)
+✔ independent review: matrix is bound to the requested graph and scenario (16.984231ms)
+✔ independent review: MZ founders cannot also be unrelated model founders (7.999713ms)
+✔ independent review: explicit malformed engine mappings are not absent mappings (33.184038ms)
+✔ independent review: supplied falsy hypotheses are invalid selections (4.299285ms)
+✔ analytical projection preserves exact IDs, source relations and independent topological order (26.690409ms)
+✔ unions, shapes and sex cannot invent parent roles or parentage (3.910242ms)
+✔ an aggregate sibling glyph cannot become one analytical individual (2.081876ms)
+✔ analytical modelling assumptions and loss acknowledgement are mandatory (9.512709ms)
+✔ non-genetic and mitochondrial assertions never enter an autosomal inheritance graph (2.030809ms)
+✔ uncertain base parents and embryo contributors require a different analytical profile (1.465264ms)
+✔ a hypothesis must be selected or excluded explicitly and retains source uncertainty (7.483581ms)
+✔ the analytical loss ledger retains unspecified roles and unmapped external sex (4.634517ms)
+✔ unknown-parent slots remain unrepresented and distinguish recorded from missing source (1.483401ms)
+✔ conflicting, omitted or invented mapped slots are rejected (2.533302ms)
+✔ consanguineous reconnection is supported when ancestry is explicit (3.376965ms)
+✔ directed cycles are rejected by the canonical validator before analysis (1.169871ms)
+✔ monozygotic groups and caller sex mappings are preserved, never computed (17.055988ms)
+✖ mono-zygotic siblings cannot silently use discordant parents (4.932523ms)
+✖ mixed births preserve each disjoint monozygotic subgroup and its identity (7.331673ms)
+✔ permutations leave rows and parent identities invariant (3.291556ms)
+✔ clinical analytical output requires export admission, never validate-only permission (1.834826ms)
+✔ unsupported analytical options and matrix/image inverses fail explicitly (2.895013ms)
+✔ N01 woman/circle versus square preserves contradictory identity (43.135373ms)
+✔ N01 unknown and unmapped literal gender never infer identity (43.93527ms)
+✔ N03 selected proband affectedness and N04 consultand are independent (41.280345ms)
+✔ N05 absence, unknown, uncertainty and unrecorded remain distinguishable (13.476221ms)
+✔ N06 carrier state cannot certify its rendered pattern (5.95919ms)
+✔ N07 G requires explicit carrier status; N08 donation is explicit (16.36208ms)
+✔ N09-N12 retain typed relations, hypotheses, MZ membership and outcomes (54.337148ms)
+✔ N13-N14 seven-state exact-profile diagnostic contract (25.20917ms)
+✔ invalid inputs/options fail before diagnostics disclose source (16.839875ms)
+✔ independent source inventory binds each notation rule to its owner and locator (33.115994ms)
+✔ reproductive diagnostics retain uncertainty and marker eligibility independently (11.223957ms)
+file:///tmp/pedigree-receiving-recovery-3dbb/packages/mermaid-clinical-diagrams/test/interchange-profiles.test.mjs:4
+import { getPedigreeInterchangeProfile, reconstructPedigreeFromReceipt, assessGedcomParentageAssertion, PEDIGREE_INTERCHANGE_PROFILES } from '../src/interchange.mjs';
+                                                                                                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+SyntaxError: The requested module '../src/interchange.mjs' does not provide an export named 'PEDIGREE_INTERCHANGE_PROFILES'
+    at #asyncInstantiate (node:internal/modules/esm/module_job:455:21)
+    at async ModuleJob.run (node:internal/modules/esm/module_job:553:5)
+    at async node:internal/modules/esm/loader:647:26
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:101:5)
+
+Node.js v24.24.0
+✖ test/interchange-profiles.test.mjs (700.732482ms)
+✔ IR-01: strict founder assumptions cannot erase asserted but unrepresented consanguinity (26.454937ms)
+✔ IR-01: connecting ancestry is assessed in the selected hypothesis and preserves positive cases (47.414212ms)
+✔ IR-02: unrelated founders cannot simultaneously be a monozygotic group (54.624954ms)
+✔ IR-02: null parental slots do not establish shared MZ parent identity; ordinary missing parentage remains allowed (8.377979ms)
+✔ IR-03: quantitative import asks admission once for the final representation, retaining zero and missing values (3.822782ms)
+✔ selected source profile preserves literal identity vocabulary and outcome-specific glyph exemption (5.674774ms)
+✔ public conformance API exposes the bounded source profile without claiming rendered inspection (48.880652ms)
+✔ public analysis API retains explicit roles, unknown sex and complete canonical source (11.879511ms)
+ℹ tests 51
+ℹ suites 0
+ℹ pass 48
+ℹ fail 3
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1094.815212
+
+✖ failing tests:
+
+test at test/analysis.test.mjs:156:1
+✖ mono-zygotic siblings cannot silently use discordant parents (4.932523ms)
+  AssertionError [ERR_ASSERTION]: The validation function is expected to return "true". Received false
+  
+  Caught error:
+  
+  PedigreeInterchangeError: MZ sharing cannot coexist with unrelated founders; explicit common genetic parents are required for this subgroup.
+      at fails (file:///tmp/pedigree-receiving-recovery-3dbb/packages/mermaid-clinical-diagrams/test/analysis.test.mjs:13:52)
+      at TestContext.<anonymous> (file:///tmp/pedigree-receiving-recovery-3dbb/packages/mermaid-clinical-diagrams/test/analysis.test.mjs:158:3)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1004:18)
+      at Test.postRun (node:internal/test_runner/test:1572:19)
+      at Test.run (node:internal/test_runner/test:1497:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1004:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: PedigreeInterchangeError: MZ sharing cannot coexist with unrelated founders; explicit common genetic parents are required for this subgroup.
+        at fail (file:///tmp/pedigree-receiving-recovery-3dbb/packages/mermaid-clinical-diagrams/src/analysis.mjs:8:44)
+        at file:///tmp/pedigree-receiving-recovery-3dbb/packages/mermaid-clinical-diagrams/src/analysis.mjs:124:65
+        at Array.map (<anonymous>)
+        at projectPedigreeAnalysis (file:///tmp/pedigree-receiving-recovery-3dbb/packages/mermaid-clinical-diagrams/src/analysis.mjs:121:33)
+        at file:///tmp/pedigree-receiving-recovery-3dbb/packages/mermaid-clinical-diagrams/test/analysis.test.mjs:13:65
+        at getActual (node:assert:611:5)
+        at strict.throws (node:assert:759:24)
+        at fails (file:///tmp/pedigree-receiving-recovery-3dbb/packages/mermaid-clinical-diagrams/test/analysis.test.mjs:13:52)
+        at TestContext.<anonymous> (file:///tmp/pedigree-receiving-recovery-3dbb/packages/mermaid-clinical-diagrams/test/analysis.test.mjs:158:3)
+        at Test.runInAsyncScope (node:internal/test_runner/test:882:14),
+    operator: 'throws',
+    diff: 'simple'
+  }
+
+test at test/analysis.test.mjs:161:1
+✖ mixed births preserve each disjoint monozygotic subgroup and its identity (7.331673ms)
+  Error [PedigreeInterchangeError]: MZ sharing cannot coexist with unrelated founders; explicit common genetic parents are required for this subgroup.
+      at fail (file:///tmp/pedigree-receiving-recovery-3dbb/packages/mermaid-clinical-diagrams/src/analysis.mjs:8:44)
+      at file:///tmp/pedigree-receiving-recovery-3dbb/packages/mermaid-clinical-diagrams/src/analysis.mjs:124:65
+      at Array.map (<anonymous>)
+      at projectPedigreeAnalysis (file:///tmp/pedigree-receiving-recovery-3dbb/packages/mermaid-clinical-diagrams/src/analysis.mjs:121:33)
+      at TestContext.<anonymous> (file:///tmp/pedigree-receiving-recovery-3dbb/packages/mermaid-clinical-diagrams/test/analysis.test.mjs:165:20)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1004:18)
+      at Test.postRun (node:internal/test_runner/test:1572:19)
+      at Test.run (node:internal/test_runner/test:1497:12) {
+    diagnostics: [ { code: 'MZ_FOUNDER_ASSUMPTION_CONFLICT', path: '/multipleBirths/0', message: 'MZ sharing cannot coexist with unrelated founders; explicit common genetic parents are required for this subgroup.' } ]
+  }
+
+test at test/interchange-profiles.test.mjs:1:1
+✖ test/interchange-profiles.test.mjs (700.732482ms)
+  'test failed'

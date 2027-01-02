@@ -1,0 +1,162 @@
+{
+  "schema_version": 1,
+  "date": "2027-01-02",
+  "timezone": "Australia/Brisbane",
+  "authority": {
+    "owner": "D for receiving",
+    "synthetic_only": true,
+    "recruited_humans": 0,
+    "new_ethics_application": false,
+    "new_paid_provider": false,
+    "eventual_publications": 1
+  },
+  "states": {
+    "programme_registration": {
+      "pr": 386,
+      "state": "merged",
+      "merge": "5f4bc0cffb901cb0b666224dc27ca46ec7719128"
+    },
+    "A_code_receiving": {
+      "pr": 388,
+      "head": "7495672192d0c0c5fea158e988b7a18858b330bf",
+      "state": "open_hosted_native_36_of_225_failed"
+    },
+    "B_code_receiving": {
+      "pr": 391,
+      "head": "0222376fac1cb635f79a106e873492996002213a",
+      "state": "open_separate_compatibility_candidate_PR397_qualified_locally_receiving_blocked"
+    },
+    "C_receiving": {
+      "pr": 392,
+      "head": "638fa439b3e2af54dd68bda87558e9ecea2af436",
+      "state": "open_bounded_evidence_expanded_execution_pending"
+    },
+    "D_evidence_manuscript": {
+      "pr": 395,
+      "state": "draft_author_review_and_receiving_in_progress"
+    },
+    "historical_0_3_2_release": {
+      "release_id": 507225659,
+      "tag": "mermaid-clinical-diagrams-v0.3.2",
+      "source": "4531d71676ba3725297b7332cdabbc31e09f7857",
+      "state_observed": "published_prerelease",
+      "published_at": "2027-01-02T09:12:53Z",
+      "assets_observed": 3,
+      "release_workflow": 53272847839,
+      "workflow_observed": "completed_success",
+      "actual_public_download_receipt": "https://github.com/edithatogo/rcagent/actions/runs/53272847839",
+      "published_at_Brisbane": "2027-01-02T19:12:53+10:00",
+      "API_asset_digests_match_retained_expected": true,
+      "platform_immutable": false,
+      "independent_download_by_D": false,
+      "snapshot": "receiving/live-release-20270102.json",
+      "independent_download_receipt": "continuation-20270102/public-beta-verification/POSTPUBLICATION_AUDIT.json",
+      "D_receipt_integrity_checks": "155/155 plus nine expected command exits",
+      "durable_independent_evidence": "continuation-20270102/public-beta-verification/CM01_Public_Beta_Independent_Verification_2027-01-02.zip"
+    },
+    "candidate_0_4_0_release": {
+      "state": "not_released",
+      "historical_0_3_2_qualification_transfers": false,
+      "local_installed_consumer": {
+        "status": "passed",
+        "commands": 9,
+        "exports": 18,
+        "source": "7495672192d0c0c5fea158e988b7a18858b330bf",
+        "artifact_sha256": "89db3b24e91e9b7add718c95dda5a7c837ca7b15d0db96b5f15a88fba54a1489",
+        "public_download": false
+      }
+    },
+    "npm_registry": {
+      "state": "not_published_authority_unverified",
+      "separate_from_github_distribution": true
+    },
+    "manuscript_submission": {
+      "state": "not_submitted",
+      "journal": "BMC Bioinformatics provisional",
+      "author_approval": "not_recorded",
+      "current_article_type_and_format": "not_verified"
+    },
+    "clinical_deployment": {
+      "state": "not_performed_not_qualified",
+      "human_or_clinical_validation": "not_performed"
+    },
+    "incoming_0_4_compatibility": {
+      "pr": 397,
+      "head": "da2760e8381bcb409c442703941c242c178e1768",
+      "qualified_source": "c1293567f892f92efb4ebe8780d09771c0a41a7f",
+      "tests": 664,
+      "installed_outcomes": 9,
+      "exports": 32,
+      "local_archive_sha256": "fecc2110634ade8a4db0c3bf5403a156aae040c07159edac2d091d514499bd09",
+      "state": "draft_not_received_or_released",
+      "C_paths_omitted_at_observed_head": 153,
+      "latest_observed_head": "4e2d82c7a52a1a910f44edd3fd07f1b03f94dc1a"
+    }
+  },
+  "disclosure_inventory": [
+    {
+      "output": "SVG",
+      "visible": [
+        "symbols",
+        "labels",
+        "legends",
+        "reading alternative"
+      ],
+      "hidden": [
+        "full supplied canonical source metadata",
+        "non-visual SVG title/description text, including the root description that duplicates the reading rows",
+        "per-element aria-label text"
+      ],
+      "policy": "Hiding metadata or reading text is not de-identification; operation-specific admission is required."
+    },
+    {
+      "output": "canonical JSON/text",
+      "contents": "All admitted source assertions, uncertainty, provenance and findings; supplied values are preserved.",
+      "policy": "Synthetic declaration is not verified anonymisation."
+    },
+    {
+      "output": "reduced FAM/Phenopackets component",
+      "contents": "Explicit profile, mapped fields, missingness and per-assertion loss ledger; canonical sidecar can restore source.",
+      "policy": "A and B profiles remain distinct; no unsupported genotype, sex, parentage or whole-format inference."
+    },
+    {
+      "output": "interpretation ZIP",
+      "contents": "Synthetic stimuli, metadata and separately stored expected keys.",
+      "policy": "Previously exposed materials remain excluded from later blinded/held-out cohorts."
+    },
+    {
+      "output": "analytical request/result",
+      "contents": "Exact request/source identity, selected scenario, biological assumptions, ordering and numerical output.",
+      "policy": "Pedigree-expected relationship is not clinical risk, genotype-estimated relatedness or inverse reconstruction."
+    }
+  ],
+  "maintenance_policy": {
+    "authoritative_path": "release/README.md",
+    "issue_route": "https://github.com/edithatogo/rcagent/issues/162",
+    "qualified_host_baseline": "Mermaid/core 13.0.0 and recorded Node 24.24.0",
+    "schema": "0.3.0 with existing 0.1/0.2 boundaries",
+    "deprecation": "Versioned migration notes; preserve prior tags/assets and source-specific receipts.",
+    "standards_drift": "Recheck source corrections and locators per release/dependency change; retain old source maps.",
+    "review_triggers": [
+      "source or dependency change",
+      "new export or profile",
+      "new standard correction",
+      "reported semantic/disclosure defect"
+    ],
+    "durable_evidence": "Commit source/receipts before expiring Actions retention; release archive is separately qualified.",
+    "guaranteed_support_period": null
+  },
+  "remaining_PM_D01": [
+    "Receive the current 32-export candidate with its operation-specific admission/disclosure receipts and complete native/browser qualification."
+  ],
+  "remaining_PM_D02": [
+    "Keep platform immutable=false distinct from recorded digest/no-overwrite guards.",
+    "Qualify and receive any later 0.4 artifact separately; no historical beta acceptance transfer.",
+    "Bind candidate support/deprecation and notices to the final accepted source and downloaded bytes."
+  ],
+  "closure": {
+    "CM01_13": "one_author_review_draft_and_supplement_available_full_acceptance_pending",
+    "CM01_14": "historical_beta_published_download_workflow_passed_candidate_and_durable_receipt_gates_open",
+    "historical_0_3_2_artifact_gate": "independent_anonymous_download_and_nine_consumer_outcomes_verified_raw_failed_and_successful_evidence_received"
+  }
+}

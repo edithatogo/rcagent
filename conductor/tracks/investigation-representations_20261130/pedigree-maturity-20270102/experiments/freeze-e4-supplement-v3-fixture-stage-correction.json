@@ -1,0 +1,14 @@
+{
+  "schemaVersion": 1,
+  "frozenAt": "2027-01-02T07:02:38.037008+00:00",
+  "candidateRevision": "f8d92e36e86561f60a92813a9a1f56be09c1ee6f",
+  "previousFreezeCommit": "53d6809",
+  "reason": "Two new v2 aggregate fixtures put groupCount on a parent. The existing canonical validator correctly rejected these with AGGREGATE_IDENTITY_ROLE before the intended analytical gate, causing both expected-diagnostic checks to fail. Those failed receipts are retained. The new fixtures place the same known/unspecified aggregate count on a sibling child, which is the valid canonical aggregate construct the new analytical gate is intended to reject.",
+  "unchanged": "All six original projection inputs, genomic sidecar, numerical expected answers and two expected analytical rejection codes.",
+  "changedFile": {
+    "path": "e4/projection-inputs-v3.json",
+    "sha256": "715fd1f76e2fe95b7135e056861f45fd3a5183b068e31fff63e526c0a5d0f52a"
+  },
+  "retainedFailure": "evidence/e4-projection-v2/projection-receipt.json (raw84originalchecks passed;2diagnostic-stage failures)",
+  "executionPlan": "Repeat the full projection/identity chain with v3 inputs, then pinned R on actual generated rows and pairwise inverse witness."
+}

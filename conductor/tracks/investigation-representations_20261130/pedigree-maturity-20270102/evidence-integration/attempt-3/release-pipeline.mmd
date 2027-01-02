@@ -1,0 +1,22 @@
+flowchart LR
+    Start([Start])
+    Stage01["npm-pack"]
+    Stage02["consumer-lock"]
+    Stage03["consumer-install"]
+    Stage04["public-consumer"]
+    Stage05["public-types"]
+    Stage06["standalone-cli"]
+    Stage07["standalone-cli-overwrite-refused"]
+    Stage08["native-mermaid-cli"]
+    Stage09["installed-review-preparation"]
+    Finish([Finish])
+    Start --> Stage01
+    Stage01 --> Stage02
+    Stage02 --> Stage03
+    Stage03 --> Stage04
+    Stage04 --> Stage05
+    Stage05 --> Stage06
+    Stage06 --> Stage07
+    Stage07 --> Stage08
+    Stage08 --> Stage09
+    Stage09 --> Finish

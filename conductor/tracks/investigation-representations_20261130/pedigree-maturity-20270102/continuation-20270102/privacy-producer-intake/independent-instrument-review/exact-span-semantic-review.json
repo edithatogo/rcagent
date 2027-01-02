@@ -1,0 +1,498 @@
+{
+  "schemaVersion": 1,
+  "recordedAt": "2027-01-02T10:53:26.718495+00:00",
+  "disposition": "accepted",
+  "semanticDisposition": "all-five-exact-spans-classified-nonidentifier",
+  "reviewer": {
+    "agentTask": "/root/standards_research/privacy_instrument_review",
+    "declaredModel": "GPT-6 Astra Pro",
+    "modelBackendRevision": null
+  },
+  "producerRepository": "edithatogo/repository-standards",
+  "producerRevision": "731a9726d88d4a6fc8d6bd15ae97909bb0520cae",
+  "consumerRepository": "edithatogo/rcagent",
+  "consumerRevision": "638fa439b3e2af54dd68bda87558e9ecea2af436",
+  "profile": "repository",
+  "upstreamRepository": "bourgeron-lab/pypedigree",
+  "upstreamRevision": "3254662e3a0e8b05751e736911ad50a76d54848c",
+  "captureEvidence": {
+    "path": "exact-span-capture-attempt-2/exact-spans.json",
+    "sha256": "119cbe9e83d8542aadc603884db36fa28f21deeb0ee838bc2b95c85f6716862c",
+    "bytes": 38059,
+    "completionReceiptSha256": "9d846f2e0108c2856b3ae314f9aa24ce47d91fbce6d3f24c6bb24a2df9202ba2",
+    "observerSha256": "efe2857f40d20fa1a7c36e7c05b5ed2596dd33521a6037dfc87dc5234e975bdd",
+    "manifestSha256": "1638e321b0e85621d2a68951c8568f3914342dc1f97abaa4b77cda4a8b80c541",
+    "recordedRecognizerCallsAttempted": 12,
+    "recordedRecognizerCallsCompleted": 12,
+    "recordedPositiveUniqueSpans": 5,
+    "rawCapturePreserved": true
+  },
+  "definition": "Nonidentifier means the detected substring has a demonstrated synthetic pedigree-key or quantitative-score role for the reported entity in this exact producer/path/blob/profile/span identity. It is not a claim that its digits cannot coincide with a valid identifier elsewhere, that internal fictional keys cease to be keys, or that other records are anonymous.",
+  "classifications": [
+    {
+      "reviewItem": "S1",
+      "identity": {
+        "blob": "af4f0f56794df37881aaa7a14741f757a1bcdc5a",
+        "path": "evaluation/pedigree/comparators/preparation-20270102/fixtures/pypedigree/tests/data/complex/multigenerational.ped",
+        "entity": "AU_TFN",
+        "line": 14,
+        "start": 548,
+        "end": 559,
+        "value_sha256": "723d09f50c8bf3416370a8125247a2a9cf60cb2f2d040722fb46dfc863862e24",
+        "profile": "repository"
+      },
+      "classification": "nonidentifier",
+      "classificationScope": "Reported entity in these exact synthetic fixture bytes only",
+      "semanticType": "synthetic-pedigree-key-triple-across-tab-delimited-columns",
+      "basis": "The observed span is exactly the complete three-digit IID, Father and Mother fields in columns 2, 3 and 4, including the two original TAB separators. IID is unique within the synthetic family. Father and Mother resolve uniquely to rows 4 and 5 in that family and are not self-references. These are invented pedigree keys/links, with no tax-identifier field; the pinned upstream provenance expressly excludes real families, cohorts or participants.",
+      "independentExactSpanChecks": {
+        "blobMatchesManifest": true,
+        "profileMatchesScope": true,
+        "valueSha256Matches": true,
+        "lineMatches": true,
+        "columnLedgerMatches": true,
+        "separatorLedgerMatches": true,
+        "crossesNewlineMatches": true
+      },
+      "columnIntersections": [
+        {
+          "line": 14,
+          "column": 2,
+          "header": "IID",
+          "start": 548,
+          "end": 551,
+          "field_sha256": "8bd9c0d453533757387ed019c45617cdc440ba680a67b1a101c85b998ef715c0",
+          "matchedStart": 548,
+          "matchedEnd": 551,
+          "matchedPartSha256": "8bd9c0d453533757387ed019c45617cdc440ba680a67b1a101c85b998ef715c0"
+        },
+        {
+          "line": 14,
+          "column": 3,
+          "header": "Father",
+          "start": 552,
+          "end": 555,
+          "field_sha256": "43974ed74066b207c30ffd0fed5146762e6c60745ac977004bc14507c7c42b50",
+          "matchedStart": 552,
+          "matchedEnd": 555,
+          "matchedPartSha256": "43974ed74066b207c30ffd0fed5146762e6c60745ac977004bc14507c7c42b50"
+        },
+        {
+          "line": 14,
+          "column": 4,
+          "header": "Mother",
+          "start": 556,
+          "end": 559,
+          "field_sha256": "c17edaae86e4016a583e098582f6dbf3eccade8ef83747df9ba617ded9d31309",
+          "matchedStart": 556,
+          "matchedEnd": 559,
+          "matchedPartSha256": "c17edaae86e4016a583e098582f6dbf3eccade8ef83747df9ba617ded9d31309"
+        }
+      ],
+      "separatorIntersections": [
+        {
+          "start": 551,
+          "end": 552,
+          "kind": "TAB",
+          "sha256": "2b4c342f5433ebe591a1da77e013d1b72475562d48578dca8b84bac6651c3cb9"
+        },
+        {
+          "start": 555,
+          "end": 556,
+          "kind": "TAB",
+          "sha256": "2b4c342f5433ebe591a1da77e013d1b72475562d48578dca8b84bac6651c3cb9"
+        }
+      ],
+      "semanticEvidence": {
+        "personKeyUniqueWithinFamily": true,
+        "fatherReferenceRow": 4,
+        "motherReferenceRow": 5,
+        "parentReferencesResolveUniquelyWithinFamily": true,
+        "parentSelfReferences": false
+      },
+      "producerRegistryEntryGenerated": false,
+      "furtherSpanLevelSemanticReviewRequiredByThisReviewer": false
+    },
+    {
+      "reviewItem": "S2",
+      "identity": {
+        "blob": "af4f0f56794df37881aaa7a14741f757a1bcdc5a",
+        "path": "evaluation/pedigree/comparators/preparation-20270102/fixtures/pypedigree/tests/data/complex/multigenerational.ped",
+        "entity": "AU_TFN",
+        "line": 38,
+        "start": 1449,
+        "end": 1460,
+        "value_sha256": "0a141051e426a4a9e5d0d7c2d3824cbfc6c86c407f812a1143290caa8c80bc98",
+        "profile": "repository"
+      },
+      "classification": "nonidentifier",
+      "classificationScope": "Reported entity in these exact synthetic fixture bytes only",
+      "semanticType": "synthetic-pedigree-key-triple-across-tab-delimited-columns",
+      "basis": "The observed span is exactly the complete three-digit IID, Father and Mother fields in columns 2, 3 and 4, including the two original TAB separators. IID is unique within the synthetic family. Father and Mother resolve uniquely to rows 12 and 13 in that family and are not self-references. These are invented pedigree keys/links, with no tax-identifier field; the pinned upstream provenance expressly excludes real families, cohorts or participants.",
+      "independentExactSpanChecks": {
+        "blobMatchesManifest": true,
+        "profileMatchesScope": true,
+        "valueSha256Matches": true,
+        "lineMatches": true,
+        "columnLedgerMatches": true,
+        "separatorLedgerMatches": true,
+        "crossesNewlineMatches": true
+      },
+      "columnIntersections": [
+        {
+          "line": 38,
+          "column": 2,
+          "header": "IID",
+          "start": 1449,
+          "end": 1452,
+          "field_sha256": "b7c7470e59e2a2df1bfd0a4705488ee6fe0c5c125de15cccdfab0e00d6c03dc0",
+          "matchedStart": 1449,
+          "matchedEnd": 1452,
+          "matchedPartSha256": "b7c7470e59e2a2df1bfd0a4705488ee6fe0c5c125de15cccdfab0e00d6c03dc0"
+        },
+        {
+          "line": 38,
+          "column": 3,
+          "header": "Father",
+          "start": 1453,
+          "end": 1456,
+          "field_sha256": "c3ea99f86b2f8a74ef4145bb245155ff5f91cd856f287523481c15a1959d5fd1",
+          "matchedStart": 1453,
+          "matchedEnd": 1456,
+          "matchedPartSha256": "c3ea99f86b2f8a74ef4145bb245155ff5f91cd856f287523481c15a1959d5fd1"
+        },
+        {
+          "line": 38,
+          "column": 4,
+          "header": "Mother",
+          "start": 1457,
+          "end": 1460,
+          "field_sha256": "f32828acecb4282c87eaa554d2e1db74e418cd6845843012463a3324028bdd9d",
+          "matchedStart": 1457,
+          "matchedEnd": 1460,
+          "matchedPartSha256": "f32828acecb4282c87eaa554d2e1db74e418cd6845843012463a3324028bdd9d"
+        }
+      ],
+      "separatorIntersections": [
+        {
+          "start": 1452,
+          "end": 1453,
+          "kind": "TAB",
+          "sha256": "2b4c342f5433ebe591a1da77e013d1b72475562d48578dca8b84bac6651c3cb9"
+        },
+        {
+          "start": 1456,
+          "end": 1457,
+          "kind": "TAB",
+          "sha256": "2b4c342f5433ebe591a1da77e013d1b72475562d48578dca8b84bac6651c3cb9"
+        }
+      ],
+      "semanticEvidence": {
+        "personKeyUniqueWithinFamily": true,
+        "fatherReferenceRow": 12,
+        "motherReferenceRow": 13,
+        "parentReferencesResolveUniquelyWithinFamily": true,
+        "parentSelfReferences": false
+      },
+      "producerRegistryEntryGenerated": false,
+      "furtherSpanLevelSemanticReviewRequiredByThisReviewer": false
+    },
+    {
+      "reviewItem": "S3",
+      "identity": {
+        "blob": "af4f0f56794df37881aaa7a14741f757a1bcdc5a",
+        "path": "evaluation/pedigree/comparators/preparation-20270102/fixtures/pypedigree/tests/data/complex/multigenerational.ped",
+        "entity": "AU_TFN",
+        "line": 45,
+        "start": 1714,
+        "end": 1725,
+        "value_sha256": "f268d49c8fcd668af00b6810650fadd43072ea1a3241780423fa24847f47866d",
+        "profile": "repository"
+      },
+      "classification": "nonidentifier",
+      "classificationScope": "Reported entity in these exact synthetic fixture bytes only",
+      "semanticType": "synthetic-pedigree-key-triple-across-tab-delimited-columns",
+      "basis": "The observed span is exactly the complete three-digit IID, Father and Mother fields in columns 2, 3 and 4, including the two original TAB separators. IID is unique within the synthetic family. Father and Mother resolve uniquely to rows 15 and 14 in that family and are not self-references. These are invented pedigree keys/links, with no tax-identifier field; the pinned upstream provenance expressly excludes real families, cohorts or participants.",
+      "independentExactSpanChecks": {
+        "blobMatchesManifest": true,
+        "profileMatchesScope": true,
+        "valueSha256Matches": true,
+        "lineMatches": true,
+        "columnLedgerMatches": true,
+        "separatorLedgerMatches": true,
+        "crossesNewlineMatches": true
+      },
+      "columnIntersections": [
+        {
+          "line": 45,
+          "column": 2,
+          "header": "IID",
+          "start": 1714,
+          "end": 1717,
+          "field_sha256": "480f5a496560ae4228bb7977ecf29b2c589d7a7aa6b609534566af8cbc229a9e",
+          "matchedStart": 1714,
+          "matchedEnd": 1717,
+          "matchedPartSha256": "480f5a496560ae4228bb7977ecf29b2c589d7a7aa6b609534566af8cbc229a9e"
+        },
+        {
+          "line": 45,
+          "column": 3,
+          "header": "Father",
+          "start": 1718,
+          "end": 1721,
+          "field_sha256": "d874e4e4a5df21173b0f83e313151f813bea4f488686efe670ae47f87c177595",
+          "matchedStart": 1718,
+          "matchedEnd": 1721,
+          "matchedPartSha256": "d874e4e4a5df21173b0f83e313151f813bea4f488686efe670ae47f87c177595"
+        },
+        {
+          "line": 45,
+          "column": 4,
+          "header": "Mother",
+          "start": 1722,
+          "end": 1725,
+          "field_sha256": "8bd9c0d453533757387ed019c45617cdc440ba680a67b1a101c85b998ef715c0",
+          "matchedStart": 1722,
+          "matchedEnd": 1725,
+          "matchedPartSha256": "8bd9c0d453533757387ed019c45617cdc440ba680a67b1a101c85b998ef715c0"
+        }
+      ],
+      "separatorIntersections": [
+        {
+          "start": 1717,
+          "end": 1718,
+          "kind": "TAB",
+          "sha256": "2b4c342f5433ebe591a1da77e013d1b72475562d48578dca8b84bac6651c3cb9"
+        },
+        {
+          "start": 1721,
+          "end": 1722,
+          "kind": "TAB",
+          "sha256": "2b4c342f5433ebe591a1da77e013d1b72475562d48578dca8b84bac6651c3cb9"
+        }
+      ],
+      "semanticEvidence": {
+        "personKeyUniqueWithinFamily": true,
+        "fatherReferenceRow": 15,
+        "motherReferenceRow": 14,
+        "parentReferencesResolveUniquelyWithinFamily": true,
+        "parentSelfReferences": false
+      },
+      "producerRegistryEntryGenerated": false,
+      "furtherSpanLevelSemanticReviewRequiredByThisReviewer": false
+    },
+    {
+      "reviewItem": "S4",
+      "identity": {
+        "blob": "af4f0f56794df37881aaa7a14741f757a1bcdc5a",
+        "path": "evaluation/pedigree/comparators/preparation-20270102/fixtures/pypedigree/tests/data/complex/multigenerational.ped",
+        "entity": "AU_TFN",
+        "line": 61,
+        "start": 2340,
+        "end": 2351,
+        "value_sha256": "14d0bc2a5c7ccd49146b8d6bd55f023534c151722727e2b95797b957f21b6e1a",
+        "profile": "repository"
+      },
+      "classification": "nonidentifier",
+      "classificationScope": "Reported entity in these exact synthetic fixture bytes only",
+      "semanticType": "synthetic-pedigree-key-triple-across-tab-delimited-columns",
+      "basis": "The observed span is exactly the complete three-digit IID, Father and Mother fields in columns 2, 3 and 4, including the two original TAB separators. IID is unique within the synthetic family. Father and Mother resolve uniquely to rows 27 and 28 in that family and are not self-references. These are invented pedigree keys/links, with no tax-identifier field; the pinned upstream provenance expressly excludes real families, cohorts or participants.",
+      "independentExactSpanChecks": {
+        "blobMatchesManifest": true,
+        "profileMatchesScope": true,
+        "valueSha256Matches": true,
+        "lineMatches": true,
+        "columnLedgerMatches": true,
+        "separatorLedgerMatches": true,
+        "crossesNewlineMatches": true
+      },
+      "columnIntersections": [
+        {
+          "line": 61,
+          "column": 2,
+          "header": "IID",
+          "start": 2340,
+          "end": 2343,
+          "field_sha256": "0dfcddb0440e967f05bb68ca09a5e2188b8abc36bfb5b95b83b88be59c42c6e7",
+          "matchedStart": 2340,
+          "matchedEnd": 2343,
+          "matchedPartSha256": "0dfcddb0440e967f05bb68ca09a5e2188b8abc36bfb5b95b83b88be59c42c6e7"
+        },
+        {
+          "line": 61,
+          "column": 3,
+          "header": "Father",
+          "start": 2344,
+          "end": 2347,
+          "field_sha256": "7a20311cf7a4b222d436424480bc65dd0f9d2cefcbbb1fa148ca0d7e1d5bb55a",
+          "matchedStart": 2344,
+          "matchedEnd": 2347,
+          "matchedPartSha256": "7a20311cf7a4b222d436424480bc65dd0f9d2cefcbbb1fa148ca0d7e1d5bb55a"
+        },
+        {
+          "line": 61,
+          "column": 4,
+          "header": "Mother",
+          "start": 2348,
+          "end": 2351,
+          "field_sha256": "8d1ede4f889e0ed6f0823d8c1821905b9de37a0f851dc270df0dbf72b3c93641",
+          "matchedStart": 2348,
+          "matchedEnd": 2351,
+          "matchedPartSha256": "8d1ede4f889e0ed6f0823d8c1821905b9de37a0f851dc270df0dbf72b3c93641"
+        }
+      ],
+      "separatorIntersections": [
+        {
+          "start": 2343,
+          "end": 2344,
+          "kind": "TAB",
+          "sha256": "2b4c342f5433ebe591a1da77e013d1b72475562d48578dca8b84bac6651c3cb9"
+        },
+        {
+          "start": 2347,
+          "end": 2348,
+          "kind": "TAB",
+          "sha256": "2b4c342f5433ebe591a1da77e013d1b72475562d48578dca8b84bac6651c3cb9"
+        }
+      ],
+      "semanticEvidence": {
+        "personKeyUniqueWithinFamily": true,
+        "fatherReferenceRow": 27,
+        "motherReferenceRow": 28,
+        "parentReferencesResolveUniquelyWithinFamily": true,
+        "parentSelfReferences": false
+      },
+      "producerRegistryEntryGenerated": false,
+      "furtherSpanLevelSemanticReviewRequiredByThisReviewer": false
+    },
+    {
+      "reviewItem": "S5",
+      "identity": {
+        "blob": "616cf1ccc19fe754960b127d8320873699be110a",
+        "path": "evaluation/pedigree/comparators/preparation-20270102/fixtures/pypedigree/tests/data/phenotype/annotations.ped",
+        "entity": "PHONE_NUMBER",
+        "line": 8,
+        "start": 565,
+        "end": 575,
+        "value_sha256": "94ac518b0aad6f4409e003dce861ae5ea4da9bdf8d3e5b4495a1da2aff69d6a0",
+        "profile": "repository"
+      },
+      "classification": "nonidentifier",
+      "classificationScope": "Reported entity in these exact synthetic fixture bytes only",
+      "semanticType": "fractional-digits-of-synthetic-decimal-comma-quantitative-score",
+      "basis": "The observed ten digits are exactly the fractional component of the decimal-comma PGS_autism score in column 10. The full field occupies [563,575), its decimal comma is at offset 564, and the actual match [565,575) excludes the integer part and comma. All seven rows in each of PGS_autism, PGS_IQ and PGS_ADHD use the same ten-fractional-digit decimal-comma structure, with positive and negative values. The pinned upstream provenance identifies phenotype values as generated synthetic fixture data; this substring is quantitative-score content rather than a contact field.",
+      "independentExactSpanChecks": {
+        "blobMatchesManifest": true,
+        "profileMatchesScope": true,
+        "valueSha256Matches": true,
+        "lineMatches": true,
+        "columnLedgerMatches": true,
+        "separatorLedgerMatches": true,
+        "crossesNewlineMatches": true
+      },
+      "columnIntersections": [
+        {
+          "line": 8,
+          "column": 10,
+          "header": "PGS_autism",
+          "start": 563,
+          "end": 575,
+          "field_sha256": "827aa08e9f9f1966368dc2a579e7e51027d6d54f4fdc10787a5c20f848bb49e7",
+          "matchedStart": 565,
+          "matchedEnd": 575,
+          "matchedPartSha256": "94ac518b0aad6f4409e003dce861ae5ea4da9bdf8d3e5b4495a1da2aff69d6a0"
+        }
+      ],
+      "separatorIntersections": [],
+      "semanticEvidence": {
+        "wholeFieldRange": [
+          563,
+          575
+        ],
+        "wholeFieldLength": 12,
+        "observedMatchRange": [
+          565,
+          575
+        ],
+        "omittedPrefixLength": 2,
+        "decimalSeparatorAbsoluteOffset": 564,
+        "fractionalDigitsOnly": true,
+        "entireFractionalComponentSelected": true,
+        "noWholeFieldNormalizationUsedForIdentityHash": true
+      },
+      "producerRegistryEntryGenerated": false,
+      "furtherSpanLevelSemanticReviewRequiredByThisReviewer": false
+    }
+  ],
+  "provenanceEvidence": [
+    {
+      "localPath": "source-fixtures/PROVENANCE.md",
+      "upstreamPath": "tests/data/README.md",
+      "bytes": 3855,
+      "sha256": "8acde78ff91c2c16be8556b44f72a3c8ae1f551d42b0b6de767c55b4b6614f04",
+      "gitBlob": "342355d6f3e1eabcf33325085f6281651029e7ff",
+      "matchesPinnedRetrievalBlob": true,
+      "pinnedUpstreamUrl": "https://github.com/bourgeron-lab/pypedigree/blob/3254662e3a0e8b05751e736911ad50a76d54848c/tests/data/README.md"
+    },
+    {
+      "localPath": "upstream-licences/pypedigree-LICENSE",
+      "upstreamPath": "LICENSE",
+      "bytes": 1071,
+      "sha256": "a7f6089838efc55965eb8ecd5cfa04eece110efab36a55cef833615ea21f0603",
+      "gitBlob": "79b729dbf67fef302bd744611797bd4a18882b0f",
+      "matchesPinnedRetrievalBlob": true,
+      "pinnedUpstreamUrl": "https://github.com/bourgeron-lab/pypedigree/blob/3254662e3a0e8b05751e736911ad50a76d54848c/LICENSE"
+    }
+  ],
+  "licenceInterpretation": "MIT source notice retained for licensing/provenance context; it is not used as proof of privacy, consent or anonymity.",
+  "gates": {
+    "independentExactSpanAuditComplete": true,
+    "independentSemanticClassificationCompleteForFive": true,
+    "nonidentifierClassifications": 5,
+    "spansRequiringFurtherSemanticReviewFromThisReviewer": 0,
+    "trustedProducerRegistryDecisionPerformed": false,
+    "registryEntriesProposedOrGenerated": 0,
+    "registryEntriesApproved": 0,
+    "originalConsumerPrivacyGateCleared": false,
+    "originalBlockingFindingsRemainFailedPendingTrustedProducerActionAndRequalification": true,
+    "globalAnonymityOrClinicalPrivacyCertification": false
+  },
+  "remainingReceivingWork": "The sole receiving integrator/producer owner must decide any trusted producer registry change through the existing route and run the resulting producer/consumer requalification. This report creates no registry entry and cannot itself change the failed gate.",
+  "runtimeEvidenceMode": "Retained before/after capture receipts only; no current runtime files or tree were read or rehashed during this semantic review. No statement about current availability of pruned uv/build/cache artifacts.",
+  "scopeLimits": [
+    "Only the five observed identities listed here, on the two pinned blobs and exact original consumer paths.",
+    "No exemption for a path, directory, entity class, future blob revision, other data or different span.",
+    "The original three advisories and three skipped binary archives remain outside this semantic review.",
+    "No field sanitization, separator removal or numeric normalization was used in identity digests."
+  ],
+  "reviewerActions": {
+    "scannerImports": 0,
+    "scannerExecutions": 0,
+    "recognizerCalls": 0,
+    "runtimeTreeReadsOrRehashes": 0,
+    "installations": 0,
+    "sourcePolicyRegistryOrFixtureChanges": 0,
+    "externalWrites": 0,
+    "rawMatchedValuesPrinted": false,
+    "guessedSpans": 0
+  },
+  "reviewerMethodCorrection": {
+    "initialHelperFailure": "decimal.InvalidOperation from a period-only numeric assumption; safe receipt preserved.",
+    "correctedFinding": "All PGS fields use a decimal comma. The authoritative verification v2 recognizes that observed structure. A temporary comma-to-point copy is used only for finite-numeric classification, never for hashing.",
+    "priorVerificationDisposition": "Initial offset/hash/column/separator results remain correct; its numeric-context interpretation is superseded by exact-span-semantic-verification-v2.json."
+  },
+  "artifacts": {
+    "verification": "exact-span-semantic-verification-v2.json",
+    "bindings": "exact-span-semantic-evidence-bindings.json",
+    "report": "exact-span-semantic-review.md",
+    "receipt": "exact-span-semantic-review-receipt.json"
+  },
+  "originalGate": {
+    "job": "164981259930",
+    "status": "failure-retained",
+    "blockingFindings": 5,
+    "advisoryFindings": 3,
+    "skippedBinaryArchives": 3,
+    "sha256": "26e8592a213a8148ab431751aabc175ef262be3da3fe2390a3d7121fc855efb8"
+  }
+}

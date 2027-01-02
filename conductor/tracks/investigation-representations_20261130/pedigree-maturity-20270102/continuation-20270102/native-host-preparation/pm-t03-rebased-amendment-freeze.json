@@ -1,0 +1,46 @@
+{
+  "amendment": "pm-t03-observed-host-font-scale-receiving-v2",
+  "input_revision": "7495672192d0c0c5fea158e988b7a18858b330bf",
+  "status": "frozen_before_execution_of_amended_hosted_harness",
+  "scope": "Existing 14 native presentation definitions over the existing three Chromium projects; preserve 183 preceding browser cases and 225 total planned cases.",
+  "prior_proposal_sha256": "e0a0f89e96b70756a8ebeb4e6f9f9fa81842dd05eb67421ccd630f41e2f4acc5",
+  "changes": [
+    "Preserve D-received native-prepare, root-ARIA, declared CSS family/zoom and honest print-scope corrections unchanged.",
+    "Record actual Playwright/Node/browser version, operating system and architecture, viewport, device-pixel ratio, visual-viewport scale, computed CSS zoom and GitHub source/run identifiers when genuinely supplied.",
+    "Retain computed CSS font settings separately from actual Chromium CSS.getPlatformFontsForNode family, PostScript, custom-font and glyph-count observations for rendered text runs.",
+    "Measure SVG screen bounds relative to intrinsic width and height; assert the declared CSS presentation scale with absolute scale-ratio tolerance 0.01.",
+    "Persist observations before assertions so observed failures retain their measurements.",
+    "Keep print claims limited to DOM/source/intrinsic SVG invariance, with scrolling-host visibility and physical printing unqualified."
+  ],
+  "acceptance": [
+    "All existing browser assertions and thresholds remain required.",
+    "Both SVG root ARIA attributes are nonempty and all references resolve within their drawing.",
+    "Actual browser and platform-font observations are nonempty; every non-whitespace observed text run has an actual platform font with positive glyph count.",
+    "Observed CSS zoom and rendered/intrinsic SVG scale match the declared 1x or 2x CSS project."
+  ],
+  "exclusions": [
+    "No new browser engines or native browser zoom.",
+    "No human usability, screen-reader certification, physical-printer or PDF pagination qualification.",
+    "No font-file identity is inferred from a reported family or PostScript name.",
+    "No production code, dependencies, source corpus, mutation scope, acceptance floors or hosted-boundary changes.",
+    "No claim that discovery, syntax, mock observations or local functional probes are hosted execution."
+  ],
+  "attempt_policy": "Keep the prior unamended results and every later failure; root must bind actual receiving source/run and independently inspect the uploaded attachments before PM-T03 acceptance.",
+  "references": [
+    "https://playwright.dev/docs/api/class-cdpsession",
+    "https://playwright.dev/docs/api/class-browser#browser-version",
+    "https://chromedevtools.github.io/devtools-protocol/tot/CSS/#method-getPlatformFontsForNode"
+  ],
+  "frozen_at": "2027-01-02T09:12:51.009504+00:00",
+  "reconciliation": "D already received readonly/native-prepare/root-ARIA/font-family/CSS-zoom/print corrections. This delta preserves them and adds only prior observed-host/platform-font/screen-scale evidence; host helper is byte-identical.",
+  "amended_files": [
+    {
+      "path": "packages/mermaid-clinical-diagrams/test/browser/native-presentation.spec.mjs",
+      "sha256": "5caec82850ec2a090be6a07f45084c37da065e5ef2eed552563edb8fdcbd89e5"
+    }
+  ],
+  "unchanged_host_helper": {
+    "path": "packages/mermaid-clinical-diagrams/scripts/browser-entry.mjs",
+    "sha256": "467bcc2e2d1b2518e66ef9380a8e72a7ddb95406e823ef57f41b93c4317080f7"
+  }
+}

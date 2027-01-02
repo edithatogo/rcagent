@@ -1,0 +1,106 @@
+{
+  "schemaVersion": 1,
+  "sourceRevision": "16e423c892082f43964e65509f39220265e360d6",
+  "receivingSourceRevision": "5b1849dd56059c9b2ac2d155174824d413445c43",
+  "scope": "PM-N05 strict production implementation typing; local execution gates only",
+  "gates": [
+    {
+      "command": [
+        "npm",
+        "run",
+        "check:implementation"
+      ],
+      "cwd": "/workspace/scratch/2ad9753960bb/rcagent-types/packages/mermaid-clinical-diagrams",
+      "inputRevision": "16e423c892082f43964e65509f39220265e360d6",
+      "startedAt": "2027-01-02T07:29:26.625217+00:00",
+      "completedAt": "2027-01-02T07:29:31.801061+00:00",
+      "exitCode": 0,
+      "log": "check-implementation-final.log",
+      "logSha256": "ba738e71f23146603efe800570e7644cec4bf3491f4ae4c1c7a3dc9b175a189f"
+    },
+    {
+      "command": [
+        "npm",
+        "run",
+        "check:types"
+      ],
+      "cwd": "/workspace/scratch/2ad9753960bb/rcagent-types/packages/mermaid-clinical-diagrams",
+      "inputRevision": "16e423c892082f43964e65509f39220265e360d6",
+      "startedAt": "2027-01-02T07:29:26.627598+00:00",
+      "completedAt": "2027-01-02T07:29:31.618788+00:00",
+      "exitCode": 0,
+      "log": "check-types-final.log",
+      "logSha256": "08a0eed5ca119727ccb0792492b1e3de66bf5506d126200e25c5579a81d757bf"
+    },
+    {
+      "inputRevision": "16e423c892082f43964e65509f39220265e360d6",
+      "command": [
+        "node",
+        "--experimental-test-coverage",
+        "--test-coverage-include=src/**/*.mjs",
+        "--test-coverage-lines=90",
+        "--test-coverage-branches=85",
+        "--test-coverage-functions=95",
+        "--test-concurrency=1",
+        "--test",
+        "test/admission.test.mjs",
+        "test/analysis.test.mjs",
+        "test/conformance.test.mjs",
+        "test/contract.test.mjs",
+        "test/domain-acceptance.test.mjs",
+        "test/expanded-domain-acceptance.test.mjs",
+        "test/extended-model.test.mjs",
+        "test/integration.test.mjs",
+        "test/interchange.test.mjs",
+        "test/interpretation-review.test.mjs",
+        "test/layout.test.mjs",
+        "test/packaged-consumer.test.mjs",
+        "test/parser.test.mjs",
+        "test/pedigree.test.mjs",
+        "test/public-profiles.test.mjs",
+        "test/render-examples.test.mjs"
+      ],
+      "testFiles": 16,
+      "startedAt": "2027-01-02T07:36:56.696093+00:00",
+      "completedAt": "2027-01-02T07:38:06.772752+00:00",
+      "exitCode": 0,
+      "timeoutError": null,
+      "log": "test-coverage-serial-1.log",
+      "logSha256": "260a3841eb7bd8ca4e83c20ce90f166da134056484a53914e1e99761739dc172",
+      "execution": "Explicit serial test-file scheduling authorized as local resource control; every test, timeout and coverage threshold preserved. No source or dependency change."
+    }
+  ],
+  "passed": true,
+  "tests": {
+    "files": 16,
+    "total": 523,
+    "passed": 523,
+    "failed": 0,
+    "skipped": 0,
+    "cancelled": 0
+  },
+  "coverage": {
+    "lines": 99.82,
+    "branches": 97.6,
+    "functions": 99.17,
+    "floors": {
+      "lines": 90,
+      "branches": 85,
+      "functions": 95
+    }
+  },
+  "runtimeAndGateChanges": "Only serial test-file scheduling in the successful local coverage command; no source, dependency, test exclusion, timeout, coverage-environment or threshold change during retries.",
+  "retainedFailedRuns": [
+    "combined-final-gates.json",
+    "test-coverage-final.json",
+    "test-coverage-final.log",
+    "test-coverage-retry-1.json",
+    "test-coverage-retry-1.log"
+  ],
+  "contextCorrection": "test-coverage-retry-1-context-correction.json",
+  "discriminatingProbe": [
+    "cli-admission-isolated-result.json",
+    "cli-admission-isolated.log"
+  ],
+  "remainingReceivingGate": "Parent integrator must qualify the receiving revision and hosted workflows; this receipt makes no hosted-pass claim."
+}

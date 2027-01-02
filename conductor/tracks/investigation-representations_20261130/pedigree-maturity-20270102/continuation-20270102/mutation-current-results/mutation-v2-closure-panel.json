@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 1,
+  "task": "PM-T02-current-functional-mutation-replay",
+  "reviewer": "/root/standards_research",
+  "reviewClass": "agent-panel-engineering",
+  "reviewDisposition": "accepted",
+  "reviewedAtUtc": "2027-01-02T09:29:44.172901+00:00",
+  "preparationCommit": "d9258dec2220e18f795dbbfdacc2305b133a2cc2",
+  "productionCommit": "da2760e8381bcb409c442703941c242c178e1768",
+  "runnerSha256": "dd6132ae4cd9e6257caf6dfa5da760eb6384f0db20e9b8a0e095b0c61156e243",
+  "freezeSha256": "604c4c6115ea2e76ca0b2e1e0221f8a94863095bf2cdb23fc9b553f3cdf488d8",
+  "acceptedExecutionPhases": [
+    "frozen-14-target-serial-functional-replay"
+  ],
+  "closedFindings": [
+    "MCR-01",
+    "MCR-02"
+  ],
+  "openMaterialFindings": [],
+  "productInvocationsByReviewer": 0,
+  "classifierControls": {
+    "executed": 12,
+    "passed": 12
+  },
+  "evidence": [
+    {
+      "path": "mutation-v2-closure-review.md",
+      "sha256": "2ecea15e6fddfc81d9dbf2e628e1f4b5d58b5ce7d4c8a6a47fa5723d4a8f7880"
+    },
+    {
+      "path": "mutation-v2-closure-controls.json",
+      "sha256": "e99f4a94b48b0d4e2911d4a7f0ae038552ebdefbfe6bfb6b873f94735eb8afe8"
+    },
+    {
+      "path": "historical-mutation-label-audit.json",
+      "sha256": "4ab2407be93e16743859d039a3a58ada00b72c25f03f3be07d29f93ee78ea5bd"
+    }
+  ],
+  "limits": [
+    "Acceptance of preparation only; observed mutant outcomes pending.",
+    "No reduction of denominator or thresholds.",
+    "Not programme-panel or clinical acceptance."
+  ]
+}

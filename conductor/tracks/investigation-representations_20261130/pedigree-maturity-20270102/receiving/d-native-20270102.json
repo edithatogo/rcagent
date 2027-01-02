@@ -1,0 +1,99 @@
+{
+  "schema_version": 1,
+  "programme": "pedigree-maturity-20270102",
+  "owner_lane": "D-integration",
+  "date": "2027-01-02",
+  "timezone": "Australia/Brisbane",
+  "status": "receiving_candidate_requires_fresh_hosted_qualification",
+  "source_pr": 388,
+  "previous_head": "2cb726ef8a58882d651c032b64a408ca42aab49c",
+  "protected_master": "4b12b0b4db4240ddc09e11f78b5c1053dd6b24a3",
+  "received_master_commit": "c21eb84606de36b25266af5f7f3bc5cc19351a27",
+  "received_master_tree": "f3d854d3e0468e601648e7927d00aba65bcd9dff",
+  "local_merge_commit": "415ee22dc72a574638e2bcfe6a22a2c3a4b6dbf5",
+  "mermaid_workspace_gitlink": "33247f05f47633f23fcce7fa0c489fc497085911",
+  "preserved": {
+    "pr383_merge": "fba5fb4e60b7c90e3e8930f888af702acb4606a8",
+    "pr386_merge": "5f4bc0cffb901cb0b666224dc27ca46ec7719128",
+    "pr390_merge": "4b12b0b4db4240ddc09e11f78b5c1053dd6b24a3",
+    "production_schema": "0.3.0",
+    "qualified_beta": "0.3.2",
+    "candidate_version": "0.4.0"
+  },
+  "corrections": [
+    "Readonly public validation result, diagnostics array and entries; independent compile-time write probes",
+    "Native browser qualification consumes public Mermaid prepare result including preprocessing",
+    "Browser oracle includes root ARIA references and checks ownership/nonzero references for each SVG",
+    "Records configured generic font family and actual CSS zoom; limits print claim to DOM and intrinsic SVG geometry"
+  ],
+  "patch_provenance": {
+    "review": "CM01_A_Receiving_Audit_2027-01-02_2cb726e",
+    "proposals": [
+      "diagnostic-readonly-proposal-v2.patch",
+      "browser-receiving-proposal.patch"
+    ],
+    "original_audit_library_file": "libfile_fde3_f-5723cd027f148191ad3c12279f7d0739_605af75a60648191a02355f2b028b722"
+  },
+  "executed": [
+    {
+      "command": "git merge-tree --write-tree --merge-base=5f4bc0cffb901cb0b666224dc27ca46ec7719128 origin/feat/cm01-native-robustness-20270102 master",
+      "exit_code": 0,
+      "result": "No conflicts; local tree matches connector-created tree exactly"
+    },
+    {
+      "command": "npm --prefix packages/mermaid-clinical-diagrams run check:types (new negative probes, old declaration)",
+      "exit_code": 2,
+      "result": "Expected red: TS2578 unused expect-error at lines 261, 263 and 267; previous declarations admitted writes"
+    },
+    {
+      "command": "git apply diagnostic-readonly-proposal-v2.patch; git apply browser-receiving-proposal.patch; git diff --check",
+      "exit_code": 0,
+      "result": "Four files changed, 50 insertions and 15 deletions; locally committed before outage"
+    },
+    {
+      "command": "npm ci --ignore-scripts --offline --no-audit --no-fund",
+      "exit_code": 137,
+      "result": "Killed; no fresh dependency-install pass"
+    },
+    {
+      "command": "compare package-lock.json with existing checked dependency checkout",
+      "exit_code": 0,
+      "result": "Byte-identical SHA-256 25139ea05444889a1e11ea89efa935e33c3b37ac6b9eacbf6be3fdba066c3d01"
+    },
+    {
+      "command": "npm run check:types after repair",
+      "exit_code": null,
+      "result": "Started, result unavailable after execution environment disconnected; not accepted"
+    },
+    {
+      "command": "proposed full Node/coverage and browser replay",
+      "exit_code": null,
+      "result": "Not observed; workspace became offline"
+    }
+  ],
+  "infrastructure_failures": [
+    "Default Git trust did not include provided proxy CA; corrected using SSL_CERT_FILE without disabling verification",
+    "Incremental fetch unresolved delta; fresh depth-one clone succeeded",
+    "Local full-history fetch encountered missing promisor ancestors; depth-one snapshot succeeded",
+    "One upstream fetch returned HTTP 503",
+    "Shared /workspace ENOSPC; task-owned checkout moved to /home/agent/cm01-d/rcagent, other worktrees/evidence preserved",
+    "Execution environment recovery timed out and was reported offline"
+  ],
+  "remaining_gates": [
+    "Both type gates on repaired head",
+    "Full Node contracts and coverage on combined release/native tree",
+    "Installed consumer and actual hosted Chromium on repaired head",
+    "Protected required statuses on current base",
+    "Receive authoritative CM01.8/B profile compatibility before CM01.9 completion"
+  ],
+  "authority": {
+    "synthetic_only": true,
+    "recruited_humans": 0,
+    "new_ethics_application": false,
+    "new_paid_provider": false,
+    "clinical_deployment": false,
+    "publication_submission": false,
+    "release_action": false
+  },
+  "limitations": "Historical 625-test/14-mutant observations remain tied to their original sources. This receipt does not transfer those passes to this changed tree or close CM01.7/9."
+}

@@ -1,0 +1,15 @@
+{
+  "amendment": "e2-oracle-binding-v1",
+  "original_protocol_commit": "d2314ef5e4fe5a422146af4e77ccf58b472c74af",
+  "production_input_revision": "5b1849dd56059c9b2ac2d155174824d413445c43",
+  "timing": "After the initial generated run, before corrected qualification and mutation execution; not a prospective claim for the original run.",
+  "retained_original_result": "attempt-2: 102/102 test groups passed, but independent review showed weaker endpoint and renaming oracles than the stated claims. Those claims remain partial for that attempt.",
+  "reviewer": "/root/release_engineering",
+  "findings": [
+    {"id": "E2-R1", "finding": "Endpoint check trusted the output edge childId. A coherently wrong childId and endpoint passed.", "observed_probe": "paired family seed27183, R0 changed from canonical P02 to output P01 with endpoint moved to P01; old endpoint predicates still passed.", "resolution": "Bind output edge.id to canonical source parentage and check parentId, childId and kind, then resolve endpoint from the canonical childId."},
+    {"id": "E2-R2", "finding": "Renamed input was validated independently without comparing inverse-mapped outputs.", "resolution": "Use same-length order-preserving P00-to-Q00 renaming; inverse-map analytical rows and measured node/parentage/union geometry and compare exactly to the original output. Geometry invariance is restricted to this equal-width direct-renderer renaming."}
+  ],
+  "unchanged": ["all six family clusters and eight seeds", "all semantic source assertions", "all malformed input denominators", "acceptance thresholds", "production implementation"],
+  "mutation_classification_clarification": "A relevant named behavior test can kill a mutant by a failed assertion or an unexpected semantic domain error. Module/syntax/import failures, unmatched edits, timeouts and survivors are separate outcomes. Every frozen selected mutant stays in the denominator.",
+  "claims": "Software metamorphic verification, not independent clinical observations or broad mutation coverage."
+}

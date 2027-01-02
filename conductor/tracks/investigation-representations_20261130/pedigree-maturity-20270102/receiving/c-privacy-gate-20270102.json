@@ -1,0 +1,191 @@
+{
+  "schema_version": 1,
+  "pr": 392,
+  "head": "638fa439b3e2af54dd68bda87558e9ecea2af436",
+  "workflow": 53274069554,
+  "job": 164981259930,
+  "url": "https://github.com/edithatogo/rcagent/actions/runs/53274069554/job/164981259930",
+  "producer": "edithatogo/repository-standards@731a9726d88d4a6fc8d6bd15ae97909bb0520cae",
+  "outcome": "failure_retained_current_receiving_gate_open",
+  "scanner_summaries": [
+    {
+      "counts_by_rule": {},
+      "detected_finding_count": 0,
+      "finding_count": 0,
+      "findings": [],
+      "mode": "commit_range",
+      "reviewed_nonsecret_count": 0,
+      "scanner": "gitleaks",
+      "status": "clean",
+      "summary_truncated": false
+    },
+    {
+      "advisory_findings": 3,
+      "blocking_findings": 5,
+      "coverage_complete": false,
+      "engine": "presidio",
+      "files_scanned": 183,
+      "files_selected": 186,
+      "findings": [
+        {
+          "count": 1,
+          "entity": "PHONE_NUMBER",
+          "line": 427,
+          "path": "conductor/tracks/investigation-representations_20261130/pedigree-maturity-20270102/release/evidence/dependency-location-failed.log",
+          "severity": "advisory"
+        },
+        {
+          "count": 1,
+          "entity": "PHONE_NUMBER",
+          "line": 14,
+          "path": "conductor/tracks/investigation-representations_20261130/pedigree-maturity-20270102/release/evidence/tag-preflight-red.log",
+          "severity": "advisory"
+        },
+        {
+          "count": 1,
+          "entity": "AU_TFN",
+          "line": 14,
+          "path": "evaluation/pedigree/comparators/preparation-20270102/fixtures/pypedigree/tests/data/complex/multigenerational.ped",
+          "severity": "blocking"
+        },
+        {
+          "count": 1,
+          "entity": "AU_TFN",
+          "line": 38,
+          "path": "evaluation/pedigree/comparators/preparation-20270102/fixtures/pypedigree/tests/data/complex/multigenerational.ped",
+          "severity": "blocking"
+        },
+        {
+          "count": 1,
+          "entity": "AU_TFN",
+          "line": 45,
+          "path": "evaluation/pedigree/comparators/preparation-20270102/fixtures/pypedigree/tests/data/complex/multigenerational.ped",
+          "severity": "blocking"
+        },
+        {
+          "count": 1,
+          "entity": "AU_TFN",
+          "line": 61,
+          "path": "evaluation/pedigree/comparators/preparation-20270102/fixtures/pypedigree/tests/data/complex/multigenerational.ped",
+          "severity": "blocking"
+        },
+        {
+          "count": 1,
+          "entity": "PHONE_NUMBER",
+          "line": 8,
+          "path": "evaluation/pedigree/comparators/preparation-20270102/fixtures/pypedigree/tests/data/phenotype/annotations.ped",
+          "severity": "blocking"
+        },
+        {
+          "count": 1,
+          "entity": "PHONE_NUMBER",
+          "line": 3,
+          "path": "evaluation/pedigree/comparators/preparation-20270102/late-e5-reconciliation/primary-freeze.json",
+          "severity": "advisory"
+        }
+      ],
+      "findings_omitted": 0,
+      "limitations": [
+        "Names, addresses, clinical narratives and re-identification risk are not covered by this baseline.",
+        "Only selected Git text blobs are scanned; images, binary documents, LFS payloads and submodule contents are not scanned.",
+        "Repository checks do not inspect application runtime data or prevent upload before CI executes.",
+        "Detection is probabilistic; no findings is not a declaration that data is anonymous or safe to publish."
+      ],
+      "profile": "repository",
+      "reviewed_nonidentifier_count": 0,
+      "schema_version": 1,
+      "scope": "changed",
+      "skipped": [
+        {
+          "path": "conductor/tracks/investigation-representations_20261130/pedigree-maturity-20270102/release/assets/pedigree-interpretation-review-0.3.2-20270102.zip",
+          "reason": "binary"
+        },
+        {
+          "path": "conductor/tracks/investigation-representations_20261130/pedigree-maturity-20270102/release/assets/rcagent-mermaid-clinical-diagrams-0.3.2.tgz",
+          "reason": "binary"
+        },
+        {
+          "path": "conductor/tracks/investigation-representations_20261130/pedigree-maturity-20270102/release/evidence/local-rehearsals.zip",
+          "reason": "binary"
+        }
+      ],
+      "skipped_count": 3,
+      "skipped_counts_by_reason": {
+        "binary": 3
+      },
+      "skipped_omitted": 0,
+      "status": "blocking_findings"
+    }
+  ],
+  "source_provenance": {
+    "commit": "3254662e3a0e8b05751e736911ad50a76d54848c",
+    "readme_blob": "342355d6f3e1eabcf33325085f6281651029e7ff",
+    "url": "https://github.com/bourgeron-lab/pypedigree/blob/3254662e3a0e8b05751e736911ad50a76d54848c/tests/data/README.md",
+    "statement_summary": "Upstream declares every fixture synthetic, not derived from any real family, cohort or participant; hand-authored or seeded generator."
+  },
+  "upstream_fixture_identities": [
+    {
+      "path": "tests/data/complex/multigenerational.ped",
+      "blob": "af4f0f56794df37881aaa7a14741f757a1bcdc5a",
+      "url": "https://github.com/bourgeron-lab/pypedigree/blob/3254662e3a0e8b05751e736911ad50a76d54848c/tests/data/complex/multigenerational.ped"
+    },
+    {
+      "path": "tests/data/phenotype/annotations.ped",
+      "blob": "616cf1ccc19fe754960b127d8320873699be110a",
+      "url": "https://github.com/bourgeron-lab/pypedigree/blob/3254662e3a0e8b05751e736911ad50a76d54848c/tests/data/phenotype/annotations.ped"
+    }
+  ],
+  "local_observations": [
+    {
+      "path": "tests/data/complex/multigenerational.ped",
+      "blob": "af4f0f56794df37881aaa7a14741f757a1bcdc5a",
+      "flagged_lines": [
+        14,
+        38,
+        45,
+        61
+      ],
+      "columns": 14,
+      "maximum_field_characters": 4,
+      "classification": "Four AU_TFN detections lie in synthetic pedigree rows with separated numeric identifiers/codes; full exact recognizer-span review remains required."
+    },
+    {
+      "path": "tests/data/phenotype/annotations.ped",
+      "blob": "616cf1ccc19fe754960b127d8320873699be110a",
+      "flagged_lines": [
+        8
+      ],
+      "columns": 14,
+      "classification": "Phone detection in a declared synthetic annotation fixture; exact span/column classification not yet reproduced."
+    }
+  ],
+  "trusted_review_route": {
+    "source": "scripts/privacy_scan.py::load_privacy_reviews at the pinned producer",
+    "registry": "privacy/reviewed-privacy-findings.json",
+    "consumer_override_supported": false,
+    "requires": [
+      "blob",
+      "path",
+      "entity",
+      "line",
+      "start",
+      "end",
+      "value_sha256",
+      "profile",
+      "reason",
+      "evidence_urls"
+    ],
+    "existing_registry_entries": 220,
+    "matching_existing_reviews": 0,
+    "status": "prepare exact-span upstream review and requalify trusted producer/consumer; no waiver or consumer suppression added"
+  },
+  "local_attempt": {
+    "presidio_analyzer_available": false,
+    "phonenumbers_available": false,
+    "stdnum_available": false,
+    "scanner_executed": false,
+    "initial_provenance_path_probe": "failed: upstream tests/data/README.md is stored locally as PROVENANCE.md; corrected and exact upstream blob verified"
+  },
+  "data_modified": false,
+  "privacy_rule_modified": false
+}

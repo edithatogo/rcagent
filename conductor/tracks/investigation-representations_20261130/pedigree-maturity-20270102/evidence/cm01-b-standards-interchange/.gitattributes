@@ -1,2 +1,6 @@
 # Evidence hashes identify exact observed bytes, including original CRLF files.
 observed/** -text
+
+# Raw observed output and retained patch bytes are hashed evidence.
+observed/** -text -whitespace
+integration/*.patch -text -whitespace

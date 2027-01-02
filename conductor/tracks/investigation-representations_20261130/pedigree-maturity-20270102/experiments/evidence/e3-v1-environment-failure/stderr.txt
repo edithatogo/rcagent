@@ -1,0 +1,15 @@
+Traceback (most recent call last):
+  File "/workspace/scratch/2ad9753960bb/rcagent-research/conductor/tracks/investigation-representations_20261130/pedigree-maturity-20270102/experiments/e3/run-comparison.py", line 122, in <module>
+    calls = [execute(command, destination, "model-render")]
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/2ad9753960bb/rcagent-research/conductor/tracks/investigation-representations_20261130/pedigree-maturity-20270102/experiments/e3/run-comparison.py", line 48, in execute
+    run = subprocess.run(wrapped, text=True, capture_output=True, timeout=30, check=False)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/subprocess.py", line 548, in run
+    with Popen(*popenargs, **kwargs) as process:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/subprocess.py", line 1026, in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/subprocess.py", line 1955, in _execute_child
+    raise child_exception_type(errno_num, err_msg, err_filename)
+FileNotFoundError: [Errno 2] No such file or directory: '/usr/bin/time'

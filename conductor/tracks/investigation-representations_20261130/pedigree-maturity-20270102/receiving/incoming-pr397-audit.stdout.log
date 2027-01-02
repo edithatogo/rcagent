@@ -1,0 +1,242 @@
+{
+  "schema_version": 1,
+  "source_pr": 397,
+  "source_head": "da2760e8381bcb409c442703941c242c178e1768",
+  "qualified_source": "c1293567f892f92efb4ebe8780d09771c0a41a7f",
+  "receiving_base": "4fd1e38c1613031d96b2d9f71171c1e33ab0bed5",
+  "scope": "Independent Git, manifest, installed archive and retained numerical CSV audit; no rerun of producer or R engine.",
+  "evidence_only": true,
+  "production_merged": false,
+  "installed_commands": [
+    {
+      "name": "npm-pack",
+      "exitCode": 0,
+      "expectedExit": 0,
+      "errorCode": null,
+      "signal": null,
+      "killed": false,
+      "log": "01-npm-pack.json",
+      "match": true
+    },
+    {
+      "name": "consumer-lock",
+      "exitCode": 0,
+      "expectedExit": 0,
+      "errorCode": null,
+      "signal": null,
+      "killed": false,
+      "log": "02-consumer-lock.json",
+      "match": true
+    },
+    {
+      "name": "consumer-install",
+      "exitCode": 0,
+      "expectedExit": 0,
+      "errorCode": null,
+      "signal": null,
+      "killed": false,
+      "log": "03-consumer-install.json",
+      "match": true
+    },
+    {
+      "name": "public-consumer",
+      "exitCode": 0,
+      "expectedExit": 0,
+      "errorCode": null,
+      "signal": null,
+      "killed": false,
+      "log": "04-public-consumer.json",
+      "match": true
+    },
+    {
+      "name": "public-types",
+      "exitCode": 0,
+      "expectedExit": 0,
+      "errorCode": null,
+      "signal": null,
+      "killed": false,
+      "log": "05-public-types.json",
+      "match": true
+    },
+    {
+      "name": "standalone-cli",
+      "exitCode": 0,
+      "expectedExit": 0,
+      "errorCode": null,
+      "signal": null,
+      "killed": false,
+      "log": "06-standalone-cli.json",
+      "match": true
+    },
+    {
+      "name": "standalone-cli-overwrite-refused",
+      "exitCode": 1,
+      "expectedExit": 1,
+      "errorCode": null,
+      "signal": null,
+      "killed": false,
+      "log": "07-standalone-cli-overwrite-refused.json",
+      "match": true
+    },
+    {
+      "name": "native-mermaid-cli",
+      "exitCode": 0,
+      "expectedExit": 0,
+      "errorCode": null,
+      "signal": null,
+      "killed": false,
+      "log": "08-native-mermaid-cli.json",
+      "match": true
+    },
+    {
+      "name": "installed-review-preparation",
+      "exitCode": 0,
+      "expectedExit": 0,
+      "errorCode": null,
+      "signal": null,
+      "killed": false,
+      "log": "09-installed-review-preparation.json",
+      "match": true
+    }
+  ],
+  "E4_receipt_keys": [
+    "schemaVersion",
+    "task",
+    "evidence",
+    "dataClassification",
+    "startedAt",
+    "finishedAt",
+    "source",
+    "execution",
+    "absoluteTolerance",
+    "cases",
+    "cellsChecked",
+    "transmissionConfigurations",
+    "genomics",
+    "outcome",
+    "processFailure",
+    "artifacts",
+    "limits"
+  ],
+  "E4_recount": {
+    "families": 7,
+    "cells": 221,
+    "maximum_absolute_error": 0.0,
+    "rows": [
+      {
+        "case": "first_cousin_child",
+        "cells": 81,
+        "max_absolute_error": 0.0,
+        "identity_order_match": true,
+        "match": true
+      },
+      {
+        "case": "full_sibling_child",
+        "cells": 25,
+        "max_absolute_error": 0.0,
+        "identity_order_match": true,
+        "match": true
+      },
+      {
+        "case": "full_siblings",
+        "cells": 16,
+        "max_absolute_error": 0.0,
+        "identity_order_match": true,
+        "match": true
+      },
+      {
+        "case": "half_siblings",
+        "cells": 25,
+        "max_absolute_error": 0.0,
+        "identity_order_match": true,
+        "match": true
+      },
+      {
+        "case": "mz_with_descendants",
+        "cells": 64,
+        "max_absolute_error": 0.0,
+        "identity_order_match": true,
+        "match": true
+      },
+      {
+        "case": "single_noninbred_founder",
+        "cells": 1,
+        "max_absolute_error": 0.0,
+        "identity_order_match": true,
+        "match": true
+      },
+      {
+        "case": "trio",
+        "cells": 9,
+        "max_absolute_error": 0.0,
+        "identity_order_match": true,
+        "match": true
+      }
+    ]
+  },
+  "historical_preservation": {
+    "total": 723,
+    "unchanged": 717,
+    "changes": [
+      {
+        "path": "conductor/tracks/investigation-representations_20261130/pedigree-maturity-20270102/manuscript/Claim_evidence_map.csv",
+        "before": "c505cd63cb4c012c92cb1cd66493efca7ba3f527",
+        "after": "a8576947e040ee8c87a04b4adad332202bd9e540",
+        "unchanged": false
+      },
+      {
+        "path": "conductor/tracks/investigation-representations_20261130/pedigree-maturity-20270102/manuscript/Claim_evidence_map.json",
+        "before": "77b004670aba8b213f693646ac67a1a8b297f1b3",
+        "after": "699cb5537efae645e84b289fe278c809e7cafe20",
+        "unchanged": false
+      },
+      {
+        "path": "conductor/tracks/investigation-representations_20261130/pedigree-maturity-20270102/manuscript/Claim_evidence_map.md",
+        "before": "a05ec302aa514a23c103a3727240b2ab6e611385",
+        "after": "50105681a1eca79792d0b8dc492b84fed41f7b8b",
+        "unchanged": false
+      },
+      {
+        "path": "conductor/tracks/investigation-representations_20261130/pedigree-maturity-20270102/manuscript/Journal_assessment.md",
+        "before": "3c66af07b7d3af54a540ed54180e62c30826a6e8",
+        "after": "024c53441a52b6f26d1574c7135da48ebf8be3ac",
+        "unchanged": false
+      },
+      {
+        "path": "conductor/tracks/investigation-representations_20261130/pedigree-maturity-20270102/manuscript/Manuscript.md",
+        "before": "f82093a2441986ed5a37f0bd33865336abb70c6f",
+        "after": "1ba6693de23d8ae6c8f87890bd2de571073c8043",
+        "unchanged": false
+      },
+      {
+        "path": "conductor/tracks/investigation-representations_20261130/pedigree-maturity-20270102/receiving-evidence/.gitattributes",
+        "before": "abed2aba29c2d3860279230530db58d7a512bcab",
+        "after": "21de9ebc2c96013e00c68692a9e8b6b6063bb8aa",
+        "unchanged": false
+      }
+    ]
+  },
+  "receiving_disposition": "blocked_on_C_preservation_and_current_head_gates; shared manuscript amendments retained under D",
+  "audit_amendment": {
+    "prior_attempt": "incoming-pr397-audit-attempt1.json",
+    "reason": "D initial recount treated each numeric matrix first column as a row-label column and undercounted 186 cells. The CSV has a header only; all numeric columns are required. Corrected audit retains the failed recount and does not change producer data or thresholds."
+  }
+}
+{
+  "imported": 86,
+  "package_parity": [
+    102,
+    102
+  ],
+  "artifact_checks": [
+    127,
+    127
+  ],
+  "e4_bindings": [
+    89,
+    89
+  ],
+  "C_original": 153,
+  "C_incoming": 0,
+  "mismatches": []
+}

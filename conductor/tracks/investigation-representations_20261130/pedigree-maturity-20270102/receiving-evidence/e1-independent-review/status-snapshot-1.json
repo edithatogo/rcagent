@@ -1,0 +1,42 @@
+{
+  "recorded_at_utc": "2027-01-02T08:02:02.805908+00:00",
+  "kind": "Readiness snapshot combining directly read local receipts and explicitly attributed integrator reports; no fresh GitHub query",
+  "local_receipts": {
+    "production_revision": "5b1849dd56059c9b2ac2d155174824d413445c43",
+    "oracle_revision": "9c212b546e4b615f462122a3b1907069e2c39d0d",
+    "integrated_tests": {
+      "passed": 625,
+      "total": 625
+    },
+    "coverage_percent": {
+      "lines": 99.82,
+      "branches": 97.61,
+      "functions": 99.17
+    },
+    "unchanged_coverage_floors": {
+      "lines": 90,
+      "branches": 85,
+      "functions": 95
+    },
+    "strict_implementation_and_public_types": "passed at recorded typed input, bound by receiving receipt to production source",
+    "original_E1_tests": {
+      "passed": 17,
+      "total": 17
+    },
+    "mutation": "14/14 selected faults detected; prior lane evidence, 13 unique selected test names"
+  },
+  "integrator_reported_remote_snapshot": {
+    "release_pr": 390,
+    "release_head": "44c653047feb20a715c4746c8e1e6439b82eb84f",
+    "release_state": "Checks observed successful except remaining queued aggregate publication/Ubuntu checks; not yet merged or published at report time",
+    "implementation_pr": 388,
+    "implementation_head_prefix_only": "6801",
+    "implementation_state": "Full hosted gates queued/running; no all-green claim",
+    "earlier_native_workflow_run": 53262827953,
+    "earlier_native_workflow_state": "success for an earlier native input; does not transfer to the current production revision",
+    "E5_reported": "78/78 responses and 0/51 critical errors, agent-only; not independently rescored in this review",
+    "owner_clinical_assessment": "none reported"
+  },
+  "upstream_receipt": "inputs/receipts/upstream-receiving-status.json",
+  "classification": "Pending is not failure or evidence of absence. Root must replace this snapshot with final exact-head hosted, receiving and post-publication receipts."
+}

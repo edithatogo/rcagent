@@ -1,0 +1,186 @@
+{
+  "schemaVersion": 1,
+  "recordedAt": "2027-01-02T10:06:33.410402+00:00",
+  "producerRepository": "edithatogo/repository-standards",
+  "producerRevision": "731a9726d88d4a6fc8d6bd15ae97909bb0520cae",
+  "consumerRepository": "edithatogo/rcagent",
+  "consumerRevision": "638fa439b3e2af54dd68bda87558e9ecea2af436",
+  "upstreamRepository": "bourgeron-lab/pypedigree",
+  "upstreamRevision": "3254662e3a0e8b05751e736911ad50a76d54848c",
+  "profile": "repository",
+  "producerFiles": [
+    {
+      "path": "producer/privacy/requirements.in",
+      "producerPath": "privacy/requirements.in",
+      "bytes": 94,
+      "sha256": "ef0f2dc4626b300e03001f0c592e6c87e2f9beb200f995da7329dd8b9987c130",
+      "gitBlob": "e5ab9f8935bb4813bfd85fbb4d88781b679688ba"
+    },
+    {
+      "path": "producer/scripts/privacy_scan.py",
+      "producerPath": "scripts/privacy_scan.py",
+      "bytes": 22259,
+      "sha256": "de38d36f1af8cccc31d2c105f2d6fef30c36c16dda24a246115db66ac8f17fd9",
+      "gitBlob": "da378a796a7d0a1dbe217c14cf35250383f494a6"
+    },
+    {
+      "path": "producer/privacy/reviewed-privacy-findings.json",
+      "producerPath": "privacy/reviewed-privacy-findings.json",
+      "bytes": 193171,
+      "sha256": "9913cb3af3ff2101d30618f3d60926de255177f3926c72747af6d0653c4862e1",
+      "gitBlob": "5a6aed736b7ba011263653e8ebbb1fbdbd1cf34b"
+    },
+    {
+      "path": "producer/privacy/install.sh",
+      "producerPath": "privacy/install.sh",
+      "bytes": 1853,
+      "sha256": "135faf50fa255569828e603cd2e4c0c90e53a857451685c601f7186df0d4eb62",
+      "gitBlob": "5c6439a346a2dd5021cff5c6922c5e697e3dea3e"
+    },
+    {
+      "path": "producer/privacy/requirements.lock",
+      "producerPath": "privacy/requirements.lock",
+      "bytes": 122440,
+      "sha256": "ef97c7145cabfe4fc1c9b170e885fd4aab58adc6648e0ca5b40ca5e6523f8cd1",
+      "gitBlob": "1868b111cda3a4730cbe4b9805e82bb4916d992a"
+    },
+    {
+      "path": "producer/privacy/build-requirements.lock",
+      "producerPath": "privacy/build-requirements.lock",
+      "bytes": 4143,
+      "sha256": "ce050323fbcce580de7c1bf25e4ac88833aaec79789cbeeb8460ee037d523cef",
+      "gitBlob": "f16eb5c6fd196ff1fe65544069a7fe3c9104b996"
+    },
+    {
+      "path": "producer/scripts/build_privacy_wheels.py",
+      "producerPath": "scripts/build_privacy_wheels.py",
+      "bytes": 6058,
+      "sha256": "150e7a72bbcd00215a0b26e5a5fa5020f467e72e98b0819fa836b4401426987c",
+      "gitBlob": "b646436f661f908607d69eef2ff44f5ce2a44d90"
+    },
+    {
+      "path": "producer/.github/actions/privacy-secrets/action.yml",
+      "producerPath": ".github/actions/privacy-secrets/action.yml",
+      "bytes": 1465,
+      "sha256": "9eee83545e2aaa059770b1a7d7a8ba19d863ae753d1fdc7320972c5a7b07a173",
+      "gitBlob": "ee7ddd6cd9c11efb366a4288b15385b079981290"
+    },
+    {
+      "path": "producer/privacy/licenses/presidio-MIT.txt",
+      "producerPath": "privacy/licenses/presidio-MIT.txt",
+      "bytes": 1084,
+      "sha256": "f3e86ee59a49bcfb0d9a9547484d55224ea7b2d04f95b1947b4d18d17f6de535",
+      "gitBlob": "9afc65b563ea7064fb04f68e3bbe31a15080f666"
+    }
+  ],
+  "inputs": [
+    {
+      "consumerPath": "evaluation/pedigree/comparators/preparation-20270102/fixtures/pypedigree/tests/data/complex/multigenerational.ped",
+      "localPath": "source-fixtures/tests/data/complex/multigenerational.ped",
+      "upstreamPath": "tests/data/complex/multigenerational.ped",
+      "gitBlob": "af4f0f56794df37881aaa7a14741f757a1bcdc5a",
+      "bytes": 3193,
+      "sha256": "2b36b2509f87f446748f02b8fdf65fbc4125c8043831e4ca2d1ac1a2cc56d5f6",
+      "ascii": true,
+      "textCodePoints": 3193,
+      "header": [
+        "FID",
+        "IID",
+        "Father",
+        "Mother",
+        "Sex",
+        "Deceased",
+        "Proband",
+        "Twins",
+        "b_ASD",
+        "g_IQ",
+        "cr_HEXA",
+        "Pregnancy",
+        "Adopted",
+        "a_Note"
+      ],
+      "flaggedLines": [
+        14,
+        38,
+        45,
+        61
+      ]
+    },
+    {
+      "consumerPath": "evaluation/pedigree/comparators/preparation-20270102/fixtures/pypedigree/tests/data/phenotype/annotations.ped",
+      "localPath": "source-fixtures/tests/data/phenotype/annotations.ped",
+      "upstreamPath": "tests/data/phenotype/annotations.ped",
+      "gitBlob": "616cf1ccc19fe754960b127d8320873699be110a",
+      "bytes": 615,
+      "sha256": "d59db808d77a280b98c58939aa8bafc1ed6388dabb2132cadea53db3498d8d64",
+      "ascii": true,
+      "textCodePoints": 615,
+      "header": [
+        "FID",
+        "IID",
+        "PAT",
+        "MAT",
+        "SEX",
+        "PROBAND",
+        "b_TSA",
+        "IQ",
+        "g_SRS",
+        "PGS_autism",
+        "PGS_IQ",
+        "PGS_ADHD",
+        "a_Variant1",
+        "a_Variant2"
+      ],
+      "flaggedLines": [
+        8
+      ]
+    }
+  ],
+  "expectedBlockingSummaries": [
+    {
+      "path": "evaluation/pedigree/comparators/preparation-20270102/fixtures/pypedigree/tests/data/complex/multigenerational.ped",
+      "line": 14,
+      "entity": "AU_TFN",
+      "severity": "blocking",
+      "count": 1
+    },
+    {
+      "path": "evaluation/pedigree/comparators/preparation-20270102/fixtures/pypedigree/tests/data/complex/multigenerational.ped",
+      "line": 38,
+      "entity": "AU_TFN",
+      "severity": "blocking",
+      "count": 1
+    },
+    {
+      "path": "evaluation/pedigree/comparators/preparation-20270102/fixtures/pypedigree/tests/data/complex/multigenerational.ped",
+      "line": 45,
+      "entity": "AU_TFN",
+      "severity": "blocking",
+      "count": 1
+    },
+    {
+      "path": "evaluation/pedigree/comparators/preparation-20270102/fixtures/pypedigree/tests/data/complex/multigenerational.ped",
+      "line": 61,
+      "entity": "AU_TFN",
+      "severity": "blocking",
+      "count": 1
+    },
+    {
+      "path": "evaluation/pedigree/comparators/preparation-20270102/fixtures/pypedigree/tests/data/phenotype/annotations.ped",
+      "line": 8,
+      "entity": "PHONE_NUMBER",
+      "severity": "blocking",
+      "count": 1
+    }
+  ],
+  "registryEntries": 220,
+  "existingMatchingBlobPathReviews": 0,
+  "offsetConvention": "Python Unicode code-point offsets into UTF-8-sig decoded complete blob, zero-based, end-exclusive; both scoped files are ASCII without BOM.",
+  "qualificationScope": "Two exact fixture blobs and five existing blocking summaries only; other advisories/binary coverage remain outside this bounded review.",
+  "permissions": [
+    "Read unchanged producer and existing source fixtures.",
+    "Capture delegated recognizer results only under the declared runtime.",
+    "Do not alter registry, corpus, consumer policy or scanner."
+  ],
+  "proposedRegistryEntries": 0
+}

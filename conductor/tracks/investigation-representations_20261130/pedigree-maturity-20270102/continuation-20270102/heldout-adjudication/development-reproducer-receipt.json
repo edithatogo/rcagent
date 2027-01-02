@@ -1,0 +1,99 @@
+{
+  "schemaVersion": 1,
+  "recordedAt": "2027-01-02T09:40:29.233Z",
+  "mode": "separate development mechanism probe; two original synthetic founders; not a heldout rerun or reduction",
+  "candidateCommit": "4e2d82c7a52a1a910f44edd3fd07f1b03f94dc1a",
+  "packageEntry": "/tmp/pedigree-evaluation-candidate-4e2/packages/mermaid-clinical-diagrams/src/index.mjs",
+  "nodeVersion": "v24.24.0",
+  "operations": {
+    "parsePedigree": 2,
+    "layoutPedigree": 3,
+    "render": 0,
+    "browser": 0,
+    "primaryStudySlots": 0
+  },
+  "originalSourceSha256": "d8b9b9d7ab7b1f3360991bd6ea6636c71046a8431cee3ef4e496668e6a9ab022",
+  "reversedSourceSha256": "f7f639ad27c71dc34db27ef230f2557e93d59f6f7ebaf6674e17972ee24bf171",
+  "originalNodes": [
+    {
+      "id": "A01",
+      "x": 164,
+      "y": 880,
+      "rank": 0,
+      "symbol": "square",
+      "radius": 18,
+      "width": 200,
+      "height": 110,
+      "box": {
+        "x": 64,
+        "y": 862,
+        "width": 200,
+        "height": 110
+      }
+    },
+    {
+      "id": "A02",
+      "x": 444,
+      "y": 880,
+      "rank": 0,
+      "symbol": "circle",
+      "radius": 18,
+      "width": 200,
+      "height": 110,
+      "box": {
+        "x": 344,
+        "y": 862,
+        "width": 200,
+        "height": 110
+      }
+    }
+  ],
+  "reversedNodes": [
+    {
+      "id": "A01",
+      "x": 444,
+      "y": 880,
+      "rank": 0,
+      "symbol": "square",
+      "radius": 18,
+      "width": 200,
+      "height": 110,
+      "box": {
+        "x": 344,
+        "y": 862,
+        "width": 200,
+        "height": 110
+      }
+    },
+    {
+      "id": "A02",
+      "x": 164,
+      "y": 880,
+      "rank": 0,
+      "symbol": "circle",
+      "radius": 18,
+      "width": 200,
+      "height": 110,
+      "box": {
+        "x": 64,
+        "y": 862,
+        "width": 200,
+        "height": 110
+      }
+    }
+  ],
+  "exactCoordinateEqualityObservation": {
+    "status": "fail",
+    "name": "AssertionError",
+    "code": "ERR_ASSERTION",
+    "message": "Expected values to be strictly deep-equal:\n+ actual - expected\n... Skipped lines\n\n  [\n    {\n      box: {\n        height: 110,\n        width: 200,\n+       x: 344,\n-       x: 64,\n        y: 862\n      },\n      height: 110,\n      id: 'A01',\n      radius: 18,\n...\n      width: 200,\n+     x: 444,\n-     x: 164,\n      y: 880\n    },\n    {\n      box: {\n        height: 110,\n        width: 200,\n+       x: 64,\n-       x: 344,\n        y: 862\n      },\n      height: 110,\n      id: 'A02',\n      radius: 18,\n...\n      width: 200,\n+     x: 164,\n-     x: 444,\n      y: 880\n    }\n  ]\n"
+  },
+  "controls": {
+    "canonicalFieldsEqualExceptPersonArrayOrder": true,
+    "sameIdsRanksGlyphsSizesYAndBoxesExceptX": true,
+    "repeatedIdenticalInputDeterministic": true,
+    "sourceInputsUnchanged": true
+  },
+  "primaryResultEffect": "none; all six original failed primary endpoints remain failed",
+  "interpretation": "Person source-order alone changes horizontal placement; no parentage, multiple births, native host, theme or long labels are needed for this effect."
+}

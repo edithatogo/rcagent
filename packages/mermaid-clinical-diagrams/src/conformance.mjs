@@ -10,7 +10,7 @@ import contract from '../qualification/standards-interchange/notation-contract.j
 
 export const PEDIGREE_NOTATION_PROFILE = Object.freeze({ id: contract.id, revision: contract.revision });
 export class PedigreeConformanceError extends Error {
-  /** @param {string} message @param {unknown[]} [diagnostics] */
+  /** @param {string} message @param {readonly unknown[]} [diagnostics] */
   constructor(message, diagnostics = []) {
     super(message); this.name = 'PedigreeConformanceError'; this.diagnostics = diagnostics;
   }
@@ -28,7 +28,7 @@ export function assessPedigreeConformance(document, options = {}) {
       || Object.keys(options).some(key => !['profile', 'revision', 'probandConditionId', 'requestedCapabilities', 'admission'].includes(key))) {
     throw new PedigreeConformanceError('Unsupported conformance options');
   }
-  const checked = validatePedigree(document, { admission: options.admission, operation: 'export' });
+  const checked = validatePedigree(document, { ...(options.admission === undefined ? {} : { admission: options.admission }), operation: 'export' });
   if (!checked.valid) throw new PedigreeConformanceError('Canonical validity/admission must pass before notation assessment', checked.diagnostics);
   if (options.probandConditionId !== undefined && !(document.conditions ?? []).some(c => c.id === options.probandConditionId)) {
     throw new PedigreeConformanceError('probandConditionId must name a supplied condition');
@@ -64,12 +64,13 @@ export function assessPedigreeConformance(document, options = {}) {
       const gender = person.gender;
       const value = gender?.status === 'reported' ? gender.value?.trim().toLowerCase() : undefined;
       // Narrow literal vocabulary; no sex-to-gender or symbol-to-identity inference.
-      const expected = value && ['man', 'boy'].includes(value) ? 'square'
-        : value && ['woman', 'girl'].includes(value) ? 'circle'
-          : gender?.status === 'unknown' || (value && ['nonbinary', 'non-binary', 'gender-diverse'].includes(value)) ? 'diamond' : null;
-      emit('N01', `${path}/displaySymbol`, expected === null ? 'ambiguous' : person.displaySymbol === expected ? 'conformant' : 'violation',
-        expected ?? 'Explicitly understood gender; otherwise preserve uncertainty', { displaySymbol: person.displaySymbol, gender: gender ?? null },
-        expected === null ? 'No category is inferred from absent or unrecognised literal gender.' : 'Compare supplied assertions without replacing either field.');
+      const expected = value && ['man', 'boy', 'trans man'].includes(value) ? 'square'
+        : value && ['woman', 'girl', 'trans woman'].includes(value) ? 'circle'
+          : gender?.status === 'unknown' || (value && ['nonbinary', 'non-binary', 'gender-diverse', 'gender diverse'].includes(value)) ? 'diamond' : null;
+      const outcomeGlyph = ['spontaneous-loss', 'termination', 'ectopic'].includes(person.reproductiveOutcome?.status ?? '');
+      emit('N01', `${path}/displaySymbol`, outcomeGlyph ? 'inapplicable' : expected === null ? 'ambiguous' : person.displaySymbol === expected ? 'conformant' : 'violation',
+        outcomeGlyph ? 'Outcome-specific glyph' : expected ?? 'Explicitly understood gender; otherwise preserve uncertainty', { displaySymbol: person.displaySymbol, gender: gender ?? null },
+        outcomeGlyph ? 'An outcome-specific glyph is not an ordinary gender symbol.' : expected === null ? 'No category is inferred from absent or unrecognised literal gender.' : 'Compare supplied assertions without replacing either field.');
       emit('N02', path, 'conformant', 'Separate observations; no alignment inference',
         { gender: gender ?? null, sexAssignedAtBirth: person.sexAssignedAtBirth ?? null, displaySymbol: person.displaySymbol },
         'Independent fields and omissions are preserved; their truth is not verified.');
@@ -127,7 +128,9 @@ export function assessPedigreeConformance(document, options = {}) {
     emit('N13', '', 'not-assessed', 'Independent rendered glyph, line, layout and legend checks', null, 'Canonical input cannot certify geometry.');
     emit('N14', '', 'not-assessed', 'Separate clinical/record authority', null, 'Clinical truth is not assessed.');
   }
-  const state = ['violation', 'unsupported', 'ambiguous', 'partial', 'not-assessed', 'conformant', 'inapplicable'].find(item => diagnostics.some(d => d.state === item));
+  /** @type {State[]} */
+  const precedence = ['violation', 'unsupported', 'ambiguous', 'partial', 'not-assessed', 'conformant', 'inapplicable'];
+  const state = precedence.find(item => diagnostics.some(d => d.state === item)) ?? 'not-assessed';
   return { profileId, profileRevision, sourceDocumentId: document.id, sourceSchemaVersion: document.schemaVersion,
     structuralValidity: 'valid', state, diagnostics,
     counts: Object.fromEntries(contract.states.map(item => [item, diagnostics.filter(d => d.state === item).length])),

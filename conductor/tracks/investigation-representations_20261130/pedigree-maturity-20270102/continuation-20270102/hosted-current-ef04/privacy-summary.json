@@ -1,0 +1,182 @@
+{
+  "run": 53284292861,
+  "job": 165013952752,
+  "head": "ef04a29820a27c9ef3d6d9c2db517e1679867b7c",
+  "base": "a5a25bfcbaf8baeefa067979de33f6b45d623039",
+  "summaries": [
+    {
+      "counts_by_rule": {},
+      "detected_finding_count": 0,
+      "finding_count": 0,
+      "findings": [],
+      "mode": "commit_range",
+      "reviewed_nonsecret_count": 0,
+      "scanner": "gitleaks",
+      "status": "clean",
+      "summary_truncated": false
+    },
+    {
+      "advisory_findings": 29,
+      "blocking_findings": 0,
+      "coverage_complete": false,
+      "engine": "presidio",
+      "files_scanned": 144,
+      "files_selected": 151,
+      "findings": [
+        {
+          "count": 1,
+          "entity": "PHONE_NUMBER",
+          "line": 1874,
+          "path": "conductor/tracks/investigation-representations_20261130/experiments/pmt04-controlled-replication-20270102-r1/prospective-primary/replication-r1/dependency-manifest.json",
+          "severity": "advisory"
+        },
+        {
+          "count": 1,
+          "entity": "CREDIT_CARD",
+          "line": 105,
+          "path": "conductor/tracks/investigation-representations_20261130/experiments/pmt04-controlled-replication-20270102-r1/prospective-primary/replication-r1/pilot-analysis/RESULTS.json",
+          "severity": "advisory"
+        },
+        {
+          "count": 1,
+          "entity": "CREDIT_CARD",
+          "line": 106,
+          "path": "conductor/tracks/investigation-representations_20261130/experiments/pmt04-controlled-replication-20270102-r1/prospective-primary/replication-r1/pilot-analysis/RESULTS.json",
+          "severity": "advisory"
+        },
+        {
+          "count": 1,
+          "entity": "CREDIT_CARD",
+          "line": 107,
+          "path": "conductor/tracks/investigation-representations_20261130/experiments/pmt04-controlled-replication-20270102-r1/prospective-primary/replication-r1/pilot-analysis/RESULTS.json",
+          "severity": "advisory"
+        },
+        {
+          "count": 2,
+          "entity": "EMAIL_ADDRESS",
+          "line": 18,
+          "path": "conductor/tracks/investigation-representations_20261130/pedigree-maturity-20270102/continuation-20270102/heldout-adjudication/git-line-origin-receipt.json",
+          "severity": "advisory"
+        },
+        {
+          "count": 12,
+          "entity": "EMAIL_ADDRESS",
+          "line": 34,
+          "path": "conductor/tracks/investigation-representations_20261130/pedigree-maturity-20270102/continuation-20270102/heldout-adjudication/git-line-origin-receipt.json",
+          "severity": "advisory"
+        },
+        {
+          "count": 1,
+          "entity": "PHONE_NUMBER",
+          "line": 4766,
+          "path": "conductor/tracks/investigation-representations_20261130/pedigree-maturity-20270102/continuation-20270102/heldout-adjudication/inputs-before.json",
+          "severity": "advisory"
+        },
+        {
+          "count": 1,
+          "entity": "CREDIT_CARD",
+          "line": 79,
+          "path": "conductor/tracks/investigation-representations_20261130/pedigree-maturity-20270102/continuation-20270102/mutation-current-results/independent-review/mutation-current-results-audit.json",
+          "severity": "advisory"
+        },
+        {
+          "count": 1,
+          "entity": "CREDIT_CARD",
+          "line": 469,
+          "path": "conductor/tracks/investigation-representations_20261130/pedigree-maturity-20270102/continuation-20270102/mutation-current-results/independent-review/mutation-current-results-audit.json",
+          "severity": "advisory"
+        },
+        {
+          "count": 2,
+          "entity": "EMAIL_ADDRESS",
+          "line": 79,
+          "path": "conductor/tracks/investigation-representations_20261130/pedigree-maturity-20270102/continuation-20270102/resource-optimisation/HANDOFF.md",
+          "severity": "advisory"
+        },
+        {
+          "count": 2,
+          "entity": "EMAIL_ADDRESS",
+          "line": 81,
+          "path": "conductor/tracks/investigation-representations_20261130/pedigree-maturity-20270102/continuation-20270102/resource-optimisation/HANDOFF.md",
+          "severity": "advisory"
+        },
+        {
+          "count": 1,
+          "entity": "PHONE_NUMBER",
+          "line": 87,
+          "path": "conductor/tracks/investigation-representations_20261130/pedigree-maturity-20270102/continuation-20270102/resource-r1/PRIMARY_REPORT.json",
+          "severity": "advisory"
+        },
+        {
+          "count": 1,
+          "entity": "PHONE_NUMBER",
+          "line": 114,
+          "path": "conductor/tracks/investigation-representations_20261130/pedigree-maturity-20270102/continuation-20270102/resource-r1/PRIMARY_REPORT.json",
+          "severity": "advisory"
+        },
+        {
+          "count": 1,
+          "entity": "PHONE_NUMBER",
+          "line": 141,
+          "path": "conductor/tracks/investigation-representations_20261130/pedigree-maturity-20270102/continuation-20270102/resource-r1/PRIMARY_REPORT.json",
+          "severity": "advisory"
+        },
+        {
+          "count": 1,
+          "entity": "PHONE_NUMBER",
+          "line": 56,
+          "path": "conductor/tracks/investigation-representations_20261130/pedigree-maturity-20270102/continuation-20270102/resource-r1/PRIMARY_REPORT.md",
+          "severity": "advisory"
+        }
+      ],
+      "findings_omitted": 0,
+      "limitations": [
+        "Names, addresses, clinical narratives and re-identification risk are not covered by this baseline.",
+        "Only selected Git text blobs are scanned; images, binary documents, LFS payloads and submodule contents are not scanned.",
+        "Repository checks do not inspect application runtime data or prevent upload before CI executes.",
+        "Detection is probabilistic; no findings is not a declaration that data is anonymous or safe to publish."
+      ],
+      "profile": "repository",
+      "reviewed_nonidentifier_count": 0,
+      "schema_version": 1,
+      "scope": "changed",
+      "skipped": [
+        {
+          "path": "conductor/tracks/investigation-representations_20261130/pedigree-maturity-20270102/continuation-20270102/combined-c94a-qualification/qualification-evidence.zip",
+          "reason": "binary"
+        },
+        {
+          "path": "conductor/tracks/investigation-representations_20261130/pedigree-maturity-20270102/continuation-20270102/generated-holdout-primary/CM01_Generated_Holdout_Primary_2027-01-02.zip",
+          "reason": "binary"
+        },
+        {
+          "path": "conductor/tracks/investigation-representations_20261130/pedigree-maturity-20270102/continuation-20270102/hosted-current-4e2d/hosted-evidence.zip",
+          "reason": "binary"
+        },
+        {
+          "path": "conductor/tracks/investigation-representations_20261130/pedigree-maturity-20270102/continuation-20270102/mutation-current-results/attempt-1-raw.zip",
+          "reason": "binary"
+        },
+        {
+          "path": "conductor/tracks/investigation-representations_20261130/pedigree-maturity-20270102/continuation-20270102/native-font-repair/repair-evidence.zip",
+          "reason": "binary"
+        },
+        {
+          "path": "conductor/tracks/investigation-representations_20261130/pedigree-maturity-20270102/continuation-20270102/resource-optimisation/pedigree-resource-diagnosis-20270102.zip",
+          "reason": "binary"
+        },
+        {
+          "path": "conductor/tracks/investigation-representations_20261130/pedigree-maturity-20270102/continuation-20270102/resource-r1/PMT04_Controlled_Replication_Negative_Study_2027-01-02.zip",
+          "reason": "binary"
+        }
+      ],
+      "skipped_count": 7,
+      "skipped_counts_by_reason": {
+        "binary": 7
+      },
+      "skipped_omitted": 0,
+      "status": "incomplete"
+    }
+  ],
+  "scope": "Stacked PR delta; does not resolve earlier C corpus findings or establish complete whole-repository scan coverage."
+}

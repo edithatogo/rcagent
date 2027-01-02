@@ -127,3 +127,9 @@ checks do not close production or study milestones.
 
 See the dated [planning closeout and A–D handoff](planning-closeout-20270102.md).
 Planning closure preserves the active execution lanes and their separate acceptance gates.
+
+## Current D receiving — 2 January 2027
+
+The [D receiving record](receiving/D-receiving-20270102.md) and [machine state](receiving/d-reconciliation.json) reconcile live #386/#383, A–C candidates, preserved historical evidence and one [manuscript](manuscript/Manuscript.md) with its [supplement](manuscript/Supplementary_materials.md). The programme/protocol above remain the original registration; their historical `not_run_by_registration` fields do not erase later bounded observations. Conversely, the later receipts do not close unexecuted prospective requirements. Shared contracts, adapter reuse and distinct merge/release/submission/deployment states are explicit receiving records.
+
+The later compatibility candidate and release transition are recorded in [shared-contracts-v2.md](receiving/shared-contracts-v2.md), [incoming-pr397-audit.json](receiving/incoming-pr397-audit.json) and [live-release-20270102.json](receiving/live-release-20270102.json). The current D branch stages evidence only; incoming production remains in draft #397 and all C preparation is preserved.

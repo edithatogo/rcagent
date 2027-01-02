@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "scope": "Independent read-only completed-attempt review followed by authorised bounded timeout maintenance. No scientific evaluation or original attempt rerun.",
+  "reviewedHead": "d2314ef5e4fe5a422146af4e77ccf58b472c74af",
+  "previousWrapperSha256": "b2cd52d99ed2f833e31709ac53617d564c047b548f0b967ea5122215009cefc7",
+  "maintainedWrapperSha256": "bcd7c8c20f06ffacfb37a8b2458cd3754cd858cbcc6a772e0ed3f6b668ea1bcc",
+  "immutableAttempt3WrapperSha256": "b2cd52d99ed2f833e31709ac53617d564c047b548f0b967ea5122215009cefc7",
+  "manifestAtRead": {
+    "entries": 213,
+    "mismatches": 0,
+    "sha256": "2cce09972bf8de300c5ac52a37c85a53085825c536f954035a55485e432eb5b5"
+  },
+  "completedAttemptFindings": "No material finding against attempt-3. Actual pinned APIs execute with zero trusted reviewers or reviewed assertions; source integrity and retrospective release evidence do not grant scientific, clinical, durable-retention or publication authority.",
+  "maintenanceFinding": "TimeoutExpired previously escaped before partial stdout/stderr and a command receipt were written. The outer attempt failure alone did not preserve these details.",
+  "maintenanceChange": "Catch the actual timeout, retain available partial bytes and a timed_out receipt with unknown final exit code, then re-raise the same exception. Successful execution path unchanged.",
+  "regression": {
+    "method": "Actual subprocess prints to both streams and sleeps. Only its time budget is shortened to 0.4 seconds by the test wrapper; no timeout or stream result is mocked.",
+    "red": "timeout-red/regression-receipt.json",
+    "redObservation": "Actual timeout propagated, then expected retained stdout file was absent.",
+    "green": "timeout-green/regression-receipt.json",
+    "greenChecks": 9,
+    "originalAttemptsRerun": false
+  }
+}

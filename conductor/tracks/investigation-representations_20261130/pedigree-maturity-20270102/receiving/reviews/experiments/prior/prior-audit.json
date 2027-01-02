@@ -1,0 +1,58 @@
+{
+  "schema_version": 1,
+  "record_type": "reconstruction_of_pre_reset_report_from_conversation_context",
+  "raw_prior_sidecar_recovered": false,
+  "verbatim_prior_report_recovered": false,
+  "qualification": "This preserves the available prior report substance, not a recovered execution log or a newly performed check. Prior /home and /tmp files were lost in the reset. New checks are recorded separately under new-verification/ and logs/.",
+  "status_at_halt": "partial_environment_offline_user_stopped_local_execution",
+  "source_pins": {
+    "research": "a572f2e51c6583ac6f23a4980ad5d43857d1dbfc",
+    "consolidated_manuscript": "08ba6a0648cd60f0b0b126b30b7183be92c7b266",
+    "C_initial_observation": "8907254b836c0dff260d6c558368f4985e4d0c82",
+    "C_later_observation": "24f67bab3bdcdf67d0d967092fb920d86ff1c02e",
+    "C_public_metadata": "638fa439b3e2af54dd68bda87558e9ecea2af436"
+  },
+  "prior_observations": {
+    "E1": {"retained_tests": 17, "passed": 17, "direct_receipt_source": "f8d92e36e86561f60a92813a9a1f56be09c1ee6f", "basis": "receipt inspection"},
+    "E2": {"retained_complete_suite": 625, "passed": 625, "selected_mutations": 14, "killed": 14, "unique_mutation_test_names": 13, "basis": "receipt inspection; no suite or mutation replay"},
+    "E3": {"case_templates": 12, "family_id_instances": 13, "case_tool_slots": 36, "primary_attempts": 108, "passed_slots": 32, "failed_slots": 3, "execution_error_slots": 1, "tool_passes": {"rcagent": 12, "pypedigree": 12, "ped_draw": 8}, "original_pypedigree_scorer_passes": 10, "original_pypedigree_scorer_failures": 2, "interrupted_run_completed_slots": 17, "integrated_rcagent_passed_slots": 12, "integrated_rcagent_completed_attempts": 36, "basis": "retained receipt inspection; independent archive recount then incomplete"},
+    "E4": {"projection_identity_checks": 86, "numerical_checks": 48, "supported_numerical_cases": 5, "unsupported_cases": 1, "basis": "retained receipt inspection; saved-matrix recomputation then incomplete"},
+    "E5": {"families": 8, "questions": 26, "critical_questions": 17, "reader_sessions": 3, "correct_exposures": 78, "planned_exposures": 78, "critical_misreads": 0, "critical_exposures": 51, "ceiling_family_condition_cells": 24, "image_attestations": 16, "non_null_confidence_values": 0, "distinct_adjudicator_identity_established": false, "basis": "retained receipts plus one prior aggregate-only deterministic score replay; full JSON parity then incomplete"}
+  },
+  "prior_verification_completed": {
+    "E5_method_hashes": 8,
+    "E5_existing_scorer_replay_exit_code": 0,
+    "E5_existing_scorer_stdout_sha256": "e7163676d45ac7e399fca2debfd32383aaf3c1cdcb654b58466dfed6682de0e7",
+    "fixed_public_C_files_read": 13,
+    "public_C_E5_metadata_copies_hash_and_size_passed": 8
+  },
+  "incomplete_at_halt": [
+    "Whole current manifest and ZIP-member hash audit",
+    "Independent E3 raw-receipt and CSV recount",
+    "E4 saved-matrix recomputation",
+    "Full E5 primary JSON parity",
+    "Derived E5 output regeneration",
+    "Final source status recheck",
+    "Persisted final report and raw local logs"
+  ],
+  "prior_failures_and_limits": [
+    {"event": "Research checkout did not contain evaluation/pedigree at attempted path", "reported_exit_code": 2, "exact_command_recovered": false},
+    {"event": "Prior log 006 encountered ENOSPC", "exact_command_recovered": false},
+    {"event": "Attempt to write verify_receipts.py failed; script was not executed", "exact_command_recovered": false},
+    {"event": "Execution recovery later returned 502 / timed out; user explicitly stopped retries", "exact_command_recovered": false},
+    {"event": "Prior raw sidecar/log files under /home or /tmp were lost in reset", "exact_command_recovered": false}
+  ],
+  "historical_remote_observation": {
+    "C_fixed_commit_readable": "638fa439b3e2af54dd68bda87558e9ecea2af436",
+    "then_unavailable_commit_fetches": ["a572f2e51c6583ac6f23a4980ad5d43857d1dbfc", "08ba6a0648cd60f0b0b126b30b7183be92c7b266", "24f67bab3bdcdf67d0d967092fb920d86ff1c02e"],
+    "qualification": "Historical observations only. D has since reported preservation at 50e0cbdb1a0530d054480a71826d1701d2deb1af; the old access failures are not a claim about current accessibility."
+  },
+  "claims_not_established": [
+    "Completion or acceptance of E1-E5 / the whole programme",
+    "Expanded C comparator execution or admitted holdouts",
+    "Distinct named E5 adjudicator session/model",
+    "Three independent blinded scoring-agent submissions proven by the three readers plus one deterministic scorer",
+    "Independent image tool trace, complete blinding adherence or complete cross-corpus exclusion",
+    "Human usability, clinical validity, standards certification, superiority or equivalence"
+  ]
+}

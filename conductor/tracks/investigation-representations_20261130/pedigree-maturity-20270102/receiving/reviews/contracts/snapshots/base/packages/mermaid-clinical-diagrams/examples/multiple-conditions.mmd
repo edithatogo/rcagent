@@ -1,0 +1,33 @@
+pedigree-beta
+data synthetic
+id CONDITIONS
+title "[Original synthetic family] CONDITIONS"
+accTitle "Original synthetic pedigree: multiple-conditions"
+%% Original synthetic example; no patient information.
+source S "[Original synthetic source]"
+condition C1 "[Condition C1]" source=S
+condition C2 "[Condition C2]" source=S
+condition C3 "[Condition C3]" source=S
+condition C4 "[Condition C4]" source=S
+shadeConditions C1,C2,C3,C4
+person SQUARE "[Person SQUARE]" symbol=square source=S
+finding F0A SQUARE "[Reported condition one]" status=present condition=C1 carrier=carrier clinical=symptomatic source=S
+finding F0B SQUARE "[Reported condition two]" status=present condition=C2 carrier=non-carrier clinical=presymptomatic source=S
+finding F0C SQUARE "[Reported condition three]" status=uncertain condition=C3 source=S
+molecular M0 SQUARE "[Reported molecular result]" status=reported gene="SYNTHETIC1" variant="c.1A>G" zygosity="heterozygous" interpretation="[Supplied interpretation]" condition=C1 source=S
+person CIRCLE "[Person CIRCLE]" symbol=circle source=S
+finding F1A CIRCLE "[Reported condition one]" status=present condition=C1 carrier=carrier clinical=symptomatic source=S
+finding F1B CIRCLE "[Reported condition two]" status=present condition=C2 carrier=non-carrier clinical=presymptomatic source=S
+finding F1C CIRCLE "[Reported condition three]" status=unknown condition=C3 source=S
+molecular M1 CIRCLE "[Reported molecular result]" status=reported gene="SYNTHETIC1" variant="c.1A>G" zygosity="heterozygous" interpretation="[Supplied interpretation]" condition=C1 source=S
+person DIAMOND "[Person DIAMOND]" symbol=diamond source=S
+finding F2A DIAMOND "[Reported condition one]" status=present condition=C1 carrier=carrier clinical=symptomatic source=S
+finding F2B DIAMOND "[Reported condition two]" status=present condition=C2 carrier=non-carrier clinical=presymptomatic source=S
+finding F2C DIAMOND "[Reported condition three]" status=uncertain condition=C3 source=S
+molecular M2 DIAMOND "[Reported molecular result]" status=reported gene="SYNTHETIC1" variant="c.1A>G" zygosity="heterozygous" interpretation="[Supplied interpretation]" condition=C1 source=S
+person TRIANGLE "[Person TRIANGLE]" symbol=diamond source=S
+pregnancy TRIANGLE status=spontaneous-loss source=S
+finding F3A TRIANGLE "[Reported condition one]" status=present condition=C1 carrier=carrier clinical=symptomatic source=S
+finding F3B TRIANGLE "[Reported condition two]" status=present condition=C2 carrier=non-carrier clinical=presymptomatic source=S
+finding F3C TRIANGLE "[Reported condition three]" status=unknown condition=C3 source=S
+molecular M3 TRIANGLE "[Reported molecular result]" status=reported gene="SYNTHETIC1" variant="c.1A>G" zygosity="heterozygous" interpretation="[Supplied interpretation]" condition=C1 source=S

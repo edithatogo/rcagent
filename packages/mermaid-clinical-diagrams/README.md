@@ -1,12 +1,15 @@
 # Mermaid clinical pedigree diagrams
 
-`@rcagent/mermaid-clinical-diagrams` 0.3.2 supplies `pedigree-beta` through the
+`@rcagent/mermaid-clinical-diagrams` 0.4.0 supplies `pedigree-beta` through the
 native **Mermaid/core 13.0.0 stateless plugin interface**. Text and canonical JSON
 feed the same validator, relationship layout, original SVG geometry and complete
 textual reading alternative. Existing 0.1/0.2 JSON remains supported under its
 original versioned field contracts. The current canonical data schema is 0.3.0;
-package 0.3.2 adds installed-artifact verification and preparation for interpretation
-review. The earlier loss-receipt and age-annotation repairs remain included.
+package 0.4.0 adds versioned conformance diagnostics, explicit analytical
+projection and native context repairs. This source is an implementation candidate;
+its version does not establish release qualification. The exact historical 0.3.2
+distribution assets remain frozen. The earlier installed-artifact checks,
+interpretation preparation, loss-receipt and age-annotation repairs remain included.
 
 The source baseline is NSGC pedigree nomenclature **2008**, its **2022 revision**
 and **2025 correction**. The [symbol profile](docs/symbol-profile.md) distinguishes
@@ -27,6 +30,8 @@ data-preservation package; it performs no inheritance, kinship or risk calculati
   and infertility annotations. Dates and biological roles are never calculated.
 - Canonical JSON round trips, PLINK `.fam` and Phenopackets v2 Pedigree exchange
   with explicit mappings and field-specific loss reports.
+- Bounded source conformance and separately assumed autosomal parent-row projection,
+  preserving unsupported, uncertain and lost information explicitly.
 - Default/dark rendering, Unicode labels, accessible descriptions and complete
   canonical-source metadata. No external artwork or network retrieval is used.
 
@@ -69,6 +74,9 @@ pedigree-beta
 
 See the [grammar and model contract](docs/pedigree-v0.md) for all declarations,
 required source references, validation, compatibility and resource bounds.
+The [normative application profile](docs/normative-profile-v1.md) distinguishes
+clinical semantics, notation, syntax, layout and presentation. Its specification
+version 1.0.0 is separate from the software beta and canonical schema 0.3.0.
 
 ## Native Mermaid and direct APIs
 

@@ -1,0 +1,32 @@
+TAP version 13
+# Subtest: native literal spacing keeps the SVG policy for repeated and wrap-edge spaces
+not ok 1 - native literal spacing keeps the SVG policy for repeated and wrap-edge spaces
+  ---
+  duration_ms: 805.916893
+  type: 'test'
+  location: '/tmp/pedigree-e2-mutation-2ad9753960bb/attempt-1/M12/isolated-package/test/integration.test.mjs:73:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    The expression evaluated to a falsy value:
+    
+      assert.ok(labels.every(element => element.getAttributeNS('http://www.w3.org/XML/1998/namespace', 'space') === 'preserve'))
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    TestContext.<anonymous> (file:///tmp/pedigree-e2-mutation-2ad9753960bb/attempt-1/M12/isolated-package/test/integration.test.mjs:81:10)
+    async Test.run (node:internal/test_runner/test:1439:7)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3)
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 0
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 5748.060241
