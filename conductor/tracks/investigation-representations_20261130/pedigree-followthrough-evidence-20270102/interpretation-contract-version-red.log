@@ -1,0 +1,72 @@
+▶ interpretation companion contract binds independent handlers and authority states
+  ✖ missing contract version (3.563459ms)
+  ✖ unsupported contract version (1.171689ms)
+  ✔ missing requirement (3.701228ms)
+  ✔ duplicate requirement (1.077004ms)
+  ✔ unbound requirement (1.934617ms)
+  ✔ promoted clinical state (1.710236ms)
+  ✔ fabricated reader state (1.486606ms)
+  ✔ promoted deployment state (1.159831ms)
+✖ interpretation companion contract binds independent handlers and authority states (441.752248ms)
+▶ PED-REVIEW-001
+  ✔ missing case (0.74419ms)
+  ✔ duplicate case (0.971454ms)
+  ✔ duplicate question (1.000068ms)
+  ✔ duplicate choice (1.017695ms)
+  ✔ inline answer (0.720143ms)
+  ✔ clinical declaration (1.04094ms)
+  ✔ missing reading (3.628797ms)
+  ✔ duplicate reading (6.145628ms)
+  ✔ unbound reading (10.255767ms)
+  ✔ unknown choice (7.486153ms)
+✔ PED-REVIEW-001 (49.898846ms)
+✔ PED-REVIEW-002 (911.650727ms)
+✔ PED-REVIEW-003 (4.271744ms)
+✔ PED-REVIEW-004 (1544.488017ms)
+ℹ tests 23
+ℹ suites 0
+ℹ pass 20
+ℹ fail 3
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 5461.618643
+
+✖ failing tests:
+
+test at test/interpretation-review.test.mjs:237:14
+✖ missing contract version (3.563459ms)
+  AssertionError [ERR_ASSERTION]: Missing expected exception (AssertionError).
+      at TestContext.<anonymous> (file:///workspace/scratch/32465a5b8472/rcagent-pedigree-followthrough-20270102/packages/mermaid-clinical-diagrams/test/interpretation-review.test.mjs:239:12)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+      at Test.start (node:internal/test_runner/test:1292:17)
+      at TestContext.test (node:internal/test_runner/test:407:20)
+      at TestContext.<anonymous> (file:///workspace/scratch/32465a5b8472/rcagent-pedigree-followthrough-20270102/packages/mermaid-clinical-diagrams/test/interpretation-review.test.mjs:237:14)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    operator: 'throws',
+    diff: 'simple'
+  }
+
+test at test/interpretation-review.test.mjs:237:14
+✖ unsupported contract version (1.171689ms)
+  AssertionError [ERR_ASSERTION]: Missing expected exception (AssertionError).
+      at TestContext.<anonymous> (file:///workspace/scratch/32465a5b8472/rcagent-pedigree-followthrough-20270102/packages/mermaid-clinical-diagrams/test/interpretation-review.test.mjs:239:12)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+      at Test.start (node:internal/test_runner/test:1292:17)
+      at TestContext.test (node:internal/test_runner/test:407:20)
+      at TestContext.<anonymous> (file:///workspace/scratch/32465a5b8472/rcagent-pedigree-followthrough-20270102/packages/mermaid-clinical-diagrams/test/interpretation-review.test.mjs:237:14)
+      at async Test.run (node:internal/test_runner/test:1439:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    operator: 'throws',
+    diff: 'simple'
+  }

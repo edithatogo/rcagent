@@ -1,0 +1,504 @@
+{
+  "schema_version": 1,
+  "status": "local_software_gates_passed_hosted_and_receiving_pending",
+  "client_date": "2027-01-02",
+  "date_basis": "Australia/Brisbane",
+  "baseline_commit": "a3a3da25ccfc9b2c3b10b8c3e7d925d1856e795a",
+  "implementation_version": "0.3.2",
+  "canonical_schema_version": "0.3.0",
+  "node": {
+    "tests": 477,
+    "passed": 477,
+    "failed": 0,
+    "skipped": 0,
+    "cancelled": 0,
+    "todo": 0,
+    "coverage": {
+      "lines": 99.75,
+      "branches": 98.56,
+      "functions": 98.74
+    },
+    "floors": {
+      "lines": 90,
+      "branches": 85,
+      "functions": 95
+    }
+  },
+  "contracts": {
+    "production_requirements": 15,
+    "production_checks": 64,
+    "distribution_requirements": 5,
+    "distribution_checks": 29,
+    "review_requirements": 4,
+    "review_checks": 23
+  },
+  "strict_types": "passed",
+  "native_render": {
+    "examples": 12,
+    "svgs": 24,
+    "warnings": 0,
+    "source_digest": "268537af23148315a127134d50e1e23191e038fa2a64d3da22f134ac460a04e1"
+  },
+  "distribution": {
+    "status": "passed",
+    "artifact": "rcagent-mermaid-clinical-diagrams-0.3.2.tgz",
+    "bytes": 83398,
+    "sha256": "0c113c929edd452919e161ca636b2204f9eb54e199707cd735f5f77ba2c74763",
+    "integrity": "sha512-BH991nHP4HL4iiRRupvHC90bjcvSceI9CA2z/1EfTXy/Qg80Q74z1j74CPNZ14lV6rE9yQv3d4NhHwu5HEgtBw==",
+    "source_digest": "7c0dbe3fae4c409f173273a1641d4502628a0dc6ce866d25eb828b5151d6fa51",
+    "commands": 9,
+    "installed_version": "0.3.2",
+    "offline": true
+  },
+  "interpretation": {
+    "status": "prepared",
+    "cases": 8,
+    "questions": 26,
+    "svgs": 16,
+    "warnings": 0,
+    "source_digest": "9e7be6c86b0c09dd5efb416603c7a454fc603a2f0bdb3b173491a6eb50954a0b",
+    "reader_observations": "none_collected"
+  },
+  "browser": {
+    "local_execution": "not_run_hosted_only",
+    "expected_cases": 183,
+    "qualification": "pending_actual_hosted_execution"
+  },
+  "authority": {
+    "clinical_validation": "not_performed",
+    "patient_data_use": "not_authorised_by_software",
+    "registry_publication": "not_performed",
+    "upstream_acceptance": "not_established",
+    "upstream_8839": "paused_vetting_needs_human_D965"
+  },
+  "source": {
+    "algorithm": "sha256",
+    "scope": "package source, tests, docs, workflow and agentic skill; evidence and Git ancestry separately recorded",
+    "files": [
+      {
+        "path": ".github/workflows/mermaid-diagrams.yml",
+        "bytes": 6465,
+        "sha256": "a3adf5d0695017eece1627dce7b1f5664f1005181906aae732598a6def681ce5"
+      },
+      {
+        "path": "packages/mermaid-clinical-diagrams/.gitignore",
+        "bytes": 58,
+        "sha256": "d913020fb74ee9989d5a7bd550e68de713e7d8dc33e92418b733d08de50c85cd"
+      },
+      {
+        "path": "packages/mermaid-clinical-diagrams/LICENSE",
+        "bytes": 11358,
+        "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+      },
+      {
+        "path": "packages/mermaid-clinical-diagrams/README.md",
+        "bytes": 8641,
+        "sha256": "e3b598b58e8015a714e21a4d931764ad617e0e4b21dd0b04a9b172acf821c17e"
+      },
+      {
+        "path": "packages/mermaid-clinical-diagrams/contract.json",
+        "bytes": 14027,
+        "sha256": "8556ef0e439a6be80c7cbf164f65d16c069c87b8a1daba960a2e27da93278996"
+      },
+      {
+        "path": "packages/mermaid-clinical-diagrams/distribution-contract.json",
+        "bytes": 3090,
+        "sha256": "0505d807c79d6f179fd4dd3e3b5160747eabcc59203995e51cabd3359af985bf"
+      },
+      {
+        "path": "packages/mermaid-clinical-diagrams/docs/clinical-interpretation-exercise.md",
+        "bytes": 10120,
+        "sha256": "090906f1ea4f16d2d55f346713ee72ab9c90e63ffb6d165b7ab6ffea1ef4eb4d"
+      },
+      {
+        "path": "packages/mermaid-clinical-diagrams/docs/contract-testing.md",
+        "bytes": 6350,
+        "sha256": "1a585c22b604280a4068be26d192ab5371f98545a165096ccb833a927cd12a25"
+      },
+      {
+        "path": "packages/mermaid-clinical-diagrams/docs/distribution.md",
+        "bytes": 6616,
+        "sha256": "99337cc4e1bea1993b19d7bc65b5841e83a3a40e57d683ff97d9ce35fd186393"
+      },
+      {
+        "path": "packages/mermaid-clinical-diagrams/docs/interchange-and-admission.md",
+        "bytes": 6495,
+        "sha256": "20a3acdc4902c013bb7e7b20a9b65250709c23811e1b0aa810429b1bfc106baa"
+      },
+      {
+        "path": "packages/mermaid-clinical-diagrams/docs/pedigree-v0.md",
+        "bytes": 13464,
+        "sha256": "3c99f3e8f492a9342ade27d2c33464f18fcab8cebef3e65881d721e6fe3bf23a"
+      },
+      {
+        "path": "packages/mermaid-clinical-diagrams/docs/symbol-profile.md",
+        "bytes": 5717,
+        "sha256": "6d11187027eb2c106757f6158ab16856426010bb0fa7172e156749454fe09467"
+      },
+      {
+        "path": "packages/mermaid-clinical-diagrams/docs/upstream-proposal.md",
+        "bytes": 5952,
+        "sha256": "fb50b5927e9febca007ed4a35b464fd6061baf1a1ecb71e8e7d6f01c6c62e0ee"
+      },
+      {
+        "path": "packages/mermaid-clinical-diagrams/examples/adoption-and-fostering.mmd",
+        "bytes": 1230,
+        "sha256": "fd164198af61f00222793c20342a8251a9116cdefe83e4256ebe02e7a8165648"
+      },
+      {
+        "path": "packages/mermaid-clinical-diagrams/examples/alternative-parentage.mmd",
+        "bytes": 616,
+        "sha256": "58e5794305658a67d04366f47ad2c207d7a008c2028c71bdac1d4e2e8a22d957"
+      },
+      {
+        "path": "packages/mermaid-clinical-diagrams/examples/assisted-reproduction.mmd",
+        "bytes": 1165,
+        "sha256": "eccd77e42c1d38b8097448dff83da80ae0f52e430d7e3e439bb77a9294ad0cc0"
+      },
+      {
+        "path": "packages/mermaid-clinical-diagrams/examples/basic.mmd",
+        "bytes": 1139,
+        "sha256": "07cf5aa64c2740f4a7290a20ba28dde71628d01eaf44a7cc095053394a153607"
+      },
+      {
+        "path": "packages/mermaid-clinical-diagrams/examples/consanguinity.mmd",
+        "bytes": 1645,
+        "sha256": "f41d64e0bce5c2754e37830796b89b512ee9a371b4471caea78a6c979b0c5f8b"
+      },
+      {
+        "path": "packages/mermaid-clinical-diagrams/examples/long-labels.mmd",
+        "bytes": 1030,
+        "sha256": "033d137b7524cd44723af7fae32122f21e06ba95a6debe791543f8aace5de790"
+      },
+      {
+        "path": "packages/mermaid-clinical-diagrams/examples/multiple-births.mmd",
+        "bytes": 2462,
+        "sha256": "0a2ae12c713e1b2854d66166f111e06930980e9c751d1466aadbc3d6af772989"
+      },
+      {
+        "path": "packages/mermaid-clinical-diagrams/examples/multiple-conditions.mmd",
+        "bytes": 2812,
+        "sha256": "ff24fc175051e7b788252f1ddc516e6a3f5363f461f2e267bc66635bc926b382"
+      },
+      {
+        "path": "packages/mermaid-clinical-diagrams/examples/multiple-unions.mmd",
+        "bytes": 1041,
+        "sha256": "b4afdf4c69f868ef9beeac8f03571e984897a8d570b43639a5187d54ccfe83bf"
+      },
+      {
+        "path": "packages/mermaid-clinical-diagrams/examples/pregnancy-outcomes.mmd",
+        "bytes": 2173,
+        "sha256": "c3848fbb74c2727c0ff7bd0cd0b6af363075d1689b14d6a34474eb8425e71684"
+      },
+      {
+        "path": "packages/mermaid-clinical-diagrams/examples/relationship-history.mmd",
+        "bytes": 1324,
+        "sha256": "356c1af7ac75a9348928663c381e884833f1ea5a0ea3bb29d115951f05a9573e"
+      },
+      {
+        "path": "packages/mermaid-clinical-diagrams/examples/unknown-parent.mmd",
+        "bytes": 800,
+        "sha256": "ab2d1078c1dab32194aba9c09072ccc551a66665d8ba1afe79983c9229673076"
+      },
+      {
+        "path": "packages/mermaid-clinical-diagrams/index.d.ts",
+        "bytes": 9524,
+        "sha256": "964833a3cfefbac460f78dba84268ea896dfb3b4ffc06edc46af59ebe06c3174"
+      },
+      {
+        "path": "packages/mermaid-clinical-diagrams/package-lock.json",
+        "bytes": 63240,
+        "sha256": "b54a90033efc5b007888a50d38fe7e87fc971405810e5edae8ac37a4ca4a48be"
+      },
+      {
+        "path": "packages/mermaid-clinical-diagrams/package.json",
+        "bytes": 2252,
+        "sha256": "8ccf3dde697f8cadf6821f22b0073d060332c52e6a73f87f98e4aa5432ea8bb9"
+      },
+      {
+        "path": "packages/mermaid-clinical-diagrams/playwright.config.mjs",
+        "bytes": 1063,
+        "sha256": "5a8eeb436064ed9a0544d57d46bda00644d4f435f2c7d939a877c2711cf849ae"
+      },
+      {
+        "path": "packages/mermaid-clinical-diagrams/qualification/expected-readings.json",
+        "bytes": 5652,
+        "sha256": "f74c25300e3fe048693ec7e2e28665c77a634019805d0f10c2ad875f48d40e25"
+      },
+      {
+        "path": "packages/mermaid-clinical-diagrams/qualification/interpretation-cases.json",
+        "bytes": 20890,
+        "sha256": "515d514de80e8b8e5ed33b455c24e533518b4b5c643cb9cd03dbfb745f553955"
+      },
+      {
+        "path": "packages/mermaid-clinical-diagrams/qualification/interpretation-contract.json",
+        "bytes": 2368,
+        "sha256": "e166288d02a8511860f5101b97dec211bf6df1c9c0bce7a1c253900d91535e13"
+      },
+      {
+        "path": "packages/mermaid-clinical-diagrams/schema/pedigree.schema.json",
+        "bytes": 21582,
+        "sha256": "f74590a903b0f1c392d4a65b617304d1237523f33e8a5573bfb3d6fa70a73eef"
+      },
+      {
+        "path": "packages/mermaid-clinical-diagrams/scripts/browser-build.mjs",
+        "bytes": 975,
+        "sha256": "2459a9a4552486af3011fa0d8e222b8c59b94a84d9bf7cfb705e7a248828d5ef"
+      },
+      {
+        "path": "packages/mermaid-clinical-diagrams/scripts/browser-entry.mjs",
+        "bytes": 3832,
+        "sha256": "a2ec1f3104e49eea78431f6c0bcebbc93b27ef36f80243b2a96da69a2dcd0d88"
+      },
+      {
+        "path": "packages/mermaid-clinical-diagrams/scripts/browser-server.mjs",
+        "bytes": 5066,
+        "sha256": "03bfa1cec9c089b6fb9ad02bd259891fd1000ea7d07793fb16096e2176bdacd1"
+      },
+      {
+        "path": "packages/mermaid-clinical-diagrams/scripts/prepare-interpretation-review.mjs",
+        "bytes": 12764,
+        "sha256": "d91026b9dd659708ba11bc6a28cc695a38bd17c23225b6a89075dcbf97dec27e"
+      },
+      {
+        "path": "packages/mermaid-clinical-diagrams/scripts/render-examples.mjs",
+        "bytes": 6028,
+        "sha256": "a4994f6c1505cf4ca2621a567b67001c15731b215e2a480322e29bdd623c9833"
+      },
+      {
+        "path": "packages/mermaid-clinical-diagrams/scripts/render.mjs",
+        "bytes": 1045,
+        "sha256": "f839861bdc9eff9e37e820ef699f76e1d844e8bcaaaaa17e9d3ff3384cd3d8ea"
+      },
+      {
+        "path": "packages/mermaid-clinical-diagrams/scripts/verify-package.mjs",
+        "bytes": 15650,
+        "sha256": "ef9bbbc51c89b2b7a1876ba1ad21f8bd4219b07059c8e35515d4dd8e7035f6c9"
+      },
+      {
+        "path": "packages/mermaid-clinical-diagrams/src/admission.mjs",
+        "bytes": 2254,
+        "sha256": "a16677e5baa0fd056b6f8c498a7d41c6f2133bb2b81fb587a76009b184da6281"
+      },
+      {
+        "path": "packages/mermaid-clinical-diagrams/src/annotations.mjs",
+        "bytes": 11748,
+        "sha256": "0fe890a6df86fb9396fb6f90c0919f778a1c27c398afd5a39fce1e2f5403e9d9"
+      },
+      {
+        "path": "packages/mermaid-clinical-diagrams/src/detector.mjs",
+        "bytes": 173,
+        "sha256": "37c3048e977008cb4eda50d01793ec69f13575f5ca984b7f0e8a3c171f2ab0f7"
+      },
+      {
+        "path": "packages/mermaid-clinical-diagrams/src/glyphs.mjs",
+        "bytes": 6041,
+        "sha256": "a23c085a525c9f4c1936c37d662ddbf002b65b0516d8247d41b4cbd79d997b3e"
+      },
+      {
+        "path": "packages/mermaid-clinical-diagrams/src/index.mjs",
+        "bytes": 564,
+        "sha256": "b2aa51f10ab6de0cca7d5aa214cfd01519381e9dd2e803d962a3130526711db3"
+      },
+      {
+        "path": "packages/mermaid-clinical-diagrams/src/integration.mjs",
+        "bytes": 2476,
+        "sha256": "1b7dddd94a0860f728f33fcd62ccd95aea64db923d2b32cdb3e5c1d0cda63f69"
+      },
+      {
+        "path": "packages/mermaid-clinical-diagrams/src/interchange.mjs",
+        "bytes": 18069,
+        "sha256": "81122f212f5ade766f363b3e299d6162875a8ff12292a558ac112ca2952e9580"
+      },
+      {
+        "path": "packages/mermaid-clinical-diagrams/src/layout.mjs",
+        "bytes": 28355,
+        "sha256": "e9c7ec3fb0b6fe7d0349506457c0e551c2acdbaa2b1034e6a04fe03ef3382b2b"
+      },
+      {
+        "path": "packages/mermaid-clinical-diagrams/src/parser.mjs",
+        "bytes": 19743,
+        "sha256": "8ae4c0e27ac9ee6e5a03bcf675e8573117cc524569a2bda8b1df57b60d82c4c2"
+      },
+      {
+        "path": "packages/mermaid-clinical-diagrams/src/pedigree.mjs",
+        "bytes": 27506,
+        "sha256": "14fb8b4b295a6a9485932c5c036c18b105719c98626a3851519149ec06f16ffc"
+      },
+      {
+        "path": "packages/mermaid-clinical-diagrams/src/renderer.mjs",
+        "bytes": 16415,
+        "sha256": "2b1ad753989a458ba04a922e42c9a492ac93a648a24e3131100f917f81701a94"
+      },
+      {
+        "path": "packages/mermaid-clinical-diagrams/src/standalone.mjs",
+        "bytes": 2078,
+        "sha256": "b373f8d2205733b8664ccded9db0443c6360c3bf5be9e70251810077e28484a6"
+      },
+      {
+        "path": "packages/mermaid-clinical-diagrams/test/admission.test.mjs",
+        "bytes": 13535,
+        "sha256": "c9181e6317bad305f0bff442179a372dafcf52c9f73fd72a3da40e516129bab1"
+      },
+      {
+        "path": "packages/mermaid-clinical-diagrams/test/browser/interpretation-review.spec.mjs",
+        "bytes": 3620,
+        "sha256": "2a0180c27086e444e1a80628f599cb2cefe77b993ceeef4470584475de9b146c"
+      },
+      {
+        "path": "packages/mermaid-clinical-diagrams/test/browser/pedigree-expanded.spec.mjs",
+        "bytes": 11760,
+        "sha256": "569102adbc20fb8a874a8b4174bc37639bd6b47740f20208af639223564770d0"
+      },
+      {
+        "path": "packages/mermaid-clinical-diagrams/test/browser/pedigree.spec.mjs",
+        "bytes": 11631,
+        "sha256": "12ea18102164f8504f656bde89d22137ea51d44deaf6b121c22b140134ac60b3"
+      },
+      {
+        "path": "packages/mermaid-clinical-diagrams/test/contract.test.mjs",
+        "bytes": 40552,
+        "sha256": "05fe8d2ef7fae8f76969eea4a9f36a71dfa592e711637e60124b62a3770cf9ac"
+      },
+      {
+        "path": "packages/mermaid-clinical-diagrams/test/domain-acceptance.test.mjs",
+        "bytes": 14415,
+        "sha256": "00420148e626bd5b2a777828e068a5a97973e45efd866d5578217bf3b8607542"
+      },
+      {
+        "path": "packages/mermaid-clinical-diagrams/test/domain-cases.mjs",
+        "bytes": 16001,
+        "sha256": "e4a56b028c9d79be439dd7f1aafb3977c0a883f97b32b804105b47a76d2cd9b5"
+      },
+      {
+        "path": "packages/mermaid-clinical-diagrams/test/expanded-domain-acceptance.test.mjs",
+        "bytes": 21738,
+        "sha256": "ff197a9f5e7e9350f1e356ccd09231992a4b9c6a465e383abfcb9de73e31c7f0"
+      },
+      {
+        "path": "packages/mermaid-clinical-diagrams/test/expanded-domain-cases.mjs",
+        "bytes": 8369,
+        "sha256": "45f1a7c8599c50720ba7c270323ed765ffbc79948a46fd8733ba967041743f62"
+      },
+      {
+        "path": "packages/mermaid-clinical-diagrams/test/extended-model.test.mjs",
+        "bytes": 27191,
+        "sha256": "16d5f02381195b77f61773189a8fe35c4e7d880e1333128a879cfcb5637ca593"
+      },
+      {
+        "path": "packages/mermaid-clinical-diagrams/test/fixtures/basic.json",
+        "bytes": 2230,
+        "sha256": "0effa5bddeefdac314ef014dfbe478c569f92d13b781c424e9dc1493023c108a"
+      },
+      {
+        "path": "packages/mermaid-clinical-diagrams/test/fixtures/consanguinity.json",
+        "bytes": 4432,
+        "sha256": "9623fc9c6a1ba39ffe4ff1d4759af0a6c555ae4a273eeb8ff599b3c4bae37ce6"
+      },
+      {
+        "path": "packages/mermaid-clinical-diagrams/test/fixtures/directed-cycle.json",
+        "bytes": 1352,
+        "sha256": "745e75845866d2f9a71a5ad3a2174f1c9599807f6d1db2c6fbb5ebfa9cf70961"
+      },
+      {
+        "path": "packages/mermaid-clinical-diagrams/test/fixtures/duplicate-id.json",
+        "bytes": 672,
+        "sha256": "68050612fc9dd54182fa36a834df3d156e1b5951e4615cae45b0d88767c63a9d"
+      },
+      {
+        "path": "packages/mermaid-clinical-diagrams/test/fixtures/expectations.json",
+        "bytes": 1131,
+        "sha256": "3eae5abcc9f7e2297f70d37b042902a323e5a339c8db42f5002f3ebaafb18668"
+      },
+      {
+        "path": "packages/mermaid-clinical-diagrams/test/fixtures/explicit-unknowns.json",
+        "bytes": 1364,
+        "sha256": "bfe3ab145a3b2f2ac85f0c50380cd53b85c4d6496a4c0c08d9ca249420d7fd0e"
+      },
+      {
+        "path": "packages/mermaid-clinical-diagrams/test/fixtures/multiple-unions.json",
+        "bytes": 2216,
+        "sha256": "4251e2cdf313caa7626f035ba9b9c8a2889d40c336e183ac28fa52ac331f65d2"
+      },
+      {
+        "path": "packages/mermaid-clinical-diagrams/test/fixtures/packed-consumer.mjs",
+        "bytes": 2916,
+        "sha256": "7b0f606192628fb24af06245d3db7e9c99f969b6f2da1a4b40b18001a6c31104"
+      },
+      {
+        "path": "packages/mermaid-clinical-diagrams/test/fixtures/production-basic.mmd",
+        "bytes": 1139,
+        "sha256": "07cf5aa64c2740f4a7290a20ba28dde71628d01eaf44a7cc095053394a153607"
+      },
+      {
+        "path": "packages/mermaid-clinical-diagrams/test/fixtures/unknown-field.json",
+        "bytes": 588,
+        "sha256": "9c4caaee6706b334ff7860c442d8428ecd5ad0212c47fb2b4d74cdd1bfed2122"
+      },
+      {
+        "path": "packages/mermaid-clinical-diagrams/test/fixtures/unknown-reference.json",
+        "bytes": 726,
+        "sha256": "c66867922ad942aee50db7d9c7f11bb6e9727a36784c9c8afd14eb03540dfc35"
+      },
+      {
+        "path": "packages/mermaid-clinical-diagrams/test/integration.test.mjs",
+        "bytes": 9184,
+        "sha256": "c47cc12de944543c361983746df585460783a1ef9b9848e24968503ff9e5b315"
+      },
+      {
+        "path": "packages/mermaid-clinical-diagrams/test/interchange.test.mjs",
+        "bytes": 26678,
+        "sha256": "5807594461ad9ff80596f94b142353ba0a74d9525c5d5d5d96c07c6c86b20ad7"
+      },
+      {
+        "path": "packages/mermaid-clinical-diagrams/test/interpretation-review.test.mjs",
+        "bytes": 17694,
+        "sha256": "7944dfea41d803a87f0aa94e2439d0b3976345af423ec1aa1e6cfa76c024e04f"
+      },
+      {
+        "path": "packages/mermaid-clinical-diagrams/test/layout.test.mjs",
+        "bytes": 4563,
+        "sha256": "52008336cf55dae736d13c9d938927ac84feddddfb83e8c5568a0321a083c28b"
+      },
+      {
+        "path": "packages/mermaid-clinical-diagrams/test/packaged-consumer.test.mjs",
+        "bytes": 7382,
+        "sha256": "c6c2b702a215af7c437efcbd5aa3524fb0894c71ab55eefc36fa148fae744b64"
+      },
+      {
+        "path": "packages/mermaid-clinical-diagrams/test/parser.test.mjs",
+        "bytes": 14165,
+        "sha256": "e1dfe1466bf0ef06eb966fb7597ee84abfec1cf0408166ee46d03fed131b2fcd"
+      },
+      {
+        "path": "packages/mermaid-clinical-diagrams/test/pedigree.test.mjs",
+        "bytes": 14564,
+        "sha256": "eeb5e9f03af28c83cf7ba30796600060f8927e54d105731506a83dae9d358dfb"
+      },
+      {
+        "path": "packages/mermaid-clinical-diagrams/test/render-examples.test.mjs",
+        "bytes": 4743,
+        "sha256": "8887bfb4f5c050774af1c011de9f8333754ebd47b395a67e3e17fa8462d30c9d"
+      },
+      {
+        "path": "packages/mermaid-clinical-diagrams/test/types/consumer.mts",
+        "bytes": 12687,
+        "sha256": "4f7f0e03acd5fa49290f2f0a9f6d3208a235097d55d2aecbecfe7ef820c67826"
+      },
+      {
+        "path": "skills/mermaid-diagram-synthesizer/SKILL.md",
+        "bytes": 16238,
+        "sha256": "34fe33afae53287f1bbbb59710bb1d0668d0ff5d668d2c44383be66d545f7305"
+      }
+    ],
+    "digest": "1939a0338507575ca09177d9414e4cf9635d0d3047e5c72a6ca2e1132ff4711a"
+  },
+  "contract_review_regression": {
+    "case": "interpretation contract missing/changed schema version",
+    "red_log": "interpretation-contract-version-red.log",
+    "red_tests": 23,
+    "red_passed": 20,
+    "red_failed": 3,
+    "explanation": "two newly asserted drift rejections and their containing parent failed before version guard; final full suite passed"
+  }
+}

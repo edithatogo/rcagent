@@ -28,6 +28,19 @@ workers, execute studies or close tracks.
 
 ## Current issue reconciliation
 
+### Pedigree distribution and review follow-through — 2 January 2027
+
+[PR #380](https://github.com/edithatogo/rcagent/pull/380) received package 0.3.1
+at `a3a3da25ccfc9b2c3b10b8c3e7d925d1856e795a`, including the 15-requirement,
+21-capability contract and completed hosted qualification. The current
+[bounded follow-through](./tracks/investigation-representations_20261130/pedigree-followthrough-context-20270102.md)
+adds actual packed-consumer acceptance, a source-bound synthetic interpretation
+instrument and the specific upstream proposal route through Mermaid #1589.
+Its [receipt](./tracks/investigation-representations_20261130/pedigree-followthrough-20270102.md)
+separates implementation, execution and receiving from clinical observations,
+patient-data authority, registry publication and maintainer acceptance.
+The earlier implementation receipts below remain historical evidence.
+
 ### Pedigree 0.3 completion — 1 January 2027
 
 The remaining CM01.5 drawing scope is implemented in [PR #371](https://github.com/edithatogo/rcagent/pull/371):

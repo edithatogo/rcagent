@@ -1,5 +1,17 @@
 # Mermaid skill integration context
 
+## Current pedigree follow-through — 2 January 2027
+
+PR #380 received package 0.3.1 at `a3a3da25ccfc9b2c3b10b8c3e7d925d1856e795a`.
+The current instruction is to address the remaining gaps. Read the bounded
+[follow-through context](./pedigree-followthrough-context-20270102.md) first.
+The active increment adds actual packed-consumer qualification, a version-bound
+synthetic interpretation exercise and a specific upstream adoption proposal.
+Its source contracts and evidence do not create human clinical observations,
+patient-data permission, registry publication or upstream acceptance. Existing
+Conductor/BPMN/Bowtie/investigation workstreams retain their owners.
+
+
 ## Completed pedigree expansion — 1 January 2027
 
 The owner requested completion of CM01.5. Read the
