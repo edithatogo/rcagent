@@ -1,0 +1,58 @@
+python3 scripts/conductor-task.py --verify T01-03
+{
+  "schemaVersion": 1,
+  "taskId": "T01-03",
+  "taskDigest": "259648193bf4afbc0dcc7277f32753cab231731ce7d2a4e5a579b045fd477043",
+  "at": "2027-01-02T03:14:32.975797+00:00",
+  "status": "pass",
+  "inputs": {
+    "scripts/bootstrap-conductor.sh": "3679374d6d26428aff5bc33906358d33147f804d3255c71306fde2205fe0237d"
+  },
+  "reads": {
+    "scripts/bootstrap-conductor.sh": "3679374d6d26428aff5bc33906358d33147f804d3255c71306fde2205fe0237d",
+    "conductor/sources.md": "7676d7d8b411305973a21c2512048040ad293f9937aaba15fbacdb45fa62f81d",
+    "scripts/mermaid_source.py": "6ef312c6dc4a0d66e54c32ce320a768e9c830433fb91fcd69f2c3f2bed81db8f"
+  },
+  "outputs": {
+    "scripts/bootstrap-conductor.sh": "3679374d6d26428aff5bc33906358d33147f804d3255c71306fde2205fe0237d"
+  },
+  "testFirstRun": {
+    "argv": [
+      "bash",
+      "-n",
+      "scripts/bootstrap-conductor.sh"
+    ],
+    "exitCode": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  "commands": [
+    {
+      "argv": [
+        "bash",
+        "-n",
+        "scripts/bootstrap-conductor.sh"
+      ],
+      "exitCode": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-p",
+        "test_conductor_setup.py",
+        "-v"
+      ],
+      "exitCode": 0,
+      "stdout": "",
+      "stderr": "test_atomic_plan_cannot_be_marked_complete_with_open_tasks (test_conductor_setup.ConductorSetupTests.test_atomic_plan_cannot_be_marked_complete_with_open_tasks) ... ok\ntest_blocked_atomic_task_prevents_track_completion (test_conductor_setup.ConductorSetupTests.test_blocked_atomic_task_prevents_track_completion) ... ok\ntest_bootstrap_accepts_pinned_conductor_from_local_git_mirror (test_conductor_setup.ConductorSetupTests.test_bootstrap_accepts_pinned_conductor_from_local_git_mirror)\nThe registered URL must remain the trusted upstream, despite a local transport mirror. ... ok\ntest_bootstrap_invokes_installed_doctor_before_success (test_conductor_setup.ConductorSetupTests.test_bootstrap_invokes_installed_doctor_before_success)\nStandalone bootstrap must not report ready based on a partial bridge. ... ok\ntest_bootstrap_rejects_unversioned_mermaid_lookalike_without_git_init (test_conductor_setup.ConductorSetupTests.test_bootstrap_rejects_unversioned_mermaid_lookalike_without_git_init)\nA failed bootstrap must not turn an arbitrary directory into a repository. ... ok\ntest_completed_plan_requires_every_catalogued_task_exactly_once (test_conductor_setup.ConductorSetupTests.test_completed_plan_requires_every_catalogued_task_exactly_once) ... ok\ntest_incomplete_upstream_skills_cannot_partially_write_bridge (test_conductor_setup.ConductorSetupTests.test_incomplete_upstream_skills_cannot_partially_write_bridge) ... ok\ntest_installed_doctor_requires_clean_submodule (test_conductor_setup.ConductorSetupTests.test_installed_doctor_requires_clean_submodule) ... ok\ntest_installed_mode_fails_closed_when_submodule_is_missing (test_conductor_setup.ConductorSetupTests.test_installed_mode_fails_closed_when_submodule_is_missing) ... ok\ntest_installed_submodule_requires_real_gitlink_not_ordinary_directory (test_conductor_setup.ConductorSetupTests.test_installed_submodule_requires_real_gitlink_not_ordinary_directory)\nA copied plugin must not be accepted as an installed pinned submodule. ... ok\ntest_installed_submodule_requires_unique_pinned_modules_url (test_conductor_setup.ConductorSetupTests.test_installed_submodule_requires_unique_pinned_modules_url) ... ok\ntest_mermaid_source_preflight_requires_pin_and_real_git_ancestry (test_conductor_setup.ConductorSetupTests.test_mermaid_source_preflight_requires_pin_and_real_git_ancestry) ... ok\ntest_overlay_can_be_checked_without_a_conductor_installation (test_conductor_setup.ConductorSetupTests.test_overlay_can_be_checked_without_a_conductor_installation) ... ok\ntest_registry_parser_preserves_dynamic_track_statuses (test_conductor_setup.ConductorSetupTests.test_registry_parser_preserves_dynamic_track_statuses) ... ok\ntest_registry_parser_rejects_duplicate_dynamic_tracks (test_conductor_setup.ConductorSetupTests.test_registry_parser_rejects_duplicate_dynamic_tracks) ... ok\ntest_registry_uses_native_conductor_track_syntax (test_conductor_setup.ConductorSetupTests.test_registry_uses_native_conductor_track_syntax) ... ok\ntest_source_and_submodule_pins_match_track_metadata (test_conductor_setup.ConductorSetupTests.test_source_and_submodule_pins_match_track_metadata) ... ok\n\n----------------------------------------------------------------------\nRan 17 tests in 6.369s\n\nOK\n"
+    }
+  ],
+  "diagnostics": []
+}

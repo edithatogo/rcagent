@@ -1,0 +1,1809 @@
+{
+  "schemaVersion": 1,
+  "phase": "quality",
+  "attempt": 5,
+  "reports": [
+    {
+      "schemaVersion": 1,
+      "gate": "ast",
+      "status": "pass",
+      "startedAt": "2027-01-02T02:12:49.148Z",
+      "finishedAt": "2027-01-02T02:12:49.924Z",
+      "diagnostics": [],
+      "measurements": {
+        "diagramId": "carepath",
+        "checkedFiles": 18,
+        "scope": "structural anti-patterns; not a whole-program soundness proof",
+        "reportedGate": "diagram-ast"
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "gate": "grammar",
+      "status": "pass",
+      "startedAt": "2027-01-02T02:12:50.118Z",
+      "finishedAt": "2027-01-02T02:12:51.591Z",
+      "diagnostics": [],
+      "measurements": {
+        "diagramId": "carepath",
+        "tokenCount": 12,
+        "ruleCount": 5,
+        "coveredFeatures": [
+          "unicode",
+          "emoji",
+          "escaped-quotes",
+          "crlf",
+          "comments",
+          "accTitle",
+          "accDescr"
+        ],
+        "lexicalErrors": 3,
+        "syntacticErrors": 16,
+        "scope": "Chevrotain definition validation and concrete fixtures; no proof for unbounded input languages.",
+        "processTimeoutMs": 60000,
+        "adapterPath": "packages/mermaid/src/diagrams/carepath/validation/adapter.ts",
+        "adapterSha256": "cdda9209eaae426a92652bf41934c684a1353f47409ea8f108d6f4d7bd0875b9",
+        "reportedGate": "grammar"
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "gate": "fuzz",
+      "status": "pass",
+      "startedAt": "2027-01-02T02:12:51.698Z",
+      "finishedAt": "2027-01-02T02:13:04.478Z",
+      "diagnostics": [],
+      "measurements": {
+        "diagramId": "carepath",
+        "seed": 20261118,
+        "requiredCasesPerFamily": 1000,
+        "validCases": 1000,
+        "mutations": {
+          "accepted": 195,
+          "rejected": 805
+        },
+        "maxParseMsExclusive": 15,
+        "scope": "Finite deterministic property-based sampling, independent generated expectations, and round-trip invariants.",
+        "latencyMs": {
+          "count": 3209,
+          "maximum": 7.859522999999626,
+          "p50": 0.1431720000000496,
+          "p95": 0.6243819999999687,
+          "p99": 0.7892659999999978
+        },
+        "runtime": {
+          "node": "v24.24.0",
+          "platform": "linux",
+          "architecture": "x64"
+        },
+        "processTimeoutMs": 60000,
+        "adapterPath": "packages/mermaid/src/diagrams/carepath/validation/adapter.ts",
+        "adapterSha256": "cdda9209eaae426a92652bf41934c684a1353f47409ea8f108d6f4d7bd0875b9",
+        "reportedGate": "fuzz"
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "gate": "isolation",
+      "status": "pass",
+      "startedAt": "2027-01-02T02:13:04.583Z",
+      "finishedAt": "2027-01-02T02:13:06.005Z",
+      "diagnostics": [],
+      "measurements": {
+        "diagramId": "carepath",
+        "sequentialParses": 100,
+        "concurrentParses": 50,
+        "scope": "One V8 isolate with Promise.all scheduling; synchronous JavaScript calls remain serial, not parallel CPU execution.",
+        "clearedState": {
+          "accDescr": "",
+          "accTitle": "",
+          "edges": [],
+          "nodes": [],
+          "title": ""
+        },
+        "processTimeoutMs": 60000,
+        "adapterPath": "packages/mermaid/src/diagrams/carepath/validation/adapter.ts",
+        "adapterSha256": "cdda9209eaae426a92652bf41934c684a1353f47409ea8f108d6f4d7bd0875b9",
+        "reportedGate": "isolation"
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "gate": "config-types",
+      "status": "pass",
+      "startedAt": "2027-01-02T02:13:06.951Z",
+      "finishedAt": "2027-01-02T02:13:06.951Z",
+      "diagnostics": [],
+      "measurements": {
+        "exitCode": 0,
+        "stdout": "\n> mermaid@12.3.0 types:build-config /home/runner/work/mermaid/mermaid/packages/mermaid\n> node --import tsx scripts/create-types-from-json-schema.mts\n\nWriting typescript file to ./src/config.type.ts\n",
+        "stderr": "",
+        "timedOut": false
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "gate": "diagram-tests",
+      "status": "pass",
+      "startedAt": "2027-01-02T02:13:30.604Z",
+      "finishedAt": "2027-01-02T02:13:30.604Z",
+      "diagnostics": [],
+      "measurements": {
+        "exitCode": 0,
+        "stdout": "\n\u001b[1m\u001b[30m\u001b[46m RUN \u001b[49m\u001b[39m\u001b[22m \u001b[36mv4.1.12 \u001b[39m\u001b[90m/home/runner/work/mermaid/mermaid\u001b[39m\n\n \u001b[32m✓\u001b[39m packages/mermaid/src/diagrams/carepath/parser/carepath.received-parser.spec.ts \u001b[2m(\u001b[22m\u001b[2m49 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[32m 210\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m✓\u001b[39m packages/mermaid/src/diagrams/carepath/parser/carepath.parser.spec.ts \u001b[2m(\u001b[22m\u001b[2m42 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[32m 184\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m✓\u001b[39m packages/mermaid/src/diagrams/carepath/parser/carepath.received-chevrotain.spec.ts \u001b[2m(\u001b[22m\u001b[2m19 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[32m 180\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m✓\u001b[39m packages/mermaid/src/diagrams/carepath/carepathReceivedDiagram.spec.ts \u001b[2m(\u001b[22m\u001b[2m19 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[33m 637\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m✓\u001b[39m packages/mermaid/src/diagrams/carepath/parser/carepath.chevrotain.spec.ts \u001b[2m(\u001b[22m\u001b[2m19 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[32m 150\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m✓\u001b[39m packages/mermaid/src/diagrams/carepath/validation/carepath.manifest.spec.ts \u001b[2m(\u001b[22m\u001b[2m7 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[32m 299\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m✓\u001b[39m packages/mermaid/src/diagrams/carepath/carepathPublicApi.spec.ts \u001b[2m(\u001b[22m\u001b[2m17 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[33m 704\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m✓\u001b[39m packages/mermaid/src/diagrams/carepath/carepathReceivedRenderer.spec.ts \u001b[2m(\u001b[22m\u001b[2m116 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[33m 3003\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m✓\u001b[39m packages/mermaid/src/diagrams/carepath/parser/carepath.received-lexer.spec.ts \u001b[2m(\u001b[22m\u001b[2m20 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[32m 13\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m✓\u001b[39m packages/mermaid/src/diagrams/carepath/carepathRenderer.spec.ts \u001b[2m(\u001b[22m\u001b[2m3 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[32m 127\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m✓\u001b[39m packages/mermaid/src/diagrams/carepath/validation/carepath.validation.spec.ts \u001b[2m(\u001b[22m\u001b[2m46 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[33m 723\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m✓\u001b[39m packages/mermaid/src/diagrams/carepath/parser/carepath.beta.spec.ts \u001b[2m(\u001b[22m\u001b[2m16 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[32m 110\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m✓\u001b[39m packages/mermaid/src/diagrams/carepath/parser/carepath.lexer.spec.ts \u001b[2m(\u001b[22m\u001b[2m19 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[32m 14\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m✓\u001b[39m packages/mermaid/src/diagrams/carepath/carepathDetector.spec.ts \u001b[2m(\u001b[22m\u001b[2m30 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[32m 240\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m✓\u001b[39m packages/mermaid/src/diagrams/carepath/carepathLayout.spec.ts \u001b[2m(\u001b[22m\u001b[2m3 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[32m 31\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m✓\u001b[39m packages/mermaid/src/diagrams/carepath/carepathDb.spec.ts \u001b[2m(\u001b[22m\u001b[2m4 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[32m 13\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m✓\u001b[39m packages/mermaid/src/docs/.vitepress/betaDiagrams.spec.ts \u001b[2m(\u001b[22m\u001b[2m72 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[32m 14\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m✓\u001b[39m packages/mermaid/src/diagrams/carepath/carepathDiagram.spec.ts \u001b[2m(\u001b[22m\u001b[2m2 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[32m 12\u001b[2mms\u001b[22m\u001b[39m\n\n\u001b[2m Test Files \u001b[22m \u001b[1m\u001b[32m18 passed\u001b[39m\u001b[22m\u001b[90m (18)\u001b[39m\n\u001b[2m      Tests \u001b[22m \u001b[1m\u001b[32m503 passed\u001b[39m\u001b[22m\u001b[90m (503)\u001b[39m\n\u001b[2m   Start at \u001b[22m 02:13:22\n\u001b[2m   Duration \u001b[22m 7.87s\u001b[2m (transform 2.80s, setup 120ms, import 8.02s, tests 6.66s, environment 5.37s)\u001b[22m\n\n",
+        "stderr": "st/chunks/mermaid-layout-elk.core/chunk-OFGECZ6G.mjs' because it would overwrite input file.\u001b[39m\n\u001b[2m2:13:22 AM\u001b[22m \u001b[33m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[33m\u001b[2m(client)\u001b[22m\u001b[39m \u001b[33mwarning: @rollup/plugin-typescript TS5055: Cannot write file '/home/runner/work/mermaid/mermaid/packages/mermaid-layout-elk/dist/chunks/mermaid-layout-elk.core/elk-CM6JP7SO.mjs' because it would overwrite input file.\u001b[39m\n\u001b[2m2:13:22 AM\u001b[22m \u001b[33m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[33m\u001b[2m(client)\u001b[22m\u001b[39m \u001b[33mwarning: @rollup/plugin-typescript TS5055: Cannot write file '/home/runner/work/mermaid/mermaid/packages/mermaid-layout-elk/dist/chunks/mermaid-layout-elk.core/sizeCapture-QS7YHDES.mjs' because it would overwrite input file.\u001b[39m\n\u001b[2m2:13:22 AM\u001b[22m \u001b[33m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[33m\u001b[2m(client)\u001b[22m\u001b[39m \u001b[33mwarning: @rollup/plugin-typescript TS5055: Cannot write file '/home/runner/work/mermaid/mermaid/packages/mermaid-layout-elk/dist/mermaid-layout-elk.core.mjs' because it would overwrite input file.\u001b[39m\n\u001b[2m2:13:22 AM\u001b[22m \u001b[33m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[33m\u001b[2m(client)\u001b[22m\u001b[39m \u001b[33mwarning: @rollup/plugin-typescript TS5055: Cannot write file '/home/runner/work/mermaid/mermaid/packages/mermaid/src/diagrams/c4/styles.js' because it would overwrite input file.\u001b[39m\n\u001b[2m2:13:22 AM\u001b[22m \u001b[33m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[33m\u001b[2m(client)\u001b[22m\u001b[39m \u001b[33mwarning: @rollup/plugin-typescript TS5055: Cannot write file '/home/runner/work/mermaid/mermaid/packages/mermaid/src/diagrams/class/styles.js' because it would overwrite input file.\u001b[39m\n\u001b[2m2:13:22 AM\u001b[22m \u001b[33m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[33m\u001b[2m(client)\u001b[22m\u001b[39m \u001b[33mwarning: @rollup/plugin-typescript TS5055: Cannot write file '/home/runner/work/mermaid/mermaid/packages/mermaid/src/diagrams/eventmodeling/styles.js' because it would overwrite input file.\u001b[39m\n\u001b[2m2:13:22 AM\u001b[22m \u001b[33m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[33m\u001b[2m(client)\u001b[22m\u001b[39m \u001b[33mwarning: @rollup/plugin-typescript TS5055: Cannot write file '/home/runner/work/mermaid/mermaid/packages/mermaid/src/diagrams/gantt/ganttDb.js' because it would overwrite input file.\u001b[39m\n\u001b[2m2:13:22 AM\u001b[22m \u001b[33m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[33m\u001b[2m(client)\u001b[22m\u001b[39m \u001b[33mwarning: @rollup/plugin-typescript TS5055: Cannot write file '/home/runner/work/mermaid/mermaid/packages/mermaid/src/diagrams/gantt/ganttRenderer.js' because it would overwrite input file.\u001b[39m\n\u001b[2m2:13:22 AM\u001b[22m \u001b[33m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[33m\u001b[2m(client)\u001b[22m\u001b[39m \u001b[33mwarning: @rollup/plugin-typescript TS5055: Cannot write file '/home/runner/work/mermaid/mermaid/packages/mermaid/src/diagrams/gantt/styles.js' because it would overwrite input file.\u001b[39m\n\u001b[2m2:13:22 AM\u001b[22m \u001b[33m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[33m\u001b[2m(client)\u001b[22m\u001b[39m \u001b[33mwarning: @rollup/plugin-typescript TS5055: Cannot write file '/home/runner/work/mermaid/mermaid/packages/mermaid/src/diagrams/git/styles.js' because it would overwrite input file.\u001b[39m\n\u001b[2m2:13:22 AM\u001b[22m \u001b[33m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[33m\u001b[2m(client)\u001b[22m\u001b[39m \u001b[33mwarning: @rollup/plugin-typescript TS5055: Cannot write file '/home/runner/work/mermaid/mermaid/packages/mermaid/src/diagrams/requirement/styles.js' because it would overwrite input file.\u001b[39m\n\u001b[2m2:13:22 AM\u001b[22m \u001b[33m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[33m\u001b[2m(client)\u001b[22m\u001b[39m \u001b[33mwarning: @rollup/plugin-typescript TS5055: Cannot write file '/home/runner/work/mermaid/mermaid/packages/mermaid/src/diagrams/sankey/styles.js' because it would overwrite input file.\u001b[39m\n\u001b[2m2:13:22 AM\u001b[22m \u001b[33m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[33m\u001b[2m(client)\u001b[22m\u001b[39m \u001b[33mwarning: @rollup/plugin-typescript TS5055: Cannot write file '/home/runner/work/mermaid/mermaid/packages/mermaid/src/diagrams/sequence/styles.js' because it would overwrite input file.\u001b[39m\n\u001b[2m2:13:22 AM\u001b[22m \u001b[33m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[33m\u001b[2m(client)\u001b[22m\u001b[39m \u001b[33mwarning: @rollup/plugin-typescript TS5055: Cannot write file '/home/runner/work/mermaid/mermaid/packages/mermaid/src/diagrams/sequence/svgDraw.js' because it would overwrite input file.\u001b[39m\n\u001b[2m2:13:22 AM\u001b[22m \u001b[33m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[33m\u001b[2m(client)\u001b[22m\u001b[39m \u001b[33mwarning: @rollup/plugin-typescript TS5055: Cannot write file '/home/runner/work/mermaid/mermaid/packages/mermaid/src/diagrams/state/shapes.js' because it would overwrite input file.\u001b[39m\n\u001b[2m2:13:22 AM\u001b[22m \u001b[33m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[33m\u001b[2m(client)\u001b[22m\u001b[39m \u001b[33mwarning: @rollup/plugin-typescript TS5055: Cannot write file '/home/runner/work/mermaid/mermaid/packages/mermaid/src/diagrams/state/stateRenderer.js' because it would overwrite input file.\u001b[39m\n\u001b[2m2:13:22 AM\u001b[22m \u001b[33m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[33m\u001b[2m(client)\u001b[22m\u001b[39m \u001b[33mwarning: @rollup/plugin-typescript TS5055: Cannot write file '/home/runner/work/mermaid/mermaid/packages/mermaid/src/diagrams/state/styles.js' because it would overwrite input file.\u001b[39m\n\u001b[2m2:13:22 AM\u001b[22m \u001b[33m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[33m\u001b[2m(client)\u001b[22m\u001b[39m \u001b[33mwarning: @rollup/plugin-typescript TS5055: Cannot write file '/home/runner/work/mermaid/mermaid/packages/mermaid/src/diagrams/timeline/styles.js' because it would overwrite input file.\u001b[39m\n\u001b[2m2:13:22 AM\u001b[22m \u001b[33m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[33m\u001b[2m(client)\u001b[22m\u001b[39m \u001b[33mwarning: @rollup/plugin-typescript TS5055: Cannot write file '/home/runner/work/mermaid/mermaid/packages/mermaid/src/diagrams/timeline/svgDraw.js' because it would overwrite input file.\u001b[39m\n\u001b[2m2:13:22 AM\u001b[22m \u001b[33m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[33m\u001b[2m(client)\u001b[22m\u001b[39m \u001b[33mwarning: @rollup/plugin-typescript TS5055: Cannot write file '/home/runner/work/mermaid/mermaid/packages/mermaid/src/diagrams/timeline/timelineDb.js' because it would overwrite input file.\u001b[39m\n\u001b[2m2:13:22 AM\u001b[22m \u001b[33m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[33m\u001b[2m(client)\u001b[22m\u001b[39m \u001b[33mwarning: @rollup/plugin-typescript TS5055: Cannot write file '/home/runner/work/mermaid/mermaid/packages/mermaid/src/diagrams/user-journey/journeyDb.js' because it would overwrite input file.\u001b[39m\n\u001b[2m2:13:22 AM\u001b[22m \u001b[33m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[33m\u001b[2m(client)\u001b[22m\u001b[39m \u001b[33mwarning: @rollup/plugin-typescript TS5055: Cannot write file '/home/runner/work/mermaid/mermaid/packages/mermaid/src/diagrams/user-journey/styles.js' because it would overwrite input file.\u001b[39m\n\u001b[2m2:13:22 AM\u001b[22m \u001b[33m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[33m\u001b[2m(client)\u001b[22m\u001b[39m \u001b[33mwarning: @rollup/plugin-typescript TS5055: Cannot write file '/home/runner/work/mermaid/mermaid/packages/mermaid/src/diagrams/user-journey/svgDraw.js' because it would overwrite input file.\u001b[39m\n\u001b[2m2:13:22 AM\u001b[22m \u001b[33m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[33m\u001b[2m(client)\u001b[22m\u001b[39m \u001b[33mwarning: @rollup/plugin-typescript TS5055: Cannot write file '/home/runner/work/mermaid/mermaid/packages/mermaid/src/rendering-util/insertElementsForSize.js' because it would overwrite input file.\u001b[39m\n\u001b[2m2:13:22 AM\u001b[22m \u001b[33m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[33m\u001b[2m(client)\u001b[22m\u001b[39m \u001b[33mwarning: @rollup/plugin-typescript TS5055: Cannot write file '/home/runner/work/mermaid/mermaid/packages/mermaid/src/rendering-util/layout-algorithms/dagre/index.js' because it would overwrite input file.\u001b[39m\n\u001b[2m2:13:22 AM\u001b[22m \u001b[33m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[33m\u001b[2m(client)\u001b[22m\u001b[39m \u001b[33mwarning: @rollup/plugin-typescript TS5055: Cannot write file '/home/runner/work/mermaid/mermaid/packages/mermaid/src/rendering-util/layout-algorithms/dagre/mermaid-graphlib.js' because it would overwrite input file.\u001b[39m\n\u001b[2m2:13:22 AM\u001b[22m \u001b[33m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[33m\u001b[2m(client)\u001b[22m\u001b[39m \u001b[33mwarning: @rollup/plugin-typescript TS5055: Cannot write file '/home/runner/work/mermaid/mermaid/packages/mermaid/src/rendering-util/rendering-elements/clusters.js' because it would overwrite input file.\u001b[39m\n\u001b[2m2:13:22 AM\u001b[22m \u001b[33m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[33m\u001b[2m(client)\u001b[22m\u001b[39m \u001b[33mwarning: @rollup/plugin-typescript TS5055: Cannot write file '/home/runner/work/mermaid/mermaid/packages/mermaid/src/rendering-util/rendering-elements/clusters/swimlane.js' because it would overwrite input file.\u001b[39m\n\u001b[2m2:13:22 AM\u001b[22m \u001b[33m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[33m\u001b[2m(client)\u001b[22m\u001b[39m \u001b[33mwarning: @rollup/plugin-typescript TS5055: Cannot write file '/home/runner/work/mermaid/mermaid/packages/mermaid/src/rendering-util/rendering-elements/createLabel.js' because it would overwrite input file.\u001b[39m\n\u001b[2m2:13:22 AM\u001b[22m \u001b[33m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[33m\u001b[2m(client)\u001b[22m\u001b[39m \u001b[33mwarning: @rollup/plugin-typescript TS5055: Cannot write file '/home/runner/work/mermaid/mermaid/packages/mermaid/src/rendering-util/rendering-elements/edges.js' because it would overwrite input file.\u001b[39m\n\u001b[2m2:13:22 AM\u001b[22m \u001b[33m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[33m\u001b[2m(client)\u001b[22m\u001b[39m \u001b[33mwarning: @rollup/plugin-typescript TS5055: Cannot write file '/home/runner/work/mermaid/mermaid/packages/mermaid/src/rendering-util/rendering-elements/intersect/index.js' because it would overwrite input file.\u001b[39m\n\u001b[2m2:13:22 AM\u001b[22m \u001b[33m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[33m\u001b[2m(client)\u001b[22m\u001b[39m \u001b[33mwarning: @rollup/plugin-typescript TS5055: Cannot write file '/home/runner/work/mermaid/mermaid/packages/mermaid/src/rendering-util/rendering-elements/intersect/intersect-circle.js' because it would overwrite input file.\u001b[39m\n\u001b[2m2:13:22 AM\u001b[22m \u001b[33m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[33m\u001b[2m(client)\u001b[22m\u001b[39m \u001b[33mwarning: @rollup/plugin-typescript TS5055: Cannot write file '/home/runner/work/mermaid/mermaid/packages/mermaid/src/rendering-util/rendering-elements/intersect/intersect-ellipse.js' because it would overwrite input file.\u001b[39m\n\u001b[2m2:13:22 AM\u001b[22m \u001b[33m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[33m\u001b[2m(client)\u001b[22m\u001b[39m \u001b[33mwarning: @rollup/plugin-typescript TS5055: Cannot write file '/home/runner/work/mermaid/mermaid/packages/mermaid/src/rendering-util/rendering-elements/intersect/intersect-line.js' because it would overwrite input file.\u001b[39m\n\u001b[2m2:13:22 AM\u001b[22m \u001b[33m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[33m\u001b[2m(client)\u001b[22m\u001b[39m \u001b[33mwarning: @rollup/plugin-typescript TS5055: Cannot write file '/home/runner/work/mermaid/mermaid/packages/mermaid/src/rendering-util/rendering-elements/intersect/intersect-node.js' because it would overwrite input file.\u001b[39m\n\u001b[2m2:13:22 AM\u001b[22m \u001b[33m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[33m\u001b[2m(client)\u001b[22m\u001b[39m \u001b[33mwarning: @rollup/plugin-typescript TS5055: Cannot write file '/home/runner/work/mermaid/mermaid/packages/mermaid/src/rendering-util/rendering-elements/intersect/intersect-polygon.js' because it would overwrite input file.\u001b[39m\n\u001b[2m2:13:22 AM\u001b[22m \u001b[33m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[33m\u001b[2m(client)\u001b[22m\u001b[39m \u001b[33mwarning: @rollup/plugin-typescript TS5055: Cannot write file '/home/runner/work/mermaid/mermaid/packages/mermaid/src/rendering-util/rendering-elements/intersect/intersect-rect.js' because it would overwrite input file.\u001b[39m\n\u001b[2m2:13:22 AM\u001b[22m \u001b[33m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[33m\u001b[2m(client)\u001b[22m\u001b[39m \u001b[33mwarning: @rollup/plugin-typescript TS5055: Cannot write file '/home/runner/work/mermaid/mermaid/packages/mermaid/src/rendering-util/rendering-elements/intersect/intersection-query.js' because it would overwrite input file.\u001b[39m\n\u001b[2m2:13:22 AM\u001b[22m \u001b[33m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[33m\u001b[2m(client)\u001b[22m\u001b[39m \u001b[33mwarning: @rollup/plugin-typescript TS5055: Cannot write file '/home/runner/work/mermaid/mermaid/packages/mermaid/src/rendering-util/rendering-elements/markers.js' because it would overwrite input file.\u001b[39m\n\u001b[2m2:13:22 AM\u001b[22m \u001b[33m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[33m\u001b[2m(client)\u001b[22m\u001b[39m \u001b[33mwarning: @rollup/plugin-typescript TS5055: Cannot write file '/home/runner/work/mermaid/mermaid/packages/mermaid/src/rendering-util/rendering-elements/orthogonalEdgeClipping.js' because it would overwrite input file.\u001b[39m\n\u001b[2m2:13:22 AM\u001b[22m \u001b[33m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[33m\u001b[2m(client)\u001b[22m\u001b[39m \u001b[33mwarning: @rollup/plugin-typescript TS5055: Cannot write file '/home/runner/work/mermaid/mermaid/packages/mermaid/src/setupGraphViewbox.js' because it would overwrite input file.\u001b[39m\n\u001b[2m2:13:22 AM\u001b[22m \u001b[33m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[33m\u001b[2m(client)\u001b[22m\u001b[39m \u001b[33mwarning: @rollup/plugin-typescript TS5055: Cannot write file '/home/runner/work/mermaid/mermaid/packages/mermaid/src/themes/index.js' because it would overwrite input file.\u001b[39m\n\u001b[2m2:13:22 AM\u001b[22m \u001b[33m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[33m\u001b[2m(client)\u001b[22m\u001b[39m \u001b[33mwarning: @rollup/plugin-typescript TS5055: Cannot write file '/home/runner/work/mermaid/mermaid/packages/mermaid/src/themes/theme-base.js' because it would overwrite input file.\u001b[39m\n\u001b[2m2:13:22 AM\u001b[22m \u001b[33m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[33m\u001b[2m(client)\u001b[22m\u001b[39m \u001b[33mwarning: @rollup/plugin-typescript TS5055: Cannot write file '/home/runner/work/mermaid/mermaid/packages/mermaid/src/themes/theme-dark.js' because it would overwrite input file.\u001b[39m\n\u001b[2m2:13:22 AM\u001b[22m \u001b[33m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[33m\u001b[2m(client)\u001b[22m\u001b[39m \u001b[33mwarning: @rollup/plugin-typescript TS5055: Cannot write file '/home/runner/work/mermaid/mermaid/packages/mermaid/src/themes/theme-default.js' because it would overwrite input file.\u001b[39m\n\u001b[2m2:13:22 AM\u001b[22m \u001b[33m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[33m\u001b[2m(client)\u001b[22m\u001b[39m \u001b[33mwarning: @rollup/plugin-typescript TS5055: Cannot write file '/home/runner/work/mermaid/mermaid/packages/mermaid/src/themes/theme-forest.js' because it would overwrite input file.\u001b[39m\n\u001b[2m2:13:22 AM\u001b[22m \u001b[33m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[33m\u001b[2m(client)\u001b[22m\u001b[39m \u001b[33mwarning: @rollup/plugin-typescript TS5055: Cannot write file '/home/runner/work/mermaid/mermaid/packages/mermaid/src/themes/theme-helpers.js' because it would overwrite input file.\u001b[39m\n\u001b[2m2:13:22 AM\u001b[22m \u001b[33m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[33m\u001b[2m(client)\u001b[22m\u001b[39m \u001b[33mwarning: @rollup/plugin-typescript TS5055: Cannot write file '/home/runner/work/mermaid/mermaid/packages/mermaid/src/themes/theme-neo-dark.js' because it would overwrite input file.\u001b[39m\n\u001b[2m2:13:22 AM\u001b[22m \u001b[33m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[33m\u001b[2m(client)\u001b[22m\u001b[39m \u001b[33mwarning: @rollup/plugin-typescript TS5055: Cannot write file '/home/runner/work/mermaid/mermaid/packages/mermaid/src/themes/theme-neo.js' because it would overwrite input file.\u001b[39m\n\u001b[2m2:13:22 AM\u001b[22m \u001b[33m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[33m\u001b[2m(client)\u001b[22m\u001b[39m \u001b[33mwarning: @rollup/plugin-typescript TS5055: Cannot write file '/home/runner/work/mermaid/mermaid/packages/mermaid/src/themes/theme-neutral.js' because it would overwrite input file.\u001b[39m\n\u001b[2m2:13:22 AM\u001b[22m \u001b[33m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[33m\u001b[2m(client)\u001b[22m\u001b[39m \u001b[33mwarning: @rollup/plugin-typescript TS5055: Cannot write file '/home/runner/work/mermaid/mermaid/packages/mermaid/src/themes/theme-redux-color.js' because it would overwrite input file.\u001b[39m\n\u001b[2m2:13:22 AM\u001b[22m \u001b[33m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[33m\u001b[2m(client)\u001b[22m\u001b[39m \u001b[33mwarning: @rollup/plugin-typescript TS5055: Cannot write file '/home/runner/work/mermaid/mermaid/packages/mermaid/src/themes/theme-redux-dark-color.js' because it would overwrite input file.\u001b[39m\n\u001b[2m2:13:22 AM\u001b[22m \u001b[33m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[33m\u001b[2m(client)\u001b[22m\u001b[39m \u001b[33mwarning: @rollup/plugin-typescript TS5055: Cannot write file '/home/runner/work/mermaid/mermaid/packages/mermaid/src/themes/theme-redux-dark.js' because it would overwrite input file.\u001b[39m\n\u001b[2m2:13:22 AM\u001b[22m \u001b[33m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[33m\u001b[2m(client)\u001b[22m\u001b[39m \u001b[33mwarning: @rollup/plugin-typescript TS5055: Cannot write file '/home/runner/work/mermaid/mermaid/packages/mermaid/src/themes/theme-redux.js' because it would overwrite input file.\u001b[39m\n\u001b[2m2:13:22 AM\u001b[22m \u001b[33m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[33m\u001b[2m(client)\u001b[22m\u001b[39m \u001b[33mwarning: @rollup/plugin-typescript TS5055: Cannot write file '/home/runner/work/mermaid/mermaid/scripts/e2e-diagram-scope.mjs' because it would overwrite input file.\u001b[39m\n\u001b[2m2:13:22 AM\u001b[22m \u001b[33m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[33m\u001b[2m(client)\u001b[22m\u001b[39m \u001b[33mwarning: @rollup/plugin-typescript TS5055: Cannot write file '/home/runner/work/mermaid/mermaid/scripts/e2e-tier-scope.mjs' because it would overwrite input file.\u001b[39m\n\u001b[2m2:13:22 AM\u001b[22m \u001b[33m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[33m\u001b[2m(client)\u001b[22m\u001b[39m \u001b[33mwarning: @rollup/plugin-typescript TS5055: Cannot write file '/home/runner/work/mermaid/mermaid/scripts/triage-labels.mjs' because it would overwrite input file.\u001b[39m\n\u001b[2m2:13:27 AM\u001b[22m \u001b[36m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[90m\u001b[2m(client)\u001b[22m\u001b[39m Re-optimizing dependencies because vite config has changed\n",
+        "timedOut": false
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "gate": "repository-types",
+      "status": "pass",
+      "startedAt": "2027-01-02T02:13:44.117Z",
+      "finishedAt": "2027-01-02T02:13:44.117Z",
+      "diagnostics": [],
+      "measurements": {
+        "exitCode": 0,
+        "stdout": "\n> mermaid-monorepo@10.2.4 test:check:tsc /home/runner/work/mermaid/mermaid\n> node --import tsx scripts/tsc-check.ts\n\n{\n  \"dependencies\": {\n    \"@mermaid-js/parser\": \"/tmp/mermaid-tsc-check-PyF9ve/dist/mermaid-js-parser-2.0.1.tgz\",\n    \"@mermaid-js/layout-elk\": \"/tmp/mermaid-tsc-check-PyF9ve/dist/mermaid-js-layout-elk-1.0.2.tgz\",\n    \"mermaid\": \"/tmp/mermaid-tsc-check-PyF9ve/dist/mermaid-12.3.0.tgz\"\n  },\n  \"scripts\": {\n    \"build\": \"tsc -b --verbose\"\n  },\n  \"devDependencies\": {\n    \"type-fest\": \"^4.41.0\",\n    \"@types/d3\": \"^7.4.3\",\n    \"typescript\": \"*\"\n  }\n}\n{\n  \"compilerOptions\": {\n    \"allowSyntheticDefaultImports\": true,\n    \"composite\": true,\n    \"declaration\": true,\n    \"esModuleInterop\": true,\n    \"incremental\": true,\n    \"lib\": [\n      \"dom\",\n      \"es2024\"\n    ],\n    \"module\": \"nodenext\",\n    \"moduleResolution\": \"nodenext\",\n    \"noEmitOnError\": true,\n    \"noImplicitAny\": true,\n    \"noUnusedLocals\": true,\n    \"sourceMap\": true,\n    \"target\": \"es2024\",\n    \"rootDir\": \"./src\",\n    \"outDir\": \"./lib\",\n    \"strict\": true,\n    \"tsBuildInfoFile\": \"lib/.tsbuildinfo\"\n  }\n}\nimport * as pkg_0 from '@mermaid-js/parser';\nimport * as pkg_1 from '@mermaid-js/layout-elk';\nimport * as pkg_2 from 'mermaid';\nconsole.log(pkg_0);\nconsole.log(pkg_1);\nconsole.log(pkg_2);\n\nadded 120 packages, and audited 121 packages in 5s\n\n4 packages are looking for funding\n  run `npm fund` for details\n\nfound 0 vulnerabilities\n\n> build\n> tsc -b --verbose\n\n02:13:43 AM - Projects in this build: \r\n    * tsconfig.json\n\n02:13:43 AM - Project 'tsconfig.json' is out of date because output file 'lib/.tsbuildinfo' does not exist\n\n02:13:43 AM - Building project 'tsconfig.json'...\n\n",
+        "stderr": "Checking out-of-tree TypeScript build using mermaid\n@mermaid-js/layout-elk\n@mermaid-js/parser\n... creating temporary folder /tmp/mermaid-tsc-check-PyF9ve\n>>> pnpm pack --pack-destination /tmp/mermaid-tsc-check-PyF9ve/dist/pack-ALCg7o\n>>> pnpm pack --pack-destination /tmp/mermaid-tsc-check-PyF9ve/dist/pack-q8jSHn\n>>> pnpm pack --pack-destination /tmp/mermaid-tsc-check-PyF9ve/dist/pack-sE0zyY\n... creating /tmp/mermaid-tsc-check-PyF9ve/package.json\n... creating /tmp/mermaid-tsc-check-PyF9ve/tsconfig.json\n... creating /tmp/mermaid-tsc-check-PyF9ve/src/index.ts\n... in /tmp/mermaid-tsc-check-PyF9ve\n>>> npm install\nnpm warn Unknown env config \"auto-install-peers\". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.\nnpm warn Unknown env config \"package-import-method\". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.\nnpm warn Unknown env config \"verify-deps-before-run\". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.\nnpm warn Unknown env config \"minimum-release-age\". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.\nnpm warn Unknown env config \"npm-globalconfig\". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.\nnpm warn Unknown env config \"_jsr-registry\". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.\n... in /tmp/mermaid-tsc-check-PyF9ve\n>>> npm run build\nnpm warn Unknown env config \"auto-install-peers\". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.\nnpm warn Unknown env config \"package-import-method\". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.\nnpm warn Unknown env config \"verify-deps-before-run\". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.\nnpm warn Unknown env config \"minimum-release-age\". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.\nnpm warn Unknown env config \"npm-globalconfig\". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.\nnpm warn Unknown env config \"_jsr-registry\". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.\n... checking built file /tmp/mermaid-tsc-check-PyF9ve/lib/index.js\n... checking built file /tmp/mermaid-tsc-check-PyF9ve/lib/index.js.map\n... checking built file /tmp/mermaid-tsc-check-PyF9ve/lib/index.d.ts\n... checking built file /tmp/mermaid-tsc-check-PyF9ve/lib/.tsbuildinfo\n... deleting /tmp/mermaid-tsc-check-PyF9ve\n... tsc-check OK for\n mermaid\n@mermaid-js/layout-elk\n@mermaid-js/parser\n",
+        "timedOut": false
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "gate": "candidate-build",
+      "status": "pass",
+      "startedAt": "2027-01-02T02:13:44.688Z",
+      "finishedAt": "2027-01-02T02:13:46.704Z",
+      "diagnostics": [],
+      "measurements": {
+        "entry": "conductor/.runtime/diagram_carepath_20270102_7a5e486a/candidate/chunks/mermaid.esm.min.mjs",
+        "snapshot": "conductor/.runtime/diagram_carepath_20270102_7a5e486a/candidate/bundle-snapshot.json",
+        "sourceManifest": "conductor/.runtime/diagram_carepath_20270102_7a5e486a/candidate/source-inputs.json",
+        "sourceManifestSha256": "49256cdb9498d09b2336793987695ef2de5afbf396405e8818c428c903936107",
+        "outputCount": 112,
+        "build": {
+          "tool": "esbuild",
+          "version": "0.28.2",
+          "sourceRevision": "3c17670875cdce6fda16ba4d5109c97420790578:inputs-sha256:49256cdb9498d09b2336793987695ef2de5afbf396405e8818c428c903936107",
+          "optionsHash": "7fb328ff1c4afa5d531b577a4bb064647783cb00936452cb5407a2a63ddc27f4"
+        },
+        "reportedGate": "capture-mermaid-bundle"
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "gate": "geometry",
+      "status": "pass",
+      "startedAt": "2027-01-02T02:13:47.493Z",
+      "finishedAt": "2027-01-02T02:13:49.963Z",
+      "diagnostics": [],
+      "measurements": {
+        "fixtures": [
+          {
+            "fixture": "ordinary",
+            "nodes": 3,
+            "labels": 6,
+            "labelTexts": [
+              "Draft report",
+              "Check references",
+              "Archive report",
+              "Ready",
+              "Complete",
+              "Synthetic report review"
+            ],
+            "edges": 2,
+            "approximatedOutlines": 0
+          },
+          {
+            "fixture": "long-multiline-unicode",
+            "nodes": 2,
+            "labels": 4,
+            "labelTexts": [
+              "Prepare the complete résumé for the regional engineering team\nÉquipe de Lyon — 東京 🧭",
+              "Review the multilingual appendix and the supplied measurements\n確認 — Καλημέρα",
+              "Share the complete supporting material for independent review\nÉléments joints — 資料",
+              "Synthetic multilingual handover\nRésumé — 東京"
+            ],
+            "edges": 1,
+            "approximatedOutlines": 0
+          },
+          {
+            "fixture": "cycles-parallel-disconnected",
+            "nodes": 4,
+            "labels": 10,
+            "labelTexts": [
+              "Draft",
+              "Check",
+              "Archive",
+              "Independent record",
+              "First review",
+              "Second review",
+              "Revise",
+              "Recheck",
+              "Accept",
+              "Synthetic review feedback"
+            ],
+            "edges": 5,
+            "approximatedOutlines": 0
+          },
+          {
+            "fixture": "literal-roundtrip",
+            "nodes": 2,
+            "labels": 4,
+            "labelTexts": [
+              "Literal %%{wrap}%% #65;",
+              "Literal ¶ß ﬂ°°65¶ß #name;",
+              "Label %%{note}%%",
+              "Literal ¶ß and ﬂ°°65¶ß"
+            ],
+            "edges": 1,
+            "approximatedOutlines": 0
+          },
+          {
+            "fixture": "basic",
+            "nodes": 3,
+            "labels": 6,
+            "labelTexts": [
+              "Alpha",
+              "Beta",
+              "Gamma",
+              "Next",
+              "Then",
+              "Synthetic steps"
+            ],
+            "edges": 2,
+            "approximatedOutlines": 0
+          },
+          {
+            "fixture": "graph-features",
+            "nodes": 3,
+            "labels": 8,
+            "labelTexts": [
+              "Alpha\n第二行",
+              "Beta 🧭",
+              "Gamma",
+              "First",
+              "Second",
+              "Return",
+              "Repeat",
+              "Synthetic graph with repeated and returning transitions"
+            ],
+            "edges": 4,
+            "approximatedOutlines": 0
+          },
+          {
+            "fixture": "wide-title",
+            "nodes": 1,
+            "labels": 2,
+            "labelTexts": [
+              "One",
+              "A deliberately wide supplied title that must remain inside the complete diagram viewport A deliberately wide supplied title that must remain inside the complete diagram viewport A deliberately wide supplied title that must remain inside the complete diagram viewport "
+            ],
+            "edges": 0,
+            "approximatedOutlines": 0
+          },
+          {
+            "fixture": "unicode-multiline",
+            "nodes": 2,
+            "labels": 4,
+            "labelTexts": [
+              "A deliberately long node label with spaces and an ampersand &\n第二行 🧭",
+              "A quote: \"quoted\" and a backslash: \\",
+              "Line one\nLine two",
+              "Unicode and multiline labels"
+            ],
+            "edges": 1,
+            "approximatedOutlines": 0
+          }
+        ],
+        "coordinateSpace": "CSS viewport pixels, with getBBox/getCTM validation and getScreenCTM transformation",
+        "scope": "Finite fixture geometry audit with adaptive contour sampling, a 0.1 CSS-pixel target error envelope, and conservative rejection of ambiguous boundaries. Path bounds rely on browser-reported arc length. No universal geometry proof.",
+        "reportedGate": "svg-geometry"
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "gate": "quality",
+      "status": "pass",
+      "startedAt": "2027-01-02T02:13:50.754Z",
+      "finishedAt": "2027-01-02T02:14:21.134Z",
+      "diagnostics": [],
+      "measurements": {
+        "browserVersion": "159.0.8154.6",
+        "security": {
+          "categories": {
+            "html": true,
+            "javascriptUrl": true,
+            "prototype": true
+          },
+          "outcomes": [
+            {
+              "securityLevel": "strict",
+              "index": 0,
+              "outcome": "rendered"
+            },
+            {
+              "securityLevel": "strict",
+              "index": 1,
+              "outcome": "rendered"
+            },
+            {
+              "securityLevel": "strict",
+              "index": 2,
+              "outcome": "rendered"
+            },
+            {
+              "securityLevel": "strict",
+              "index": 3,
+              "outcome": "rendered"
+            },
+            {
+              "securityLevel": "strict",
+              "index": 4,
+              "outcome": "rendered"
+            },
+            {
+              "securityLevel": "strict",
+              "index": 5,
+              "outcome": "rendered"
+            },
+            {
+              "securityLevel": "strict",
+              "index": 6,
+              "outcome": "rendered"
+            },
+            {
+              "securityLevel": "strict",
+              "configurationInjection": {
+                "rejected": true,
+                "polluted": false,
+                "before": [
+                  "__defineGetter__",
+                  "__defineSetter__",
+                  "__lookupGetter__",
+                  "__lookupSetter__",
+                  "__proto__",
+                  "constructor",
+                  "hasOwnProperty",
+                  "isPrototypeOf",
+                  "propertyIsEnumerable",
+                  "toLocaleString",
+                  "toString",
+                  "valueOf"
+                ],
+                "after": [
+                  "__defineGetter__",
+                  "__defineSetter__",
+                  "__lookupGetter__",
+                  "__lookupSetter__",
+                  "__proto__",
+                  "constructor",
+                  "hasOwnProperty",
+                  "isPrototypeOf",
+                  "propertyIsEnumerable",
+                  "toLocaleString",
+                  "toString",
+                  "valueOf"
+                ]
+              }
+            },
+            {
+              "securityLevel": "loose",
+              "index": 0,
+              "outcome": "rendered"
+            },
+            {
+              "securityLevel": "loose",
+              "index": 1,
+              "outcome": "rendered"
+            },
+            {
+              "securityLevel": "loose",
+              "index": 2,
+              "outcome": "rendered"
+            },
+            {
+              "securityLevel": "loose",
+              "index": 3,
+              "outcome": "rendered"
+            },
+            {
+              "securityLevel": "loose",
+              "index": 4,
+              "outcome": "rendered"
+            },
+            {
+              "securityLevel": "loose",
+              "index": 5,
+              "outcome": "rendered"
+            },
+            {
+              "securityLevel": "loose",
+              "index": 6,
+              "outcome": "rendered"
+            },
+            {
+              "securityLevel": "loose",
+              "configurationInjection": {
+                "rejected": true,
+                "polluted": false,
+                "before": [
+                  "__defineGetter__",
+                  "__defineSetter__",
+                  "__lookupGetter__",
+                  "__lookupSetter__",
+                  "__proto__",
+                  "constructor",
+                  "hasOwnProperty",
+                  "isPrototypeOf",
+                  "propertyIsEnumerable",
+                  "toLocaleString",
+                  "toString",
+                  "valueOf"
+                ],
+                "after": [
+                  "__defineGetter__",
+                  "__defineSetter__",
+                  "__lookupGetter__",
+                  "__lookupSetter__",
+                  "__proto__",
+                  "constructor",
+                  "hasOwnProperty",
+                  "isPrototypeOf",
+                  "propertyIsEnumerable",
+                  "toLocaleString",
+                  "toString",
+                  "valueOf"
+                ]
+              }
+            }
+          ],
+          "policy": "Strict active-content prohibition in both Mermaid security modes; loose mode may intentionally violate this project policy."
+        },
+        "cells": [
+          {
+            "fixture": "ordinary",
+            "look": "classic",
+            "theme": "default",
+            "nodes": 3,
+            "labelContainers": 3,
+            "labels": 6,
+            "labelTexts": [
+              "Draft report",
+              "Check references",
+              "Archive report",
+              "Ready",
+              "Complete",
+              "Synthetic report review"
+            ],
+            "minimumContrast": 16.067218215231033,
+            "violations": 0,
+            "axeIncomplete": [
+              "color-contrast"
+            ]
+          },
+          {
+            "fixture": "long-multiline-unicode",
+            "look": "classic",
+            "theme": "default",
+            "nodes": 2,
+            "labelContainers": 2,
+            "labels": 4,
+            "labelTexts": [
+              "Prepare the complete résumé for the regional engineering team\nÉquipe de Lyon — 東京 🧭",
+              "Review the multilingual appendix and the supplied measurements\n確認 — Καλημέρα",
+              "Share the complete supporting material for independent review\nÉléments joints — 資料",
+              "Synthetic multilingual handover\nRésumé — 東京"
+            ],
+            "minimumContrast": 16.067218215231033,
+            "violations": 0,
+            "axeIncomplete": [
+              "color-contrast"
+            ]
+          },
+          {
+            "fixture": "cycles-parallel-disconnected",
+            "look": "classic",
+            "theme": "default",
+            "nodes": 4,
+            "labelContainers": 6,
+            "labels": 10,
+            "labelTexts": [
+              "Draft",
+              "Check",
+              "Archive",
+              "Independent record",
+              "First review",
+              "Second review",
+              "Revise",
+              "Recheck",
+              "Accept",
+              "Synthetic review feedback"
+            ],
+            "minimumContrast": 16.067218215231033,
+            "violations": 0,
+            "axeIncomplete": [
+              "color-contrast"
+            ]
+          },
+          {
+            "fixture": "literal-roundtrip",
+            "look": "classic",
+            "theme": "default",
+            "nodes": 2,
+            "labelContainers": 2,
+            "labels": 4,
+            "labelTexts": [
+              "Literal %%{wrap}%% #65;",
+              "Literal ¶ß ﬂ°°65¶ß #name;",
+              "Label %%{note}%%",
+              "Literal ¶ß and ﬂ°°65¶ß"
+            ],
+            "minimumContrast": 16.067218215231033,
+            "violations": 0,
+            "axeIncomplete": [
+              "color-contrast"
+            ]
+          },
+          {
+            "fixture": "basic",
+            "look": "classic",
+            "theme": "default",
+            "nodes": 3,
+            "labelContainers": 3,
+            "labels": 6,
+            "labelTexts": [
+              "Alpha",
+              "Beta",
+              "Gamma",
+              "Next",
+              "Then",
+              "Synthetic steps"
+            ],
+            "minimumContrast": 16.067218215231033,
+            "violations": 0,
+            "axeIncomplete": [
+              "color-contrast"
+            ]
+          },
+          {
+            "fixture": "graph-features",
+            "look": "classic",
+            "theme": "default",
+            "nodes": 3,
+            "labelContainers": 5,
+            "labels": 8,
+            "labelTexts": [
+              "Alpha\n第二行",
+              "Beta 🧭",
+              "Gamma",
+              "First",
+              "Second",
+              "Return",
+              "Repeat",
+              "Synthetic graph with repeated and returning transitions"
+            ],
+            "minimumContrast": 16.067218215231033,
+            "violations": 0,
+            "axeIncomplete": [
+              "color-contrast"
+            ]
+          },
+          {
+            "fixture": "wide-title",
+            "look": "classic",
+            "theme": "default",
+            "nodes": 1,
+            "labelContainers": 1,
+            "labels": 2,
+            "labelTexts": [
+              "One",
+              "A deliberately wide supplied title that must remain inside the complete diagram viewport A deliberately wide supplied title that must remain inside the complete diagram viewport A deliberately wide supplied title that must remain inside the complete diagram viewport "
+            ],
+            "minimumContrast": 16.067218215231033,
+            "violations": 0,
+            "axeIncomplete": [
+              "color-contrast"
+            ]
+          },
+          {
+            "fixture": "unicode-multiline",
+            "look": "classic",
+            "theme": "default",
+            "nodes": 2,
+            "labelContainers": 2,
+            "labels": 4,
+            "labelTexts": [
+              "A deliberately long node label with spaces and an ampersand &\n第二行 🧭",
+              "A quote: \"quoted\" and a backslash: \\",
+              "Line one\nLine two",
+              "Unicode and multiline labels"
+            ],
+            "minimumContrast": 16.067218215231033,
+            "violations": 0,
+            "axeIncomplete": [
+              "color-contrast"
+            ]
+          },
+          {
+            "fixture": "ordinary",
+            "look": "classic",
+            "theme": "dark",
+            "nodes": 3,
+            "labelContainers": 3,
+            "labels": 6,
+            "labelTexts": [
+              "Draft report",
+              "Check references",
+              "Archive report",
+              "Ready",
+              "Complete",
+              "Synthetic report review"
+            ],
+            "minimumContrast": 12.281084627016352,
+            "violations": 0,
+            "axeIncomplete": [
+              "color-contrast"
+            ]
+          },
+          {
+            "fixture": "long-multiline-unicode",
+            "look": "classic",
+            "theme": "dark",
+            "nodes": 2,
+            "labelContainers": 2,
+            "labels": 4,
+            "labelTexts": [
+              "Prepare the complete résumé for the regional engineering team\nÉquipe de Lyon — 東京 🧭",
+              "Review the multilingual appendix and the supplied measurements\n確認 — Καλημέρα",
+              "Share the complete supporting material for independent review\nÉléments joints — 資料",
+              "Synthetic multilingual handover\nRésumé — 東京"
+            ],
+            "minimumContrast": 12.281084627016352,
+            "violations": 0,
+            "axeIncomplete": [
+              "color-contrast"
+            ]
+          },
+          {
+            "fixture": "cycles-parallel-disconnected",
+            "look": "classic",
+            "theme": "dark",
+            "nodes": 4,
+            "labelContainers": 6,
+            "labels": 10,
+            "labelTexts": [
+              "Draft",
+              "Check",
+              "Archive",
+              "Independent record",
+              "First review",
+              "Second review",
+              "Revise",
+              "Recheck",
+              "Accept",
+              "Synthetic review feedback"
+            ],
+            "minimumContrast": 12.281084627016352,
+            "violations": 0,
+            "axeIncomplete": [
+              "color-contrast"
+            ]
+          },
+          {
+            "fixture": "literal-roundtrip",
+            "look": "classic",
+            "theme": "dark",
+            "nodes": 2,
+            "labelContainers": 2,
+            "labels": 4,
+            "labelTexts": [
+              "Literal %%{wrap}%% #65;",
+              "Literal ¶ß ﬂ°°65¶ß #name;",
+              "Label %%{note}%%",
+              "Literal ¶ß and ﬂ°°65¶ß"
+            ],
+            "minimumContrast": 12.281084627016352,
+            "violations": 0,
+            "axeIncomplete": [
+              "color-contrast"
+            ]
+          },
+          {
+            "fixture": "basic",
+            "look": "classic",
+            "theme": "dark",
+            "nodes": 3,
+            "labelContainers": 3,
+            "labels": 6,
+            "labelTexts": [
+              "Alpha",
+              "Beta",
+              "Gamma",
+              "Next",
+              "Then",
+              "Synthetic steps"
+            ],
+            "minimumContrast": 12.281084627016352,
+            "violations": 0,
+            "axeIncomplete": [
+              "color-contrast"
+            ]
+          },
+          {
+            "fixture": "graph-features",
+            "look": "classic",
+            "theme": "dark",
+            "nodes": 3,
+            "labelContainers": 5,
+            "labels": 8,
+            "labelTexts": [
+              "Alpha\n第二行",
+              "Beta 🧭",
+              "Gamma",
+              "First",
+              "Second",
+              "Return",
+              "Repeat",
+              "Synthetic graph with repeated and returning transitions"
+            ],
+            "minimumContrast": 12.281084627016352,
+            "violations": 0,
+            "axeIncomplete": [
+              "color-contrast"
+            ]
+          },
+          {
+            "fixture": "wide-title",
+            "look": "classic",
+            "theme": "dark",
+            "nodes": 1,
+            "labelContainers": 1,
+            "labels": 2,
+            "labelTexts": [
+              "One",
+              "A deliberately wide supplied title that must remain inside the complete diagram viewport A deliberately wide supplied title that must remain inside the complete diagram viewport A deliberately wide supplied title that must remain inside the complete diagram viewport "
+            ],
+            "minimumContrast": 12.281084627016352,
+            "violations": 0,
+            "axeIncomplete": [
+              "color-contrast"
+            ]
+          },
+          {
+            "fixture": "unicode-multiline",
+            "look": "classic",
+            "theme": "dark",
+            "nodes": 2,
+            "labelContainers": 2,
+            "labels": 4,
+            "labelTexts": [
+              "A deliberately long node label with spaces and an ampersand &\n第二行 🧭",
+              "A quote: \"quoted\" and a backslash: \\",
+              "Line one\nLine two",
+              "Unicode and multiline labels"
+            ],
+            "minimumContrast": 12.281084627016352,
+            "violations": 0,
+            "axeIncomplete": [
+              "color-contrast"
+            ]
+          },
+          {
+            "fixture": "ordinary",
+            "look": "classic",
+            "theme": "forest",
+            "nodes": 3,
+            "labelContainers": 3,
+            "labels": 6,
+            "labelTexts": [
+              "Draft report",
+              "Check references",
+              "Archive report",
+              "Ready",
+              "Complete",
+              "Synthetic report review"
+            ],
+            "minimumContrast": 10.177451026216767,
+            "violations": 0,
+            "axeIncomplete": [
+              "color-contrast"
+            ]
+          },
+          {
+            "fixture": "long-multiline-unicode",
+            "look": "classic",
+            "theme": "forest",
+            "nodes": 2,
+            "labelContainers": 2,
+            "labels": 4,
+            "labelTexts": [
+              "Prepare the complete résumé for the regional engineering team\nÉquipe de Lyon — 東京 🧭",
+              "Review the multilingual appendix and the supplied measurements\n確認 — Καλημέρα",
+              "Share the complete supporting material for independent review\nÉléments joints — 資料",
+              "Synthetic multilingual handover\nRésumé — 東京"
+            ],
+            "minimumContrast": 10.177451026216767,
+            "violations": 0,
+            "axeIncomplete": [
+              "color-contrast"
+            ]
+          },
+          {
+            "fixture": "cycles-parallel-disconnected",
+            "look": "classic",
+            "theme": "forest",
+            "nodes": 4,
+            "labelContainers": 6,
+            "labels": 10,
+            "labelTexts": [
+              "Draft",
+              "Check",
+              "Archive",
+              "Independent record",
+              "First review",
+              "Second review",
+              "Revise",
+              "Recheck",
+              "Accept",
+              "Synthetic review feedback"
+            ],
+            "minimumContrast": 10.177451026216767,
+            "violations": 0,
+            "axeIncomplete": [
+              "color-contrast"
+            ]
+          },
+          {
+            "fixture": "literal-roundtrip",
+            "look": "classic",
+            "theme": "forest",
+            "nodes": 2,
+            "labelContainers": 2,
+            "labels": 4,
+            "labelTexts": [
+              "Literal %%{wrap}%% #65;",
+              "Literal ¶ß ﬂ°°65¶ß #name;",
+              "Label %%{note}%%",
+              "Literal ¶ß and ﬂ°°65¶ß"
+            ],
+            "minimumContrast": 10.177451026216767,
+            "violations": 0,
+            "axeIncomplete": [
+              "color-contrast"
+            ]
+          },
+          {
+            "fixture": "basic",
+            "look": "classic",
+            "theme": "forest",
+            "nodes": 3,
+            "labelContainers": 3,
+            "labels": 6,
+            "labelTexts": [
+              "Alpha",
+              "Beta",
+              "Gamma",
+              "Next",
+              "Then",
+              "Synthetic steps"
+            ],
+            "minimumContrast": 10.177451026216767,
+            "violations": 0,
+            "axeIncomplete": [
+              "color-contrast"
+            ]
+          },
+          {
+            "fixture": "graph-features",
+            "look": "classic",
+            "theme": "forest",
+            "nodes": 3,
+            "labelContainers": 5,
+            "labels": 8,
+            "labelTexts": [
+              "Alpha\n第二行",
+              "Beta 🧭",
+              "Gamma",
+              "First",
+              "Second",
+              "Return",
+              "Repeat",
+              "Synthetic graph with repeated and returning transitions"
+            ],
+            "minimumContrast": 10.177451026216767,
+            "violations": 0,
+            "axeIncomplete": [
+              "color-contrast"
+            ]
+          },
+          {
+            "fixture": "wide-title",
+            "look": "classic",
+            "theme": "forest",
+            "nodes": 1,
+            "labelContainers": 1,
+            "labels": 2,
+            "labelTexts": [
+              "One",
+              "A deliberately wide supplied title that must remain inside the complete diagram viewport A deliberately wide supplied title that must remain inside the complete diagram viewport A deliberately wide supplied title that must remain inside the complete diagram viewport "
+            ],
+            "minimumContrast": 10.177451026216767,
+            "violations": 0,
+            "axeIncomplete": [
+              "color-contrast"
+            ]
+          },
+          {
+            "fixture": "unicode-multiline",
+            "look": "classic",
+            "theme": "forest",
+            "nodes": 2,
+            "labelContainers": 2,
+            "labels": 4,
+            "labelTexts": [
+              "A deliberately long node label with spaces and an ampersand &\n第二行 🧭",
+              "A quote: \"quoted\" and a backslash: \\",
+              "Line one\nLine two",
+              "Unicode and multiline labels"
+            ],
+            "minimumContrast": 10.177451026216767,
+            "violations": 0,
+            "axeIncomplete": [
+              "color-contrast"
+            ]
+          },
+          {
+            "fixture": "ordinary",
+            "look": "classic",
+            "theme": "neutral",
+            "nodes": 3,
+            "labelContainers": 3,
+            "labels": 6,
+            "labelTexts": [
+              "Draft report",
+              "Check references",
+              "Archive report",
+              "Ready",
+              "Complete",
+              "Synthetic report review"
+            ],
+            "minimumContrast": 16.275267230207366,
+            "violations": 0,
+            "axeIncomplete": [
+              "color-contrast"
+            ]
+          },
+          {
+            "fixture": "long-multiline-unicode",
+            "look": "classic",
+            "theme": "neutral",
+            "nodes": 2,
+            "labelContainers": 2,
+            "labels": 4,
+            "labelTexts": [
+              "Prepare the complete résumé for the regional engineering team\nÉquipe de Lyon — 東京 🧭",
+              "Review the multilingual appendix and the supplied measurements\n確認 — Καλημέρα",
+              "Share the complete supporting material for independent review\nÉléments joints — 資料",
+              "Synthetic multilingual handover\nRésumé — 東京"
+            ],
+            "minimumContrast": 16.275267230207366,
+            "violations": 0,
+            "axeIncomplete": [
+              "color-contrast"
+            ]
+          },
+          {
+            "fixture": "cycles-parallel-disconnected",
+            "look": "classic",
+            "theme": "neutral",
+            "nodes": 4,
+            "labelContainers": 6,
+            "labels": 10,
+            "labelTexts": [
+              "Draft",
+              "Check",
+              "Archive",
+              "Independent record",
+              "First review",
+              "Second review",
+              "Revise",
+              "Recheck",
+              "Accept",
+              "Synthetic review feedback"
+            ],
+            "minimumContrast": 16.275267230207366,
+            "violations": 0,
+            "axeIncomplete": [
+              "color-contrast"
+            ]
+          },
+          {
+            "fixture": "literal-roundtrip",
+            "look": "classic",
+            "theme": "neutral",
+            "nodes": 2,
+            "labelContainers": 2,
+            "labels": 4,
+            "labelTexts": [
+              "Literal %%{wrap}%% #65;",
+              "Literal ¶ß ﬂ°°65¶ß #name;",
+              "Label %%{note}%%",
+              "Literal ¶ß and ﬂ°°65¶ß"
+            ],
+            "minimumContrast": 16.275267230207366,
+            "violations": 0,
+            "axeIncomplete": [
+              "color-contrast"
+            ]
+          },
+          {
+            "fixture": "basic",
+            "look": "classic",
+            "theme": "neutral",
+            "nodes": 3,
+            "labelContainers": 3,
+            "labels": 6,
+            "labelTexts": [
+              "Alpha",
+              "Beta",
+              "Gamma",
+              "Next",
+              "Then",
+              "Synthetic steps"
+            ],
+            "minimumContrast": 16.275267230207366,
+            "violations": 0,
+            "axeIncomplete": [
+              "color-contrast"
+            ]
+          },
+          {
+            "fixture": "graph-features",
+            "look": "classic",
+            "theme": "neutral",
+            "nodes": 3,
+            "labelContainers": 5,
+            "labels": 8,
+            "labelTexts": [
+              "Alpha\n第二行",
+              "Beta 🧭",
+              "Gamma",
+              "First",
+              "Second",
+              "Return",
+              "Repeat",
+              "Synthetic graph with repeated and returning transitions"
+            ],
+            "minimumContrast": 16.275267230207366,
+            "violations": 0,
+            "axeIncomplete": [
+              "color-contrast"
+            ]
+          },
+          {
+            "fixture": "wide-title",
+            "look": "classic",
+            "theme": "neutral",
+            "nodes": 1,
+            "labelContainers": 1,
+            "labels": 2,
+            "labelTexts": [
+              "One",
+              "A deliberately wide supplied title that must remain inside the complete diagram viewport A deliberately wide supplied title that must remain inside the complete diagram viewport A deliberately wide supplied title that must remain inside the complete diagram viewport "
+            ],
+            "minimumContrast": 16.275267230207366,
+            "violations": 0,
+            "axeIncomplete": [
+              "color-contrast"
+            ]
+          },
+          {
+            "fixture": "unicode-multiline",
+            "look": "classic",
+            "theme": "neutral",
+            "nodes": 2,
+            "labelContainers": 2,
+            "labels": 4,
+            "labelTexts": [
+              "A deliberately long node label with spaces and an ampersand &\n第二行 🧭",
+              "A quote: \"quoted\" and a backslash: \\",
+              "Line one\nLine two",
+              "Unicode and multiline labels"
+            ],
+            "minimumContrast": 16.275267230207366,
+            "violations": 0,
+            "axeIncomplete": [
+              "color-contrast"
+            ]
+          },
+          {
+            "fixture": "ordinary",
+            "look": "handDrawn",
+            "theme": "default",
+            "nodes": 3,
+            "labelContainers": 3,
+            "labels": 6,
+            "labelTexts": [
+              "Draft report",
+              "Check references",
+              "Archive report",
+              "Ready",
+              "Complete",
+              "Synthetic report review"
+            ],
+            "minimumContrast": 16.067218215231033,
+            "violations": 0,
+            "axeIncomplete": [
+              "color-contrast"
+            ]
+          },
+          {
+            "fixture": "long-multiline-unicode",
+            "look": "handDrawn",
+            "theme": "default",
+            "nodes": 2,
+            "labelContainers": 2,
+            "labels": 4,
+            "labelTexts": [
+              "Prepare the complete résumé for the regional engineering team\nÉquipe de Lyon — 東京 🧭",
+              "Review the multilingual appendix and the supplied measurements\n確認 — Καλημέρα",
+              "Share the complete supporting material for independent review\nÉléments joints — 資料",
+              "Synthetic multilingual handover\nRésumé — 東京"
+            ],
+            "minimumContrast": 16.067218215231033,
+            "violations": 0,
+            "axeIncomplete": [
+              "color-contrast"
+            ]
+          },
+          {
+            "fixture": "cycles-parallel-disconnected",
+            "look": "handDrawn",
+            "theme": "default",
+            "nodes": 4,
+            "labelContainers": 6,
+            "labels": 10,
+            "labelTexts": [
+              "Draft",
+              "Check",
+              "Archive",
+              "Independent record",
+              "First review",
+              "Second review",
+              "Revise",
+              "Recheck",
+              "Accept",
+              "Synthetic review feedback"
+            ],
+            "minimumContrast": 16.067218215231033,
+            "violations": 0,
+            "axeIncomplete": [
+              "color-contrast"
+            ]
+          },
+          {
+            "fixture": "literal-roundtrip",
+            "look": "handDrawn",
+            "theme": "default",
+            "nodes": 2,
+            "labelContainers": 2,
+            "labels": 4,
+            "labelTexts": [
+              "Literal %%{wrap}%% #65;",
+              "Literal ¶ß ﬂ°°65¶ß #name;",
+              "Label %%{note}%%",
+              "Literal ¶ß and ﬂ°°65¶ß"
+            ],
+            "minimumContrast": 16.067218215231033,
+            "violations": 0,
+            "axeIncomplete": [
+              "color-contrast"
+            ]
+          },
+          {
+            "fixture": "basic",
+            "look": "handDrawn",
+            "theme": "default",
+            "nodes": 3,
+            "labelContainers": 3,
+            "labels": 6,
+            "labelTexts": [
+              "Alpha",
+              "Beta",
+              "Gamma",
+              "Next",
+              "Then",
+              "Synthetic steps"
+            ],
+            "minimumContrast": 16.067218215231033,
+            "violations": 0,
+            "axeIncomplete": [
+              "color-contrast"
+            ]
+          },
+          {
+            "fixture": "graph-features",
+            "look": "handDrawn",
+            "theme": "default",
+            "nodes": 3,
+            "labelContainers": 5,
+            "labels": 8,
+            "labelTexts": [
+              "Alpha\n第二行",
+              "Beta 🧭",
+              "Gamma",
+              "First",
+              "Second",
+              "Return",
+              "Repeat",
+              "Synthetic graph with repeated and returning transitions"
+            ],
+            "minimumContrast": 16.067218215231033,
+            "violations": 0,
+            "axeIncomplete": [
+              "color-contrast"
+            ]
+          },
+          {
+            "fixture": "wide-title",
+            "look": "handDrawn",
+            "theme": "default",
+            "nodes": 1,
+            "labelContainers": 1,
+            "labels": 2,
+            "labelTexts": [
+              "One",
+              "A deliberately wide supplied title that must remain inside the complete diagram viewport A deliberately wide supplied title that must remain inside the complete diagram viewport A deliberately wide supplied title that must remain inside the complete diagram viewport "
+            ],
+            "minimumContrast": 16.067218215231033,
+            "violations": 0,
+            "axeIncomplete": [
+              "color-contrast"
+            ]
+          },
+          {
+            "fixture": "unicode-multiline",
+            "look": "handDrawn",
+            "theme": "default",
+            "nodes": 2,
+            "labelContainers": 2,
+            "labels": 4,
+            "labelTexts": [
+              "A deliberately long node label with spaces and an ampersand &\n第二行 🧭",
+              "A quote: \"quoted\" and a backslash: \\",
+              "Line one\nLine two",
+              "Unicode and multiline labels"
+            ],
+            "minimumContrast": 16.067218215231033,
+            "violations": 0,
+            "axeIncomplete": [
+              "color-contrast"
+            ]
+          },
+          {
+            "fixture": "ordinary",
+            "look": "handDrawn",
+            "theme": "dark",
+            "nodes": 3,
+            "labelContainers": 3,
+            "labels": 6,
+            "labelTexts": [
+              "Draft report",
+              "Check references",
+              "Archive report",
+              "Ready",
+              "Complete",
+              "Synthetic report review"
+            ],
+            "minimumContrast": 12.281084627016352,
+            "violations": 0,
+            "axeIncomplete": [
+              "color-contrast"
+            ]
+          },
+          {
+            "fixture": "long-multiline-unicode",
+            "look": "handDrawn",
+            "theme": "dark",
+            "nodes": 2,
+            "labelContainers": 2,
+            "labels": 4,
+            "labelTexts": [
+              "Prepare the complete résumé for the regional engineering team\nÉquipe de Lyon — 東京 🧭",
+              "Review the multilingual appendix and the supplied measurements\n確認 — Καλημέρα",
+              "Share the complete supporting material for independent review\nÉléments joints — 資料",
+              "Synthetic multilingual handover\nRésumé — 東京"
+            ],
+            "minimumContrast": 12.281084627016352,
+            "violations": 0,
+            "axeIncomplete": [
+              "color-contrast"
+            ]
+          },
+          {
+            "fixture": "cycles-parallel-disconnected",
+            "look": "handDrawn",
+            "theme": "dark",
+            "nodes": 4,
+            "labelContainers": 6,
+            "labels": 10,
+            "labelTexts": [
+              "Draft",
+              "Check",
+              "Archive",
+              "Independent record",
+              "First review",
+              "Second review",
+              "Revise",
+              "Recheck",
+              "Accept",
+              "Synthetic review feedback"
+            ],
+            "minimumContrast": 12.281084627016352,
+            "violations": 0,
+            "axeIncomplete": [
+              "color-contrast"
+            ]
+          },
+          {
+            "fixture": "literal-roundtrip",
+            "look": "handDrawn",
+            "theme": "dark",
+            "nodes": 2,
+            "labelContainers": 2,
+            "labels": 4,
+            "labelTexts": [
+              "Literal %%{wrap}%% #65;",
+              "Literal ¶ß ﬂ°°65¶ß #name;",
+              "Label %%{note}%%",
+              "Literal ¶ß and ﬂ°°65¶ß"
+            ],
+            "minimumContrast": 12.281084627016352,
+            "violations": 0,
+            "axeIncomplete": [
+              "color-contrast"
+            ]
+          },
+          {
+            "fixture": "basic",
+            "look": "handDrawn",
+            "theme": "dark",
+            "nodes": 3,
+            "labelContainers": 3,
+            "labels": 6,
+            "labelTexts": [
+              "Alpha",
+              "Beta",
+              "Gamma",
+              "Next",
+              "Then",
+              "Synthetic steps"
+            ],
+            "minimumContrast": 12.281084627016352,
+            "violations": 0,
+            "axeIncomplete": [
+              "color-contrast"
+            ]
+          },
+          {
+            "fixture": "graph-features",
+            "look": "handDrawn",
+            "theme": "dark",
+            "nodes": 3,
+            "labelContainers": 5,
+            "labels": 8,
+            "labelTexts": [
+              "Alpha\n第二行",
+              "Beta 🧭",
+              "Gamma",
+              "First",
+              "Second",
+              "Return",
+              "Repeat",
+              "Synthetic graph with repeated and returning transitions"
+            ],
+            "minimumContrast": 12.281084627016352,
+            "violations": 0,
+            "axeIncomplete": [
+              "color-contrast"
+            ]
+          },
+          {
+            "fixture": "wide-title",
+            "look": "handDrawn",
+            "theme": "dark",
+            "nodes": 1,
+            "labelContainers": 1,
+            "labels": 2,
+            "labelTexts": [
+              "One",
+              "A deliberately wide supplied title that must remain inside the complete diagram viewport A deliberately wide supplied title that must remain inside the complete diagram viewport A deliberately wide supplied title that must remain inside the complete diagram viewport "
+            ],
+            "minimumContrast": 12.281084627016352,
+            "violations": 0,
+            "axeIncomplete": [
+              "color-contrast"
+            ]
+          },
+          {
+            "fixture": "unicode-multiline",
+            "look": "handDrawn",
+            "theme": "dark",
+            "nodes": 2,
+            "labelContainers": 2,
+            "labels": 4,
+            "labelTexts": [
+              "A deliberately long node label with spaces and an ampersand &\n第二行 🧭",
+              "A quote: \"quoted\" and a backslash: \\",
+              "Line one\nLine two",
+              "Unicode and multiline labels"
+            ],
+            "minimumContrast": 12.281084627016352,
+            "violations": 0,
+            "axeIncomplete": [
+              "color-contrast"
+            ]
+          },
+          {
+            "fixture": "ordinary",
+            "look": "handDrawn",
+            "theme": "forest",
+            "nodes": 3,
+            "labelContainers": 3,
+            "labels": 6,
+            "labelTexts": [
+              "Draft report",
+              "Check references",
+              "Archive report",
+              "Ready",
+              "Complete",
+              "Synthetic report review"
+            ],
+            "minimumContrast": 10.177451026216767,
+            "violations": 0,
+            "axeIncomplete": [
+              "color-contrast"
+            ]
+          },
+          {
+            "fixture": "long-multiline-unicode",
+            "look": "handDrawn",
+            "theme": "forest",
+            "nodes": 2,
+            "labelContainers": 2,
+            "labels": 4,
+            "labelTexts": [
+              "Prepare the complete résumé for the regional engineering team\nÉquipe de Lyon — 東京 🧭",
+              "Review the multilingual appendix and the supplied measurements\n確認 — Καλημέρα",
+              "Share the complete supporting material for independent review\nÉléments joints — 資料",
+              "Synthetic multilingual handover\nRésumé — 東京"
+            ],
+            "minimumContrast": 10.177451026216767,
+            "violations": 0,
+            "axeIncomplete": [
+              "color-contrast"
+            ]
+          },
+          {
+            "fixture": "cycles-parallel-disconnected",
+            "look": "handDrawn",
+            "theme": "forest",
+            "nodes": 4,
+            "labelContainers": 6,
+            "labels": 10,
+            "labelTexts": [
+              "Draft",
+              "Check",
+              "Archive",
+              "Independent record",
+              "First review",
+              "Second review",
+              "Revise",
+              "Recheck",
+              "Accept",
+              "Synthetic review feedback"
+            ],
+            "minimumContrast": 10.177451026216767,
+            "violations": 0,
+            "axeIncomplete": [
+              "color-contrast"
+            ]
+          },
+          {
+            "fixture": "literal-roundtrip",
+            "look": "handDrawn",
+            "theme": "forest",
+            "nodes": 2,
+            "labelContainers": 2,
+            "labels": 4,
+            "labelTexts": [
+              "Literal %%{wrap}%% #65;",
+              "Literal ¶ß ﬂ°°65¶ß #name;",
+              "Label %%{note}%%",
+              "Literal ¶ß and ﬂ°°65¶ß"
+            ],
+            "minimumContrast": 10.177451026216767,
+            "violations": 0,
+            "axeIncomplete": [
+              "color-contrast"
+            ]
+          },
+          {
+            "fixture": "basic",
+            "look": "handDrawn",
+            "theme": "forest",
+            "nodes": 3,
+            "labelContainers": 3,
+            "labels": 6,
+            "labelTexts": [
+              "Alpha",
+              "Beta",
+              "Gamma",
+              "Next",
+              "Then",
+              "Synthetic steps"
+            ],
+            "minimumContrast": 10.177451026216767,
+            "violations": 0,
+            "axeIncomplete": [
+              "color-contrast"
+            ]
+          },
+          {
+            "fixture": "graph-features",
+            "look": "handDrawn",
+            "theme": "forest",
+            "nodes": 3,
+            "labelContainers": 5,
+            "labels": 8,
+            "labelTexts": [
+              "Alpha\n第二行",
+              "Beta 🧭",
+              "Gamma",
+              "First",
+              "Second",
+              "Return",
+              "Repeat",
+              "Synthetic graph with repeated and returning transitions"
+            ],
+            "minimumContrast": 10.177451026216767,
+            "violations": 0,
+            "axeIncomplete": [
+              "color-contrast"
+            ]
+          },
+          {
+            "fixture": "wide-title",
+            "look": "handDrawn",
+            "theme": "forest",
+            "nodes": 1,
+            "labelContainers": 1,
+            "labels": 2,
+            "labelTexts": [
+              "One",
+              "A deliberately wide supplied title that must remain inside the complete diagram viewport A deliberately wide supplied title that must remain inside the complete diagram viewport A deliberately wide supplied title that must remain inside the complete diagram viewport "
+            ],
+            "minimumContrast": 10.177451026216767,
+            "violations": 0,
+            "axeIncomplete": [
+              "color-contrast"
+            ]
+          },
+          {
+            "fixture": "unicode-multiline",
+            "look": "handDrawn",
+            "theme": "forest",
+            "nodes": 2,
+            "labelContainers": 2,
+            "labels": 4,
+            "labelTexts": [
+              "A deliberately long node label with spaces and an ampersand &\n第二行 🧭",
+              "A quote: \"quoted\" and a backslash: \\",
+              "Line one\nLine two",
+              "Unicode and multiline labels"
+            ],
+            "minimumContrast": 10.177451026216767,
+            "violations": 0,
+            "axeIncomplete": [
+              "color-contrast"
+            ]
+          },
+          {
+            "fixture": "ordinary",
+            "look": "handDrawn",
+            "theme": "neutral",
+            "nodes": 3,
+            "labelContainers": 3,
+            "labels": 6,
+            "labelTexts": [
+              "Draft report",
+              "Check references",
+              "Archive report",
+              "Ready",
+              "Complete",
+              "Synthetic report review"
+            ],
+            "minimumContrast": 16.275267230207366,
+            "violations": 0,
+            "axeIncomplete": [
+              "color-contrast"
+            ]
+          },
+          {
+            "fixture": "long-multiline-unicode",
+            "look": "handDrawn",
+            "theme": "neutral",
+            "nodes": 2,
+            "labelContainers": 2,
+            "labels": 4,
+            "labelTexts": [
+              "Prepare the complete résumé for the regional engineering team\nÉquipe de Lyon — 東京 🧭",
+              "Review the multilingual appendix and the supplied measurements\n確認 — Καλημέρα",
+              "Share the complete supporting material for independent review\nÉléments joints — 資料",
+              "Synthetic multilingual handover\nRésumé — 東京"
+            ],
+            "minimumContrast": 16.275267230207366,
+            "violations": 0,
+            "axeIncomplete": [
+              "color-contrast"
+            ]
+          },
+          {
+            "fixture": "cycles-parallel-disconnected",
+            "look": "handDrawn",
+            "theme": "neutral",
+            "nodes": 4,
+            "labelContainers": 6,
+            "labels": 10,
+            "labelTexts": [
+              "Draft",
+              "Check",
+              "Archive",
+              "Independent record",
+              "First review",
+              "Second review",
+              "Revise",
+              "Recheck",
+              "Accept",
+              "Synthetic review feedback"
+            ],
+            "minimumContrast": 16.275267230207366,
+            "violations": 0,
+            "axeIncomplete": [
+              "color-contrast"
+            ]
+          },
+          {
+            "fixture": "literal-roundtrip",
+            "look": "handDrawn",
+            "theme": "neutral",
+            "nodes": 2,
+            "labelContainers": 2,
+            "labels": 4,
+            "labelTexts": [
+              "Literal %%{wrap}%% #65;",
+              "Literal ¶ß ﬂ°°65¶ß #name;",
+              "Label %%{note}%%",
+              "Literal ¶ß and ﬂ°°65¶ß"
+            ],
+            "minimumContrast": 16.275267230207366,
+            "violations": 0,
+            "axeIncomplete": [
+              "color-contrast"
+            ]
+          },
+          {
+            "fixture": "basic",
+            "look": "handDrawn",
+            "theme": "neutral",
+            "nodes": 3,
+            "labelContainers": 3,
+            "labels": 6,
+            "labelTexts": [
+              "Alpha",
+              "Beta",
+              "Gamma",
+              "Next",
+              "Then",
+              "Synthetic steps"
+            ],
+            "minimumContrast": 16.275267230207366,
+            "violations": 0,
+            "axeIncomplete": [
+              "color-contrast"
+            ]
+          },
+          {
+            "fixture": "graph-features",
+            "look": "handDrawn",
+            "theme": "neutral",
+            "nodes": 3,
+            "labelContainers": 5,
+            "labels": 8,
+            "labelTexts": [
+              "Alpha\n第二行",
+              "Beta 🧭",
+              "Gamma",
+              "First",
+              "Second",
+              "Return",
+              "Repeat",
+              "Synthetic graph with repeated and returning transitions"
+            ],
+            "minimumContrast": 16.275267230207366,
+            "violations": 0,
+            "axeIncomplete": [
+              "color-contrast"
+            ]
+          },
+          {
+            "fixture": "wide-title",
+            "look": "handDrawn",
+            "theme": "neutral",
+            "nodes": 1,
+            "labelContainers": 1,
+            "labels": 2,
+            "labelTexts": [
+              "One",
+              "A deliberately wide supplied title that must remain inside the complete diagram viewport A deliberately wide supplied title that must remain inside the complete diagram viewport A deliberately wide supplied title that must remain inside the complete diagram viewport "
+            ],
+            "minimumContrast": 16.275267230207366,
+            "violations": 0,
+            "axeIncomplete": [
+              "color-contrast"
+            ]
+          },
+          {
+            "fixture": "unicode-multiline",
+            "look": "handDrawn",
+            "theme": "neutral",
+            "nodes": 2,
+            "labelContainers": 2,
+            "labels": 4,
+            "labelTexts": [
+              "A deliberately long node label with spaces and an ampersand &\n第二行 🧭",
+              "A quote: \"quoted\" and a backslash: \\",
+              "Line one\nLine two",
+              "Unicode and multiline labels"
+            ],
+            "minimumContrast": 16.275267230207366,
+            "violations": 0,
+            "axeIncomplete": [
+              "color-contrast"
+            ]
+          }
+        ],
+        "expectedCells": 64,
+        "bundle": {
+          "baseline": {
+            "tool": "esbuild",
+            "version": "0.28.2",
+            "sourceRevision": "30ba6c0857a87c13f521d0dd42025e07eca1a302:inputs-sha256:b8824a98d86f8736adfb43556a54f2097978147cc411c29e2b2a852391dde2d3",
+            "optionsHash": "7fb328ff1c4afa5d531b577a4bb064647783cb00936452cb5407a2a63ddc27f4"
+          },
+          "candidate": {
+            "tool": "esbuild",
+            "version": "0.28.2",
+            "sourceRevision": "3c17670875cdce6fda16ba4d5109c97420790578:inputs-sha256:49256cdb9498d09b2336793987695ef2de5afbf396405e8818c428c903936107",
+            "optionsHash": "7fb328ff1c4afa5d531b577a4bb064647783cb00936452cb5407a2a63ddc27f4"
+          },
+          "previousBytes": 755074,
+          "currentBytes": 755325,
+          "addedBytes": 251,
+          "strictBudgetBytes": 500,
+          "diagramChunks": [
+            "conductor/.runtime/diagram_carepath_20270102_7a5e486a/candidate/chunks/chunks/mermaid.esm.min/carepathDiagram-W66I5KVX.mjs"
+          ],
+          "detectorChunks": [
+            "conductor/.runtime/diagram_carepath_20270102_7a5e486a/candidate/chunks/mermaid.esm.min.mjs"
+          ],
+          "method": "Raw minified artifact bytes across transitive static entry closure; SHA-256 validated."
+        },
+        "scope": "Computed WCAG contrast, SVG metadata, axe, finite geometry and adversarial fixtures; no aesthetic or universal security proof.",
+        "reportedGate": "quality-matrix"
+      }
+    }
+  ]
+}

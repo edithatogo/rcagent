@@ -1,0 +1,31 @@
+{
+  "status": "diagnostic_completed",
+  "acceptanceClaimed": false,
+  "scope": "Only the three failure-marker-mapped properties; global coverage floor remains90 and is expected to reject a partial suite.",
+  "argv": [
+    "uvx",
+    "--from",
+    "uv==0.13.8",
+    "uv",
+    "run",
+    "--no-sync",
+    "python",
+    "-m",
+    "pytest",
+    "--cov",
+    "--cov-report=xml:/workspace/scratch/14bbcaed3bb8/rcagent-final-receiving-20270102/diagnostic-covered-properties/coverage.xml",
+    "--cov-report=term-missing",
+    "-vv",
+    "--tb=long",
+    "tests/test_accimap.py::test_label_changes_preserve_topology_and_inputs",
+    "tests/test_accimap.py::test_unresolved_evidence_never_produces_a_valid_graph",
+    "tests/test_blood_gas_clock_review.py::test_ascii_deletion_conserves_characters_and_confidence_gates"
+  ],
+  "exitCode": 1,
+  "startedAt": "2027-01-02T03:30:09.630044+00:00",
+  "finishedAt": "2027-01-02T03:30:44.561454+00:00",
+  "rcagentRevision": "d31bdf61024b7165e21c4092069a8d9d92d0c8a4",
+  "logBytes": 22980,
+  "logSha256": "29d08b720765943095d2da6e75ca159f15075aab291f21b9bd64518004cbdc23",
+  "thresholdsRelaxed": false
+}

@@ -1,0 +1,244 @@
+============================= test session starts ==============================
+platform linux -- Python 3.14.11, pytest-9.2.0, pluggy-1.6.0 -- /workspace/scratch/14bbcaed3bb8/rcagent-receiving/.venv/bin/python
+cachedir: .pytest_cache
+hypothesis profile 'default'
+rootdir: /workspace/scratch/14bbcaed3bb8/rcagent-receiving
+configfile: pyproject.toml
+plugins: gremlins-1.13.2, hypothesis-6.173.2, cov-7.1.0
+collecting ... collected 3 items
+
+tests/test_accimap.py::test_label_changes_preserve_topology_and_inputs PASSED [ 33%]
+tests/test_accimap.py::test_unresolved_evidence_never_produces_a_valid_graph PASSED [ 66%]
+tests/test_blood_gas_clock_review.py::test_ascii_deletion_conserves_characters_and_confidence_gates PASSED [100%]/workspace/scratch/14bbcaed3bb8/rcagent-receiving/.venv/lib/python3.14/site-packages/coverage/inorout.py:561: CoverageWarning: Module adapters.obs_chart_evidence was never imported. (module-not-imported); see https://coverage.readthedocs.io/en/7.15.2/messages.html#warning-module-not-imported
+  self.warn(f"Module {pkg} was never imported.", slug="module-not-imported")
+
+ERROR: Coverage failure: total of 4 is less than fail-under=90
+
+
+================================ tests coverage ================================
+_______________ coverage: platform linux, python 3.14.11-final-0 _______________
+
+Name                                            Stmts   Miss Branch BrPart  Cover   Missing
+-------------------------------------------------------------------------------------------
+adapters/blood_gas_evidence/__main__.py           118    118     30      0     0%   3-238
+adapters/blood_gas_evidence/adapter.py             82     18     28     10    73%   73, 89-90, 96, 103, 112, 118, 122, 133, 136, 169, 172, 179-184
+adapters/blood_gas_evidence/clock_review.py       135     25     22      3    77%   126-127, 130, 135-137, 216-227, 237-243, 263-274
+adapters/blood_gas_evidence/clocks.py              46      8     20      7    77%   25, 65-66, 70, 73, 75, 77, 79
+adapters/blood_gas_evidence/consistency.py        138     95     50      5    27%   28, 32, 36-43, 50, 71-76, 82-88, 96-113, 126-178, 194-217, 226-229
+adapters/blood_gas_evidence/contracts.py          186     17     20      9    87%   55, 65, 68-69, 71, 83, 92-93, 110-111, 113, 122-125, 168, 170, 175
+adapters/blood_gas_evidence/document.py           251    251     80      0     0%   7-444
+adapters/blood_gas_evidence/evaluation.py         297    297     72      0     0%   8-589
+adapters/blood_gas_evidence/evidence.py            86     69     38      0    14%   31-32, 36-41, 45-46, 50-67, 73-86, 102-134
+adapters/blood_gas_evidence/imaging.py            254    157    102     17    34%   59, 66, 71, 75, 78, 89, 101, 107, 113, 115, 141, 144-150, 152->154, 156, 159, 165, 171-189, 193-208, 213-221, 225-229, 234-271, 295-329, 339-394
+adapters/blood_gas_evidence/parsing.py            133     33     76     18    69%   64, 67-74, 86, 92, 96, 103, 105, 107, 109, 111, 113, 153, 164-169, 178, 184, 189-190, 197-200, 206-210
+adapters/ctg_evidence/__init__.py                 303    303    136      0     0%   3-661
+adapters/ctg_evidence/_raster.py                   36     36      4      0     0%   3-79
+adapters/ctg_evidence/_sampling.py                 40     40     16      0     0%   3-59
+adapters/ctg_evidence/compatibility.py            161    161     80      0     0%   8-323
+adapters/ctg_evidence/contracts.py                146    146      0      0     0%   3-197
+adapters/ctg_evidence/grid.py                     104    104     28      0     0%   3-168
+adapters/ctg_evidence/pdf_ctg_lineage.py           99     99     26      0     0%   3-175
+adapters/ctg_evidence/pdf_geometry.py             127    127     24      0     0%   3-351
+adapters/ctg_evidence/pdf_raster.py               226    226     60      0     0%   3-408
+adapters/cxr_evidence/__init__.py                   6      6      0      0     0%   3-9
+adapters/cxr_evidence/adapter.py                   43     43      8      0     0%   3-73
+adapters/cxr_evidence/backend.py                   12     12      0      0     0%   3-30
+adapters/cxr_evidence/comparison.py                88     88     54      0     0%   3-205
+adapters/cxr_evidence/contract.py                 192    192    112      0     0%   3-250
+adapters/cxr_evidence/images.py                   360    360    160      0     0%   8-561
+adapters/cxr_evidence/overlay.py                   53     53     20      0     0%   3-107
+adapters/cxr_evidence/receipt.py                   97     97     44      0     0%   3-133
+adapters/spirometry_evidence/__init__.py            1      1      0      0     0%   3
+adapters/spirometry_evidence/__main__.py           26     26      0      0     0%   3-60
+adapters/spirometry_evidence/configuration.py      86     86     34      0     0%   3-176
+adapters/spirometry_evidence/document.py           93     93     28      0     0%   8-144
+adapters/spirometry_evidence/extraction.py        496    496    210      0     0%   8-824
+adapters/spirometry_evidence/models.py             99     99     36      0     0%   8-150
+adapters/spirometry_evidence/pipeline.py          126    126     52      0     0%   3-314
+adapters/spirometry_evidence/quality.py           496    496    240      0     0%   8-888
+adapters/spirometry_evidence/reference.py         222    222     96      0     0%   8-392
+adapters/spirometry_evidence/schemas.py           230    230    100      0     0%   3-330
+adapters/spirometry_evidence/serialization.py      30     30     14      0     0%   3-47
+tools/accimap.py                                  565    303    296     55    44%   76, 78, 82, 86-87, 90, 93, 99, 105, 110, 113-114, 116, 122, 128, 157-160, 187, 190, 192, 194, 198, 202, 204, 206, 208, 221, 223, 227, 234, 237, 239, 255, 257, 259, 261, 265, 269, 273, 275, 283, 285, 287, 289, 292, 295, 298, 301, 303, 305, 307, 316, 323-327, 348, 397, 401->406, 407, 411, 414, 419->421, 456, 465-472, 478-489, 499-588, 607-775, 780-796, 805-880, 884-889, 893, 897-908, 913-939, 943
+tools/accimap_evaluation.py                       131    131     68      0     0%   7-226
+tools/adaptation_readiness.py                     366    366    202      0     0%   8-714
+tools/agent_panel_review.py                       236    236     76      0     0%   3-447
+tools/autonomy_harness.py                         131    131     68      0     0%   3-226
+tools/autonomy_state.py                           368    368    160      0     0%   8-618
+tools/benchmark_harness.py                        300    300    100      0     0%   3-507
+tools/blood_gas_clock_review_probe.py             263    263     66      0     0%   3-519
+tools/build_client_plugins.py                     100    100     22      0     0%   3-196
+tools/build_distribution.py                       122    122     28      0     0%   3-234
+tools/build_release_candidate.py                   58     58      8      0     0%   3-139
+tools/capability_status_view.py                   185    185     86      0     0%   11-369
+tools/check_gremlins.py                            55     55     20      0     0%   14-134
+tools/check_skill_drift.py                        120    120     38      0     0%   3-191
+tools/clinical_timeline_profile.py                154    154     62      0     0%   14-302
+tools/cognitive_autopsy_comparison.py             286    286    114      0     0%   8-556
+tools/cognitive_autopsy_compartments.py           101    101     34      0     0%   7-223
+tools/cognitive_autopsy_concerns.py               180    180     56      0     0%   7-342
+tools/cognitive_autopsy_conditions.py             289    289    152      0     0%   8-524
+tools/cognitive_autopsy_constraints.py            174    174     68      0     0%   9-474
+tools/cognitive_autopsy_datasets.py               176    176     48      0     0%   9-316
+tools/cognitive_autopsy_generation.py             209    209     78      0     0%   8-434
+tools/cognitive_autopsy_mutation_admission.py     120    120     62      0     0%   7-263
+tools/cognitive_autopsy_risk_framing.py           117    117     40      0     0%   7-268
+tools/cognitive_autopsy_rust4pm.py                135    135     40      0     0%   7-262
+tools/cognitive_autopsy_scoring.py                296    296    112      0     0%   7-575
+tools/cognitive_autopsy_support.py                229    229    106      0     0%   8-357
+tools/cognitive_autopsy_trace_projection.py        83     83     38      0     0%   7-188
+tools/cohort_flow.py                              221    221     82      0     0%   14-427
+tools/coronary_schematic.py                       112    112     36      0     0%   20-244
+tools/coverage_inputs.py                           46     46     20      0     0%   3-87
+tools/coverage_report.py                          220    220     98      0     0%   3-334
+tools/darwin_runtime_profile.py                   207    207     54      0     0%   3-369
+tools/darwin_runtime_v030.py                       52     52      8      0     0%   3-125
+tools/darwin_server_v030.py                        61     61     12      0     0%   9-116
+tools/death_review.py                             107    107     28      0     0%   7-300
+tools/death_review_evaluation.py                  160    160     46      0     0%   8-354
+tools/decision_audio_admission.py                 129    129     54      0     0%   13-228
+tools/decision_baseline.py                         56     56     20      0     0%   7-168
+tools/decision_benchmark.py                       288    288    128      0     0%   9-545
+tools/decision_calibration.py                     148    148     44      0     0%   9-284
+tools/decision_comparison.py                      142    142     68      0     0%   3-289
+tools/decision_cost_ledger.py                     158    158     50      0     0%   3-241
+tools/decision_extraction.py                      198    198     74      0     0%   11-377
+tools/decision_frozen_comparison.py               148    148     70      0     0%   12-275
+tools/decision_image_admission.py                 125    125     48      0     0%   11-235
+tools/decision_linking.py                          86     86     34      0     0%   9-167
+tools/decision_model_contracts.py                 529    529    262      0     0%   9-920
+tools/decision_paired_analysis.py                 114    114     30      0     0%   11-230
+tools/decision_qa.py                              189    189     78      0     0%   8-354
+tools/decision_qualification_card.py              124    124     62      0     0%   9-195
+tools/decision_reranking.py                       147    147     68      0     0%   12-261
+tools/decision_routing.py                         161    161     54      0     0%   10-323
+tools/decision_service_contract.py                123    123     60      0     0%   12-193
+tools/decision_terminology_admission.py           110    110     54      0     0%   12-199
+tools/diagram_inventory.py                        151    151     54      0     0%   8-263
+tools/doclang_projection.py                       306    306    126      0     0%   10-642
+tools/doclaynet_admission.py                      125    125     38      0     0%   8-220
+tools/doclaynet_split_audit.py                    210    210     66      0     0%   7-333
+tools/docling_synthetic_evaluation.py              67     67     36      0     0%   3-103
+tools/document_grounding.py                       183    183     48      0     0%   10-323
+tools/document_information_loss.py                249    249    104      0     0%   7-514
+tools/document_run.py                             310    310    108      0     0%   9-574
+tools/document_run_summary.py                     135    135     50      0     0%   9-253
+tools/encoder_adapter_eval.py                     139    139     32      0     0%   7-249
+tools/evaluation_preflight.py                      97     97     40      0     0%   3-139
+tools/evidence_core.py                            213     91     84     14    53%   71-73, 77-80, 137, 152, 154, 175-180, 185, 187, 216, 228->239, 234->238, 241, 258, 260, 263->245, 266, 275-278, 294-300, 305-313, 317-333, 340-387, 409-440
+tools/evidence_ports.py                            28     28      0      0     0%   3-57
+tools/faw07_d0_demo.py                            231    153     60      1    27%   89, 93, 113, 128-137, 177-184, 188-191, 195-198, 202-205, 209-220, 224-228, 234-276, 286-350, 361-398, 403-414, 418
+tools/faw08_d1_extraction.py                      428    284    144      1    25%   142, 146-157, 161-164, 168, 186-239, 318-327, 331-382, 390-397, 404-419, 423-451, 455-486, 494-504, 524-535, 539, 545-574, 579-668, 683-687, 691-749, 754-792, 797-807, 811
+tools/faw09_d2_clock.py                           105     36     44     12    60%   61-63, 75, 77, 79, 81->86, 84, 90-94, 100, 104-131, 137, 140-142, 144, 147
+tools/faw09_d2_timeline.py                        465    310    138      1    26%   203, 207-214, 218-226, 230-232, 236-240, 244-251, 257-291, 295-306, 310-317, 321-324, 328, 336-353, 362-399, 405-461, 465-476, 480-481, 489-515, 522-614, 619-706, 730-734, 738-739, 753-880, 885-924, 928-938, 942
+tools/faw10_d3_decision_view.py                   265    265     60      0     0%   9-730
+tools/faw11_b1_evaluation.py                      225    225     80      0     0%   9-508
+tools/faw11_d4_comparison.py                      280    280    106      0     0%   8-509
+tools/faw12_d5_representations.py                 139    139     42      0     0%   8-229
+tools/faw14_claim_propagation.py                  184    184     92      0     0%   12-331
+tools/frontier_assurance.py                       238    238     84      0     0%   8-657
+tools/frontier_checkpoint.py                      135    135     60      0     0%   3-263
+tools/frontier_comparison.py                      227    227     78      0     0%   8-504
+tools/full_validation.py                           20     20      6      0     0%   3-90
+tools/heaps.py                                    430    430    166      0     0%   8-978
+tools/heaps_shadow_evaluation.py                  220    220    110      0     0%   7-493
+tools/heaps_validation.py                         358    358    216      0     0%   3-570
+tools/install_skill_adapter.py                     48     48     16      0     0%   3-72
+tools/interface_actions.py                        596    596    332      0     0%   3-1227
+tools/investigation_barrier_assurance.py           97     97     26      0     0%   3-355
+tools/investigation_bowtie.py                     194    194     80      0     0%   3-576
+tools/investigation_bpmn.py                        94     94     34      0     0%   3-229
+tools/investigation_causalloop.py                 108    108     34      0     0%   3-271
+tools/investigation_change_comparison.py          292    292     96      0     0%   3-763
+tools/investigation_cynefin.py                     46     46     10      0     0%   3-143
+tools/investigation_decision_display.py            44     44     10      0     0%   3-153
+tools/investigation_defences.py                   265    265    106      0     0%   3-617
+tools/investigation_domainstorytelling.py          97     97     28      0     0%   3-276
+tools/investigation_eventmodeling.py               57     57     14      0     0%   3-161
+tools/investigation_eventtree.py                  108    108     42      0     0%   3-287
+tools/investigation_factors.py                    227    227    100      0     0%   3-422
+tools/investigation_faulttree.py                  149    149     42      0     0%   3-430
+tools/investigation_five_whys.py                  115    115     56      0     0%   3-210
+tools/investigation_fmea.py                        77     77     20      0     0%   3-213
+tools/investigation_fram.py                        86     86     24      0     0%   3-251
+tools/investigation_hfmea_decision.py             134    134     46      0     0%   3-302
+tools/investigation_learning.py                    58     58     14      0     0%   3-169
+tools/investigation_london.py                     295    295    124      0     0%   3-790
+tools/investigation_participation.py               48     48     12      0     0%   3-145
+tools/investigation_representations.py            170    170     86      0     0%   3-336
+tools/investigation_review_routes.py               46     46     10      0     0%   3-151
+tools/investigation_seips.py                      492    492    234      0     0%   3-1155
+tools/investigation_stamp.py                      258    258     86      0     0%   3-696
+tools/investigation_taxonomies.py                 152    152     52      0     0%   3-450
+tools/investigation_timeline.py                   103    103     18      0     0%   3-284
+tools/investigation_worksheet.py                  118    118     46      0     0%   3-291
+tools/investigation_xmrchart.py                    79     79     28      0     0%   3-218
+tools/investigation_yorkshire.py                  172    172     60      0     0%   3-417
+tools/json_shapes.py                               17      2      6      2    83%   32, 39
+tools/jurisdiction_pack.py                        235    235    110      0     0%   3-434
+tools/legacy_evaluation.py                        133    133     60      0     0%   3-279
+tools/local_execution_probe.py                    199    199     28      0     0%   3-377
+tools/local_model_comparator.py                   263    263     82      0     0%   3-457
+tools/local_output_probe.py                       136    136     16      0     0%   3-280
+tools/lv_polar_map.py                             132    132     44      0     0%   14-273
+tools/medical_signal_contract.py                  216    216     66      0     0%   3-345
+tools/multimodal_contract_benchmark.py             85     85     20      0     0%   3-150
+tools/multimodal_fabric.py                        180    180     64      0     0%   3-298
+tools/native_completion.py                         69     69     24      0     0%   9-152
+tools/native_decision_trial.py                    175    175     64      0     0%   3-322
+tools/native_document_probe.py                    224    224     76      0     0%   8-540
+tools/optional_adapter_probe.py                   204    204     34      0     0%   3-427
+tools/plugin_lifecycle.py                          46     46     20      0     0%   3-64
+tools/policy_watch.py                             100    100     38      0     0%   8-242
+tools/privacy_assurance.py                        254    254    142      0     0%   3-439
+tools/profile_workload.py                          22     22      8      0     0%   3-39
+tools/prospective_execution_gate.py               208    208     70      0     0%   7-450
+tools/prospective_execution_identity.py           179    179     86      0     0%   3-265
+tools/prospective_freeze.py                       112    112     40      0     0%   3-172
+tools/prospective_inventory.py                    188    188     46      0     0%   3-416
+tools/prospective_model.py                         94     94     22      0     0%   3-163
+tools/prospective_native_prerequisites.py          39     39     10      0     0%   3-70
+tools/prospective_native_protocol.py               41     41      6      0     0%   3-83
+tools/prospective_observation_admission.py        254    254     78      0     0%   8-491
+tools/prospective_primary_session.py               47     47     10      0     0%   3-95
+tools/prospective_protocol.py                     134    134     22      0     0%   8-324
+tools/prospective_runner_contract.py              124    124     36      0     0%   7-223
+tools/prospective_server_model.py                 118    118     32      0     0%   7-251
+tools/prospective_server_session.py               326    326     98      0     0%   7-614
+tools/prospective_slot_binding.py                  61     61     14      0     0%   3-96
+tools/prospective_study_controller.py             196    196     62      0     0%   8-384
+tools/quality_gate.py                             208    208     90      0     0%   3-322
+tools/release_admission.py                         51     51     28      0     0%   3-82
+tools/release_source.py                            59     59     30      0     0%   3-86
+tools/retrieval_system.py                         630    630    222      0     0%   3-1169
+tools/run_skill_conformance.py                     92     92      8      0     0%   3-189
+tools/run_skill_output_eval.py                    108    108     22      0     0%   3-220
+tools/run_skill_trigger_eval.py                   178    178     46      0     0%   3-349
+tools/runtime_lab.py                              475    475    230      0     0%   7-811
+tools/rust_decision_gate.py                        76     76     24      0     0%   8-149
+tools/server_process.py                           265    265     78      0     0%   8-460
+tools/sourceright_adapter.py                       42     42     12      0     0%   3-80
+tools/speech_adapter_eval.py                      204    204     66      0     0%   8-350
+tools/template_admission.py                        69     69     36      0     0%   8-110
+tools/temporal_dataset_admission.py               146    146     40      0     0%   8-311
+tools/timeline_analysis.py                        169    169     58      0     0%   8-400
+tools/timeline_comparison.py                      248    248    100      0     0%   12-468
+tools/timeline_execution.py                       126    126     38      0     0%   8-269
+tools/timeline_learning.py                        193    193     78      0     0%   9-387
+tools/timeline_ledger_summary.py                  132    132     42      0     0%   9-250
+tools/timeline_linkage.py                         144    144     46      0     0%   14-333
+tools/timeline_resource_summary.py                 43     43     14      0     0%   7-83
+tools/unix_http_capture.py                        115    115     26      0     0%   8-217
+tools/validate_proposal_visuals.py                150    150     70      0     0%   7-224
+tools/validate_repository.py                      283    283    172      0     0%   3-398
+tools/validate_skill.py                           112    112     58      0     0%   3-225
+tools/validate_skill_profile.py                   144    144     72      0     0%   3-237
+tools/verify_distribution_sources.py               57     57      8      0     0%   3-168
+tools/workbench.py                                225    225    102      0     0%   3-352
+-------------------------------------------------------------------------------------------
+TOTAL                                           35977  34494  13518    155     4%
+
+2 files skipped due to complete coverage.
+Coverage XML written to file /workspace/scratch/14bbcaed3bb8/rcagent-final-receiving-20270102/diagnostic-covered-properties/coverage.xml
+FAIL Required test coverage of 90.0% not reached. Total coverage: 3.62%
+============================== 3 passed in 27.30s ==============================

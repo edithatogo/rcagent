@@ -1,0 +1,30 @@
+{
+  "status": "diagnostic_completed",
+  "acceptanceClaimed": false,
+  "scope": "Full repository test collection, only three mapped property executions; original coverage and Hypothesis settings unchanged. Partial global coverage may fail.",
+  "argv": [
+    "uvx",
+    "--from",
+    "uv==0.13.8",
+    "uv",
+    "run",
+    "--no-sync",
+    "python",
+    "-m",
+    "pytest",
+    "--cov",
+    "--cov-report=xml:/workspace/scratch/14bbcaed3bb8/rcagent-final-receiving-20270102/diagnostic-full-collection/coverage.xml",
+    "--cov-report=term-missing",
+    "-vv",
+    "--tb=long",
+    "-k",
+    "test_label_changes_preserve_topology_and_inputs or test_unresolved_evidence_never_produces_a_valid_graph or test_ascii_deletion_conserves_characters_and_confidence_gates"
+  ],
+  "exitCode": 1,
+  "startedAt": "2027-01-02T03:32:22.675923+00:00",
+  "finishedAt": "2027-01-02T03:33:17.676920+00:00",
+  "rcagentRevision": "d31bdf61024b7165e21c4092069a8d9d92d0c8a4",
+  "logBytes": 36925,
+  "logSha256": "4bf67df1387a82770177c1824f158bd6d3a9a8cd01708c2deb4f168ca77368ed",
+  "thresholdsRelaxed": false
+}

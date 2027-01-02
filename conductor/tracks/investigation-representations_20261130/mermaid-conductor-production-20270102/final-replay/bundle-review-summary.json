@@ -1,0 +1,54 @@
+{
+  "schemaVersion": 1,
+  "reviewer": "/root/evidence_recovery",
+  "status": "bounded-captured-bundle-and-tracked-source-component-verified",
+  "scope": "Captured bundle bytes, raw parsed import graph, static closure and tracked Git inputs only.",
+  "acceptanceClaimed": false,
+  "newBuildsRun": 0,
+  "sourceEdits": 0,
+  "remoteWrites": 0,
+  "sourceBindingSummary": {
+    "uniqueGitBlobsIndependentlyHashed": 562,
+    "targetCommit": "7357825e557dcfb0445a6efb1bbdde52b21d5253",
+    "targetTree": "6ac1a547a00f4aaf12c661c28f4b67f6f8c109eb"
+  },
+  "bundleComparisons": [
+    {
+      "baseline": "original-programme",
+      "baselineSourceCommit": "1bf6d9851eb8b90faeec0e7c42e0c756839551c4",
+      "baselineBytes": 754827,
+      "candidateBytes": 755325,
+      "addedBytes": 498,
+      "exclusiveLimitBytes": 500,
+      "passed": true
+    },
+    {
+      "baseline": "quality4-controller",
+      "baselineSourceCommit": "30ba6c0857a87c13f521d0dd42025e07eca1a302",
+      "baselineBytes": 755074,
+      "candidateBytes": 755325,
+      "addedBytes": 251,
+      "exclusiveLimitBytes": 500,
+      "passed": true
+    },
+    {
+      "baseline": "final-records735-completed-replay",
+      "baselineSourceCommit": "30ba6c0857a87c13f521d0dd42025e07eca1a302",
+      "baselineBytes": 755074,
+      "candidateBytes": 755325,
+      "addedBytes": 251,
+      "exclusiveLimitBytes": 500,
+      "passed": true
+    }
+  ],
+  "limitations": [
+    "Cancelled or partial workflow artifacts are retained evidence, never final acceptance.",
+    "Raw dependency and generated-parser inputs are absent; recorded hashes are retained only.",
+    "Source binding verifies tracked inputs; it does not rerun the build or provider.",
+    "Task, provider, browser and protected-receiving acceptance are reviewed separately."
+  ],
+  "originalFullReportSha256": "808770da018cac812542d891fa6542cef5767f87facea39b6eeac84b11c7d6ef",
+  "originalFullReportBytes": 9056104,
+  "originalFullReportLibraryPackage": "libfile_fde3_f-a66a9e4a08448191803589cf2d7bb72a_605af75a60648191a02355f2b028b722",
+  "summaryScope": "Selected fields from the unchanged full independent report; complete raw component bindings are in the named Library package."
+}

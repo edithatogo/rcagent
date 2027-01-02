@@ -26,14 +26,31 @@ and their receipts are not reopened by this registration.
 - [Skill audit review rounds and findings](./skill-audit-review-20261202.json)
 - [Additional diagram candidates and native/profile fit](./additional-diagrams-20261202.md)
 - [Original Mermaid Conductor plan and submodule workspace](./mermaid-conductor-workspace-20261231.md)
-- [Current Conductor shared tooling and receiving — 1 January](./mermaid-conductor-continuation-20270101.md)
+- [Current Conductor production qualification and receiving — 2 January](./mermaid-conductor-production-20270102.md)
+- [Historical Conductor shared tooling and receiving — 1 January](./mermaid-conductor-continuation-20270101.md)
 - [Clinical and medical programme: pedigree first](./clinical-medical-programme-20261231.md)
 - [Clinical programme state and next milestone](./clinical-medical-programme.json)
 - [Clinical foundation verification and review receipt](./clinical-medical-receipt-20261231.md)
 - [Original native pedigree plugin qualification and receiving](./pedigree-plugin-20261231.md)
 - [Pedigree 0.3 completion, expanded contracts and current qualification](./pedigree-expansion-20270101.md)
 
-## Original Conductor workspace
+## Current Conductor production workspace — 2 January 2027
+
+The pinned workspace now receives Mermaid PR #6 merge
+`33247f05f47633f23fcce7fa0c489fc497085911`, preserving the exact qualified
+tree and all native phase ancestry. Actual final replay
+[53237700558](https://github.com/edithatogo/mermaid/actions/runs/53237700558)
+passes all **39 installed tasks**, including T02-09–12, T03-09–10 and
+T04-07–09, with 114 commands and 3,222 file bindings. Actual provider-backed
+quality5 synthesis and its ten sequential gates retain separate receipts;
+the final record replay invoked neither the provider nor the controller.
+The [production record](./mermaid-conductor-production-20270102.md) binds
+the native acceptance, independent reviews, source merge and receiving state.
+The remaining three original contracts are overlay-only. Existing pedigree
+and clinical implementations, including PR #380 contracts and the received
+PR #381 pedigree 0.3.2 follow-through, are preserved.
+
+## Historical Conductor workspace — 1 January 2027
 
 The original monorepo workspace is published on
 `edithatogo/mermaid:conductor/mermaid-plan-20261231` and incorporated at
@@ -44,12 +61,15 @@ the real preflight browser probe, 70 Python and nine Node provenance tests,
 full lint, upstream unit tests and build/type checks. The
 [hosted evidence](./mermaid-conductor-hosted-20270101/52989122917/README.md)
 retains the source-bound result. The original plan still has 42 contracts:
-39 apply to this installed profile, with six production and three provider
-tasks open. Earlier source59 results and failures remain historical evidence.
+39 apply to this installed profile; six production and three provider
+tasks were open at that checkpoint. Earlier source59 results and failures remain historical evidence.
 The [local receiving receipt](./mermaid-conductor-receiving-20270101/local/receipt.json)
 passes the exact workspace Gitlink, clean checkout, installed doctor and fresh
-T01-01–04 chain. The [current continuation](./mermaid-conductor-continuation-20270101.md)
-records the changes and the current-head hosted receiving requirement.
+T01-01–04 chain. The [historical continuation](./mermaid-conductor-continuation-20270101.md)
+records the changes and completed [PR #359](https://github.com/edithatogo/rcagent/pull/359)
+receiving at `65a440962d2f8f37b5994d7b7f6c755e8d646910`. Its
+[original hosted installation artifact](./mermaid-conductor-receiving-20270101/prior-hosted/52992602343/README.md)
+is preserved separately. Any newer source or rcagent head requires its own checks.
 
 ## Clinical expansion — 31 December 2026
 
