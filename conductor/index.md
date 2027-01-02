@@ -30,16 +30,18 @@ workers, execute studies or close tracks.
 
 ### Pedigree distribution and review follow-through — 2 January 2027
 
-[PR #380](https://github.com/edithatogo/rcagent/pull/380) received package 0.3.1
-at `a3a3da25ccfc9b2c3b10b8c3e7d925d1856e795a`, including the 15-requirement,
-21-capability contract and completed hosted qualification. The current
-[bounded follow-through](./tracks/investigation-representations_20261130/pedigree-followthrough-context-20270102.md)
-adds actual packed-consumer acceptance, a source-bound synthetic interpretation
-instrument and the specific upstream proposal route through Mermaid #1589.
-Its [receipt](./tracks/investigation-representations_20261130/pedigree-followthrough-20270102.md)
-separates implementation, execution and receiving from clinical observations,
-patient-data authority, registry publication and maintainer acceptance.
-The earlier implementation receipts below remain historical evidence.
+[PR #381](https://github.com/edithatogo/rcagent/pull/381) received package **0.3.2**
+at `4531d71676ba3725297b7332cdabbc31e09f7857`. Its tree exactly matches the
+qualified candidate: **477 Node tests, 116 contract checks, 183 browser passes
+in 183 attempts, and 24 native SVGs**. All 27 PR checks completed with 25 successes
+and two conditional skips; receiving Mermaid and Quality workflows also passed.
+
+The [receiving record](./tracks/investigation-representations_20261130/pedigree-followthrough-receiving-20270102.md)
+binds the actual tarball and hosted evidence. The beta draft awaits asset
+attachment/publication. The community listing is committed on the fork, with
+upstream submission blocked by the repository's two-open-PR limit. Clinical
+observations, patient-data authority, npm publication and maintainer acceptance
+remain separate. Earlier implementation receipts retain their original scope.
 
 ### Pedigree 0.3 completion — 1 January 2027
 
