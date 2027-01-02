@@ -1,149 +1,142 @@
+// @ts-check
 import { validatePedigree } from './pedigree.mjs';
-import { canonicalFieldPaths, exportPedigree, PedigreeInterchangeError } from './interchange.mjs';
 
-/** @typedef {import('../index.d.ts').PedigreeAnalysisResult} AnalysisResult */
-/** @type {import('../index.d.ts').PedigreeAnalysisAssumptions} */
-const requiredAssumptions = { inheritance: 'diploid-autosomal', founders: 'unrelated-noninbred', missingParents: 'unrelated-unobserved' };
+/** @typedef {import('../index.d.ts').PedigreeDocument} Document */
+/** @typedef {import('../index.d.ts').PedigreeParentage} Parentage */
+/** @typedef {import('../index.d.ts').PedigreeAdmissionPolicy} Admission */
+/** @typedef {{inheritance:'diploid-autosomal', founderAssumption:'unrelated-noninbred', hypothesisId?:string, admission?:Admission}} AnalysisOptions */
+/** @typedef {AnalysisOptions & {sexByPerson:Record<string,'male'|'female'|'unknown'>, parentSlots?:Record<string,{paternal:string,maternal:string}>}} EngineOptions */
+
+export const PEDIGREE_ANALYSIS_PROFILE = Object.freeze({ id: 'explicit-diploid-autosomal-v1', revision: 1 });
+export class PedigreeAnalysisError extends Error {
+  /** @param {string} code @param {string} path @param {string} message */
+  constructor(code, path, message) { super(message); this.name = 'PedigreeAnalysisError'; this.diagnostics = [{ code, path, message }]; }
+}
 /** @param {string} code @param {string} path @param {string} message @returns {never} */
-function fail(code, path, message) { throw new PedigreeInterchangeError(message, [{ code, path, message }]); }
-/** @param {unknown} value @returns {value is Record<string, unknown>} */
-const plain = value => value !== null && typeof value === 'object' && !Array.isArray(value) && [Object.prototype, null].includes(Object.getPrototypeOf(value));
+function fail(code, path, message) { throw new PedigreeAnalysisError(code, path, message); }
 
-/** Export an explicitly assumed DAG to an external numerical engine; no kinship is calculated here.
- * @param {unknown} input
- * @param {Partial<import('../index.d.ts').PedigreeAnalysisOptions>} [options]
- * @returns {AnalysisResult}
+/**
+ * A thin projection, not a kinship algorithm. Only selected explicit genetic
+ * assertions enter the autosomal DAG; supplied facts remain in the sidecar.
+ * @param {Document} document @param {AnalysisOptions} options
  */
-export function projectPedigreeAnalysis(input, options = {}) {
-  if (!plain(options)) throw new TypeError('Analytical options must be a plain object');
-  for (const key of Object.keys(options)) if (!['assumptions', 'allowLoss', 'parentSlots', 'sexByPerson', 'hypothesisId', 'admission'].includes(key)) throw new TypeError(`Unsupported analytical option ${key}`);
-  const validation = validatePedigree(input, { ...(options.admission === undefined ? {} : { admission: options.admission }), operation: 'export' });
-  if (!validation.valid) throw new PedigreeInterchangeError('Invalid or unadmitted analytical source', validation.diagnostics);
-  // The exact canonical validator above establishes the admitted model.
-  const document = /** @type {import('../index.d.ts').PedigreeDocument} */ (input);
-  for (const [index, person] of document.persons.entries()) if (person.groupCount !== undefined) {
-    fail('UNSUPPORTED_AGGREGATE_IDENTITY', `/persons/${index}/groupCount`, 'An aggregate sibling glyph does not identify one analytical individual; this profile requires separately identified people.');
+export function projectPedigreeAnalysis(document, options) {
+  const validation = validatePedigree(document, { admission: options?.admission, operation: 'export' });
+  if (!validation.valid) fail('INVALID_CANONICAL_SOURCE', '', JSON.stringify(validation.diagnostics));
+  if (!options || options.inheritance !== 'diploid-autosomal' || options.founderAssumption !== 'unrelated-noninbred') {
+    fail('UNDECLARED_ANALYTICAL_ASSUMPTIONS', '', 'Explicit diploid-autosomal and unrelated-noninbred founder assumptions are required; they are not observed facts.');
   }
-  const assumptions = options.assumptions;
-  if (!plain(assumptions)) fail('ANALYTICAL_ASSUMPTIONS_REQUIRED', '/assumptions', 'Supply explicit inheritance, founder and missing-parent modelling assumptions.');
-  if (Object.keys(assumptions).length !== 3 || Object.entries(requiredAssumptions).some(([key, value]) => assumptions[key] !== value)) {
-    fail('UNSUPPORTED_ANALYTICAL_ASSUMPTIONS', '/assumptions', 'This profile supports only declared diploid autosomal inheritance with unrelated non-inbred founders and unrelated unobserved parents.');
-  }
-  if (options.allowLoss !== undefined && typeof options.allowLoss !== 'boolean') throw new TypeError('allowLoss must be boolean');
-  if ((document.parentageHypotheses ?? []).length && options.hypothesisId === undefined) fail('HYPOTHESIS_SELECTION_REQUIRED', '/hypothesisId', 'Select one hypothesis explicitly, or null for the base graph.');
-  const scenarioId = options.hypothesisId ?? null;
-  if (scenarioId !== null && !(document.parentageHypotheses ?? []).some(item => item.id === scenarioId)) fail('UNKNOWN_ANALYTICAL_HYPOTHESIS', '/hypothesisId', 'The chosen hypothesis must identify a supplied source scenario.');
-
-  /** @type {AnalysisResult['excludedAssertions']} */
-  const excludedAssertions = [];
-  /** @type {AnalysisResult['conditionalAssertions']} */
-  const conditionalAssertions = [];
-  /** @type {{ edge: import('../index.d.ts').PedigreeParentage; index: number }[]} */
-  const active = [];
-  for (const [index, edge] of document.parentages.entries()) {
+  if (Object.keys(options).some(k => !['inheritance', 'founderAssumption', 'hypothesisId', 'admission'].includes(k))) fail('UNSUPPORTED_ANALYSIS_OPTION', '', 'Unknown analytical option');
+  if ((document.parentageHypotheses ?? []).length && !options.hypothesisId) fail('UNRESOLVED_HYPOTHESES', '/parentageHypotheses', 'Select one explicit scenario before projection.');
+  if (Object.hasOwn(options, 'hypothesisId') && (typeof options.hypothesisId !== 'string' || !options.hypothesisId || !(document.parentageHypotheses ?? []).some(h => h.id === options.hypothesisId))) fail('UNKNOWN_HYPOTHESIS', '/parentageHypotheses', 'A supplied scenario must be a nonempty declared hypothesis ID.');
+  for (const [i, person] of document.persons.entries()) if (person.groupCount) fail('AGGREGATE_NOT_INDIVIDUAL', `/persons/${i}/groupCount`, 'An aggregate glyph cannot be an analytical individual.');
+  /** @type {{path:string,reason:string,assertion:Parentage}[]} */
+  const excluded = [];
+  /** @type {Parentage[]} */
+  const edges = [];
+  for (const [index, relation] of document.parentages.entries()) {
     const path = `/parentages/${index}`;
-    let reason;
-    if (edge.hypothesisId && edge.hypothesisId !== scenarioId) reason = 'Unselected alternative hypothesis';
-    else if (edge.kind !== 'genetic') reason = 'Non-genetic assertion excluded from autosomal inheritance';
-    else if (edge.contribution === 'mitochondrial') reason = 'Mitochondrial contribution is outside autosomal inheritance';
-    if (reason) {
-      excludedAssertions.push({ code: 'ASSERTION_NOT_IN_ANALYTICAL_DAG', path, sourceId: edge.id, reason });
-      continue;
-    }
-    if (edge.contribution === 'embryo') fail('UNSUPPORTED_GENETIC_CONTRIBUTION', `${path}/contribution`, 'An embryo contribution cannot silently become one autosomal parental slot.');
-    if (edge.parentId !== null && edge.certainty !== 'reported' && !edge.hypothesisId) fail('UNRESOLVED_GENETIC_PARENTAGE', `${path}/certainty`, 'An uncertain base genetic relationship requires an explicit supported scenario.');
-    if (edge.hypothesisId) conditionalAssertions.push({ code: 'CONDITIONAL_GENETIC_ASSERTION', path, sourceId: edge.id, hypothesisId: edge.hypothesisId, certainty: edge.certainty });
-    active.push({ edge, index });
+    const reason = relation.hypothesisId && relation.hypothesisId !== options.hypothesisId ? 'unselected-hypothesis'
+      : relation.kind !== 'genetic' ? 'non-genetic-assertion'
+        : relation.contribution === 'mitochondrial' ? 'non-autosomal-contribution' : null;
+    if (reason) { excluded.push({ path, reason, assertion: structuredClone(relation) }); continue; }
+    if (relation.contribution === 'embryo') fail('UNSUPPORTED_GENETIC_CONTRIBUTION', path, 'Embryo donation does not identify two nuclear genetic contributors in this profile.');
+    if (relation.parentId === null) fail('UNKNOWN_GENETIC_PARENT', path, 'Do not invent a founder for an explicit unknown-parent assertion.');
+    if (relation.certainty !== 'reported' && !(relation.hypothesisId && relation.hypothesisId === options.hypothesisId)) fail('UNRESOLVED_GENETIC_ASSERTION', path, 'Uncertain base parentage requires an explicitly modelled scenario.');
+    edges.push(structuredClone(relation));
   }
-  for (const person of document.persons) if (active.filter(item => item.edge.childId === person.id).length > 2) fail('UNSUPPORTED_AUTOSOMAL_ARITY', '/parentages', 'The diploid autosomal profile admits at most two explicit genetic parental slots.');
-  for (const { edge, index } of active) if (edge.parentId !== null) {
-    const slots = options.parentSlots?.[edge.childId];
-    const mapped = slots && (/** @type {const} */ (['paternal', 'maternal'])).some(slot => slots[slot] === edge.parentId);
-    if (!['paternal', 'maternal'].includes(edge.role ?? '') && !mapped) fail('PARENT_SLOT_MAPPING_REQUIRED', `/parentages/${index}`, 'Supply an explicit parental role or checked parentSlots mapping; display and identity do not establish it.');
+  const parents = new Map(document.persons.map(p => [p.id, edges.filter(e => e.childId === p.id).map(e => e.parentId)]));
+  for (const [id, ids] of parents) if (ids.length !== 0 && ids.length !== 2) fail('INCOMPLETE_DIPLOID_PARENTAGE', '/parentages', `Person ${id} must have exactly two represented nuclear parents or be a declared-model founder; no missing parent is invented.`);
+  /** @type {string[]} */
+  const ids = [];
+  const remaining = new Set(document.persons.map(p => p.id));
+  while (remaining.size) {
+    const ready = [...remaining].filter(id => (parents.get(id) ?? []).every(p => p !== null && ids.includes(p))).sort();
+    if (!ready.length) fail('DIRECTED_GENETIC_CYCLE', '/parentages', 'Selected genetic assertions must form a directed acyclic graph.');
+    for (const id of ready) { ids.push(id); remaining.delete(id); }
   }
-
-  // Reuse the existing checked parent/sex mapping. This temporary conditional
-  // model is never returned as source; original uncertainty remains in retainedSource.
-  const projected = structuredClone(document);
-  projected.parentages = active.map(({ edge }) => {
-    const copy = structuredClone(edge);
-    if (copy.hypothesisId) { delete copy.hypothesisId; if (copy.parentId !== null) copy.certainty = 'reported'; }
-    return copy;
-  });
-  delete projected.reproductiveEvents;
-  const reduced = exportPedigree(projected, { format: 'phenopackets-v2', allowLoss: true,
-    ...(options.parentSlots === undefined ? {} : { parentSlots: options.parentSlots }),
-    ...(options.sexByPerson === undefined ? {} : { sexByPerson: options.sexByPerson }),
-    ...(options.admission === undefined ? {} : { admission: options.admission }) });
-  if (typeof reduced.data === 'string') fail('ANALYTICAL_FORMAT_FAILURE', '/parentages', 'The analytical projection requires structured pedigree rows.');
-  /** @type {Map<string, import('../index.d.ts').PedigreeAnalysisRow>} */
-  const pending = new Map(reduced.data.persons.map(person => [person.individualId, {
-    individualId: person.individualId, paternalId: person.paternalId === '0' ? null : person.paternalId,
-    maternalId: person.maternalId === '0' ? null : person.maternalId,
-    sex: (/** @type {const} */ ({ MALE: 'male', FEMALE: 'female', UNKNOWN_SEX: 'unknown', OTHER_SEX: 'other' }))[person.sex],
-    sourceParentageIds: active.filter(item => item.edge.childId === person.individualId).map(item => item.edge.id).sort(),
-  }]));
-  for (const { edge, index } of active) if (edge.parentId !== null) {
-    const row = pending.get(edge.childId);
-    if (!row || ![row.paternalId, row.maternalId].includes(edge.parentId)) fail('PARENT_SLOT_MAPPING_REQUIRED', `/parentages/${index}`, 'The mapping may not silently omit an explicit genetic parent.');
-  }
-  // ponytail: the canonical 200-person bound keeps this simple repeated DAG scan bounded.
-  /** @type {AnalysisResult['rows']} */
-  const rows = [];
-  /** @type {Map<string, Set<string>>} */
-  const ancestors = new Map();
-  while (pending.size) {
-    const ready = [...pending.values()].filter(row => [row.paternalId, row.maternalId].every(id => id === null || ancestors.has(id))).sort((a, b) => a.individualId.localeCompare(b.individualId, 'en'));
-    // Canonical validation has already rejected directed ancestry cycles.
-    if (!ready.length) fail('ANALYTICAL_ORDER_FAILURE', '/parentages', 'The supplied graph cannot be topologically ordered.');
-    for (const row of ready) {
-      const inherited = new Set([row.individualId]);
-      for (const parent of [row.paternalId, row.maternalId]) if (parent !== null) {
-        const ancestry = ancestors.get(parent);
-        if (!ancestry) fail('ANALYTICAL_ORDER_FAILURE', '/parentages', 'The supplied graph cannot be topologically ordered.');
-        for (const id of ancestry) inherited.add(id);
-      }
-      ancestors.set(row.individualId, inherited); rows.push(row); pending.delete(row.individualId);
-    }
-  }
-  for (const [index, union] of document.unions.entries()) if (union.consanguinity?.status === 'present') {
-    const [first, second] = union.memberIds;
-    const firstAncestors = ancestors.get(first); const secondAncestors = ancestors.get(second);
-    if (!firstAncestors || !secondAncestors || ![...firstAncestors].some(id => secondAncestors.has(id))) fail('UNRESOLVED_CONSANGUINITY', `/unions/${index}/consanguinity`, 'Supplied consanguinity needs explicit connecting ancestry or a different founder model; unrelated founders cannot erase it.');
-  }
-
-  /** @type {AnalysisResult['monozygoticGroups']} */
+  /** @type {string[][]} */
   const monozygoticGroups = [];
-  for (const [index, group] of (document.multipleBirths ?? []).entries()) {
-    if (group.zygosity === 'unknown') fail('UNRESOLVED_ZYGOSITY', `/multipleBirths/${index}/zygosity`, 'Unknown zygosity cannot silently be treated as ordinary siblings.');
-    const groups = group.zygosity === 'monozygotic' ? [group.memberIds] : group.monozygoticSubgroups ?? [];
-    for (const [subgroupIndex, memberIds] of groups.entries()) {
-      const parents = memberIds.map(id => {
-        const row = rows.find(item => item.individualId === id);
-        if (!row) fail('ANALYTICAL_ORDER_FAILURE', '/multipleBirths', 'A declared birth-group member has no analytical row.');
-        return [row.paternalId, row.maternalId];
-      });
-      if (new Set(parents.map(pair => JSON.stringify(pair))).size !== 1) fail('INCOMPATIBLE_MZ_PARENTAGE', `/multipleBirths/${index}`, 'The bounded numerical profile requires identical mapped parents for monozygotic members.');
-      if (parents.some(pair => pair.every(id => id === null))) fail('MZ_FOUNDER_ASSUMPTION_CONFLICT', `/multipleBirths/${index}`, 'MZ sharing cannot coexist with unrelated founders; explicit common genetic parents are required for this subgroup.');
-      if (parents.some(pair => pair.includes(null))) fail('INCOMPLETE_MZ_PARENTAGE', `/multipleBirths/${index}`, 'Equal unrepresented parental slots do not establish shared MZ parent identity; both mapped parents must be explicit.');
-      monozygoticGroups.push({ id: group.id, memberIds: [...memberIds], sourceRefs: [...group.sourceRefs], ...(group.zygosity === 'mixed' ? { subgroupIndex } : {}) });
+  for (const [i, group] of (document.multipleBirths ?? []).entries()) {
+    if (group.zygosity === 'unknown') fail('UNKNOWN_ZYGOSITY', `/multipleBirths/${i}`, 'Unknown zygosity cannot silently become independent meioses.');
+    const groups = group.zygosity === 'monozygotic' ? [group.memberIds] : group.zygosity === 'mixed' ? group.monozygoticSubgroups ?? [] : [];
+    for (const members of groups) {
+      const first = members[0];
+      if (!first || members.some(id => JSON.stringify([...(parents.get(id) ?? [])].sort()) !== JSON.stringify([...(parents.get(first) ?? [])].sort()))) fail('MZ_PARENTAGE_MISMATCH', `/multipleBirths/${i}`, 'MZ members need identical explicitly selected genetic parents.');
+      if (!(parents.get(first) ?? []).length) fail('MZ_FOUNDER_ASSUMPTION_CONFLICT', `/multipleBirths/${i}`, 'MZ sharing cannot coexist with unrelated founders in this profile; explicit genetic parents are required.');
+      monozygoticGroups.push([...members]);
     }
   }
-  const preserved = new Set(['/schemaVersion', '/id']);
-  document.persons.forEach((person, index) => preserved.add(`/persons/${index}/id`));
-  for (const { edge, index } of active) {
-    for (const key of ['parentId', 'childId', 'kind']) preserved.add(`/parentages/${index}/${key}`);
-    if (edge.parentId !== null && ['paternal', 'maternal'].includes(edge.role ?? '')) preserved.add(`/parentages/${index}/role`);
+  return { profile: PEDIGREE_ANALYSIS_PROFILE.id, revision: 1, sourceDocumentId: document.id, ids, edges,
+    founders: ids.filter(id => !(parents.get(id) ?? []).length), monozygoticGroups,
+    selectedHypothesis: options.hypothesisId ?? null, excludedAssertions: excluded,
+    assumptions: { inheritance: options.inheritance, founderAssumption: options.founderAssumption, missingParentPolicy: 'abstain', genotypeEstimated: false },
+    canonicalSource: structuredClone(document),
+    limits: 'Expected inheritance under supplied assumptions. No inferred social, legal, gestational, sex, phenotype or genotype assertion.' };
+}
+
+/** @param {Document} document @param {EngineOptions} options */
+export function createKinship2Request(document, options) {
+  const { sexByPerson, parentSlots = {}, ...analysisOptions } = options ?? {};
+  const projection = projectPedigreeAnalysis(document, analysisOptions);
+  if (!sexByPerson || typeof sexByPerson !== 'object' || Array.isArray(sexByPerson)
+      || !parentSlots || typeof parentSlots !== 'object' || Array.isArray(parentSlots)) fail('EXPLICIT_ENGINE_MAPPING_REQUIRED', '', 'Supply explicit external sex and parent-slot mappings; do not infer them from glyphs.');
+  for (const mapping of [sexByPerson, parentSlots]) if (Object.keys(mapping).some(id => !projection.ids.includes(id))) fail('UNKNOWN_ENGINE_ID', '', 'Engine mapping references an undeclared person.');
+  /** @type {{id:string, father:string|null, mother:string|null, sex:number}[]} */
+  const rows = [];
+  for (const id of projection.ids) {
+    const sex = Object.hasOwn(sexByPerson, id) ? sexByPerson[id] : undefined;
+    if (!sex || !['male', 'female', 'unknown'].includes(sex)) fail('EXPLICIT_ENGINE_MAPPING_REQUIRED', '', `Explicit external sex required for ${id}.`);
+    const relations = projection.edges.filter(e => e.childId === id);
+    const mapping = Object.hasOwn(parentSlots, id) ? parentSlots[id] : undefined;
+    if (Object.hasOwn(parentSlots, id) && (!mapping || typeof mapping !== 'object' || Array.isArray(mapping)
+      || Object.keys(mapping).length !== 2 || typeof mapping.paternal !== 'string' || !mapping.paternal || typeof mapping.maternal !== 'string' || !mapping.maternal)) fail('INVALID_ENGINE_PARENT_SLOTS', '', 'A supplied engine mapping must contain exactly two nonempty paternal/maternal IDs; explicit null is not absence.');
+    const father = mapping ? mapping.paternal : relations.find(e => e.role === 'paternal')?.parentId ?? null;
+    const mother = mapping ? mapping.maternal : relations.find(e => e.role === 'maternal')?.parentId ?? null;
+    if (relations.length && (!father || !mother || father === mother || !relations.some(e => e.parentId === father) || !relations.some(e => e.parentId === mother))) fail('EXPLICIT_ENGINE_MAPPING_REQUIRED', '/parentages', 'Map both analytical slots to existing genetic assertions.');
+    if (!relations.length && (father || mother)) fail('INVENTED_ENGINE_PARENT', '/parentages', 'A founder cannot acquire a mapped parent absent from selected source assertions.');
+    for (const [role, parent] of [['paternal', father], ['maternal', mother]]) if (relations.some(e => e.parentId === parent && e.role && e.role !== 'unspecified' && e.role !== role)) fail('CONFLICTING_ENGINE_PARENT_ROLE', '/parentages', 'Engine mapping contradicts an explicit source role.');
+    if (father && sexByPerson[father] !== 'male' || mother && sexByPerson[mother] !== 'female') fail('KINSHIP2_UNSUPPORTED_SEX_MAPPING', '/parentages', 'kinship2 requires male father/female mother slots; preserve incompatible source and abstain.');
+    rows.push({ id, father, mother, sex: sex === 'male' ? 1 : sex === 'female' ? 2 : 3 });
   }
-  // Source IDs trace the selected row but do not encode a complete ID-to-edge ledger.
-  const losses = canonicalFieldPaths(document).filter(path => !preserved.has(path)).map(path => ({ code: 'FIELD_NOT_REPRESENTED', path, message: 'Autosomal analytical rows do not retain this complete canonical field meaning; preserve retainedSource and this loss report.' }));
-  losses.push(...reduced.losses.filter(loss => loss.code === 'UNMAPPED_EXTERNAL_SEX'));
-  losses.sort((a, b) => a.path.localeCompare(b.path, 'en') || a.code.localeCompare(b.code, 'en'));
-  if (options.allowLoss !== true) throw new PedigreeInterchangeError('Analytical projection requires reviewed loss acknowledgement', [
-    { code: 'ANALYTICAL_LOSS_ACKNOWLEDGEMENT_REQUIRED', path: '/allowLoss', message: 'Set allowLoss: true after reviewing field-level losses and modelling assumptions.' }, ...losses,
-  ]);
-  return { profileId: 'autosomal-dag-v1', profileVersion: '1.0.0', sourceSchemaVersion: document.schemaVersion,
-    sourceDocumentId: document.id, scenarioId, assumptions: { ...requiredAssumptions }, rows, monozygoticGroups,
-    excludedAssertions, conditionalAssertions, losses, lossless: false, retainedSource: structuredClone(document),
-    inverse: 'Canonical source can be restored; a relatedness matrix or image does not uniquely identify this pedigree.' };
+  if (rows.every(row => row.sex === 3)) fail('KINSHIP2_ALL_UNKNOWN_SEX', '', 'kinship2 pedigree constructor does not admit an all-unknown sex vector.');
+  for (const group of projection.monozygoticGroups) if (new Set(group.map(id => sexByPerson[id])).size > 1) fail('KINSHIP2_MZ_SEX_MISMATCH', '/multipleBirths', 'The engine requires compatible MZ sex mappings; source is not rewritten.');
+  const relation = projection.monozygoticGroups.flatMap(group => group.slice(1).map(id => ({ id1: group[0], id2: id, code: 1 })));
+  const mappings = { sexByPerson: structuredClone(sexByPerson), parentSlots: structuredClone(parentSlots) };
+  const requestIdentity = JSON.stringify({ schemaVersion: 'pedigree-analysis-request/1', profile: projection.profile, revision: projection.revision,
+    sourceDocumentId: projection.sourceDocumentId, ids: projection.ids, edges: projection.edges, founders: projection.founders,
+    selectedHypothesis: projection.selectedHypothesis, assumptions: projection.assumptions, rows, relation, mappings });
+  return { ...projection, engine: 'kinship2', engineInterface: 'pedigree-object', requestIdentity, rows, relation, mappings,
+    engineBoundary: 'External process selected by the host. Request creates no inferred source sex or parental roles.' };
+}
+
+/** @typedef {{requestIdentity:string, ids:string[], kinship:number[][], engine:{name:string,version:string,source:string}}} EngineResult */
+/** Validate result identity/conventions, not its independent numerical correctness. @param {Document} document @param {EngineOptions} options @param {EngineResult} result */
+export function acceptKinship2Result(document, options, result) {
+  const request = createKinship2Request(document, options);
+  if (!result || typeof result.requestIdentity !== 'string' || result.requestIdentity !== request.requestIdentity) fail('ENGINE_REQUEST_MISMATCH', '/requestIdentity', 'Engine envelope must echo the exact request identity; this consistency binding is not authentication or numerical proof.');
+  const ids = request.ids; const n = ids.length; const tolerance = 1e-12;
+  if (!result || !Array.isArray(result.ids) || result.ids.length !== n || new Set(result.ids).size !== n || ids.some(id => !result.ids.includes(id))) fail('ENGINE_ID_MISMATCH', '/ids', 'Returned rows must identify exactly the requested individuals.');
+  if (!result.engine || result.engine.name !== 'kinship2' || typeof result.engine.version !== 'string' || !result.engine.version || typeof result.engine.source !== 'string' || !result.engine.source) fail('ENGINE_PROVENANCE_REQUIRED', '/engine', 'Retain caller-supplied engine version/source; this is not independent attestation.');
+  if (!Array.isArray(result.kinship) || result.kinship.length !== n || result.kinship.some(row => !Array.isArray(row) || row.length !== n || row.some(v => typeof v !== 'number' || !Number.isFinite(v) || v < -tolerance || v > 1 + tolerance))) fail('INVALID_KINSHIP_MATRIX', '/kinship', 'Expected finite square kinship values in [0,1].');
+  const matrix = ids.map(id => ids.map(other => {
+    const row = result.kinship[result.ids.indexOf(id)]; const value = row?.[result.ids.indexOf(other)];
+    if (value === undefined) return fail('INVALID_KINSHIP_MATRIX', '/kinship', 'Missing matrix cell');
+    return value;
+  }));
+  for (const [i, row] of matrix.entries()) for (const [j, value] of row.entries()) {
+    const transpose = matrix[j]?.[i];
+    if (transpose === undefined || Math.abs(value - transpose) > tolerance || i === j && value < 0.5 - tolerance) fail('INVALID_KINSHIP_CONVENTION', '/kinship', 'Kinship must be symmetric with nonnegative inbreeding under this profile.');
+  }
+  return { request, ids, kinship: matrix, additiveRelationship: matrix.map(row => row.map(v => 2 * v)),
+    inbreeding: matrix.map((row, i) => 2 * (row[i] ?? NaN) - 1), engine: structuredClone(result.engine),
+    validation: 'request-identity-shape-conventions-only', independentNumericalQualification: 'requires-source-bound-execution-receipt' };
+}
+
+/** @param {'kinship-matrix'|'genotype-matrix'|'image'} input */
+export function pedigreeInverseLimit(input) {
+  if (!['kinship-matrix', 'genotype-matrix', 'image'].includes(input)) fail('UNSUPPORTED_INVERSE_INPUT', '', 'Select a declared inverse limitation.');
+  return { state: 'unsupported', code: 'NON_IDENTIFIABLE_INVERSE', input,
+    reason: 'A matrix or image does not uniquely identify original assertions, ancestry direction, omitted people, gestation, adoption, identity or provenance.',
+    alternative: 'Use retained canonical source plus checked mappings; reconstruction from a reduced artifact alone is not implemented.' };
 }

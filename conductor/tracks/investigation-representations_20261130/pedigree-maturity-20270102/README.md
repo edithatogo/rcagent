@@ -123,6 +123,10 @@ with explicit correction dispositions. The [registration validation](registratio
 covers metadata, requirement ownership, links and admitted-asset integrity. These
 checks do not close production or study milestones.
 
+## Planning closeout and active ownership
+
+See the dated [planning closeout and A–D handoff](planning-closeout-20270102.md).
+Planning closure preserves the active execution lanes and their separate acceptance gates.
 
 ## Current D receiving — 2 January 2027
 

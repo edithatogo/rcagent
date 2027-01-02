@@ -72,6 +72,9 @@ returned model, mappings and loss report form the import receipt.
 Supplying `profile` to the existing `exportPedigree` or `importPedigree` entry
 selects an exact capability. The source implementation also provides
 `getPedigreeInterchangeProfile` and `reconstructPedigreeFromReceipt`.
+Root exports and declaration overloads are supplied as an integration patch for
+the programme's single receiving writer; they are not yet claimed as received.
+
 The candidate public API includes these named-profile operations and explicit
 declarations. Their qualification is bound to the actual installed-consumer and
 receiving receipts; the historical lane package is a separate artifact.
@@ -155,6 +158,11 @@ does not resolve genetic versus social parentage at birth. Other accepted
 genealogical enumerations remain unsupported as genetic assertions. This
 reviewer is not a file parser; it accepts only its bounded synthetic record.
 
+## Explicit analytical projection
+
+The source module `analysis.mjs` implements the versioned
+`explicit-diploid-autosomal-v1` projection. It requires explicit diploid-autosomal
+
 ## Two explicit analytical profiles
 
 The candidate exposes two different models. Their names, assumptions and
@@ -162,7 +170,7 @@ source-bound numerical results MUST remain distinct.
 
 | API and module | Profile identity | Missing-parent policy |
 | --- | --- | --- |
-| `projectPedigreeAnalysis` in `analysis.mjs` | `autosomal-dag-v1`, version 1.0.0 | Explicitly assumes unrelated unobserved parents. |
+| `projectPedigreeAnalysisDag` in `analysis-dag.mjs` | `autosomal-dag-v1`, version 1.0.0 | Explicitly assumes unrelated unobserved parents. |
 | `projectPedigreeForKinship2` in `analysis-kinship2.mjs` | `explicit-diploid-autosomal-v1`, revision 1 | Abstains on missing represented nuclear parents. |
 
 ### Assumed unobserved-parent projection
@@ -198,6 +206,8 @@ Unknown genetic parents, incomplete one-parent records, aggregate persons,
 unresolved base uncertainty and embryo contributions cause abstention.
 Mitochondrial contribution is excluded from this autosomal projection.
 
+Directed genetic cycles fail; consanguineous reconnection is admissible.
+
 Directed genetic cycles fail; consanguineous reconnection is admissible when
 connecting ancestry is represented in the selected scenario. An assertion of
 consanguinity without that connection is rejected as
@@ -205,6 +215,8 @@ consanguinity without that connection is rejected as
 Monozygotic sharing requires explicit matching genetic parents; MZ founders
 would conflict with the unrelated-founder assumption and are rejected. Unknown
 zygosity is not silently interpreted as independent meioses.
+
+`createKinship2Request` is a thin external-engine adapter. It requires explicit
 
 `createKinship2Request` uses the complete-parent projection above; it does not
 accept the assumed-unobserved-parent result as an interchangeable request.
@@ -232,6 +244,8 @@ neither genotype-based relatedness nor clinical relationships.
 
 Source-only E1/E4 development evidence, exact numerical oracles, failed attempts
 and the synthetic genomic demonstration are retained in the programme's
+`evidence/cm01-b-standards-interchange` directory. They are not distributed with
+
 `evidence/cm01-b-standards-interchange` directory. That historical B lane used
 the function name `projectPedigreeAnalysis` in its own source tree. The
 receiving candidate names that strict model `projectPedigreeForKinship2` to

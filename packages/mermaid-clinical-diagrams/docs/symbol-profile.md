@@ -100,6 +100,8 @@ Clinical validation and public release retain separate authority.
 1. Its [frozen rule map](../qualification/standards-interchange/notation-contract.json)
 records exact editions, correction precedence and source locators. The separate
 diagnostic profile does not change canonical schema 0.3.0 or the supplied
+`notationProfile`. Public-entry receiving is tracked in the lane B handoff.
+
 `notationProfile`. The candidate API supersedes the earlier unreleased
 conformance report shape; historical source/result identities remain unchanged.
 Combined-source qualification is established only by its actual receiving receipts.
@@ -111,6 +113,11 @@ values, severity, reason and `lossAction: preserve-source`. Neither the source
 nor objects referenced by it are mutated. Seven states remain distinct:
 conformant, partial, unsupported, ambiguous, inapplicable, violation and
 not-assessed. A report is not whole-standard certification.
+
+The bounded literal gender vocabulary covers man/boy, woman/girl and
+nonbinary/non-binary/gender-diverse. Other free text is ambiguous. Missing
+identity is never filled from a symbol or assigned sex. Explicit unknown gender
+is compared with the diamond convention; a conflict preserves both fields.
 
 The bounded literal gender vocabulary covers man/boy/trans man,
 woman/girl/trans woman and nonbinary/non-binary/gender diverse/gender-diverse,
