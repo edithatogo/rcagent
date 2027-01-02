@@ -1,0 +1,195 @@
+{
+  "schemaVersion": 1,
+  "status": "completed-record-replay-observed-bundle-component-independently-verified",
+  "runId": 53237700558,
+  "jobId": 164865474944,
+  "artifactId": 18441188091,
+  "sourceAndCheckpointCommit": "7357825e557dcfb0445a6efb1bbdde52b21d5253",
+  "sourceTree": "6ac1a547a00f4aaf12c661c28f4b67f6f8c109eb",
+  "taskTotals": {
+    "receiptCount": 39,
+    "taskStatuses": {
+      "pass": 39
+    },
+    "commandsIncludingTestFirst": 114,
+    "commandExitCodes": {
+      "0": 114
+    },
+    "recordedInputReadOutputEntries": 3222,
+    "firstReceiptAt": "2027-01-02T02:47:35.655315+00:00",
+    "lastReceiptAt": "2027-01-02T02:58:42.500936+00:00",
+    "taskStep": {
+      "name": "Verify all 39 installed tasks with fresh source-bound receipts after archive",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 12,
+      "started_at": "2027-01-02T02:47:33Z",
+      "completed_at": "2027-01-02T02:58:47Z"
+    },
+    "allReceiptTimesInsideStepAtApiSecondResolution": true,
+    "allTaskBindingAuditClaimedHere": false
+  },
+  "priorQualifiedControllerReport": {
+    "attempt": 5,
+    "reportsRetained": 10,
+    "gitPath": "conductor/tracks/archive/diagram_carepath_20270102_7a5e486a/gate-report.json",
+    "rawSha256": "c3bc3c91f41eadf6d7aa25118098b0d5855b1f04b8e5733de96221a4c1b576e9",
+    "byteIdenticalToQuality5Archive": true,
+    "freshControllerGateExecutionClaimed": false
+  },
+  "freshT04-08Replay": {
+    "nativeMember": "source-evidence/conductor/carepath-all-gates.json",
+    "rawSha256": "be71b36f797ed07a84fa82152daf3dbf0693bc3e11d07b9a61ad8767dba3f062",
+    "reports": [
+      {
+        "gate": "lint-diagram-ast",
+        "status": "pass",
+        "startedAt": "2027-01-02T02:56:59.637Z",
+        "finishedAt": "2027-01-02T02:57:00.530Z",
+        "diagnostics": []
+      },
+      {
+        "gate": "verify-grammar",
+        "status": "pass",
+        "startedAt": "2027-01-02T02:57:00.689Z",
+        "finishedAt": "2027-01-02T02:57:02.249Z",
+        "diagnostics": []
+      },
+      {
+        "gate": "fuzz-grammar",
+        "status": "pass",
+        "startedAt": "2027-01-02T02:57:02.362Z",
+        "finishedAt": "2027-01-02T02:57:16.540Z",
+        "diagnostics": []
+      },
+      {
+        "gate": "verify-db-isolation",
+        "status": "pass",
+        "startedAt": "2027-01-02T02:57:16.655Z",
+        "finishedAt": "2027-01-02T02:57:18.272Z",
+        "diagnostics": []
+      },
+      {
+        "gate": "verify-svg-geometry",
+        "status": "pass",
+        "startedAt": "2027-01-02T02:57:19.075Z",
+        "finishedAt": "2027-01-02T02:57:22.010Z",
+        "diagnostics": []
+      },
+      {
+        "gate": "verify-quality-matrix",
+        "status": "pass",
+        "startedAt": "2027-01-02T02:57:22.892Z",
+        "finishedAt": "2027-01-02T02:57:57.804Z",
+        "diagnostics": []
+      }
+    ]
+  },
+  "freshFuzz": {
+    "T02-12": {
+      "diagramId": "carepath",
+      "seed": 20270101,
+      "requiredCasesPerFamily": 1000,
+      "validCases": 1000,
+      "mutations": {
+        "accepted": 165,
+        "rejected": 835
+      },
+      "maxParseMsExclusive": 15,
+      "scope": "Finite deterministic property-based sampling, independent generated expectations, and round-trip invariants.",
+      "latencyMs": {
+        "count": 3179,
+        "maximum": 7.811760999999933,
+        "p50": 0.15013600000020233,
+        "p95": 0.6803950000003169,
+        "p99": 0.9623599999999897
+      },
+      "runtime": {
+        "node": "v24.24.0",
+        "platform": "linux",
+        "architecture": "x64"
+      },
+      "processTimeoutMs": 60000,
+      "adapterPath": "packages/mermaid/src/diagrams/carepath/validation/adapter.ts",
+      "adapterSha256": "cdda9209eaae426a92652bf41934c684a1353f47409ea8f108d6f4d7bd0875b9"
+    },
+    "T04-08": {
+      "diagramId": "carepath",
+      "seed": 20261118,
+      "requiredCasesPerFamily": 1000,
+      "validCases": 1000,
+      "mutations": {
+        "accepted": 195,
+        "rejected": 805
+      },
+      "maxParseMsExclusive": 15,
+      "scope": "Finite deterministic property-based sampling, independent generated expectations, and round-trip invariants.",
+      "latencyMs": {
+        "count": 3209,
+        "maximum": 7.578507000000172,
+        "p50": 0.1472570000005362,
+        "p95": 0.6693390000000363,
+        "p99": 0.8876199999999699
+      },
+      "runtime": {
+        "node": "v24.24.0",
+        "platform": "linux",
+        "architecture": "x64"
+      },
+      "processTimeoutMs": 60000,
+      "adapterPath": "packages/mermaid/src/diagrams/carepath/validation/adapter.ts",
+      "adapterSha256": "cdda9209eaae426a92652bf41934c684a1353f47409ea8f108d6f4d7bd0875b9",
+      "reportedGate": "fuzz"
+    }
+  },
+  "freshBrowser": {
+    "sourceMember": "source-evidence/conductor/carepath-all-gates.json",
+    "version": "159.0.8154.6",
+    "cells": 64,
+    "expectedCells": 64,
+    "fixtures": [
+      "basic",
+      "cycles-parallel-disconnected",
+      "graph-features",
+      "literal-roundtrip",
+      "long-multiline-unicode",
+      "ordinary",
+      "unicode-multiline",
+      "wide-title"
+    ],
+    "looks": [
+      "classic",
+      "handDrawn"
+    ],
+    "themes": [
+      "dark",
+      "default",
+      "forest",
+      "neutral"
+    ],
+    "violations": 0,
+    "minimumComputedContrast": 10.177451026216767,
+    "axeIncompleteChecks": [
+      "color-contrast"
+    ]
+  },
+  "freshSecurity": {
+    "renderedCases": 14,
+    "configurationChecks": 2,
+    "configurationChecksRejectedAndUnpolluted": true
+  },
+  "providerRuntime": {
+    "priorFileCount": 56,
+    "currentFileCount": 56,
+    "allProviderRuntimeFilesByteIdentical": true
+  },
+  "nativeSourceCheckpointBundlePresent": false,
+  "sourceCheckpointBundleScope": "No native source bundle is expected when source=head=735; panel retains a separately exported incremental bundle with non-native provenance. Final merged source history bundle remains pending.",
+  "bundleReview": "bundle-component-review/records735-bundle-review.json",
+  "bundleReviewSha256": "808770da018cac812542d891fa6542cef5767f87facea39b6eeac84b11c7d6ef",
+  "allTaskProviderBrowserBindingAuditClaimedHere": false,
+  "protectedReceivingClaimed": false,
+  "sourceEdits": 0,
+  "sourceBuilds": 0,
+  "providerCalls": 0
+}

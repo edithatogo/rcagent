@@ -12,7 +12,7 @@ from html import unescape
 from pathlib import Path
 
 import pytest
-from hypothesis import given
+from hypothesis import example, given, settings
 from hypothesis import strategies as st
 
 from tools.accimap import (
@@ -447,6 +447,8 @@ def test_renderer_cannot_interpret_hostile_statement_or_gap_as_syntax() -> None:
     assert "javascript:alert(1)" in _text_view(rendered)
 
 
+@settings(deadline=200)
+@example(text="\x90>\xbe\xb2\xcc\U0001ff47")
 @given(st.text(alphabet=st.characters(exclude_categories=("Cs",)), min_size=1, max_size=80))
 def test_label_changes_preserve_topology_and_inputs(text: str) -> None:
     graph, record = _fixture()
@@ -460,6 +462,8 @@ def test_label_changes_preserve_topology_and_inputs(text: str) -> None:
     assert (graph, record) == before
 
 
+@settings(deadline=200)
+@example(text="\U0006b687\xa5")
 @given(st.text(alphabet=st.characters(exclude_categories=("Cs",)), min_size=1, max_size=80))
 def test_label_rendering_preserves_text_and_inputs(text: str) -> None:
     graph, record = _fixture()
@@ -472,6 +476,8 @@ def test_label_rendering_preserves_text_and_inputs(text: str) -> None:
     assert (graph, record) == before
 
 
+@settings(deadline=200)
+@example(suffix="cp44retl10w")
 @given(st.text(alphabet="abcdefghijklmnopqrstuvwxyz0123456789", min_size=1, max_size=20))
 def test_unresolved_evidence_never_produces_a_valid_graph(suffix: str) -> None:
     graph, record = _fixture()

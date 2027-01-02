@@ -9,7 +9,7 @@ from hashlib import sha256
 from pathlib import Path
 
 import pytest
-from hypothesis import given
+from hypothesis import example, given, settings
 from hypothesis import strategies as st
 
 from tools import timeline_execution as execution
@@ -308,6 +308,8 @@ def test_unsupported_extra_source_line_cannot_be_silently_discarded() -> None:
     assert score(result)["correct_known"] == 34
 
 
+@settings(deadline=200)
+@example(prefix="78djb76\xe97bjd\xe9")
 @given(st.text(alphabet="abcdefghij0123456789é", min_size=1, max_size=24))
 def test_evidence_and_query_ids_are_opaque(prefix: str) -> None:
     manifest, frozen, _ = fixture()
