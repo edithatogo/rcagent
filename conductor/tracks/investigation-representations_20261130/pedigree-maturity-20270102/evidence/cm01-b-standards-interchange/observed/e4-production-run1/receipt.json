@@ -1,0 +1,321 @@
+{
+  "schemaVersion": 1,
+  "task": "CM01.10",
+  "evidence": "E4-development-qualification",
+  "dataClassification": "original-synthetic",
+  "startedAt": "2027-01-02T07:20:01.582Z",
+  "finishedAt": "2027-01-02T07:20:06.322Z",
+  "source": {
+    "commit": "f3efe1797727ec829e2d1c70281544ef85fd24af",
+    "dirty": true,
+    "files": [
+      {
+        "path": "index.d.ts",
+        "bytes": 9524,
+        "sha256": "964833a3cfefbac460f78dba84268ea896dfb3b4ffc06edc46af59ebe06c3174"
+      },
+      {
+        "path": "package.json",
+        "bytes": 2252,
+        "sha256": "8ccf3dde697f8cadf6821f22b0073d060332c52e6a73f87f98e4aa5432ea8bb9"
+      },
+      {
+        "path": "qualification/standards-interchange/freeze-amendments.md",
+        "bytes": 2920,
+        "sha256": "c459cbefc0eafb99e56ea22cddad69ab944524ca746470920ad650faf55ad388"
+      },
+      {
+        "path": "qualification/standards-interchange/freeze.json",
+        "bytes": 3116,
+        "sha256": "70318f29c1885dcbb6d8e5d483755f60be578f9d828c2d97dda4227db9a18c4d"
+      },
+      {
+        "path": "qualification/standards-interchange/kinship2-harness.R",
+        "bytes": 3309,
+        "sha256": "5bb2fc82932f09ad490c6a776f70bf75e069a989a20954ef207aa55aebc20c2a"
+      },
+      {
+        "path": "qualification/standards-interchange/notation-contract.json",
+        "bytes": 5353,
+        "sha256": "12f079dd304a46920826ba1325c7a8b8d1b2df2176f29cbd8cb5c85f4e8a293c"
+      },
+      {
+        "path": "qualification/standards-interchange/numerical-cases.json",
+        "bytes": 19679,
+        "sha256": "34ffba049aafa621075c238fb6cbe0e7ae082ac7b46f1428061ab5d3cb60d397"
+      },
+      {
+        "path": "qualification/standards-interchange/numerical-oracle.py",
+        "bytes": 8674,
+        "sha256": "a4c831d3e24b6b961c12fd610c9e0bcb0cf23b3ee3446dbe6f0f59fb226257ed"
+      },
+      {
+        "path": "qualification/standards-interchange/run-e4.mjs",
+        "bytes": 10804,
+        "sha256": "10c9796251274ff7d503080c26ed2ac04ef49e55c07e676cf66780dac74383d7"
+      },
+      {
+        "path": "qualification/standards-interchange/synthetic-genomics.mjs",
+        "bytes": 8707,
+        "sha256": "91dd334869c2dd2130d9217ffb35d48ddc7e96ffb6f7a6277b98a47f0d3daabb"
+      },
+      {
+        "path": "schema/pedigree.schema.json",
+        "bytes": 21582,
+        "sha256": "f74590a903b0f1c392d4a65b617304d1237523f33e8a5573bfb3d6fa70a73eef"
+      },
+      {
+        "path": "src/analysis.mjs",
+        "bytes": 12928,
+        "sha256": "e50297268948da984f48d0cf59f23e7b9dbebc48368e9acbccf7e72de6cd69e3"
+      },
+      {
+        "path": "src/conformance.mjs",
+        "bytes": 12701,
+        "sha256": "97e51687cde0bbe32653d91cef53efcb7b1eaf668f67a2d9a2bf8a2696703234"
+      },
+      {
+        "path": "src/interchange.mjs",
+        "bytes": 31776,
+        "sha256": "c2c3e7f06aa985c9d1b99da89368b2e47d9e45d8fe372c85ac1657862549a8d7"
+      }
+    ],
+    "unchanged": true
+  },
+  "execution": {
+    "kind": "local",
+    "node": "v24.24.0",
+    "rInterface": "external-process",
+    "engine": "kinship2",
+    "engineVersion": "1.9.6.2",
+    "artifactSha256": "85b628c95b8b077e8ff329e5b84d7bc7ab48063f5f0f3da3300b886ab90aea4e",
+    "artifactBytes": 496124,
+    "originalDevelopmentPin": "4fd94a14fd334a375788974d8cee6e5b86c923fb",
+    "originalPinOutcome": "unchanged-install-parse-failure-retained"
+  },
+  "absoluteTolerance": 1e-12,
+  "cases": [],
+  "cellsChecked": 0,
+  "transmissionConfigurations": 1189,
+  "genomics": null,
+  "outcome": "fail",
+  "processFailure": "AssertionError [ERR_ASSERTION]: External comparator failed: \n\n1 !== 0\n",
+  "artifacts": [
+    {
+      "path": "case-index.tsv",
+      "bytes": 121,
+      "sha256": "b6866e3655739200ed78c4f15b46ff4aca1f9e2a20940369863039fa2d165114"
+    },
+    {
+      "path": "engine.stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "engine.stdout.txt",
+      "bytes": 728,
+      "sha256": "a9dad3bddd47eaa4882013e8fcf5b4d2267221fbc8131330c8481c14450eb255"
+    },
+    {
+      "path": "first_cousin_child/canonical-source.json",
+      "bytes": 3927,
+      "sha256": "3568446565c377c6421870c3f908d91eb688dc9b7656b4a97cadc94034197d9d"
+    },
+    {
+      "path": "first_cousin_child/expected-phi.csv",
+      "bytes": 398,
+      "sha256": "34bdf179889193ca80aa0c9199bfa37e1d50badfc61daa20cf1636d02decaafc"
+    },
+    {
+      "path": "first_cousin_child/people.tsv",
+      "bytes": 114,
+      "sha256": "d5404280e8ccb533029b3f01ad4d87131a2ef9a45d45d7d1c91d06e1c0d35691"
+    },
+    {
+      "path": "first_cousin_child/production-request.json",
+      "bytes": 8549,
+      "sha256": "3a8eda04d3967c8cd06f662077ab4938cee60baa9eb06eaa63edda1b6d068f70"
+    },
+    {
+      "path": "first_cousin_child/twins.tsv",
+      "bytes": 13,
+      "sha256": "88949e2e801730da7d2c82c50cddf7157c8815bbfdee41e70e108906f18c10b3"
+    },
+    {
+      "path": "full_sibling_child/canonical-source.json",
+      "bytes": 2453,
+      "sha256": "8f819a947fccd25597e91bdabd0aedc33cf0831931ff491060a8090ebacf5397"
+    },
+    {
+      "path": "full_sibling_child/expected-phi.csv",
+      "bytes": 130,
+      "sha256": "03f84a53ffc04ac846c9504e071e1c3d3291b379cda252d3cabf0fba67aee3ac"
+    },
+    {
+      "path": "full_sibling_child/people.tsv",
+      "bytes": 68,
+      "sha256": "730bb1c99b72761ce6121586e68dc5f2f77d57a448c409c2a3dc650b0b5466a3"
+    },
+    {
+      "path": "full_sibling_child/production-request.json",
+      "bytes": 5501,
+      "sha256": "006e6418a727fbafa61c2f5803ec9f1441326f51524179f02e337769efdc8d34"
+    },
+    {
+      "path": "full_sibling_child/twins.tsv",
+      "bytes": 13,
+      "sha256": "88949e2e801730da7d2c82c50cddf7157c8815bbfdee41e70e108906f18c10b3"
+    },
+    {
+      "path": "full_siblings/canonical-source.json",
+      "bytes": 1872,
+      "sha256": "5c2cedccc1298cebe7471f882bcdf625e4b0c49fc4198c3d366525de4062dca5"
+    },
+    {
+      "path": "full_siblings/expected-phi.csv",
+      "bytes": 78,
+      "sha256": "b3cff7fa4ff44083040fa4bb743883191ba58510f9ef6be088925c58a3681401"
+    },
+    {
+      "path": "full_siblings/people.tsv",
+      "bytes": 60,
+      "sha256": "5e9d96c489641774634a7c83907bdc3410a547e46ee868febb5366358658e300"
+    },
+    {
+      "path": "full_siblings/production-request.json",
+      "bytes": 4302,
+      "sha256": "21ae294bcc0358e3cdc83e615003507c50e3922b364339ba46c5862e740b411a"
+    },
+    {
+      "path": "full_siblings/twins.tsv",
+      "bytes": 13,
+      "sha256": "88949e2e801730da7d2c82c50cddf7157c8815bbfdee41e70e108906f18c10b3"
+    },
+    {
+      "path": "half_siblings/canonical-source.json",
+      "bytes": 2012,
+      "sha256": "cd9ca923feb494d7526e2b7acaf61b42b3abb72961a95c56c8364584301f2d5f"
+    },
+    {
+      "path": "half_siblings/expected-phi.csv",
+      "bytes": 102,
+      "sha256": "3e6af7bc9279468bad3dfb481e4b963f1f6c254137faa4b391ca06bfc5e478e9"
+    },
+    {
+      "path": "half_siblings/people.tsv",
+      "bytes": 66,
+      "sha256": "2964dcd29973adb77688fb6da3af1ae2d148ee5f4b484f223d6ac79f01d3d0e2"
+    },
+    {
+      "path": "half_siblings/production-request.json",
+      "bytes": 4586,
+      "sha256": "7656cb743ae3469a7d16afed79df13639fcc7e10eaf09e2c73e3f38259d34f78"
+    },
+    {
+      "path": "half_siblings/twins.tsv",
+      "bytes": 13,
+      "sha256": "88949e2e801730da7d2c82c50cddf7157c8815bbfdee41e70e108906f18c10b3"
+    },
+    {
+      "path": "independent-oracle.stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "independent-oracle.stdout.json",
+      "bytes": 18689,
+      "sha256": "71c62b806af6f4fae04c0d2008a619912da6f6bd3d7b63f0e5dcadb43b8aee09"
+    },
+    {
+      "path": "mz_with_descendants/canonical-source.json",
+      "bytes": 3540,
+      "sha256": "de5ca4710c788e301a835c435eb822023b1c924319e240dda5158851a5f1262a"
+    },
+    {
+      "path": "mz_with_descendants/expected-phi.csv",
+      "bytes": 268,
+      "sha256": "67fa2b96700daa2f39f5dca89046bd87d6fde0ad33216bbdf9e55befe85468a9"
+    },
+    {
+      "path": "mz_with_descendants/people.tsv",
+      "bytes": 94,
+      "sha256": "b35752560084c3ef871e0c1acaa3cd07c11356462cca8de24261c3372cc7a023"
+    },
+    {
+      "path": "mz_with_descendants/production-request.json",
+      "bytes": 7653,
+      "sha256": "fce3089aaaf7eb86e0eda390a1d8adf6dda6cccba9b727f217e543791e16f625"
+    },
+    {
+      "path": "mz_with_descendants/twins.tsv",
+      "bytes": 21,
+      "sha256": "d835d80756814a3985cd906305f38450f3d7adf3012c7f6c84d68182fe97ebad"
+    },
+    {
+      "path": "outcomes.tsv",
+      "bytes": 406,
+      "sha256": "0b456724d11a07c2f661d2d6b8245a7d1cac8f98fc528e5e73b4098532b96343"
+    },
+    {
+      "path": "session-info.txt",
+      "bytes": 964,
+      "sha256": "c30fd917e63f25fd4232716b0c44f3ce76e4383442a7e54b0cc837dd45c05cb3"
+    },
+    {
+      "path": "single_noninbred_founder/canonical-source.json",
+      "bytes": 589,
+      "sha256": "8fd0b0f12a64572f69555273d1d3cf1accb6bdb9756906aebfd3adfaffaebfe3"
+    },
+    {
+      "path": "single_noninbred_founder/expected-phi.csv",
+      "bytes": 6,
+      "sha256": "fd8c719254cff874006881dda6167fa4b787a0e1e357121d0128ce348df3e66d"
+    },
+    {
+      "path": "single_noninbred_founder/people.tsv",
+      "bytes": 38,
+      "sha256": "d326e66d15d542fcde5fb67e7b20b5873ee7da82dd5c979f2d41c082ec3e75b9"
+    },
+    {
+      "path": "single_noninbred_founder/production-request.json",
+      "bytes": 1658,
+      "sha256": "450bf4280a5247aa5db9ed80aa874110aabe989369c73190bafa55dfba936ec6"
+    },
+    {
+      "path": "single_noninbred_founder/twins.tsv",
+      "bytes": 13,
+      "sha256": "88949e2e801730da7d2c82c50cddf7157c8815bbfdee41e70e108906f18c10b3"
+    },
+    {
+      "path": "trio/canonical-source.json",
+      "bytes": 1287,
+      "sha256": "503c54dc6c2e242d3e916509ccc3700f64df83daf6a23047c53db1d3533dd079"
+    },
+    {
+      "path": "trio/expected-phi.csv",
+      "bytes": 42,
+      "sha256": "0251fb3b2718cc722e71953556f9aed39be5a631bf08c5fdf6b511d38c2abce0"
+    },
+    {
+      "path": "trio/people.tsv",
+      "bytes": 52,
+      "sha256": "aca0464016a8e70c30de09ba15d4669a2c6d4f2ad95fbf31a3b3fe9f1d7f57cb"
+    },
+    {
+      "path": "trio/production-request.json",
+      "bytes": 3097,
+      "sha256": "b4a7d010de45bdf98363266ec975e7d7fe4176b3c046cab58595dbf23cfaa417"
+    },
+    {
+      "path": "trio/twins.tsv",
+      "bytes": 13,
+      "sha256": "88949e2e801730da7d2c82c50cddf7157c8815bbfdee41e70e108906f18c10b3"
+    }
+  ],
+  "limits": [
+    "Original synthetic development cases, not a held-out scientific E4 experiment.",
+    "No clinical accuracy, whole-standard conformance or 1.0 readiness claim.",
+    "No genotype-estimated kinship or inverse pedigree reconstruction.",
+    "One eventual publication combines E1–E5."
+  ]
+}

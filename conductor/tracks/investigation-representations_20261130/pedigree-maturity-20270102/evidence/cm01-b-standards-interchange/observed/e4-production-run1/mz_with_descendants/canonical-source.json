@@ -1,0 +1,185 @@
+{
+  "schemaVersion": "0.3.0",
+  "kind": "pedigree",
+  "notationProfile": "nsgc-pedigree-2008-2022-2025corr",
+  "dataClassification": "synthetic",
+  "id": "FAMILY_mz_with_descendants",
+  "title": "[Original synthetic numerical family]",
+  "sources": [
+    {
+      "id": "ORACLE_SOURCE",
+      "kind": "synthetic-fixture",
+      "label": "[Explicit synthetic analytical inputs]"
+    }
+  ],
+  "persons": [
+    {
+      "id": "A",
+      "label": "[A]",
+      "displaySymbol": "diamond",
+      "sourceRefs": [
+        "ORACLE_SOURCE"
+      ]
+    },
+    {
+      "id": "B",
+      "label": "[B]",
+      "displaySymbol": "diamond",
+      "sourceRefs": [
+        "ORACLE_SOURCE"
+      ]
+    },
+    {
+      "id": "U",
+      "label": "[U]",
+      "displaySymbol": "diamond",
+      "sourceRefs": [
+        "ORACLE_SOURCE"
+      ]
+    },
+    {
+      "id": "V",
+      "label": "[V]",
+      "displaySymbol": "diamond",
+      "sourceRefs": [
+        "ORACLE_SOURCE"
+      ]
+    },
+    {
+      "id": "T1",
+      "label": "[T1]",
+      "displaySymbol": "diamond",
+      "sourceRefs": [
+        "ORACLE_SOURCE"
+      ]
+    },
+    {
+      "id": "T2",
+      "label": "[T2]",
+      "displaySymbol": "diamond",
+      "sourceRefs": [
+        "ORACLE_SOURCE"
+      ]
+    },
+    {
+      "id": "C1",
+      "label": "[C1]",
+      "displaySymbol": "diamond",
+      "sourceRefs": [
+        "ORACLE_SOURCE"
+      ]
+    },
+    {
+      "id": "C2",
+      "label": "[C2]",
+      "displaySymbol": "diamond",
+      "sourceRefs": [
+        "ORACLE_SOURCE"
+      ]
+    }
+  ],
+  "unions": [],
+  "parentages": [
+    {
+      "id": "EDGE_T1_0",
+      "kind": "genetic",
+      "parentId": "A",
+      "childId": "T1",
+      "role": "paternal",
+      "certainty": "reported",
+      "sourceRefs": [
+        "ORACLE_SOURCE"
+      ]
+    },
+    {
+      "id": "EDGE_T1_1",
+      "kind": "genetic",
+      "parentId": "B",
+      "childId": "T1",
+      "role": "maternal",
+      "certainty": "reported",
+      "sourceRefs": [
+        "ORACLE_SOURCE"
+      ]
+    },
+    {
+      "id": "EDGE_T2_0",
+      "kind": "genetic",
+      "parentId": "A",
+      "childId": "T2",
+      "role": "paternal",
+      "certainty": "reported",
+      "sourceRefs": [
+        "ORACLE_SOURCE"
+      ]
+    },
+    {
+      "id": "EDGE_T2_1",
+      "kind": "genetic",
+      "parentId": "B",
+      "childId": "T2",
+      "role": "maternal",
+      "certainty": "reported",
+      "sourceRefs": [
+        "ORACLE_SOURCE"
+      ]
+    },
+    {
+      "id": "EDGE_C1_0",
+      "kind": "genetic",
+      "parentId": "T1",
+      "childId": "C1",
+      "role": "paternal",
+      "certainty": "reported",
+      "sourceRefs": [
+        "ORACLE_SOURCE"
+      ]
+    },
+    {
+      "id": "EDGE_C1_1",
+      "kind": "genetic",
+      "parentId": "U",
+      "childId": "C1",
+      "role": "maternal",
+      "certainty": "reported",
+      "sourceRefs": [
+        "ORACLE_SOURCE"
+      ]
+    },
+    {
+      "id": "EDGE_C2_0",
+      "kind": "genetic",
+      "parentId": "T2",
+      "childId": "C2",
+      "role": "paternal",
+      "certainty": "reported",
+      "sourceRefs": [
+        "ORACLE_SOURCE"
+      ]
+    },
+    {
+      "id": "EDGE_C2_1",
+      "kind": "genetic",
+      "parentId": "V",
+      "childId": "C2",
+      "role": "maternal",
+      "certainty": "reported",
+      "sourceRefs": [
+        "ORACLE_SOURCE"
+      ]
+    }
+  ],
+  "multipleBirths": [
+    {
+      "id": "MZ_T1",
+      "memberIds": [
+        "T1",
+        "T2"
+      ],
+      "zygosity": "monozygotic",
+      "sourceRefs": [
+        "ORACLE_SOURCE"
+      ]
+    }
+  ]
+}

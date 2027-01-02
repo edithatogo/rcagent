@@ -1,0 +1,166 @@
+✔ plink-fam-categorical-v1: named profiles preserve legacy bytes and canonical sidecar (186.175071ms)
+✔ phenopackets-v2-pedigree-json-v1: named profiles preserve legacy bytes and canonical sidecar (8.870885ms)
+✔ phenopackets-v2-pedigree-compatible-v1: named profiles preserve legacy bytes and canonical sidecar (5.271335ms)
+✔ explicit profile IDs/revisions and format contradictions are enforced (0.756884ms)
+✔ strict Phenopackets enums differ from PLINK and preserve compatibility profile (7.381476ms)
+✔ quantitative FAM preserves zero, decimals, missing policy and source through sidecar (9.253459ms)
+✔ quantitative missingness, invalid numbers and metadata omissions fail explicitly (2.317982ms)
+✔ GEDCOM BIRTH/HUSB/WIFE preserve ambiguity and create no genetic/sex claims (1.180338ms)
+✔ profile APIs retain per-operation clinical admission and no hidden policy sidecar (1.460828ms)
+✔ independent review: PLINK missing sentinel is a negative safe integer (1.119717ms)
+✔ independent safety review: quantitative references and reconstruction receipts are bounded (65.874172ms)
+✔ independent review: JSON object order is immaterial but arrays and values matter (4.363556ms)
+✖ independent review: plink-fam-categorical-v1 abstains for mitochondrial contribution with source slots (1.729741ms)
+✖ independent review: plink-fam-categorical-v1 abstains for mitochondrial contribution with explicit slots (0.856162ms)
+✖ independent review: phenopackets-v2-pedigree-json-v1 abstains for mitochondrial contribution with source slots (0.451617ms)
+✖ independent review: phenopackets-v2-pedigree-json-v1 abstains for mitochondrial contribution with explicit slots (0.717945ms)
+✖ independent review: plink-fam-categorical-v1 abstains for embryo contribution with source slots (0.424706ms)
+✖ independent review: plink-fam-categorical-v1 abstains for embryo contribution with explicit slots (0.595051ms)
+✖ independent review: phenopackets-v2-pedigree-json-v1 abstains for embryo contribution with source slots (0.46109ms)
+✖ independent review: phenopackets-v2-pedigree-json-v1 abstains for embryo contribution with explicit slots (0.45416ms)
+ℹ tests 20
+ℹ suites 0
+ℹ pass 12
+ℹ fail 8
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1157.263138
+
+✖ failing tests:
+
+test at test/interchange-profiles.test.mjs:117:3
+✖ independent review: plink-fam-categorical-v1 abstains for mitochondrial contribution with source slots (1.729741ms)
+  AssertionError [ERR_ASSERTION]: Missing expected exception.
+      at TestContext.<anonymous> (file:///workspace/scratch/4bd8fc3bd56e/rcagent/packages/mermaid-clinical-diagrams/test/interchange-profiles.test.mjs:121:12)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1004:18)
+      at Test.postRun (node:internal/test_runner/test:1572:19)
+      at Test.run (node:internal/test_runner/test:1497:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1004:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    operator: 'throws',
+    diff: 'simple'
+  }
+
+test at test/interchange-profiles.test.mjs:117:3
+✖ independent review: plink-fam-categorical-v1 abstains for mitochondrial contribution with explicit slots (0.856162ms)
+  AssertionError [ERR_ASSERTION]: Missing expected exception.
+      at TestContext.<anonymous> (file:///workspace/scratch/4bd8fc3bd56e/rcagent/packages/mermaid-clinical-diagrams/test/interchange-profiles.test.mjs:121:12)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1004:18)
+      at Test.postRun (node:internal/test_runner/test:1572:19)
+      at Test.run (node:internal/test_runner/test:1497:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1004:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    operator: 'throws',
+    diff: 'simple'
+  }
+
+test at test/interchange-profiles.test.mjs:117:3
+✖ independent review: phenopackets-v2-pedigree-json-v1 abstains for mitochondrial contribution with source slots (0.451617ms)
+  AssertionError [ERR_ASSERTION]: Missing expected exception.
+      at TestContext.<anonymous> (file:///workspace/scratch/4bd8fc3bd56e/rcagent/packages/mermaid-clinical-diagrams/test/interchange-profiles.test.mjs:121:12)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1004:18)
+      at Test.postRun (node:internal/test_runner/test:1572:19)
+      at Test.run (node:internal/test_runner/test:1497:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1004:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    operator: 'throws',
+    diff: 'simple'
+  }
+
+test at test/interchange-profiles.test.mjs:117:3
+✖ independent review: phenopackets-v2-pedigree-json-v1 abstains for mitochondrial contribution with explicit slots (0.717945ms)
+  AssertionError [ERR_ASSERTION]: Missing expected exception.
+      at TestContext.<anonymous> (file:///workspace/scratch/4bd8fc3bd56e/rcagent/packages/mermaid-clinical-diagrams/test/interchange-profiles.test.mjs:121:12)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1004:18)
+      at Test.postRun (node:internal/test_runner/test:1572:19)
+      at Test.run (node:internal/test_runner/test:1497:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1004:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    operator: 'throws',
+    diff: 'simple'
+  }
+
+test at test/interchange-profiles.test.mjs:117:3
+✖ independent review: plink-fam-categorical-v1 abstains for embryo contribution with source slots (0.424706ms)
+  AssertionError [ERR_ASSERTION]: Missing expected exception.
+      at TestContext.<anonymous> (file:///workspace/scratch/4bd8fc3bd56e/rcagent/packages/mermaid-clinical-diagrams/test/interchange-profiles.test.mjs:121:12)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1004:18)
+      at Test.postRun (node:internal/test_runner/test:1572:19)
+      at Test.run (node:internal/test_runner/test:1497:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1004:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    operator: 'throws',
+    diff: 'simple'
+  }
+
+test at test/interchange-profiles.test.mjs:117:3
+✖ independent review: plink-fam-categorical-v1 abstains for embryo contribution with explicit slots (0.595051ms)
+  AssertionError [ERR_ASSERTION]: Missing expected exception.
+      at TestContext.<anonymous> (file:///workspace/scratch/4bd8fc3bd56e/rcagent/packages/mermaid-clinical-diagrams/test/interchange-profiles.test.mjs:121:12)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1004:18)
+      at Test.postRun (node:internal/test_runner/test:1572:19)
+      at Test.run (node:internal/test_runner/test:1497:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1004:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    operator: 'throws',
+    diff: 'simple'
+  }
+
+test at test/interchange-profiles.test.mjs:117:3
+✖ independent review: phenopackets-v2-pedigree-json-v1 abstains for embryo contribution with source slots (0.46109ms)
+  AssertionError [ERR_ASSERTION]: Missing expected exception.
+      at TestContext.<anonymous> (file:///workspace/scratch/4bd8fc3bd56e/rcagent/packages/mermaid-clinical-diagrams/test/interchange-profiles.test.mjs:121:12)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1004:18)
+      at Test.postRun (node:internal/test_runner/test:1572:19)
+      at Test.run (node:internal/test_runner/test:1497:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1004:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    operator: 'throws',
+    diff: 'simple'
+  }
+
+test at test/interchange-profiles.test.mjs:117:3
+✖ independent review: phenopackets-v2-pedigree-json-v1 abstains for embryo contribution with explicit slots (0.45416ms)
+  AssertionError [ERR_ASSERTION]: Missing expected exception.
+      at TestContext.<anonymous> (file:///workspace/scratch/4bd8fc3bd56e/rcagent/packages/mermaid-clinical-diagrams/test/interchange-profiles.test.mjs:121:12)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1004:18)
+      at Test.postRun (node:internal/test_runner/test:1572:19)
+      at Test.run (node:internal/test_runner/test:1497:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1004:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    operator: 'throws',
+    diff: 'simple'
+  }
