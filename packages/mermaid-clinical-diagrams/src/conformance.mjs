@@ -57,7 +57,7 @@ export function assessPedigreeConformance(document, options = {}) {
       reason, lossAction: 'preserve-source' });
   }
   if (profileId !== contract.id || profileRevision !== contract.revision) {
-    emit('N13', '/notationProfile', 'unsupported', PEDIGREE_NOTATION_PROFILE, { profileId, profileRevision }, 'Exact diagnostic profile revision is not implemented.');
+    emit('N13', '', 'unsupported', PEDIGREE_NOTATION_PROFILE, { profileId, profileRevision }, 'Requested diagnostic profile revision is not implemented; the source notationProfile is unchanged.');
   } else {
     for (const [index, person] of document.persons.entries()) {
       const path = `/persons/${index}`;
@@ -102,11 +102,16 @@ export function assessPedigreeConformance(document, options = {}) {
         : relation.hypothesisId || relation.certainty !== 'reported' ? 'partial' : 'conformant',
         'Typed assertions, provenance and uncertainty; no inferred genetic/partnership edge', relation,
         ['social', 'foster'].includes(relation.kind) ? 'Retained project extension, not full NSGC notation conformance.' : 'Preservation does not establish biological truth or legal-parent equivalence.');
-      if (relation.kind === 'gestational') emit('N07', `${path}/gestationalRole`, !relation.gestationalRole || relation.gestationalRole === 'unknown' ? 'ambiguous' : 'conformant',
-        'G only for explicit carrier status; dual contribution needs a separate genetic assertion', relation.gestationalRole,
+      const uncertain = relation.certainty !== 'reported' || Boolean(relation.hypothesisId);
+      if (relation.kind === 'gestational') emit('N07', path,
+        uncertain || !relation.gestationalRole || relation.gestationalRole === 'unknown' ? 'ambiguous' : relation.gestationalRole === 'carrier' ? 'conformant' : 'inapplicable',
+        'G only for explicit reported carrier status; not for dual contribution',
+        { gestationalRole: relation.gestationalRole ?? 'unrecorded', certainty: relation.certainty, hypothesisId: relation.hypothesisId ?? null,
+          markerEligible: uncertain || !relation.gestationalRole || relation.gestationalRole === 'unknown' ? null : relation.gestationalRole === 'carrier' },
         'Absence of a genetic edge does not establish non-genetic carriage.');
-      if (relation.kind === 'genetic') emit('N08', `${path}/donor`, 'conformant', 'D only for explicit donor=true',
-        { donor: relation.donor ?? 'unrecorded', contribution: relation.contribution ?? 'unrecorded' }, 'No donation inferred from intended parenthood, union or event.');
+      if (relation.kind === 'genetic') emit('N08', path, uncertain || relation.donor === undefined ? 'ambiguous' : 'conformant', 'D only for explicit reported donor=true',
+        { donor: relation.donor ?? 'unrecorded', contribution: relation.contribution ?? 'unrecorded', certainty: relation.certainty,
+          hypothesisId: relation.hypothesisId ?? null, markerEligible: uncertain || relation.donor === undefined ? null : relation.donor }, 'No donation inferred from intended parenthood, union or event.');
       if (relation.kind === 'adoptive') emit('N11', path, relation.certainty !== 'reported' || relation.hypothesisId ? 'ambiguous' : 'partial',
         'Adoption certainty and hypothesis retained; placement assessed separately', relation, 'Adoption does not imply genetic parentage.');
     }
@@ -114,13 +119,13 @@ export function assessPedigreeConformance(document, options = {}) {
       group.zygosity === 'unknown' ? 'ambiguous' : 'partial', 'Explicit zygosity and exact MZ membership; no DZ default', group,
       'Corrected not-monozygotic wording is not proof of dizygosity; connector geometry assessed separately.');
     for (const ruleId of ['N07', 'N08', 'N09', 'N10', 'N11', 'N12']) if (!diagnostics.some(d => d.ruleId === ruleId)) {
-      emit(ruleId, '/', 'inapplicable', 'Corresponding source assertion is supplied', null, 'No applicable assertion in this source.');
+      emit(ruleId, '', 'inapplicable', 'Corresponding source assertion is supplied', null, 'No applicable assertion in this source.');
     }
     for (const capability of options.requestedCapabilities ?? []) if (!['source-assertions', 'rendered-geometry', 'clinical-truth'].includes(capability)) {
-      emit('N13', '/', 'unsupported', 'Bounded source-assertions profile only', capability, 'Outside this profile; source remains unchanged.');
+      emit('N13', '', 'unsupported', 'Bounded source-assertions profile only', capability, 'Outside this profile; source remains unchanged.');
     }
-    emit('N13', '/', 'not-assessed', 'Independent rendered glyph, line, layout and legend checks', null, 'Canonical input cannot certify geometry.');
-    emit('N14', '/', 'not-assessed', 'Separate clinical/record authority', null, 'Clinical truth is not assessed.');
+    emit('N13', '', 'not-assessed', 'Independent rendered glyph, line, layout and legend checks', null, 'Canonical input cannot certify geometry.');
+    emit('N14', '', 'not-assessed', 'Separate clinical/record authority', null, 'Clinical truth is not assessed.');
   }
   const state = ['violation', 'unsupported', 'ambiguous', 'partial', 'not-assessed', 'conformant', 'inapplicable'].find(item => diagnostics.some(d => d.state === item));
   return { profileId, profileRevision, sourceDocumentId: document.id, sourceSchemaVersion: document.schemaVersion,

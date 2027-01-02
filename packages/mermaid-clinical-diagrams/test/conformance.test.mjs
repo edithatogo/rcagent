@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import { assessPedigreeConformance as assess, PedigreeConformanceError, PEDIGREE_NOTATION_PROFILE } from '../src/conformance.mjs';
 import { extendedDocument as doc, extendedPerson as person, extendedRelation as edge, EXPANDED_DOMAIN_CASES } from './expanded-domain-cases.mjs';
+import contract from '../qualification/standards-interchange/notation-contract.json' with { type: 'json' };
 
 const gender = (value, status = 'reported') => ({ status, ...(status === 'reported' ? { value } : {}), sourceRefs: ['S'] });
 const finding = status => ({ id: 'F', conditionId: 'K', label: '[Synthetic condition]', status, sourceRefs: ['S'] });
@@ -15,7 +16,11 @@ const check = (document, options) => {
   assert.equal(JSON.stringify(document), before);
   for (const d of result.diagnostics) {
     assert.equal(d.profileId, result.profileId); assert.equal(d.profileRevision, result.profileRevision);
-    for (const key of ['requirementId', 'ruleId', 'sourceId', 'sourceEdition', 'sourceUrl', 'sourceLocator', 'path', 'state', 'severity', 'reason']) assert.ok(d[key], key);
+    for (const key of ['requirementId', 'ruleId', 'sourceId', 'sourceEdition', 'sourceUrl', 'sourceLocator', 'state', 'severity', 'reason']) assert.ok(d[key], key);
+    assert.equal(typeof d.path, 'string');
+    let pointed = document;
+    for (const token of d.path === '' ? [] : d.path.slice(1).split('/').map(t => t.replaceAll('~1', '/').replaceAll('~0', '~'))) pointed = pointed?.[token];
+    if (d.path === '') assert.equal(pointed, document);
     assert.ok(Object.hasOwn(d, 'observed')); assert.ok(Object.hasOwn(d, 'expected'));
     assert.equal(d.lossAction, 'preserve-source');
   }
@@ -102,4 +107,45 @@ test('invalid inputs/options fail before diagnostics disclose source', () => {
   const calls = [];
   check(clinical, { admission: { authority: '[Synthetic authority]', purpose: '[Synthetic boundary test]', authorize: (_, context) => { calls.push(context.operation); return true; } } });
   assert.deepEqual(calls, ['export']);
+});
+
+test('independent source inventory binds each notation rule to its owner and locator', () => {
+  const bindings = [
+    ['N01', 'PM-C01', 'NSGC2022', 'Box 1 item 1'], ['N02', 'PM-C02', 'NSGC2022', 'section 4.4'],
+    ['N03', 'PM-C03', 'NSGC2025CORR', '2008 Figure 1 row 7'], ['N04', 'PM-C03', 'NSGC2025CORR', '2008 Figure 1 row 6'],
+    ['N05', 'PM-C02', 'PROJECT', 'PM-C02'], ['N06', 'PM-C01', 'NSGC2022', 'section 4.5'],
+    ['N07', 'PM-C05', 'NSGC2025CORR', 'Figure 5'], ['N08', 'PM-C05', 'NSGC2025CORR', 'Figure 5'],
+    ['N09', 'PM-C05', 'GA4GH', 'relationships'], ['N10', 'PM-C01', 'NSGC2025CORR', 'Figure 3'],
+    ['N11', 'PM-C01', 'NSGC2025CORR', 'adoption'], ['N12', 'PM-C01', 'NSGC2025CORR', 'Figure 4'],
+    ['N13', 'PM-C04', 'PROJECT', 'E1'], ['N14', 'PM-C04', 'PROJECT', 'PM-C02'],
+  ];
+  assert.deepEqual(contract.rules.map(r => r.id), bindings.map(b => b[0]));
+  for (const [id, owner, source, locator] of bindings) {
+    const rule = contract.rules.find(r => r.id === id);
+    assert.equal(rule.requirement, owner); assert.equal(rule.source, source); assert.ok(rule.locator.includes(locator));
+  }
+  assert.equal(contract.sources.NSGC2025CORR.edition, '2025 correction');
+  assert.equal(contract.sources.NSGC2025CORR.corrects, 'NSGC2022');
+  const seen = new Set(EXPANDED_DOMAIN_CASES.flatMap(f => assess(f.document).diagnostics.map(d => d.ruleId)));
+  assert.deepEqual([...seen].sort(), bindings.map(b => b[0]).sort());
+});
+test('reproductive diagnostics retain uncertainty and marker eligibility independently', () => {
+  for (const certainty of ['reported', 'uncertain', 'unknown']) for (const hypothesis of [false, true]) {
+    const source = doc('FAMILY', ['G', 'D', 'C'].map(id => person(id)), {
+      ...(hypothesis ? { parentageHypotheses: [{ id: 'H', label: '[Candidate]', sourceRefs: ['S'] }] } : {}),
+      parentages: [edge('GEST', 'G', 'C', { kind: 'gestational', gestationalRole: 'carrier', certainty, ...(hypothesis ? { hypothesisId: 'H' } : {}) }),
+        edge('DONOR', 'D', 'C', { donor: true, contribution: 'oocyte', certainty, ...(hypothesis ? { hypothesisId: 'H' } : {}) })],
+    });
+    const result = assess(source);
+    for (const rule of ['N07', 'N08']) {
+      const item = rules(result, rule)[0];
+      assert.equal(item.state, certainty === 'reported' && !hypothesis ? 'conformant' : 'ambiguous');
+      assert.equal(item.observed.certainty, certainty); assert.equal(item.observed.hypothesisId, hypothesis ? 'H' : null);
+    }
+  }
+  const dual = doc('FAMILY', ['G', 'C'].map(id => person(id)), { parentages: [edge('GEN', 'G', 'C'), edge('GEST', 'G', 'C', { kind: 'gestational', gestationalRole: 'genetic-and-gestational' })] });
+  assert.equal(rules(assess(dual), 'N07')[0].state, 'inapplicable');
+  assert.equal(rules(assess(dual), 'N08')[0].state, 'ambiguous');
+  dual.parentages[0].donor = false;
+  assert.equal(rules(assess(dual), 'N08')[0].state, 'conformant');
 });
