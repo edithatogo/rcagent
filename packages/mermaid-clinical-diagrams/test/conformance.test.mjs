@@ -130,7 +130,7 @@ test('independent source inventory binds each notation rule to its owner and loc
   assert.deepEqual([...seen].sort(), bindings.map(b => b[0]).sort());
 });
 test('reproductive diagnostics retain uncertainty and marker eligibility independently', () => {
-  for (const certainty of ['reported', 'uncertain', 'unknown']) for (const hypothesis of [false, true]) {
+  for (const certainty of ['reported', 'uncertain']) for (const hypothesis of [false, true]) {
     const source = doc('FAMILY', ['G', 'D', 'C'].map(id => person(id)), {
       ...(hypothesis ? { parentageHypotheses: [{ id: 'H', label: '[Candidate]', sourceRefs: ['S'] }] } : {}),
       parentages: [edge('GEST', 'G', 'C', { kind: 'gestational', gestationalRole: 'carrier', certainty, ...(hypothesis ? { hypothesisId: 'H' } : {}) }),

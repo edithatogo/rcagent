@@ -1,0 +1,34 @@
+✔ analytical projection needs explicit assumptions and source admission (26.745246ms)
+✖ only explicit nuclear genetic assertions enter the DAG and canonical source stays intact (4.724611ms)
+✔ uncertainty, missing parent, unsupported contribution and aggregate identities abstain (8.663386ms)
+✔ hypothesis selection is explicit, conditional and source preserving (13.264355ms)
+✔ directed cycles fail, while consanguineous reconnection remains valid (4.253903ms)
+✔ explicit MZ sharing is preserved and unknown zygosity is never DZ (12.009483ms)
+✔ kinship2 restrictions never invent parental slots or sex (17.690865ms)
+✔ engine results align by identity and retain estimand/convention limitations (13.517797ms)
+✔ matrix/image/genotype inverse is explicitly non-identifiable (0.553236ms)
+ℹ tests 9
+ℹ suites 0
+ℹ pass 8
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 659.71155
+
+✖ failing tests:
+
+test at test/analysis.test.mjs:16:1
+✖ only explicit nuclear genetic assertions enter the DAG and canonical source stays intact (4.724611ms)
+  Error [PedigreeAnalysisError]: [{"code":"DUPLICATE_ID","path":"/persons/3/id","message":"Every entity needs a globally unique ID."}]
+      at fail (file:///workspace/scratch/4bd8fc3bd56e/rcagent/packages/mermaid-clinical-diagrams/src/analysis.mjs:16:44)
+      at projectPedigreeAnalysis (file:///workspace/scratch/4bd8fc3bd56e/rcagent/packages/mermaid-clinical-diagrams/src/analysis.mjs:25:26)
+      at TestContext.<anonymous> (file:///workspace/scratch/4bd8fc3bd56e/rcagent/packages/mermaid-clinical-diagrams/test/analysis.test.mjs:20:58)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1004:18)
+      at Test.postRun (node:internal/test_runner/test:1572:19)
+      at Test.run (node:internal/test_runner/test:1497:12)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3) {
+    diagnostics: [ { code: 'INVALID_CANONICAL_SOURCE', path: '', message: '[{"code":"DUPLICATE_ID","path":"/persons/3/id","message":"Every entity needs a globally unique ID."}]' } ]
+  }

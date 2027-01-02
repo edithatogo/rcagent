@@ -1,3 +1,5 @@
+import { exportProfiledPedigree, importProfiledPedigree } from './interchange-profiles.mjs';
+export { PEDIGREE_INTERCHANGE_PROFILES, getPedigreeInterchangeProfile, exportProfiledPedigree, importProfiledPedigree, reconstructPedigreeFromReceipt, assessGedcomParentageAssertion } from './interchange-profiles.mjs';
 import { validatePedigree } from './pedigree.mjs';
 
 const own = (value, key) => Object.hasOwn(value, key);
@@ -57,6 +59,7 @@ function externalId(value, format, name) {
 
 /** Reduced formats require explicit acknowledgement of field-specific losses. */
 export function exportPedigree(document, options = {}) {
+  if (options && typeof options === 'object' && own(options, 'profile')) return exportProfiledPedigree(document, options);
   record(options, 'Export options'); checked(document, options.admission, 'export');
   const allowed = ['format', 'allowLoss', 'sexByPerson', 'parentSlots', 'externalIds', 'familyId', 'familyIds', 'conditionId', 'findingLabel', 'admission'];
   for (const key of Object.keys(options)) if (!allowed.includes(key)) throw new PedigreeInterchangeError(`Unsupported export option ${key}`);
@@ -167,6 +170,7 @@ function importedRows(input, format) {
 
 /** Import declared synthetic records or explicitly host-admitted clinical records. */
 export function importPedigree(input, options = {}) {
+  if (options && typeof options === 'object' && own(options, 'profile')) return importProfiledPedigree(input, options);
   record(options, 'Import options');
   for (const key of Object.keys(options)) if (!['format', 'dataClassification', 'sourceLabel', 'conditionLabel', 'admission'].includes(key)) throw new PedigreeInterchangeError(`Unsupported import option ${key}`);
   const { format } = options;
@@ -214,3 +218,4 @@ export function importPedigree(input, options = {}) {
   checked(document, options.admission, 'import');
   return { format, document, mappings, losses, lossless: false };
 }
+
