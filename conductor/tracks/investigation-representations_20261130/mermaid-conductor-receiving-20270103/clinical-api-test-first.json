@@ -1,0 +1,81 @@
+{
+  "schemaVersion": 1,
+  "recordedAt": "2027-01-03",
+  "scope": "Receiving repair for distinct clinical analytical API test and declaration bindings; no new clinical or study acceptance",
+  "sourceBaseline": "d285ed40730e40e2bca71256a4a3942e5a0da569",
+  "originalRuntimeFailure": {
+    "runId": 53309675693,
+    "jobId": 165093768847,
+    "tests": 636,
+    "passed": 584,
+    "failed": 52,
+    "skipped": 0,
+    "artifactId": 18469808552,
+    "artifactSha256": "0fe66f655591129653b7d87a7b6f467a2621e95b6d55106bcb8ebad90750e58f"
+  },
+  "typedTestFirst": {
+    "commit": "8f06705f5c557207fbf2922db20ee4e05820f246",
+    "runId": 53314097165,
+    "jobId": 165107657056,
+    "status": "expected_failure",
+    "coverageStage": "success",
+    "publicTypecheckExitCode": 2,
+    "typeScriptDiagnostics": 10,
+    "artifactId": 18472856146,
+    "artifactBytes": 15208,
+    "artifactSha256": "6f15b218c83e3401e701b48342e796f79cc098ee4752ab8fde03f30b85e716ad",
+    "decodedJobLog": {
+      "path": "clinical-type-test-first.original.log",
+      "sha256": "601661cc23c12ddba5e65a4333efc63076ab8eb5c96b836ef72a0790b997b059",
+      "bytes": 20406
+    }
+  },
+  "candidateSource": [
+    {
+      "path": "packages/mermaid-clinical-diagrams/test/generated-robustness.test.mjs",
+      "sha256": "b074316f1541b9bf1690505e2878d66acbcd72840db9c344a8fd37e561d2c902",
+      "bytes": 8259
+    },
+    {
+      "path": "packages/mermaid-clinical-diagrams/test/profile-integration-regression.test.mjs",
+      "sha256": "3925a07f5a182149f767ac8fbb2486749ddd42d39248194db5f3e5c1216d1fa4",
+      "bytes": 6855
+    },
+    {
+      "path": "packages/mermaid-clinical-diagrams/test/public-profiles.test.mjs",
+      "sha256": "287c308b018fcebe89d158efe1f566d04890438248daeced54c6bb2d179d7a09",
+      "bytes": 2073
+    },
+    {
+      "path": "packages/mermaid-clinical-diagrams/test/contract.test.mjs",
+      "sha256": "fc552584d0e8215c491a4b6ccc79745549ebd3a8651950060f25e98eb4d37788",
+      "bytes": 41953
+    },
+    {
+      "path": "packages/mermaid-clinical-diagrams/test/fixtures/packed-consumer.mjs",
+      "sha256": "5e1118f201f1d692b398a1e5b459a7ceaafba0f805b1f578be1150a84fe1f0a9",
+      "bytes": 7752
+    },
+    {
+      "path": "packages/mermaid-clinical-diagrams/test/types/consumer.mts",
+      "sha256": "a302e89e64ebf0f238c1775fe7228c1c4f1186a5077d05d163f3d5c0575117aa",
+      "bytes": 20500
+    },
+    {
+      "path": "packages/mermaid-clinical-diagrams/index.d.ts",
+      "bytes": 13979,
+      "sha256": "8a86af7033e8afcdcef1d6b9e7ed35fd248dd939a729c3857db45228f1e62202"
+    }
+  ],
+  "preserved": {
+    "productionRuntime": true,
+    "frozenStudyFixtures": true,
+    "clinicalScope": true,
+    "coverageFloors": {
+      "lines": 90,
+      "branches": 85,
+      "functions": 95
+    }
+  },
+  "candidateNativeAcceptance": "pending"
+}

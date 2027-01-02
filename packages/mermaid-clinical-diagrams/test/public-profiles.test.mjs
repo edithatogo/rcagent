@@ -25,9 +25,9 @@ test('public conformance API exposes the bounded source profile without claiming
 });
 
 test('public analysis API retains explicit roles, unknown sex and complete canonical source', () => {
-  assert.equal(typeof api.projectPedigreeAnalysis, 'function');
+  assert.equal(typeof api.projectPedigreeAnalysisDag, 'function');
   const input = document();
-  const result = api.projectPedigreeAnalysis(input, {
+  const result = api.projectPedigreeAnalysisDag(input, {
     assumptions: { inheritance: 'diploid-autosomal', founders: 'unrelated-noninbred', missingParents: 'unrelated-unobserved' },
     allowLoss: true,
   });

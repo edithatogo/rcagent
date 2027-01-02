@@ -31,6 +31,31 @@ jobs:
         run: >-
           npm --prefix packages/mermaid-clinical-diagrams run test:coverage
           > "$RUNNER_TEMP/clinical-contract-tests.log" 2>&1
+      - name: Summarize the retained clinical coverage log
+        if: always()
+        run: |
+          node --input-type=module <<'NODE'
+          import { createHash } from 'node:crypto';
+          import { existsSync, readFileSync } from 'node:fs';
+          import { join } from 'node:path';
+          const file = join(process.env.RUNNER_TEMP, 'clinical-contract-tests.log');
+          if (!existsSync(file)) {
+            console.log(JSON.stringify({ coverageLog: 'not_available' }));
+          } else {
+            const raw = readFileSync(file);
+            const lines = raw.toString('utf8').split(/\r?\n/);
+            console.log(JSON.stringify({
+              coverageLog: 'clinical-contract-tests.log',
+              bytes: raw.length,
+              sha256: createHash('sha256').update(raw).digest('hex'),
+            }));
+            console.log(lines.filter(line =>
+              /^(?:ℹ|#)\s+(?:tests|suites|pass|fail|cancelled|skipped|todo|duration_ms|all files)\b/u.test(line)
+            ).join('\n'));
+            console.log('Actual retained coverage log tail (up to 80 lines):');
+            console.log(lines.slice(-80).join('\n'));
+          }
+          NODE
       - name: Check the public TypeScript consumer
         run: npm --prefix packages/mermaid-clinical-diagrams run check:types
       - name: Check all production pedigree implementations against the pinned native API

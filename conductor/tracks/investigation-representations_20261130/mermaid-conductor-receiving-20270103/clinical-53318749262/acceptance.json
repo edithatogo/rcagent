@@ -1,0 +1,196 @@
+{
+  "schemaVersion": 1,
+  "status": "passed",
+  "scope": "Native clinical package/API compatibility repair and existing finite Mermaid investigation browser suite at this exact source checkpoint.",
+  "repository": "edithatogo/rcagent",
+  "sourceCommit": "10f78b63cac8badb182c333bf4fd2c887aa79653",
+  "sourceTree": "d5dd12c3e86b7a7523d52c6b846ec911b67b8743",
+  "runId": 53318749262,
+  "runUrl": "https://github.com/edithatogo/rcagent/actions/runs/53318749262",
+  "jobs": [
+    {
+      "id": 165122320182,
+      "name": "Mermaid parsers and renderers",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 165122320569,
+      "name": "Clinical pedigree native v13 contracts and rendering",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 165122493912,
+      "name": "Hosted pedigree Mermaid 13 browser qualification",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 165122622893,
+      "name": "Hosted Mermaid browser qualification",
+      "status": "completed",
+      "conclusion": "success"
+    }
+  ],
+  "clinical": {
+    "nativeTests": 685,
+    "passed": 685,
+    "failed": 0,
+    "skipped": 0,
+    "todo": 0,
+    "coverage": {
+      "lines": 99.85,
+      "branches": 96.64,
+      "functions": 98.52,
+      "minimum": {
+        "lines": 90,
+        "branches": 85,
+        "functions": 95
+      }
+    },
+    "publicTypedConsumer": "passed",
+    "productionImplementationTypes": "passed",
+    "packedConsumer": "passed",
+    "profileInventory": {
+      "tests": 34,
+      "passed": 34,
+      "failed": 0
+    },
+    "browser": {
+      "cases": 225,
+      "passed": 225,
+      "scope": "Existing native Mermaid 13 Chromium presentation, geometry, metadata, keyboard and zoom cases"
+    }
+  },
+  "investigation": {
+    "unitTests": 693,
+    "passed": 693,
+    "failed": 0,
+    "skipped": 0,
+    "browser": {
+      "expected": 519,
+      "skipped": 0,
+      "unexpected": 0,
+      "flaky": 0
+    },
+    "auditStatus": "requested_checks_passed",
+    "scope": "Finite existing synthetic implementation and browser suite; no claim of universal clinical, upstream or release qualification."
+  },
+  "coverageLog": {
+    "bytes": 58718,
+    "sha256": "5ec1d1de2ac0507585e37cb0d699238afa83931a59cb557cb92f0556f3dab46c",
+    "identitySource": "Native Node observation; full retained log is in the native artifact"
+  },
+  "logs": [
+    {
+      "path": "native.original.log",
+      "jobId": 165122320569,
+      "bytes": 37082,
+      "sha256": "9d88a33c318ecb7cb3dceb6ce1329e84b30ecbd9d7ec6b72dd57d63c0689af5a",
+      "source": "Verbatim decoded GitHub Actions job log"
+    },
+    {
+      "path": "pedigree-browser.original.log",
+      "jobId": 165122493912,
+      "bytes": 86896,
+      "sha256": "4899c29fe61cc3d1186257625108209d8225b98a197e2bc534aec2bb7fe0ed08",
+      "source": "Verbatim decoded GitHub Actions job log"
+    },
+    {
+      "path": "investigation-browser.original.log",
+      "jobId": 165122622893,
+      "bytes": 242607,
+      "sha256": "466d77393d41d2fa25d8aac72215cbc29c3fdf15f7a529af3369f1956b819505",
+      "source": "Verbatim decoded GitHub Actions job log"
+    }
+  ],
+  "artifacts": [
+    {
+      "id": 18474387169,
+      "name": "clinical-pedigree-node-evidence",
+      "size_in_bytes": 474557,
+      "url": "https://api.github.com/repos/edithatogo/rcagent/actions/artifacts/18474387169",
+      "archive_download_url": "https://api.github.com/repos/edithatogo/rcagent/actions/artifacts/18474387169/zip",
+      "expired": false,
+      "created_at": "2027-01-02T15:38:40Z",
+      "expires_at": "2027-01-16T15:38:39Z",
+      "updated_at": "2027-01-02T15:38:40Z",
+      "digest": "sha256:b1143097fe352314c9f230ae545f5c09542b10a1d5b98509ef4cd790b2654a1d",
+      "workflow_run": {
+        "id": 53318749262,
+        "repository_id": 1166536914,
+        "head_repository_id": 1166536914,
+        "head_branch": "conductor/clinical-api-receiving-20270103",
+        "head_sha": "10f78b63cac8badb182c333bf4fd2c887aa79653"
+      }
+    },
+    {
+      "id": 18474186847,
+      "name": "clinical-pedigree-browser-evidence",
+      "size_in_bytes": 2699757,
+      "url": "https://api.github.com/repos/edithatogo/rcagent/actions/artifacts/18474186847",
+      "archive_download_url": "https://api.github.com/repos/edithatogo/rcagent/actions/artifacts/18474186847/zip",
+      "expired": false,
+      "created_at": "2027-01-02T15:40:19Z",
+      "expires_at": "2027-01-16T15:40:18Z",
+      "updated_at": "2027-01-02T15:40:19Z",
+      "digest": "sha256:55c86761873be47f9d8a0ea395ab1aa47814cdb568975a0382139f4700d9a3b6",
+      "workflow_run": {
+        "id": 53318749262,
+        "repository_id": 1166536914,
+        "head_repository_id": 1166536914,
+        "head_branch": "conductor/clinical-api-receiving-20270103",
+        "head_sha": "10f78b63cac8badb182c333bf4fd2c887aa79653"
+      }
+    },
+    {
+      "id": 18473608605,
+      "name": "mermaid-browser-qualification",
+      "size_in_bytes": 70135127,
+      "url": "https://api.github.com/repos/edithatogo/rcagent/actions/artifacts/18473608605",
+      "archive_download_url": "https://api.github.com/repos/edithatogo/rcagent/actions/artifacts/18473608605/zip",
+      "expired": false,
+      "created_at": "2027-01-02T15:47:52Z",
+      "expires_at": "2027-01-16T15:47:48Z",
+      "updated_at": "2027-01-02T15:47:52Z",
+      "digest": "sha256:7a6dd79c4fce05a8ffb0a9bc2dc9e73a1489c9e6c3283c8f76fe21013347f0de",
+      "workflow_run": {
+        "id": 53318749262,
+        "repository_id": 1166536914,
+        "head_repository_id": 1166536914,
+        "head_branch": "conductor/clinical-api-receiving-20270103",
+        "head_sha": "10f78b63cac8badb182c333bf4fd2c887aa79653"
+      }
+    }
+  ],
+  "originalFailures": [
+    {
+      "runId": 53309675693,
+      "sourceCommit": "d285ed40730e40e2bca71256a4a3942e5a0da569",
+      "outcome": "52 runtime test failures following A/B profile alias reconciliation"
+    },
+    {
+      "runId": 53314097165,
+      "sourceCommit": "8f06705f5c557207fbf2922db20ee4e05820f246",
+      "outcome": "Runtime repair passed; actual consumer-type RED exposed missing or incorrect declarations",
+      "record": "../clinical-api-test-first.json"
+    },
+    {
+      "runId": 53316721783,
+      "sourceCommit": "6af75b669d26b3a4d6247bb9e3135d89eb3b59c3",
+      "outcome": "685 runtime tests and public types passed; implementation exactOptionalPropertyTypes failed",
+      "record": "../clinical-implementation-test-first.json"
+    }
+  ],
+  "review": {
+    "reviewer": "/root/workflow_review",
+    "sourceChange": "Independently approved exact public declaration reconciliation, unchanged 33 runtime exports and optional-admission fix.",
+    "nativeReceiptReview": "Independent review requested before protected receiving."
+  },
+  "receiving": {
+    "protectedMergeComplete": false,
+    "laterRecordCommitAccepted": false,
+    "requirement": "The later evidence commit and PR must pass the existing receiving checks. This checkpoint does not claim a completed merge."
+  }
+}

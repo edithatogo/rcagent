@@ -3,7 +3,7 @@ import test from 'node:test';
 import { JSDOM } from 'jsdom';
 import { createMermaid } from 'mermaid';
 import { parsePedigree, validatePedigree, serializePedigree, deserializePedigree,
-  layoutPedigree, renderPedigree, registerClinicalDiagrams, projectPedigreeAnalysis } from '../src/index.mjs';
+  layoutPedigree, renderPedigree, registerClinicalDiagrams, projectPedigreeAnalysisDag } from '../src/index.mjs';
 import { E2_SEEDS, E2_TOPOLOGIES, generatedPedigreeSource } from './generated-pedigree-cases.mjs';
 
 const assumptions = { inheritance: 'diploid-autosomal', founders: 'unrelated-noninbred', missingParents: 'unrelated-unobserved' };
@@ -34,11 +34,11 @@ for (const topology of E2_TOPOLOGIES) for (const seed of E2_SEEDS) {
     const changed = renamed(document, mapping);
     assert.equal(validatePedigree(changed).valid, true);
     assert.deepEqual(deserializePedigree(serializePedigree(changed)), changed);
-    assert.deepEqual(renamed(projectPedigreeAnalysis(changed, projection).rows, inverse), projectPedigreeAnalysis(document, projection).rows);
+    assert.deepEqual(renamed(projectPedigreeAnalysisDag(changed, projection).rows, inverse), projectPedigreeAnalysisDag(document, projection).rows);
     assert.deepEqual(renamed(geometry(layoutPedigree(changed)), inverse), geometry(layoutPedigree(document)));
     const reordered = structuredClone(document); reordered.persons.reverse(); reordered.parentages.reverse();
     assert.equal(validatePedigree(reordered).valid, true);
-    assert.deepEqual(projectPedigreeAnalysis(reordered, projection).rows, projectPedigreeAnalysis(document, projection).rows);
+    assert.deepEqual(projectPedigreeAnalysisDag(reordered, projection).rows, projectPedigreeAnalysisDag(document, projection).rows);
     for (const candidate of [document, changed, reordered]) {
       const layout = layoutPedigree(candidate);
       assert.ok(Number.isFinite(layout.width) && Number.isFinite(layout.height) && layout.width > 0 && layout.height > 0);

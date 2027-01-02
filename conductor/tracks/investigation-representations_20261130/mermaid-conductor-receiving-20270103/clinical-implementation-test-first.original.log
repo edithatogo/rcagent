@@ -1,0 +1,348 @@
+﻿2027-01-02T15:20:59.4740599Z Current runner version: '2.338.2'
+2027-01-02T15:20:59.4762875Z ##[group]Runner Image Provisioner
+2027-01-02T15:20:59.4763807Z Hosted Compute Agent
+2027-01-02T15:20:59.4764308Z Version: 20261216.650
+2027-01-02T15:20:59.4764827Z Commit: 986ba954cf47196e0e30b8eb79190c7831863610
+2027-01-02T15:20:59.4765508Z Build Date: 2026-12-16T19:58:31Z
+2027-01-02T15:20:59.4766132Z Worker ID: {fe93d881-9223-4c6a-966a-cd01305aec01}
+2027-01-02T15:20:59.4766824Z Region: eastus
+2027-01-02T15:20:59.4767611Z Cloud: Azure
+2027-01-02T15:20:59.4768070Z ##[endgroup]
+2027-01-02T15:20:59.4769297Z ##[group]Operating System
+2027-01-02T15:20:59.4769827Z Ubuntu
+2027-01-02T15:20:59.4770352Z 26.04.1
+2027-01-02T15:20:59.4770814Z LTS
+2027-01-02T15:20:59.4771264Z ##[endgroup]
+2027-01-02T15:20:59.4771776Z ##[group]Runner Image
+2027-01-02T15:20:59.4772343Z Image: ubuntu-26.04
+2027-01-02T15:20:59.4772889Z Version: 20261220.41.1
+2027-01-02T15:20:59.4773966Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261220.41/images/ubuntu/Ubuntu2604-Readme.md
+2027-01-02T15:20:59.4775314Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261220.41
+2027-01-02T15:20:59.4776112Z ##[endgroup]
+2027-01-02T15:20:59.4777569Z ##[group]GITHUB_TOKEN Permissions
+2027-01-02T15:20:59.4779392Z Contents: read
+2027-01-02T15:20:59.4779963Z Metadata: read
+2027-01-02T15:20:59.4780461Z ##[endgroup]
+2027-01-02T15:20:59.4782891Z Secret source: Actions
+2027-01-02T15:20:59.4783786Z Cache mode: write
+2027-01-02T15:20:59.4784649Z Prepare workflow directory
+2027-01-02T15:20:59.5042772Z Prepare all required actions
+2027-01-02T15:20:59.5097223Z Getting action download info
+2027-01-02T15:20:59.7760513Z Download action repository 'actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1' (SHA:3d3c42e5aac5ba805825da76410c181273ba90b1)
+2027-01-02T15:21:00.0655419Z Download action repository 'actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce' (SHA:8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce)
+2027-01-02T15:21:00.3039236Z Download action repository 'actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9' (SHA:cf430e030ddbb5b0abf93d22962f4752f3646cd9)
+2027-01-02T15:21:00.4883555Z Complete job name: Clinical pedigree native v13 contracts and rendering
+2027-01-02T15:21:00.5622853Z ##[group]Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+2027-01-02T15:21:00.5623678Z with:
+2027-01-02T15:21:00.5624068Z   repository: edithatogo/rcagent
+2027-01-02T15:21:00.5627223Z   token: ***
+2027-01-02T15:21:00.5627603Z   ssh-strict: true
+2027-01-02T15:21:00.5627986Z   ssh-user: git
+2027-01-02T15:21:00.5628371Z   persist-credentials: true
+2027-01-02T15:21:00.5628786Z   clean: true
+2027-01-02T15:21:00.5629170Z   sparse-checkout-cone-mode: true
+2027-01-02T15:21:00.5629619Z   fetch-depth: 1
+2027-01-02T15:21:00.5629985Z   fetch-tags: false
+2027-01-02T15:21:00.5630370Z   show-progress: true
+2027-01-02T15:21:00.5630755Z   lfs: false
+2027-01-02T15:21:00.5631168Z   submodules: false
+2027-01-02T15:21:00.5631555Z   set-safe-directory: true
+2027-01-02T15:21:00.5632008Z   allow-unsafe-pr-checkout: false
+2027-01-02T15:21:00.5632599Z ##[endgroup]
+2027-01-02T15:21:00.6505107Z Syncing repository: edithatogo/rcagent
+2027-01-02T15:21:00.6507298Z ##[group]Getting Git version info
+2027-01-02T15:21:00.6508284Z Working directory is '/home/runner/work/rcagent/rcagent'
+2027-01-02T15:21:00.6509522Z [command]/usr/bin/git version
+2027-01-02T15:21:00.6545256Z git version 2.56.1
+2027-01-02T15:21:00.6561197Z ##[endgroup]
+2027-01-02T15:21:00.6569601Z Temporarily overriding HOME='/home/runner/work/_temp/69c526e1-cb56-4d79-a7cc-95810eed084f' before making global git config changes
+2027-01-02T15:21:00.6571440Z Adding repository directory to the temporary git global config as a safe directory
+2027-01-02T15:21:00.6573514Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/rcagent/rcagent
+2027-01-02T15:21:00.6626406Z Deleting the contents of '/home/runner/work/rcagent/rcagent'
+2027-01-02T15:21:00.6629234Z ##[group]Determining repository object format
+2027-01-02T15:21:00.6630703Z ##[endgroup]
+2027-01-02T15:21:00.6631626Z ##[group]Initializing the repository
+2027-01-02T15:21:00.6633556Z [command]/usr/bin/git init /home/runner/work/rcagent/rcagent
+2027-01-02T15:21:00.6718130Z hint: Using 'master' as the name for the initial branch. This default branch name
+2027-01-02T15:21:00.6719969Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2027-01-02T15:21:00.6721336Z hint: to use in all of your new repositories, which will suppress this warning,
+2027-01-02T15:21:00.6722424Z hint: call:
+2027-01-02T15:21:00.6723241Z hint:
+2027-01-02T15:21:00.6723949Z hint: 	git config --global init.defaultBranch <name>
+2027-01-02T15:21:00.6724802Z hint:
+2027-01-02T15:21:00.6725544Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2027-01-02T15:21:00.6726750Z hint: 'development'. The just-created branch can be renamed via this command:
+2027-01-02T15:21:00.6727859Z hint:
+2027-01-02T15:21:00.6728410Z hint: 	git branch -m <name>
+2027-01-02T15:21:00.6729024Z hint:
+2027-01-02T15:21:00.6729808Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2027-01-02T15:21:00.6731039Z Initialized empty Git repository in /home/runner/work/rcagent/rcagent/.git/
+2027-01-02T15:21:00.6733773Z [command]/usr/bin/git remote add origin https://github.com/edithatogo/rcagent
+2027-01-02T15:21:00.6784454Z ##[endgroup]
+2027-01-02T15:21:00.6789044Z ##[group]Disabling automatic garbage collection
+2027-01-02T15:21:00.6789694Z [command]/usr/bin/git config --local gc.auto 0
+2027-01-02T15:21:00.6832268Z ##[endgroup]
+2027-01-02T15:21:00.6833155Z ##[group]Setting up auth
+2027-01-02T15:21:00.6833802Z Removing SSH command configuration
+2027-01-02T15:21:00.6834746Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2027-01-02T15:21:00.6862798Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2027-01-02T15:21:00.7264563Z Removing HTTP extra header
+2027-01-02T15:21:00.7269503Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2027-01-02T15:21:00.7297454Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2027-01-02T15:21:00.7522228Z Removing includeIf entries pointing to credentials config files
+2027-01-02T15:21:00.7526032Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2027-01-02T15:21:00.7560062Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2027-01-02T15:21:00.7790091Z [command]/usr/bin/git config --file /home/runner/work/_temp/git-credentials-092783f3-2441-42e4-bfb1-a67393e4ed89.config http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2027-01-02T15:21:00.7823633Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/rcagent/rcagent/.git.path /home/runner/work/_temp/git-credentials-092783f3-2441-42e4-bfb1-a67393e4ed89.config
+2027-01-02T15:21:00.7851467Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/rcagent/rcagent/.git/worktrees/*.path /home/runner/work/_temp/git-credentials-092783f3-2441-42e4-bfb1-a67393e4ed89.config
+2027-01-02T15:21:00.7881566Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git.path /github/runner_temp/git-credentials-092783f3-2441-42e4-bfb1-a67393e4ed89.config
+2027-01-02T15:21:00.7909854Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-092783f3-2441-42e4-bfb1-a67393e4ed89.config
+2027-01-02T15:21:00.7935651Z ##[endgroup]
+2027-01-02T15:21:00.7936573Z ##[group]Fetching the repository
+2027-01-02T15:21:00.7941827Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +6af75b669d26b3a4d6247bb9e3135d89eb3b59c3:refs/remotes/origin/conductor/clinical-api-receiving-20270103
+2027-01-02T15:21:05.7724931Z From https://github.com/edithatogo/rcagent
+2027-01-02T15:21:05.7726030Z  * [new ref]         6af75b669d26b3a4d6247bb9e3135d89eb3b59c3 -> origin/conductor/clinical-api-receiving-20270103
+2027-01-02T15:21:05.7733322Z [command]/usr/bin/git branch --list --remote origin/conductor/clinical-api-receiving-20270103
+2027-01-02T15:21:05.7757253Z   origin/conductor/clinical-api-receiving-20270103
+2027-01-02T15:21:05.7764165Z [command]/usr/bin/git rev-parse refs/remotes/origin/conductor/clinical-api-receiving-20270103
+2027-01-02T15:21:05.7785237Z 6af75b669d26b3a4d6247bb9e3135d89eb3b59c3
+2027-01-02T15:21:05.7789117Z ##[endgroup]
+2027-01-02T15:21:05.7789711Z ##[group]Determining the checkout info
+2027-01-02T15:21:05.7790309Z ##[endgroup]
+2027-01-02T15:21:05.7792741Z [command]/usr/bin/git sparse-checkout disable
+2027-01-02T15:21:05.7838497Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2027-01-02T15:21:05.7866246Z ##[group]Checking out the ref
+2027-01-02T15:21:05.7870494Z [command]/usr/bin/git checkout --progress --force -B conductor/clinical-api-receiving-20270103 refs/remotes/origin/conductor/clinical-api-receiving-20270103
+2027-01-02T15:21:06.2825777Z Switched to a new branch 'conductor/clinical-api-receiving-20270103'
+2027-01-02T15:21:06.2831397Z branch 'conductor/clinical-api-receiving-20270103' set up to track 'origin/conductor/clinical-api-receiving-20270103'.
+2027-01-02T15:21:06.2863723Z ##[endgroup]
+2027-01-02T15:21:06.2911658Z [command]/usr/bin/git log -1 --format=%H
+2027-01-02T15:21:06.2939133Z 6af75b669d26b3a4d6247bb9e3135d89eb3b59c3
+2027-01-02T15:21:06.3240637Z ##[group]Run actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
+2027-01-02T15:21:06.3241035Z with:
+2027-01-02T15:21:06.3241261Z   node-version: 24.24.0
+2027-01-02T15:21:06.3241500Z   check-latest: false
+2027-01-02T15:21:06.3241729Z   allow-alpha: false
+2027-01-02T15:21:06.3243625Z   token: ***
+2027-01-02T15:21:06.3243860Z   package-manager-cache: true
+2027-01-02T15:21:06.3244132Z ##[endgroup]
+2027-01-02T15:21:06.4295796Z Found in cache @ /opt/hostedtoolcache/node/24.24.0/x64
+2027-01-02T15:21:06.4827868Z ##[group]Environment details
+2027-01-02T15:21:06.7587562Z node: v24.24.0
+2027-01-02T15:21:06.7591452Z npm: 11.21.3
+2027-01-02T15:21:06.7591757Z yarn: 1.22.22
+2027-01-02T15:21:06.7592695Z ##[endgroup]
+2027-01-02T15:21:06.7722327Z ##[group]Run npm --prefix packages/mermaid-clinical-diagrams ci --ignore-scripts
+2027-01-02T15:21:06.7722873Z [36;1mnpm --prefix packages/mermaid-clinical-diagrams ci --ignore-scripts[0m
+2027-01-02T15:21:06.7791800Z shell: /usr/bin/bash -e {0}
+2027-01-02T15:21:06.7792052Z ##[endgroup]
+2027-01-02T15:21:09.0046811Z 
+2027-01-02T15:21:09.0055036Z added 74 packages, and audited 75 packages in 2s
+2027-01-02T15:21:09.0055562Z 
+2027-01-02T15:21:09.0055827Z 9 packages are looking for funding
+2027-01-02T15:21:09.0056287Z   run `npm fund` for details
+2027-01-02T15:21:09.0057473Z 
+2027-01-02T15:21:09.0058082Z found 0 vulnerabilities
+2027-01-02T15:21:09.0495917Z ##[group]Run npm --prefix packages/mermaid-clinical-diagrams run test:coverage > "$RUNNER_TEMP/clinical-contract-tests.log" 2>&1
+2027-01-02T15:21:09.0496658Z [36;1mnpm --prefix packages/mermaid-clinical-diagrams run test:coverage > "$RUNNER_TEMP/clinical-contract-tests.log" 2>&1[0m
+2027-01-02T15:21:09.0536813Z shell: /usr/bin/bash -e {0}
+2027-01-02T15:21:09.0537177Z ##[endgroup]
+2027-01-02T15:21:23.1180684Z ##[group]Run node --input-type=module <<'NODE'
+2027-01-02T15:21:23.1181030Z [36;1mnode --input-type=module <<'NODE'[0m
+2027-01-02T15:21:23.1181296Z [36;1mimport { createHash } from 'node:crypto';[0m
+2027-01-02T15:21:23.1181596Z [36;1mimport { existsSync, readFileSync } from 'node:fs';[0m
+2027-01-02T15:21:23.1181881Z [36;1mimport { join } from 'node:path';[0m
+2027-01-02T15:21:23.1182211Z [36;1mconst file = join(process.env.RUNNER_TEMP, 'clinical-contract-tests.log');[0m
+2027-01-02T15:21:23.1182715Z [36;1mif (!existsSync(file)) {[0m
+2027-01-02T15:21:23.1183002Z [36;1m  console.log(JSON.stringify({ coverageLog: 'not_available' }));[0m
+2027-01-02T15:21:23.1183306Z [36;1m} else {[0m
+2027-01-02T15:21:23.1183502Z [36;1m  const raw = readFileSync(file);[0m
+2027-01-02T15:21:23.1183786Z [36;1m  const lines = raw.toString('utf8').split(/\r?\n/);[0m
+2027-01-02T15:21:23.1184078Z [36;1m  console.log(JSON.stringify({[0m
+2027-01-02T15:21:23.1184367Z [36;1m    coverageLog: 'clinical-contract-tests.log',[0m
+2027-01-02T15:21:23.1184632Z [36;1m    bytes: raw.length,[0m
+2027-01-02T15:21:23.1184903Z [36;1m    sha256: createHash('sha256').update(raw).digest('hex'),[0m
+2027-01-02T15:21:23.1185168Z [36;1m  }));[0m
+2027-01-02T15:21:23.1185363Z [36;1m  console.log(lines.filter(line =>[0m
+2027-01-02T15:21:23.1185768Z [36;1m    /^(?:ℹ|#)\s+(?:tests|suites|pass|fail|cancelled|skipped|todo|duration_ms|all files)\b/u.test(line)[0m
+2027-01-02T15:21:23.1186166Z [36;1m  ).join('\n'));[0m
+2027-01-02T15:21:23.1186473Z [36;1m  console.log('Actual retained coverage log tail (up to 80 lines):');[0m
+2027-01-02T15:21:23.1186804Z [36;1m  console.log(lines.slice(-80).join('\n'));[0m
+2027-01-02T15:21:23.1187226Z [36;1m}[0m
+2027-01-02T15:21:23.1187477Z [36;1mNODE[0m
+2027-01-02T15:21:23.1224909Z shell: /usr/bin/bash -e {0}
+2027-01-02T15:21:23.1225136Z ##[endgroup]
+2027-01-02T15:21:23.1556227Z {"coverageLog":"clinical-contract-tests.log","bytes":58726,"sha256":"326e7dc51e9f20056a39effc4548697e3414b7ba6fedb214b4ed7492c91c56ef"}
+2027-01-02T15:21:23.1561283Z ℹ tests 685
+2027-01-02T15:21:23.1561924Z ℹ suites 0
+2027-01-02T15:21:23.1562409Z ℹ pass 685
+2027-01-02T15:21:23.1562875Z ℹ fail 0
+2027-01-02T15:21:23.1563380Z ℹ cancelled 0
+2027-01-02T15:21:23.1563879Z ℹ skipped 0
+2027-01-02T15:21:23.1564353Z ℹ todo 0
+2027-01-02T15:21:23.1564864Z ℹ duration_ms 13646.342027
+2027-01-02T15:21:23.1565612Z ℹ all files                 |  99.85 |    96.63 |   98.52 | 
+2027-01-02T15:21:23.1566514Z Actual retained coverage log tail (up to 80 lines):
+2027-01-02T15:21:23.1569048Z ✔ legacy documents cannot silently acquire reproductive or social relationship fields (1.383148ms)
+2027-01-02T15:21:23.1570217Z ✔ diagnostics are deterministic and validation state cannot leak between pedigrees (1.205947ms)
+2027-01-02T15:21:23.1571108Z ✔ independent domain contract: birth-order-and-distinct-roles (0.564072ms)
+2027-01-02T15:21:23.1571836Z ✔ independent domain contract: coincident-roles-and-independent-display (0.275877ms)
+2027-01-02T15:21:23.1572589Z ✔ independent domain contract: partial-union-parentage (0.190982ms)
+2027-01-02T15:21:23.1573230Z ✔ independent domain contract: parents-with-different-union-associations (0.264931ms)
+2027-01-02T15:21:23.1573849Z ✔ independent domain contract: distinct-unidentified-parent-slots (0.2378ms)
+2027-01-02T15:21:23.1574617Z ✔ independent domain contract: multiple-unions-and-half-siblings (0.283698ms)
+2027-01-02T15:21:23.1575146Z ✔ independent domain contract: consanguineous-reconnection (0.523051ms)
+2027-01-02T15:21:23.1575861Z ✔ independent domain contract: intergenerational-consanguineous-union (0.494238ms)
+2027-01-02T15:21:23.1576744Z ✔ independent domain contract: selected-finding-and-missingness (0.541278ms)
+2027-01-02T15:21:23.1577684Z ✔ independent domain contract: union-alone-implies-no-child (0.25075ms)
+2027-01-02T15:21:23.1578441Z ✔ independent domain contract: sibship-alignment-with-deeper-partner-ancestry (0.885335ms)
+2027-01-02T15:21:23.1579398Z ✔ independent domain contract: skipped-generation-with-unrelated-root (0.336906ms)
+2027-01-02T15:21:23.1579911Z ✔ independent domain contract: legacy-0-1-document (0.371708ms)
+2027-01-02T15:21:23.1580474Z ✔ independent domain contract: maximum-length-identity-and-unsupplied-order (0.259272ms)
+2027-01-02T15:21:23.1581076Z ✔ independent domain contract: unicode-long-labels-and-disconnected-person (0.312431ms)
+2027-01-02T15:21:23.1581607Z ✔ independent unsupported domain: unsupported-twin-group (0.234415ms)
+2027-01-02T15:21:23.1582132Z ✔ independent unsupported domain: unsupported-adoption (0.161498ms)
+2027-01-02T15:21:23.1582785Z ✔ independent unsupported domain: unsupported-assisted-reproduction (0.159335ms)
+2027-01-02T15:21:23.1583377Z ✔ version 0.1 remains compatible but cannot silently acquire version 0.2 fields (3.690559ms)
+2027-01-02T15:21:23.1584029Z ✔ birth-order ranks must be bounded integers and unique only within complete explicit sibships (9.516377ms)
+2027-01-02T15:21:23.1584681Z ✔ selected-condition shading is unambiguous without inferring unaffected status (0.890733ms)
+2027-01-02T15:21:23.1585319Z ✔ XML-invalid characters are rejected without rejecting valid international text (3.569681ms)
+2027-01-02T15:21:23.1585972Z ✔ IR-01: strict founder assumptions cannot erase asserted but unrepresented consanguinity (4.651566ms)
+2027-01-02T15:21:23.1586662Z ✔ IR-01: connecting ancestry is assessed in the selected hypothesis and preserves positive cases (3.484917ms)
+2027-01-02T15:21:23.1587448Z ✔ IR-02: unrelated founders cannot simultaneously be a monozygotic group (15.562037ms)
+2027-01-02T15:21:23.1588209Z ✔ IR-02: null parental slots do not establish shared MZ parent identity; ordinary missing parentage remains allowed (7.01534ms)
+2027-01-02T15:21:23.1589014Z ✔ IR-03: quantitative import asks admission once for the final representation, retaining zero and missing values (2.532954ms)
+2027-01-02T15:21:23.1589801Z ✔ selected source profile preserves literal identity vocabulary and outcome-specific glyph exemption (2.400498ms)
+2027-01-02T15:21:23.1590600Z ✔ public conformance API exposes the bounded source profile without claiming rendered inspection (8.556631ms)
+2027-01-02T15:21:23.1591306Z ✔ public analysis API retains explicit roles, unknown sex and complete canonical source (13.489052ms)
+2027-01-02T15:21:23.1591931Z ✔ release descriptor pins the source, repository, public beta and exact assets (5.508459ms)
+2027-01-02T15:21:23.1592652Z ✔ the consumer verifier never ignores a requested downloaded archive (6.970669ms)
+2027-01-02T15:21:23.1593231Z ✔ qualification admits only the successful source-bound receiving runs (0.76685ms)
+2027-01-02T15:21:23.1593885Z ✔ draft and existing upload checks reject target drift and never replace an asset (0.840599ms)
+2027-01-02T15:21:23.1594591Z ✔ asset checks bind actual bytes and detect missing, truncated or changed originals (1.785722ms)
+2027-01-02T15:21:23.1595249Z ✔ an existing wrong draft tag is rejected before upload or publication (0.480629ms)
+2027-01-02T15:21:23.1596008Z ✔ example evidence renders the exact reviewed inventory twice and binds every SVG to unchanged source (2212.515706ms)
+2027-01-02T15:21:23.1596699Z ✔ native wrapping keeps literal ASCII spaces and line normalization (2.51034ms)
+2027-01-02T15:21:23.1597506Z ✔ native wrapping retains Unicode clusters and controls between ASCII words (12.045884ms)
+2027-01-02T15:21:23.1598187Z ✔ native ASCII wrapping still checks every prefix for a nonmonotone supplied measurer (0.169871ms)
+2027-01-02T15:21:23.1598835Z ✔ native wrapping preserves malformed and oversized width rejection (0.665801ms)
+2027-01-02T15:21:23.1599490Z ✔ native wrapping preserves callback order across the ASCII and Unicode boundary (1.894813ms)
+2027-01-02T15:21:23.1600179Z ✔ native wrapping retains the paired callback and rejects a late invalid Unicode width (0.513416ms)
+2027-01-02T15:21:23.1600619Z ℹ tests 685
+2027-01-02T15:21:23.1600821Z ℹ suites 0
+2027-01-02T15:21:23.1601037Z ℹ pass 685
+2027-01-02T15:21:23.1601261Z ℹ fail 0
+2027-01-02T15:21:23.1601469Z ℹ cancelled 0
+2027-01-02T15:21:23.1601836Z ℹ skipped 0
+2027-01-02T15:21:23.1602046Z ℹ todo 0
+2027-01-02T15:21:23.1602254Z ℹ duration_ms 13646.342027
+2027-01-02T15:21:23.1602502Z ℹ start of coverage report
+2027-01-02T15:21:23.1603118Z ℹ --------------------------------------------------------------------------
+2027-01-02T15:21:23.1603647Z ℹ file                      | line % | branch % | funcs % | uncovered lines
+2027-01-02T15:21:23.1604407Z ℹ --------------------------------------------------------------------------
+2027-01-02T15:21:23.1604822Z ℹ src                       |        |          |         | 
+2027-01-02T15:21:23.1605481Z ℹ  admission.mjs            | 100.00 |   100.00 |  100.00 | 
+2027-01-02T15:21:23.1605871Z ℹ  analysis-dag.mjs         | 100.00 |    96.55 |  100.00 | 
+2027-01-02T15:21:23.1606260Z ℹ  analysis-kinship2.mjs    | 100.00 |    93.14 |   94.29 | 
+2027-01-02T15:21:23.1606641Z ℹ  analysis.mjs             | 100.00 |    92.27 |   94.12 | 
+2027-01-02T15:21:23.1607210Z ℹ  annotations.mjs          |  98.66 |    97.42 |  100.00 | 146-147
+2027-01-02T15:21:23.1607610Z ℹ  conformance.mjs          | 100.00 |    98.33 |  100.00 | 
+2027-01-02T15:21:23.1607984Z ℹ  detector.mjs             | 100.00 |   100.00 |  100.00 | 
+2027-01-02T15:21:23.1608350Z ℹ  glyphs.mjs               | 100.00 |   100.00 |   90.00 | 
+2027-01-02T15:21:23.1608709Z ℹ  index.mjs                | 100.00 |   100.00 |  100.00 | 
+2027-01-02T15:21:23.1609076Z ℹ  integration.mjs          | 100.00 |   100.00 |  100.00 | 
+2027-01-02T15:21:23.1609464Z ℹ  interchange-profiles.mjs | 100.00 |    91.72 |  100.00 | 
+2027-01-02T15:21:23.1609855Z ℹ  interchange.mjs          | 100.00 |    99.26 |  100.00 | 
+2027-01-02T15:21:23.1610219Z ℹ  layout.mjs               | 100.00 |    98.36 |   98.55 | 
+2027-01-02T15:21:23.1610581Z ℹ  parser.mjs               | 100.00 |    98.15 |  100.00 | 
+2027-01-02T15:21:23.1611227Z ℹ  pedigree.mjs             |  99.43 |    96.14 |  100.00 | 139 447-448
+2027-01-02T15:21:23.1611846Z ℹ  renderer.mjs             | 100.00 |    95.50 |  100.00 | 
+2027-01-02T15:21:23.1612459Z ℹ  standalone.mjs           | 100.00 |   100.00 |  100.00 | 
+2027-01-02T15:21:23.1613150Z ℹ --------------------------------------------------------------------------
+2027-01-02T15:21:23.1613809Z ℹ all files                 |  99.85 |    96.63 |   98.52 | 
+2027-01-02T15:21:23.1614457Z ℹ --------------------------------------------------------------------------
+2027-01-02T15:21:23.1614948Z ℹ end of coverage report
+2027-01-02T15:21:23.1615157Z 
+2027-01-02T15:21:23.1655667Z ##[group]Run npm --prefix packages/mermaid-clinical-diagrams run check:types
+2027-01-02T15:21:23.1656129Z [36;1mnpm --prefix packages/mermaid-clinical-diagrams run check:types[0m
+2027-01-02T15:21:23.1693315Z shell: /usr/bin/bash -e {0}
+2027-01-02T15:21:23.1693549Z ##[endgroup]
+2027-01-02T15:21:23.2471263Z 
+2027-01-02T15:21:23.2472103Z > @rcagent/mermaid-clinical-diagrams@0.4.0 check:types
+2027-01-02T15:21:23.2473019Z > tsc --ignoreConfig --noEmit --strict --noUncheckedIndexedAccess --exactOptionalPropertyTypes --target ES2022 --module NodeNext --moduleResolution NodeNext test/types/consumer.mts
+2027-01-02T15:21:23.2473568Z 
+2027-01-02T15:21:23.4755003Z ##[group]Run npm --prefix packages/mermaid-clinical-diagrams run check:implementation
+2027-01-02T15:21:23.4755509Z [36;1mnpm --prefix packages/mermaid-clinical-diagrams run check:implementation[0m
+2027-01-02T15:21:23.4793472Z shell: /usr/bin/bash -e {0}
+2027-01-02T15:21:23.4793708Z ##[endgroup]
+2027-01-02T15:21:23.5611913Z 
+2027-01-02T15:21:23.5612717Z > @rcagent/mermaid-clinical-diagrams@0.4.0 check:implementation
+2027-01-02T15:21:23.5613711Z > tsc --ignoreConfig --noEmit --strict --allowJs --checkJs --noUncheckedIndexedAccess --exactOptionalPropertyTypes --target ES2022 --module NodeNext --moduleResolution NodeNext src/*.mjs
+2027-01-02T15:21:23.5614247Z 
+2027-01-02T15:21:23.8002482Z ##[error]src/analysis.mjs(24,49): error TS2379: Argument of type '{ admission: PedigreeAdmissionPolicy | undefined; operation: "export"; }' is not assignable to parameter of type 'PedigreeInputOptions' with 'exactOptionalPropertyTypes: true'. Consider adding 'undefined' to the types of the target's properties.
+2027-01-02T15:21:23.8010076Z   Types of property 'admission' are incompatible.
+2027-01-02T15:21:23.8010609Z     Type 'PedigreeAdmissionPolicy | undefined' is not assignable to type 'PedigreeAdmissionPolicy'.
+2027-01-02T15:21:23.8011133Z       Type 'undefined' is not assignable to type 'PedigreeAdmissionPolicy'.
+2027-01-02T15:21:23.8126471Z ##[error]Process completed with exit code 2.
+2027-01-02T15:21:23.8240090Z ##[group]Run actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+2027-01-02T15:21:23.8240422Z with:
+2027-01-02T15:21:23.8240618Z   name: clinical-pedigree-node-evidence
+2027-01-02T15:21:23.8241434Z   path: /home/runner/work/_temp/clinical-contract-tests.log
+packages/mermaid-clinical-diagrams/artifacts/rendered-examples/
+packages/mermaid-clinical-diagrams/artifacts/distribution/
+packages/mermaid-clinical-diagrams/artifacts/interpretation-review/
+
+2027-01-02T15:21:23.8242221Z   retention-days: 14
+2027-01-02T15:21:23.8242417Z   if-no-files-found: warn
+2027-01-02T15:21:23.8242613Z   compression-level: 6
+2027-01-02T15:21:23.8242811Z   overwrite: false
+2027-01-02T15:21:23.8242997Z   include-hidden-files: false
+2027-01-02T15:21:23.8243196Z   archive: true
+2027-01-02T15:21:23.8243371Z ##[endgroup]
+2027-01-02T15:21:23.9413805Z Multiple search paths detected. Calculating the least common ancestor of all paths
+2027-01-02T15:21:23.9416265Z The least common ancestor is /home/runner/work. This will be the root directory of the artifact
+2027-01-02T15:21:23.9417242Z With the provided path, there will be 1 file uploaded
+2027-01-02T15:21:23.9419242Z Artifact name is valid!
+2027-01-02T15:21:23.9419853Z Root directory input is valid!
+2027-01-02T15:21:24.1376886Z Uploading artifact: clinical-pedigree-node-evidence.zip
+2027-01-02T15:21:24.1406714Z Beginning upload of artifact content to blob storage
+2027-01-02T15:21:24.1968126Z Uploaded bytes 15149
+2027-01-02T15:21:24.2109600Z Finished uploading artifact content to blob storage!
+2027-01-02T15:21:24.2110436Z SHA256 digest of uploaded artifact is 6fc26e5e52bf4672f223c37762396c21c812f4df016dd87355c7d07a4aee99e9
+2027-01-02T15:21:24.2110932Z Finalizing artifact upload
+2027-01-02T15:21:24.5180565Z Artifact clinical-pedigree-node-evidence successfully finalized. Artifact ID 18472124392
+2027-01-02T15:21:24.5181773Z Artifact clinical-pedigree-node-evidence has been successfully uploaded! Final size is 15149 bytes. Artifact ID is 18472124392
+2027-01-02T15:21:24.5184175Z Artifact download URL: https://github.com/edithatogo/rcagent/actions/runs/53316721783/artifacts/18472124392
+2027-01-02T15:21:24.5355746Z Post job cleanup.
+2027-01-02T15:21:24.6054078Z [command]/usr/bin/git version
+2027-01-02T15:21:24.6123414Z git version 2.56.1
+2027-01-02T15:21:24.6153477Z Temporarily overriding HOME='/home/runner/work/_temp/9435cacb-7794-4a7d-ad15-5b2e5aa6be9b' before making global git config changes
+2027-01-02T15:21:24.6154589Z Adding repository directory to the temporary git global config as a safe directory
+2027-01-02T15:21:24.6157765Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/rcagent/rcagent
+2027-01-02T15:21:24.6187504Z Removing SSH command configuration
+2027-01-02T15:21:24.6192493Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2027-01-02T15:21:24.6224155Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2027-01-02T15:21:24.6524149Z Removing HTTP extra header
+2027-01-02T15:21:24.6532658Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2027-01-02T15:21:24.6574288Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2027-01-02T15:21:24.6925802Z Removing includeIf entries pointing to credentials config files
+2027-01-02T15:21:24.6931368Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2027-01-02T15:21:24.6956286Z includeif.gitdir:/home/runner/work/rcagent/rcagent/.git.path
+2027-01-02T15:21:24.6957367Z includeif.gitdir:/home/runner/work/rcagent/rcagent/.git/worktrees/*.path
+2027-01-02T15:21:24.6958218Z includeif.gitdir:/github/workspace/.git.path
+2027-01-02T15:21:24.6959039Z includeif.gitdir:/github/workspace/.git/worktrees/*.path
+2027-01-02T15:21:24.6964526Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/rcagent/rcagent/.git.path
+2027-01-02T15:21:24.6986814Z /home/runner/work/_temp/git-credentials-092783f3-2441-42e4-bfb1-a67393e4ed89.config
+2027-01-02T15:21:24.7005845Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/rcagent/rcagent/.git.path \/home\/runner\/work\/_temp\/git\-credentials\-092783f3\-2441\-42e4\-bfb1\-a67393e4ed89\.config
+2027-01-02T15:21:24.7033285Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/rcagent/rcagent/.git/worktrees/*.path
+2027-01-02T15:21:24.7059013Z /home/runner/work/_temp/git-credentials-092783f3-2441-42e4-bfb1-a67393e4ed89.config
+2027-01-02T15:21:24.7067899Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/rcagent/rcagent/.git/worktrees/*.path \/home\/runner\/work\/_temp\/git\-credentials\-092783f3\-2441\-42e4\-bfb1\-a67393e4ed89\.config
+2027-01-02T15:21:24.7099541Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git.path
+2027-01-02T15:21:24.7122354Z /github/runner_temp/git-credentials-092783f3-2441-42e4-bfb1-a67393e4ed89.config
+2027-01-02T15:21:24.7129815Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git.path \/github\/runner_temp\/git\-credentials\-092783f3\-2441\-42e4\-bfb1\-a67393e4ed89\.config
+2027-01-02T15:21:24.7160067Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git/worktrees/*.path
+2027-01-02T15:21:24.7182555Z /github/runner_temp/git-credentials-092783f3-2441-42e4-bfb1-a67393e4ed89.config
+2027-01-02T15:21:24.7188362Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git/worktrees/*.path \/github\/runner_temp\/git\-credentials\-092783f3\-2441\-42e4\-bfb1\-a67393e4ed89\.config
+2027-01-02T15:21:24.7220753Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2027-01-02T15:21:24.7473611Z Removing credentials config '/home/runner/work/_temp/git-credentials-092783f3-2441-42e4-bfb1-a67393e4ed89.config'
+2027-01-02T15:21:24.7643539Z Cleaning up orphan processes

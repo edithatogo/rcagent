@@ -1,0 +1,85 @@
+{
+  "schemaVersion": 1,
+  "status": "failed",
+  "purpose": "Retain the second native qualification attempt before the exact optional-property implementation correction.",
+  "repository": "edithatogo/rcagent",
+  "runId": 53316721783,
+  "jobId": 165115862741,
+  "sourceCommit": "6af75b669d26b3a4d6247bb9e3135d89eb3b59c3",
+  "runUrl": "https://github.com/edithatogo/rcagent/actions/runs/53316721783",
+  "runtime": {
+    "tests": 685,
+    "passed": 685,
+    "failed": 0,
+    "skipped": 0,
+    "todo": 0
+  },
+  "coverage": {
+    "lines": 99.85,
+    "branches": 96.63,
+    "functions": 98.52,
+    "unchangedMinimum": {
+      "lines": 90,
+      "branches": 85,
+      "functions": 95
+    }
+  },
+  "publicTypeConsumer": "passed",
+  "implementationTypecheck": {
+    "status": "failed",
+    "diagnostic": "TS2379",
+    "location": "packages/mermaid-clinical-diagrams/src/analysis.mjs:24",
+    "cause": "An explicitly present admission: undefined is not an omitted optional property under exactOptionalPropertyTypes."
+  },
+  "pedigreeBrowser": "not executed because the foundation job failed",
+  "generalBrowserArtifact": {
+    "id": 18473423925,
+    "name": "mermaid-browser-qualification",
+    "size_in_bytes": 70126308,
+    "url": "https://api.github.com/repos/edithatogo/rcagent/actions/artifacts/18473423925",
+    "archive_download_url": "https://api.github.com/repos/edithatogo/rcagent/actions/artifacts/18473423925/zip",
+    "expired": false,
+    "created_at": "2027-01-02T15:28:29Z",
+    "expires_at": "2027-01-16T15:28:25Z",
+    "updated_at": "2027-01-02T15:28:29Z",
+    "digest": "sha256:5d75808f6da714e23f6205d019b45731ec5869e7972fb6572c7ac8b0828f550a",
+    "workflow_run": {
+      "id": 53316721783,
+      "repository_id": 1166536914,
+      "head_repository_id": 1166536914,
+      "head_branch": "conductor/clinical-api-receiving-20270103",
+      "head_sha": "6af75b669d26b3a4d6247bb9e3135d89eb3b59c3"
+    }
+  },
+  "clinicalNodeArtifact": {
+    "id": 18472124392,
+    "name": "clinical-pedigree-node-evidence",
+    "size_in_bytes": 15149,
+    "url": "https://api.github.com/repos/edithatogo/rcagent/actions/artifacts/18472124392",
+    "archive_download_url": "https://api.github.com/repos/edithatogo/rcagent/actions/artifacts/18472124392/zip",
+    "expired": false,
+    "created_at": "2027-01-02T15:21:24Z",
+    "expires_at": "2027-01-16T15:21:23Z",
+    "updated_at": "2027-01-02T15:21:24Z",
+    "digest": "sha256:6fc26e5e52bf4672f223c37762396c21c812f4df016dd87355c7d07a4aee99e9",
+    "workflow_run": {
+      "id": 53316721783,
+      "repository_id": 1166536914,
+      "head_repository_id": 1166536914,
+      "head_branch": "conductor/clinical-api-receiving-20270103",
+      "head_sha": "6af75b669d26b3a4d6247bb9e3135d89eb3b59c3"
+    }
+  },
+  "log": {
+    "path": "clinical-implementation-test-first.original.log",
+    "bytes": 31118,
+    "sha256": "c50a60476021d0769ddc1267a5f9af01d09ee61e218962823cdbcd30a4451140"
+  },
+  "repair": {
+    "beforeSha256": "3feb22e4d88fc3f5f6fdecd4b1353b350247904f1d02fa5270d25574c14f3c06",
+    "afterSha256": "6929a3baf061b3cacdb9ced385b2379f9fdf1d1482c1ac04696d2236d1a71076",
+    "reviewer": "/root/workflow_review",
+    "scope": "Capture options?.admission once; omit only undefined, preserve supplied policy identity and operation: export. No type suppression, widening or acceptance-threshold change."
+  },
+  "qualification": "This record is failure evidence. A fresh native run must establish implementation and browser acceptance."
+}

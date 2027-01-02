@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { assessPedigreeConformance, projectPedigreeAnalysis, projectPedigreeForKinship2, importPedigree, validatePedigree } from '../src/index.mjs';
+import { assessPedigreeConformance, projectPedigreeAnalysisDag, projectPedigreeForKinship2, importPedigree, validatePedigree } from '../src/index.mjs';
 
 const person = id => ({ id, label: `[Synthetic ${id}]`, displaySymbol: 'diamond', sourceRefs: ['S'] });
 const family = (ids = ['A', 'B']) => ({ schemaVersion: '0.3.0', kind: 'pedigree', notationProfile: 'nsgc-pedigree-2008-2022-2025corr', dataClassification: 'synthetic',
@@ -33,19 +33,19 @@ test('IR-01: connecting ancestry is assessed in the selected hypothesis and pres
 test('IR-02: unrelated founders cannot simultaneously be a monozygotic group', () => {
   const source = family(); source.multipleBirths = [{ id: 'MZ', memberIds: ['A', 'B'], zygosity: 'monozygotic', sourceRefs: ['S'] }];
   const before = structuredClone(source); assert.equal(validatePedigree(source).valid, true);
-  assert.throws(() => projectPedigreeAnalysis(source, assumed), hasCode('MZ_FOUNDER_ASSUMPTION_CONFLICT'));
+  assert.throws(() => projectPedigreeAnalysisDag(source, assumed), hasCode('MZ_FOUNDER_ASSUMPTION_CONFLICT'));
   assert.deepEqual(source, before);
 });
 
 test('IR-02: null parental slots do not establish shared MZ parent identity; ordinary missing parentage remains allowed', () => {
   const source = family(['A', 'B', 'C', 'D']);
   source.parentages = [edge('A','C',{ role:'paternal' }), edge('A','D',{ role:'paternal' })];
-  assert.equal(projectPedigreeAnalysis(source, assumed).rows.length, 4);
+  assert.equal(projectPedigreeAnalysisDag(source, assumed).rows.length, 4);
   source.multipleBirths = [{ id:'MZ', memberIds:['C','D'], zygosity:'monozygotic', sourceRefs:['S'] }];
-  assert.throws(() => projectPedigreeAnalysis(source, assumed), hasCode('INCOMPLETE_MZ_PARENTAGE'));
+  assert.throws(() => projectPedigreeAnalysisDag(source, assumed), hasCode('INCOMPLETE_MZ_PARENTAGE'));
   source.parentages.push(edge('B','C',{role:'maternal'}), edge('B','D',{role:'maternal'}));
   const before = structuredClone(source);
-  assert.deepEqual(projectPedigreeAnalysis(source, assumed).monozygoticGroups[0].memberIds, ['C','D']);
+  assert.deepEqual(projectPedigreeAnalysisDag(source, assumed).monozygoticGroups[0].memberIds, ['C','D']);
   assert.deepEqual(source, before);
 });
 
