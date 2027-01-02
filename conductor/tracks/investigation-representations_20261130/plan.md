@@ -54,9 +54,14 @@ lane may work within the existing two-implementation-lane portfolio limit.
   independently tested distribution and synthetic interpretation-review contracts,
   produce an installable tarball and eight-case source-bound review instrument,
   and present a bounded upstream adoption proposal against existing #1589.
-  See [follow-through context](./pedigree-followthrough-context-20270102.md).
-  Human clinical observations, patient-data authority, registry publication and
-  maintainer acceptance remain separately evidenced external states.
+  The software scope is received through [PR #381](https://github.com/edithatogo/rcagent/pull/381)
+  at `4531d71676ba3725297b7332cdabbc31e09f7857`: 477 Node tests,
+  116 contract checks, 183 single-attempt browser passes and 24 native SVGs.
+  See the [receiving record](./pedigree-followthrough-receiving-20270102.md).
+  A pinned beta release draft awaits asset upload/publication. The community
+  listing is committed on the fork; upstream submission is blocked by the
+  repository's two-open-PR limit. Human interpretation observations, patient-data
+  authority, npm publication and maintainer acceptance retain their own gates.
 - [~] CM02: bounded deterministic CONSORT/PRISMA/cohort-selection flow profile
   contract validator (`tools/cohort_flow.py`) added enforcing distinct
   population units, rejecting mixed-unit edges/exclusions, reconciling only
