@@ -1,0 +1,93 @@
+{
+  "schemaVersion": 1,
+  "status": "local_qualified_pending_hosted_release_and_panel",
+  "sourceBase": "420e989666e28370d2a694aef4072bb82345a821",
+  "qualifiedPackageSource": "4531d71676ba3725297b7332cdabbc31e09f7857",
+  "automationSourceIdentity": [
+    {
+      "path": ".github/scripts/clinical-pedigree-release.mjs",
+      "sha256": "5883bbb53e293b0657d0e3555750d31bc1eeddaa3e9e78dffe5aa757d35d0087"
+    },
+    {
+      "path": ".github/workflows/clinical-pedigree-release.yml",
+      "sha256": "38e8b6bdbdbffd655104a366f125ced504d166bdf96f18c2929a67fa5a829036"
+    },
+    {
+      "path": "packages/mermaid-clinical-diagrams/scripts/verify-package.mjs",
+      "sha256": "2e384061537fab64c5f371c72e9793a5b67f946e99505ae6e3cf55560bf94a5d"
+    },
+    {
+      "path": "packages/mermaid-clinical-diagrams/test/release-automation.test.mjs",
+      "sha256": "f55ee1a7aca311db25bf48eed96c2d6223135adfa82d0416e8d64567de946efb"
+    },
+    {
+      "path": "conductor/tracks/investigation-representations_20261130/pedigree-maturity-20270102/release/release.json",
+      "sha256": "b59bfa04896039596defc90fa9de89590e4d4f6d0c43e94cc4ee5473c6af2e4a"
+    }
+  ],
+  "tests": {
+    "node": {
+      "passed": 483,
+      "failed": 0,
+      "skipped": 0,
+      "coverage": {
+        "lines": 99.75,
+        "branches": 98.56,
+        "functions": 98.74
+      }
+    },
+    "releaseGroups": {
+      "passed": 6,
+      "failed": 0
+    },
+    "strictPublicTypes": "passed",
+    "workflowYamlAndActionPins": "passed",
+    "diffCheck": "passed"
+  },
+  "regressions": [
+    {
+      "baseline": "old verifier ignores supplied archive; Missing expected rejection (exit1)",
+      "candidate": "missing-downloaded-archive.tgz is rejected before npm commands; failed receipt retained"
+    },
+    {
+      "baseline": "draft tag mismatch was not refused before mutation",
+      "candidate": "wrong existing tags reject before upload/publication; only observed missing draft tag allowed"
+    }
+  ],
+  "rehearsals": {
+    "passed": [
+      "rehearsal-1",
+      "rehearsal-2",
+      "rehearsal-4"
+    ],
+    "failed": [
+      "rehearsal-3"
+    ],
+    "final": "rehearsal-4",
+    "result": "verified_not_published",
+    "tarball": "byte_identical_to_original",
+    "installedConsumerCommandsPerSuccessfulRun": 9
+  },
+  "retainedInfrastructureFailures": [
+    {
+      "attempt": "rehearsal-3 and initial full tag-preflight run",
+      "reason": "ENOSPC on shared /workspace filesystem; incomplete zero-byte receipts preserved",
+      "recovery": "only own disposable dependencies moved to /tmp; parent freed own disposable toolchain; final rerun passed"
+    },
+    {
+      "attempt": "dependency-location-failed.log",
+      "reason": "moving dependencies to a directory not named node_modules broke Node ancestor resolution",
+      "recovery": "restored node_modules directory name under /tmp; source and lock unchanged; final483 passed"
+    }
+  ],
+  "rawEvidenceArchive": {
+    "path": "local-rehearsals.zip",
+    "bytes": 1144939,
+    "sha256": "a0cf3977a182a65d0d49cdc095234a580612b996a98ddc2d5318e3d8205d154c"
+  },
+  "publication": "not_performed_by_local_rehearsal",
+  "postPublicationDownload": "not_run_locally",
+  "npmNamespaceAuthority": "not_verified",
+  "agentPanel": "preliminary engineering and provenance reads received; safety tag finding repaired and fresh disposition remains with integrator",
+  "readableLogFormatting": "Trailing whitespace and blank end lines removed only in readable .log copies to satisfy diff checking; original bytes preserved in archive logs/."
+}

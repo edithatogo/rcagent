@@ -8,7 +8,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 import { promisify } from 'node:util';
 
 const execute = promisify(execFile);
-const packageRoot = fileURLToPath(new URL('../', import.meta.url));
+const sourcePackageRoot = fileURLToPath(new URL('../', import.meta.url));
 const hash = (bytes, algorithm = 'sha256', encoding = 'hex') => createHash(algorithm).update(bytes).digest(encoding);
 const readJson = async path => JSON.parse(await readFile(path, 'utf8'));
 
@@ -80,7 +80,8 @@ async function identities(root, paths) {
   }));
 }
 
-export async function verifyPackage(destination = 'artifacts/distribution') {
+export async function verifyPackage(destination = 'artifacts/distribution', { inputArchive, sourceDirectory = sourcePackageRoot } = {}) {
+  const packageRoot = resolve(sourceDirectory);
   const output = resolve(destination);
   await mkdir(dirname(output), { recursive: true });
   await mkdir(output); // Existing evidence is never reused or overwritten.
@@ -110,7 +111,8 @@ export async function verifyPackage(destination = 'artifacts/distribution') {
     assert.equal(pkg.version, sourceLock.version);
     assert.equal(pkg.version, sourceLock.packages[''].version);
     assert.equal(pkg.private, true, 'Package acceptance does not authorise registry publication');
-    const packedResult = await run('npm-pack', 'npm', ['pack', '--offline', '--ignore-scripts', '--json', '--pack-destination', output], packageRoot);
+    const supplied = inputArchive === undefined ? undefined : await readFile(resolve(inputArchive));
+    const packedResult = await run('npm-pack', 'npm', ['pack', '--offline', '--ignore-scripts', '--json', '--pack-destination', output, ...(inputArchive === undefined ? [] : [resolve(inputArchive)])], packageRoot);
     const packedInventory = JSON.parse(packedResult.stdout);
     assert.equal(packedInventory.length, 1);
     const packed = packedInventory[0];
@@ -119,6 +121,10 @@ export async function verifyPackage(destination = 'artifacts/distribution') {
     const files = assertPackageFiles(packed, contract);
     const tarball = join(output, packed.filename);
     const tarBytes = await readFile(tarball);
+    if (supplied !== undefined) {
+      assert.deepEqual(tarBytes, supplied, 'PACK_INPUT_ARCHIVE_DRIFT');
+      receipt.inputArtifact = { bytes: supplied.byteLength, sha256: hash(supplied), consumption: 'actual supplied archive, copied by npm pack without byte changes' };
+    }
     assert.equal(packed.integrity, `sha512-${hash(tarBytes, 'sha512', 'base64')}`, 'PACK_INTEGRITY');
     const sourcePaths = [...new Set([...files, 'package-lock.json', 'scripts/verify-package.mjs', 'test/packaged-consumer.test.mjs', 'test/fixtures/packed-consumer.mjs', 'test/types/consumer.mts'])].sort();
     const before = await identities(packageRoot, sourcePaths);
@@ -193,6 +199,7 @@ export async function verifyPackage(destination = 'artifacts/distribution') {
       runtime: { node: process.version, ...versions },
       artifact: { filename: packed.filename, bytes: tarBytes.byteLength, sha256: hash(tarBytes), integrity: packed.integrity, files: installedFiles },
       source: { algorithm: 'sha256', files: before, digest: hash(JSON.stringify(before)), unchanged: true, authority: 'content identities; Git receiving ancestry and release state are verified separately' },
+      verifier: { sha256: hash(await readFile(fileURLToPath(import.meta.url))), authority: 'executed verifier identity, which may be newer than the qualified package source' },
       consumer: { isolated: true, installation: 'offline npm ci with disabled lifecycle scripts', dependencyLockSha256: hash(JSON.stringify(consumerLock)), publicExports: consumerResult.publicExports, renders: consumerResult.renders, strictTypes: 'passed', standaloneCli: 'passed', overwriteRefusal: 'passed', nativeMermaidCli: 'passed', documentationLinks: 'passed',
         reviewPreparation: { receipt: 'interpretation-preparation/receipt.json', sha256: hash(reviewBytes), status: review.status, ...review.totals, evidence: review.evidence } },
       authority: contract.authority,
