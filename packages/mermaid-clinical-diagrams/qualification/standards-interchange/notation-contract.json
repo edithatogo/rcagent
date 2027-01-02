@@ -1,0 +1,37 @@
+{
+  "id": "nsgc-2025corr-source-assertions",
+  "revision": 1,
+  "sourceNotationProfile": "nsgc-pedigree-2008-2022-2025corr",
+  "scope": "Nondestructive assessment of supplied canonical assertions. No rendered-geometry or clinical-truth certification.",
+  "states": ["conformant", "partial", "unsupported", "ambiguous", "inapplicable", "violation", "not-assessed"],
+  "sourcePrecedence": ["NSGC2008", "NSGC2022", "NSGC2025CORR"],
+  "sources": {
+    "NSGC2008": {"edition": "2008", "url": "https://doi.org/10.1007/s10897-008-9169-9"},
+    "NSGC2022": {"edition": "2022", "url": "https://onlinelibrary.wiley.com/doi/full/10.1002/jgc4.1621"},
+    "NSGC2025CORR": {"edition": "2025 correction", "url": "https://onlinelibrary.wiley.com/doi/10.1002/jgc4.2020", "corrects": "NSGC2022"},
+    "GA4GH": {"edition": "0555e1350dea293ed7c0bb81e573a5f6b6d57529; documentation 0.1; in development", "url": "https://github.com/ga4gh/pedigree/blob/0555e1350dea293ed7c0bb81e573a5f6b6d57529/docs/source/pedigree-model.rst"},
+    "PROJECT": {"edition": "CM01.8 project profile revision 1", "url": "https://github.com/edithatogo/rcagent/blob/4e0cdf234dd07ef649bba0189ef6ed601071409e/conductor/tracks/investigation-representations_20261130/pedigree-maturity-20270102/requirements.json"}
+  },
+  "rules": [
+    {"id": "N01", "requirement": "PM-C01", "source": "NSGC2022", "locator": "Box 1 item 1; section 4.1; corrected 2025 Figure 1", "assertion": "Compare supplied gender with supplied symbol only when the literal gender is understood; retain both on conflict."},
+    {"id": "N02", "requirement": "PM-C02", "source": "NSGC2022", "locator": "section 4.4; project no-inference restriction", "assertion": "Keep gender, assigned sex and display separate; no automatic alignment or disease inference."},
+    {"id": "N03", "requirement": "PM-C03", "source": "NSGC2025CORR", "locator": "corrected Figure 2, proband row (2008 Figure 1 row 6)", "assertion": "Assess proband affectedness only against an explicitly selected condition; unknown or absent recording is not affected."},
+    {"id": "N04", "requirement": "PM-C03", "source": "NSGC2025CORR", "locator": "corrected Figure 2, consultand row (2008 Figure 1 row 7)", "assertion": "Consultand may have present or absent findings; the role creates no finding."},
+    {"id": "N05", "requirement": "PM-C02", "source": "PROJECT", "locator": "PM-C02 and PM-C03; source-preservation departure from unconditional open-symbol interpretation", "assertion": "Selected-condition presence, absence, uncertainty, unknown and unrecorded are distinct; no globally unaffected inference."},
+    {"id": "N06", "requirement": "PM-C01", "source": "NSGC2022", "locator": "section 4.5", "assertion": "Carrier and clinical states remain condition-specific; historical central dots are not a current carrier convention. Geometry needs separate assessment."},
+    {"id": "N07", "requirement": "PM-C05", "source": "NSGC2025CORR", "locator": "correction paragraphs 1-2; corrected Figure 5", "assertion": "G requires explicit non-genetic gestational-carrier status; unknown gestation does not establish it."},
+    {"id": "N08", "requirement": "PM-C05", "source": "NSGC2025CORR", "locator": "correction paragraph 3; corrected Figure 5", "assertion": "D requires an explicit donor assertion; intended parenthood cannot supply donation."},
+    {"id": "N09", "requirement": "PM-C05", "source": "GA4GH", "locator": "Pedigree Model, relationships; project excludes inferred partnership from reduced-form guidance", "assertion": "Retain typed genetic, adoptive, foster, social and gestational assertions, their uncertainty and hypotheses. Legal-parent equivalence is unsupported."},
+    {"id": "N10", "requirement": "PM-C01", "source": "NSGC2025CORR", "locator": "corrected Figure 3, twins/triplets row", "assertion": "Unknown zygosity remains unknown; unconnected multiples do not establish dizygosity; MZ subgroup membership is explicit."},
+    {"id": "N11", "requirement": "PM-C01", "source": "NSGC2025CORR", "locator": "corrected Figure 3, adoption row", "assertion": "Adoption meaning and certainty remain distinct from genetic parentage; placement and line geometry are separately assessed."},
+    {"id": "N12", "requirement": "PM-C01", "source": "NSGC2025CORR", "locator": "correction paragraph 4; corrected Figure 4", "assertion": "Pregnancy outcomes are distinct; ectopic needs ECT and a slash, termination a slash, spontaneous loss no generic deceased slash. Geometry is not assessed from input."},
+    {"id": "N13", "requirement": "PM-C04", "source": "PROJECT", "locator": "PM-C04; protocol E1", "assertion": "Report unsupported capabilities and the unassessed geometry layer explicitly."},
+    {"id": "N14", "requirement": "PM-C04", "source": "PROJECT", "locator": "PM-C02; protocol Design and permitted claims", "assertion": "Canonical validity, notation and clinical truth are separate; clinical truth is not assessed."}
+  ],
+  "policyDepartures": [
+    "No inferred sex/gender alignment, including where source practice recommendations permit conditional assumptions.",
+    "No inferred partnership from common children, despite the experimental GA4GH reduced-form guidance.",
+    "Open or unrecorded findings never establish globally unaffected status.",
+    "No figure plates copied or adapted. Original tests and source-linked prose only."
+  ]
+}
