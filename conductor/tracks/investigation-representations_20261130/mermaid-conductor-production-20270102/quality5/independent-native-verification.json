@@ -1,0 +1,228 @@
+{
+  "status": "pass",
+  "runId": 53233919341,
+  "runAttempt": 1,
+  "source": "11c7e48ecb8a6888e2685cc33a0e6db92f089cb7",
+  "delivery": "3c17670875cdce6fda16ba4d5109c97420790578",
+  "tree": "57d9e444925e89534ea4f684f05a4b75de7c1577",
+  "nativeJob": {
+    "id": 164853254490,
+    "startedAt": "2027-01-02T02:10:51Z",
+    "completedAt": "2027-01-02T02:24:31Z",
+    "conclusion": "success",
+    "all39Step": {
+      "name": "Verify all 39 installed tasks with fresh source-bound receipts after archive",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 12,
+      "started_at": "2027-01-02T02:14:25Z",
+      "completed_at": "2027-01-02T02:24:24Z"
+    }
+  },
+  "originalArtifact": {
+    "path": "/workspace/scratch/14bbcaed3bb8/evidence-recovery-20270102/quality5-replay-53233919341/mermaid-conductor-synthesis-runtime-53233919341.zip",
+    "sha256": "fd316b7dcb40dd4f1cd3502bf5a45b824e8219f5ff3ba9ebaf52e1bb4f80b358",
+    "bytes": 5292418,
+    "members": 391,
+    "apiMetadata": {
+      "id": 18439129446,
+      "name": "mermaid-conductor-synthesis-runtime-53233919341",
+      "size_in_bytes": 5292418,
+      "url": "https://api.github.com/repos/edithatogo/mermaid/actions/artifacts/18439129446",
+      "archive_download_url": "https://api.github.com/repos/edithatogo/mermaid/actions/artifacts/18439129446/zip",
+      "expired": false,
+      "created_at": "2027-01-02T02:24:27Z",
+      "expires_at": "2027-02-01T02:24:25Z",
+      "updated_at": "2027-01-02T02:24:27Z",
+      "digest": "sha256:fd316b7dcb40dd4f1cd3502bf5a45b824e8219f5ff3ba9ebaf52e1bb4f80b358",
+      "workflow_run": {
+        "id": 53233919341,
+        "repository_id": 1515122631,
+        "head_repository_id": 1515122631,
+        "head_branch": "conductor/production-completion-20270101",
+        "head_sha": "3c17670875cdce6fda16ba4d5109c97420790578"
+      }
+    }
+  },
+  "tasks": 39,
+  "commands": 114,
+  "fileBindings": 3222,
+  "uniquePaths": 2948,
+  "bindingClasses": {
+    "git-file-bytes": 936,
+    "pinned-upstream-git-blob": 1,
+    "pinned-upstream-bytes-with-native-layout-gitdir": 1,
+    "independently-reproduced-deterministic-bridge": 1,
+    "native-file-bytes": 254,
+    "native-and-git-file-bytes": 9,
+    "native-generated-context-report-bytes": 1,
+    "directory-from-git-and-native-bytes": 8,
+    "dependency-captured-hash": 1979,
+    "generated-input-captured-hash": 32
+  },
+  "priorProviderFilesBytePreserved": 49,
+  "freshReceiptsDifferFromPriorRun": 39,
+  "phaseAncestryVerified": true,
+  "nativeArchiveAuditPassed": true,
+  "tenOrderedControllerGates": 10,
+  "qualityChecks": [
+    {
+      "gate": "quality-matrix",
+      "startedAt": "2027-01-02T02:21:00.015Z",
+      "finishedAt": "2027-01-02T02:21:31.457Z",
+      "browserVersion": "159.0.8154.6",
+      "cells": 64,
+      "exactLabelsVerified": true,
+      "renderedSecurityCases": 14,
+      "configurationChecks": 2,
+      "violations": 0,
+      "minimumComputedContrast": 10.177451026216767,
+      "axeIncomplete": [
+        "color-contrast"
+      ],
+      "bundleDelta": 251
+    },
+    {
+      "gate": "verify-quality-matrix",
+      "startedAt": "2027-01-02T02:23:10.807Z",
+      "finishedAt": "2027-01-02T02:23:41.473Z",
+      "browserVersion": "159.0.8154.6",
+      "cells": 64,
+      "exactLabelsVerified": true,
+      "renderedSecurityCases": 14,
+      "configurationChecks": 2,
+      "violations": 0,
+      "minimumComputedContrast": 10.177451026216767,
+      "axeIncomplete": [
+        "color-contrast"
+      ],
+      "bundleDelta": 251
+    },
+    {
+      "gate": "quality",
+      "startedAt": "2027-01-02T02:13:50.754Z",
+      "finishedAt": "2027-01-02T02:14:21.134Z",
+      "browserVersion": "159.0.8154.6",
+      "cells": 64,
+      "exactLabelsVerified": true,
+      "renderedSecurityCases": 14,
+      "configurationChecks": 2,
+      "violations": 0,
+      "minimumComputedContrast": 10.177451026216767,
+      "axeIncomplete": [
+        "color-contrast"
+      ],
+      "bundleDelta": 251
+    }
+  ],
+  "taskFuzz": {
+    "diagramId": "carepath",
+    "seed": 20270101,
+    "requiredCasesPerFamily": 1000,
+    "validCases": 1000,
+    "mutations": {
+      "accepted": 165,
+      "rejected": 835
+    },
+    "maxParseMsExclusive": 15,
+    "scope": "Finite deterministic property-based sampling, independent generated expectations, and round-trip invariants.",
+    "latencyMs": {
+      "count": 3179,
+      "maximum": 7.142048000000159,
+      "p50": 0.14111400000001595,
+      "p95": 0.6316399999996065,
+      "p99": 0.8143850000001294
+    },
+    "runtime": {
+      "node": "v24.24.0",
+      "platform": "linux",
+      "architecture": "x64"
+    },
+    "processTimeoutMs": 60000,
+    "adapterPath": "packages/mermaid/src/diagrams/carepath/validation/adapter.ts",
+    "adapterSha256": "cdda9209eaae426a92652bf41934c684a1353f47409ea8f108d6f4d7bd0875b9"
+  },
+  "replayFuzz": {
+    "diagramId": "carepath",
+    "seed": 20261118,
+    "requiredCasesPerFamily": 1000,
+    "validCases": 1000,
+    "mutations": {
+      "accepted": 195,
+      "rejected": 805
+    },
+    "maxParseMsExclusive": 15,
+    "scope": "Finite deterministic property-based sampling, independent generated expectations, and round-trip invariants.",
+    "latencyMs": {
+      "count": 3209,
+      "maximum": 6.508777000000009,
+      "p50": 0.14593699999932142,
+      "p95": 0.65543700000012,
+      "p99": 0.8162039999997432
+    },
+    "runtime": {
+      "node": "v24.24.0",
+      "platform": "linux",
+      "architecture": "x64"
+    },
+    "processTimeoutMs": 60000,
+    "adapterPath": "packages/mermaid/src/diagrams/carepath/validation/adapter.ts",
+    "adapterSha256": "cdda9209eaae426a92652bf41934c684a1353f47409ea8f108d6f4d7bd0875b9",
+    "reportedGate": "fuzz"
+  },
+  "controllerFuzz": {
+    "diagramId": "carepath",
+    "seed": 20261118,
+    "requiredCasesPerFamily": 1000,
+    "validCases": 1000,
+    "mutations": {
+      "accepted": 195,
+      "rejected": 805
+    },
+    "maxParseMsExclusive": 15,
+    "scope": "Finite deterministic property-based sampling, independent generated expectations, and round-trip invariants.",
+    "latencyMs": {
+      "count": 3209,
+      "maximum": 7.859522999999626,
+      "p50": 0.1431720000000496,
+      "p95": 0.6243819999999687,
+      "p99": 0.7892659999999978
+    },
+    "runtime": {
+      "node": "v24.24.0",
+      "platform": "linux",
+      "architecture": "x64"
+    },
+    "processTimeoutMs": 60000,
+    "adapterPath": "packages/mermaid/src/diagrams/carepath/validation/adapter.ts",
+    "adapterSha256": "cdda9209eaae426a92652bf41934c684a1353f47409ea8f108d6f4d7bd0875b9",
+    "reportedGate": "fuzz"
+  },
+  "maximumProductionParseMs": 7.859522999999626,
+  "freshSixGateReplayPassed": true,
+  "actualProviderEnvelopeSha256": "a2690c3e211e270f3315b4320745fdff75b9bf26d0987c6b380dc6a961bf28fa",
+  "providerIdentity": {
+    "kind": "chatgpt-collaboration-agent",
+    "taskName": "/root/quality5_provider",
+    "model": "GPT-6 Astra Pro",
+    "modelRevision": null
+  },
+  "controllerInvoked": true,
+  "providerExecutedByReviewer": false,
+  "sourceBundleVerified": true,
+  "intentionalFilteredSkipInvocations": 42,
+  "bundleComponent": "Separate independent review required; report threshold and bindings checked here.",
+  "limitations": [
+    "Captured dependency/generated-input hashes are distinguished from independently available raw Git/native bytes.",
+    "The pinned upstream plugin blobs and generated bridge use independently reproduced local bytes. The native standalone submodule .git pointer is deterministically reconstructed and distinguished from ZIP-native bytes.",
+    "Grammar, geometry and security checks are finite rather than universal guarantees.",
+    "Axe color-contrast remains incomplete; computed contrast gate supplies the reported measurement.",
+    "Isolation schedules execute in one V8 isolate; synchronous calls are serial rather than parallel CPU execution.",
+    "Immutable model revision remains unavailable and is recorded as null."
+  ],
+  "protectedMergeAccepted": false,
+  "canonicalProposalSha256": "826e5b3258e5f0271af68e6c5d32c35207322d3f23b1100d2abe4c2fb39c70a9",
+  "archivedTransportProposalSha256": "25a21d8db2b10f748b7653de15ebbcf0dfaed2b572ccf2dd8c2bd599ea743231",
+  "allReceiptTimesWithinCurrentNativeTaskStep": true,
+  "externalBindingProofSha256": "ca18a24a167902835aa8329cbd55c0e1a0d93785be8fe7ee7ffcabba839df5cc"
+}

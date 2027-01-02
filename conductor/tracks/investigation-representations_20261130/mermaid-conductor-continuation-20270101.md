@@ -1,5 +1,10 @@
 # Mermaid Conductor shared tooling continuation — 1 January 2027
 
+This is the historical 1 January checkpoint. The [2 January production
+receiving record](./mermaid-conductor-production-20270102.md) owns the current
+pin and the nine subsequently completed tasks; the source-bound receipts and
+provider flags below retain their original meaning.
+
 ## Authority and bounded context
 
 The owner requested continued implementation of the incorporated four-track
@@ -138,3 +143,36 @@ receiving described above; the branch's actual current-head checks establish
 hosted receiving. The preserved
 [final PR #353 artifact](./mermaid-conductor-receiving-20270101/prior-hosted/52980008297/README.md)
 remains evidence for source59 and its original rcagent revisions.
+
+## Completed protected receiving — PR #359
+
+The preceding branch requirement records the pre-merge checkpoint. Native
+[PR #359](https://github.com/edithatogo/rcagent/pull/359) subsequently merged
+through the protected squash workflow on 1 January 2027 (Australia/Brisbane)
+at `65a440962d2f8f37b5994d7b7f6c755e8d646910`.
+
+| Revision role | Exact identity |
+| --- | --- |
+| Reviewed pull-request head | `cacfd46f155623ad82433d0dd60a64789757d8a0` |
+| Receiving base | `fb1fc72c2ec00486279bd853d747bda2dffded71` |
+| Actual tested merge in the installation report | `ac9e3fa6689ca9706fd1f90d16617dd69f5dff3e` |
+| Resulting squash merge | `65a440962d2f8f37b5994d7b7f6c755e8d646910` |
+| Received Mermaid workspace | `a025d67d334c79c22b48913ea8fbdddfd414093f` |
+
+[Hosted run 52992602343](https://github.com/edithatogo/rcagent/actions/runs/52992602343)
+passed **Pinned workspace installation and T01-04**. Its original installation
+report verifies the source tree and catalogue hash above, and all four original
+T01-01–04 receipts report `pass`.
+
+The [historical archive](./mermaid-conductor-receiving-20270101/prior-hosted/52992602343/README.md)
+retains artifact `18341680611`, its exact 18,180-byte ZIP, all 28 original
+members, native run/job/PR metadata and reversible log envelopes. The verified
+ZIP SHA-256 is `2cc52607e7ba2463e062a418b03238a488ae7dde5cbc5fcb16ea3d1705061a62`.
+The original integration record is preserved byte for byte before this receiving
+reconciliation; its preparation statements retain their historical meaning.
+
+This completes installation receiving for the source-a025 checkpoint. Its
+30-task infrastructure qualification remains separate from the receiving
+workflow's four-task installation scope. The artifact does not establish
+production-diagram or provider acceptance, and it does not qualify a newer
+source or rcagent receiving head.

@@ -1,0 +1,243 @@
+{
+  "schemaVersion": 1,
+  "status": "native-completion-observed-bundle-component-independently-verified",
+  "runId": 53233919341,
+  "jobId": 164853254490,
+  "artifactId": 18439129446,
+  "sourceCommit": "3c17670875cdce6fda16ba4d5109c97420790578",
+  "checkpointCommit": "11c7e48ecb8a6888e2685cc33a0e6db92f089cb7",
+  "qualityCommit": "621c4275641a3177084d771ea631fbcc79842cbe",
+  "archiveCommit": "c0e8fb8d5c206e49f1aae67c391ce64885ef0ece",
+  "taskTotals": {
+    "receiptCount": 39,
+    "taskStatuses": {
+      "pass": 39
+    },
+    "commandsIncludingTestFirst": 114,
+    "recordedInputReadOutputEntries": 3222,
+    "firstReceiptAt": "2027-01-02T02:14:26.927157+00:00",
+    "lastReceiptAt": "2027-01-02T02:24:20.656545+00:00",
+    "allTaskAuditClaimedHere": false
+  },
+  "controller": {
+    "attempt": 5,
+    "reports": [
+      {
+        "gate": "ast",
+        "status": "pass",
+        "startedAt": "2027-01-02T02:12:49.148Z",
+        "finishedAt": "2027-01-02T02:12:49.924Z",
+        "diagnostics": []
+      },
+      {
+        "gate": "grammar",
+        "status": "pass",
+        "startedAt": "2027-01-02T02:12:50.118Z",
+        "finishedAt": "2027-01-02T02:12:51.591Z",
+        "diagnostics": []
+      },
+      {
+        "gate": "fuzz",
+        "status": "pass",
+        "startedAt": "2027-01-02T02:12:51.698Z",
+        "finishedAt": "2027-01-02T02:13:04.478Z",
+        "diagnostics": []
+      },
+      {
+        "gate": "isolation",
+        "status": "pass",
+        "startedAt": "2027-01-02T02:13:04.583Z",
+        "finishedAt": "2027-01-02T02:13:06.005Z",
+        "diagnostics": []
+      },
+      {
+        "gate": "config-types",
+        "status": "pass",
+        "startedAt": "2027-01-02T02:13:06.951Z",
+        "finishedAt": "2027-01-02T02:13:06.951Z",
+        "diagnostics": []
+      },
+      {
+        "gate": "diagram-tests",
+        "status": "pass",
+        "startedAt": "2027-01-02T02:13:30.604Z",
+        "finishedAt": "2027-01-02T02:13:30.604Z",
+        "diagnostics": []
+      },
+      {
+        "gate": "repository-types",
+        "status": "pass",
+        "startedAt": "2027-01-02T02:13:44.117Z",
+        "finishedAt": "2027-01-02T02:13:44.117Z",
+        "diagnostics": []
+      },
+      {
+        "gate": "candidate-build",
+        "status": "pass",
+        "startedAt": "2027-01-02T02:13:44.688Z",
+        "finishedAt": "2027-01-02T02:13:46.704Z",
+        "diagnostics": []
+      },
+      {
+        "gate": "geometry",
+        "status": "pass",
+        "startedAt": "2027-01-02T02:13:47.493Z",
+        "finishedAt": "2027-01-02T02:13:49.963Z",
+        "diagnostics": []
+      },
+      {
+        "gate": "quality",
+        "status": "pass",
+        "startedAt": "2027-01-02T02:13:50.754Z",
+        "finishedAt": "2027-01-02T02:14:21.134Z",
+        "diagnostics": []
+      }
+    ],
+    "fuzz": {
+      "validCases": 1000,
+      "mutationCases": 1000,
+      "mutations": {
+        "accepted": 195,
+        "rejected": 805
+      },
+      "maximumParseMs": 7.859522999999626,
+      "exclusiveLimitMs": 15,
+      "startedAt": "2027-01-02T02:12:51.698Z",
+      "finishedAt": "2027-01-02T02:13:04.478Z"
+    },
+    "gitPath": "conductor/tracks/archive/diagram_carepath_20270102_7a5e486a/gate-report.json",
+    "gitBlob": "d6009263ed8b7012bf5df75320d3d719cdf04f07",
+    "rawReportSha256": "c3bc3c91f41eadf6d7aa25118098b0d5855b1f04b8e5733de96221a4c1b576e9"
+  },
+  "T04-08Replay": {
+    "reports": [
+      {
+        "gate": "lint-diagram-ast",
+        "status": "pass",
+        "startedAt": "2027-01-02T02:22:50.198Z",
+        "finishedAt": "2027-01-02T02:22:50.982Z",
+        "diagnostics": []
+      },
+      {
+        "gate": "verify-grammar",
+        "status": "pass",
+        "startedAt": "2027-01-02T02:22:51.133Z",
+        "finishedAt": "2027-01-02T02:22:52.578Z",
+        "diagnostics": []
+      },
+      {
+        "gate": "fuzz-grammar",
+        "status": "pass",
+        "startedAt": "2027-01-02T02:22:52.641Z",
+        "finishedAt": "2027-01-02T02:23:05.382Z",
+        "diagnostics": []
+      },
+      {
+        "gate": "verify-db-isolation",
+        "status": "pass",
+        "startedAt": "2027-01-02T02:23:05.450Z",
+        "finishedAt": "2027-01-02T02:23:06.878Z",
+        "diagnostics": []
+      },
+      {
+        "gate": "verify-svg-geometry",
+        "status": "pass",
+        "startedAt": "2027-01-02T02:23:07.534Z",
+        "finishedAt": "2027-01-02T02:23:10.063Z",
+        "diagnostics": []
+      },
+      {
+        "gate": "verify-quality-matrix",
+        "status": "pass",
+        "startedAt": "2027-01-02T02:23:10.807Z",
+        "finishedAt": "2027-01-02T02:23:41.473Z",
+        "diagnostics": []
+      }
+    ],
+    "fuzz": {
+      "validCases": 1000,
+      "mutationCases": 1000,
+      "mutations": {
+        "accepted": 195,
+        "rejected": 805
+      },
+      "maximumParseMs": 6.508777000000009,
+      "exclusiveLimitMs": 15,
+      "startedAt": "2027-01-02T02:22:52.641Z",
+      "finishedAt": "2027-01-02T02:23:05.382Z"
+    },
+    "nativeMember": "source-evidence/conductor/carepath-all-gates.json",
+    "rawReportSha256": "d371943f9c25c15f275c46d9d541ee3bb2b59590f0db16758538d41051284c9a"
+  },
+  "T02-12Fuzz": {
+    "diagramId": "carepath",
+    "seed": 20270101,
+    "requiredCasesPerFamily": 1000,
+    "validCases": 1000,
+    "mutations": {
+      "accepted": 165,
+      "rejected": 835
+    },
+    "maxParseMsExclusive": 15,
+    "scope": "Finite deterministic property-based sampling, independent generated expectations, and round-trip invariants.",
+    "latencyMs": {
+      "count": 3179,
+      "maximum": 7.142048000000159,
+      "p50": 0.14111400000001595,
+      "p95": 0.6316399999996065,
+      "p99": 0.8143850000001294
+    },
+    "runtime": {
+      "node": "v24.24.0",
+      "platform": "linux",
+      "architecture": "x64"
+    },
+    "processTimeoutMs": 60000,
+    "adapterPath": "packages/mermaid/src/diagrams/carepath/validation/adapter.ts",
+    "adapterSha256": "cdda9209eaae426a92652bf41934c684a1353f47409ea8f108d6f4d7bd0875b9"
+  },
+  "browser": {
+    "sourceMember": "source-evidence/conductor/carepath-all-gates.json",
+    "gate": "verify-quality-matrix",
+    "version": "159.0.8154.6",
+    "cells": 64,
+    "expectedCells": 64,
+    "fixtures": [
+      "basic",
+      "cycles-parallel-disconnected",
+      "graph-features",
+      "literal-roundtrip",
+      "long-multiline-unicode",
+      "ordinary",
+      "unicode-multiline",
+      "wide-title"
+    ],
+    "looks": [
+      "classic",
+      "handDrawn"
+    ],
+    "themes": [
+      "dark",
+      "default",
+      "forest",
+      "neutral"
+    ],
+    "violations": 0,
+    "minimumComputedContrast": 10.177451026216767,
+    "axeIncompleteChecks": [
+      "color-contrast"
+    ]
+  },
+  "security": {
+    "sourceMember": "source-evidence/conductor/carepath-all-gates.json",
+    "gate": "verify-quality-matrix",
+    "renderedCases": 14,
+    "configurationChecks": 2,
+    "allConfigurationInjectionRejectedAndUnpolluted": true,
+    "scope": "Strict active-content prohibition in both Mermaid security modes; loose mode may intentionally violate this project policy."
+  },
+  "bundleReview": "bundle-component-review/quality5-bundle-review.json",
+  "bundleReviewSha256": "1b0ab2bea7ee70ac5cf167992a4852d743cf813cdc32f8687a33c785fea32a02",
+  "allTaskProviderBrowserAuditClaimedHere": false,
+  "protectedReceivingClaimed": false
+}
