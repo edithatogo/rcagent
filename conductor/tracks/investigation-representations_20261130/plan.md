@@ -252,19 +252,27 @@ T01-04** workflow; the completed PR #359 checks do not transfer to a newer head.
 ### Current standards-based Conductor qualification — 2 January 2027
 
 - [~] Complete the existing `usecase-beta` UML subset in [Mermaid PR #7](https://github.com/edithatogo/mermaid/pull/7),
-  preserving all supported notation, native examples and the original thresholds.
-- [ ] Refresh T02-09–12 after shared-source changes; retain their actual earlier
-  passing receipts without transferring acceptance to changed inputs.
-- [ ] Complete T03-09–10 and T04-07–09 with current-source Chromium, grammar,
-  geometry, accessibility, defensive security, bundle, provider and archive receipts.
-- [ ] Repair and requalify the T01-06 workflow context-preparation mismatch;
-  preserve the immutable-output guard and the original 30 infrastructure contracts.
+  preserving supported notation, native examples and the original thresholds.
+- [x] Repair and requalify T01-06 on isolated source
+  `cd257fdd7440ca86484ccd8a1bacdfb578d943fd`, preserving the immutable-output
+  guard and the original 30 infrastructure contracts.
+- [x] Obtain fresh T02-09–12 receipts on that exact isolated source in
+  [native run 53254146028](https://github.com/edithatogo/mermaid/actions/runs/53254146028).
+  The full workflow remains failed: 34/36 tasks pass and T03-09–10 are blocked.
+- [x] Verify T04-07's actual prerequisite chain and Chromium 159 readiness
+  on the isolated source with the existing deferred worker. No provider
+  synthesis or T04-08 execution is claimed by this readiness receipt.
+- [ ] Integrate the isolated context repair through the active Usecase owner
+  and refresh every changed input binding before production qualification.
+- [ ] Complete T03-09–10 and T04-08–09 with current-source Chromium, grammar,
+  geometry, accessibility, defensive security, bundle, actual provider and archive receipts.
 - [ ] Receive the qualified Usecase source and its rcagent pin through the
   existing protections, then prune only completed branches.
 
-The [current scope record](./mermaid-conductor-production-20270102.md) and
-`mermaid_conductor_workspace.current_requested_production` identify these open
-requirements. The historical Carepath passes below do not close them.
+The [scoped receipt](./mermaid-conductor-receiving-20270102.json) and
+`mermaid_conductor_workspace.current_requested_production` keep source,
+readiness and final acceptance distinct. Historical Carepath passes do not
+close the current standards-based programme.
 
 ### Historical Carepath production checkpoint — 2 January 2027
 
@@ -284,13 +292,18 @@ requirements. The historical Carepath passes below do not close them.
   rcagent's independent strict protections remain required.
 - [x] Verify the received pin locally with installed doctor and sequential
   T01-01–04; retain exact receipts from rcagent `97aad11eb3afa12f4b0fab4246acfbdda7577f52`.
-- [ ] Run the unchanged repository/full validation gates and retain actual receipts.
-- [ ] Complete fresh hosted rcagent receiving and protected squash merge,
-  then prune completed programme branches while preserving separate work and Mermaid PR #7.
-  PR #381 pedigree 0.3.2 is received and preserved at master `4531d71676ba3725297b7332cdabbc31e09f7857`.
+- [x] Pass the unchanged full native Quality matrix on final receiving head
+  `af9f5a596a7eb2241ae95be00aba543762f11d0e` in
+  [run 53253662516](https://github.com/edithatogo/rcagent/actions/runs/53253662516),
+  including all four platform suites and 95.38741848868432% combined coverage.
+- [x] Complete fresh hosted receiving and normal protected squash through
+  [PR #383](https://github.com/edithatogo/rcagent/pull/383) at
+  `fba5fb4e60b7c90e3e8930f888af702acb4606a8`; verify automatic deletion of
+  `feat/conductor-production-receiving-20270101`. Preserve the separate
+  Usecase work and the unchanged pedigree 0.3.2 and clinical implementations.
 
 The [production receiving record](./mermaid-conductor-production-20270102.md)
-and [machine evidence](./mermaid-conductor-production-20270102/source-qualification.json)
+and [observed receiving evidence](./mermaid-conductor-receiving-20270102.json)
 separate source qualification, actual provider execution and receiving.
 Track18 stays in progress; T04-10–12 remain outside the installed profile.
 
