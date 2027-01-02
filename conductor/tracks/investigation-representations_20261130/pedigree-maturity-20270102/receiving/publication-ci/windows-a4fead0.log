@@ -1,0 +1,157 @@
+﻿2027-01-02T12:03:28.8369822Z Current runner version: '2.338.2'
+2027-01-02T12:03:28.8404174Z ##[group]Runner Image Provisioner
+2027-01-02T12:03:28.8405279Z Hosted Compute Agent
+2027-01-02T12:03:28.8406114Z Version: 20261207.648
+2027-01-02T12:03:28.8406904Z Commit: 28fb6ac5947595b6550f32bd231881ac121b6eb5
+2027-01-02T12:03:28.8407863Z Build Date: 2026-12-07T12:11:09Z
+2027-01-02T12:03:28.8408768Z Worker ID: {e4bd12e6-1838-442a-9466-07cc9b61179e}
+2027-01-02T12:03:28.8409676Z Region: westus2
+2027-01-02T12:03:28.8410379Z Cloud: Azure
+2027-01-02T12:03:28.8411043Z ##[endgroup]
+2027-01-02T12:03:28.8412879Z ##[group]Operating System
+2027-01-02T12:03:28.8414441Z Microsoft Windows Server 2025
+2027-01-02T12:03:28.8415259Z 10.0.26100
+2027-01-02T12:03:28.8415911Z Datacenter
+2027-01-02T12:03:28.8416621Z ##[endgroup]
+2027-01-02T12:03:28.8417297Z ##[group]Runner Image
+2027-01-02T12:03:28.8418070Z Image: windows-2025-vs2026
+2027-01-02T12:03:28.8418860Z Version: 20261213.340.1
+2027-01-02T12:03:28.8421044Z Included Software: https://github.com/actions/runner-images/blob/win25-vs2026/20261213.340/images/windows/Windows2025-VS2026-Readme.md
+2027-01-02T12:03:28.8423343Z Image Release: https://github.com/actions/runner-images/releases/tag/win25-vs2026%2F20261213.340
+2027-01-02T12:03:28.8424692Z ##[endgroup]
+2027-01-02T12:03:28.8426195Z ##[group]GITHUB_TOKEN Permissions
+2027-01-02T12:03:28.8428765Z Contents: read
+2027-01-02T12:03:28.8429463Z Metadata: read
+2027-01-02T12:03:28.8430125Z ##[endgroup]
+2027-01-02T12:03:28.8433940Z Secret source: Actions
+2027-01-02T12:03:28.8435385Z Cache mode: write
+2027-01-02T12:03:28.8436399Z Prepare workflow directory
+2027-01-02T12:03:28.8857410Z Prepare all required actions
+2027-01-02T12:03:28.8936561Z Getting action download info
+2027-01-02T12:03:29.2174696Z Download action repository 'actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1' (SHA:3d3c42e5aac5ba805825da76410c181273ba90b1)
+2027-01-02T12:03:29.3192581Z Download action repository 'actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0' (SHA:6d4fd22b20465ccc0f7354476588e8df7c9ca0e0)
+2027-01-02T12:03:29.4394162Z Download action repository 'actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9' (SHA:55cc8345863c7cc4c66a329aec7e433d2d1c52a9)
+2027-01-02T12:03:29.5660085Z Download action repository 'actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9' (SHA:cf430e030ddbb5b0abf93d22962f4752f3646cd9)
+2027-01-02T12:03:29.7720503Z Complete job name: validate (windows-latest)
+2027-01-02T12:03:29.9109839Z ##[group]Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+2027-01-02T12:03:29.9111533Z with:
+2027-01-02T12:03:29.9111997Z   fetch-depth: 0
+2027-01-02T12:03:29.9112494Z   repository: edithatogo/rcagent
+2027-01-02T12:03:29.9116615Z   token: ***
+2027-01-02T12:03:29.9117067Z   ssh-strict: true
+2027-01-02T12:03:29.9117551Z   ssh-user: git
+2027-01-02T12:03:29.9118032Z   persist-credentials: true
+2027-01-02T12:03:29.9118576Z   clean: true
+2027-01-02T12:03:29.9119050Z   sparse-checkout-cone-mode: true
+2027-01-02T12:03:29.9119629Z   fetch-tags: false
+2027-01-02T12:03:29.9120110Z   show-progress: true
+2027-01-02T12:03:29.9120627Z   lfs: false
+2027-01-02T12:03:29.9121089Z   submodules: false
+2027-01-02T12:03:29.9121564Z   set-safe-directory: true
+2027-01-02T12:03:29.9122112Z   allow-unsafe-pr-checkout: false
+2027-01-02T12:03:29.9122881Z ##[endgroup]
+2027-01-02T12:03:30.0633780Z Syncing repository: edithatogo/rcagent
+2027-01-02T12:03:30.0636100Z ##[group]Getting Git version info
+2027-01-02T12:03:30.0636781Z Working directory is 'D:\a\rcagent\rcagent'
+2027-01-02T12:03:30.1332758Z [command]"C:\Program Files\Git\bin\git.exe" version
+2027-01-02T12:03:30.4292187Z git version 2.56.1.windows.2
+2027-01-02T12:03:30.4338432Z ##[endgroup]
+2027-01-02T12:03:30.4355450Z Temporarily overriding HOME='D:\a\_temp\c2b8082b-1912-4f93-96a2-da4e03b64871' before making global git config changes
+2027-01-02T12:03:30.4358570Z Adding repository directory to the temporary git global config as a safe directory
+2027-01-02T12:03:30.4365988Z [command]"C:\Program Files\Git\bin\git.exe" config --global --add safe.directory D:\a\rcagent\rcagent
+2027-01-02T12:03:30.5008670Z Deleting the contents of 'D:\a\rcagent\rcagent'
+2027-01-02T12:03:30.5014822Z ##[group]Determining repository object format
+2027-01-02T12:03:30.5018199Z ##[endgroup]
+2027-01-02T12:03:30.5020230Z ##[group]Initializing the repository
+2027-01-02T12:03:30.5026285Z [command]"C:\Program Files\Git\bin\git.exe" init D:\a\rcagent\rcagent
+2027-01-02T12:03:30.5772342Z Initialized empty Git repository in D:/a/rcagent/rcagent/.git/
+2027-01-02T12:03:30.5820025Z [command]"C:\Program Files\Git\bin\git.exe" remote add origin https://github.com/edithatogo/rcagent
+2027-01-02T12:03:30.6497879Z ##[endgroup]
+2027-01-02T12:03:30.6499684Z ##[group]Disabling automatic garbage collection
+2027-01-02T12:03:30.6505704Z [command]"C:\Program Files\Git\bin\git.exe" config --local gc.auto 0
+2027-01-02T12:03:30.6876386Z ##[endgroup]
+2027-01-02T12:03:30.6878644Z ##[group]Setting up auth
+2027-01-02T12:03:30.6880508Z Removing SSH command configuration
+2027-01-02T12:03:30.6888312Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp core\.sshCommand
+2027-01-02T12:03:30.7257047Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :\""
+2027-01-02T12:03:31.9884588Z Removing HTTP extra header
+2027-01-02T12:03:31.9901036Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2027-01-02T12:03:32.0258251Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :\""
+2027-01-02T12:03:32.5694095Z Removing includeIf entries pointing to credentials config files
+2027-01-02T12:03:32.5695523Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp ^includeIf\.gitdir:
+2027-01-02T12:03:32.6065566Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "git config --local --show-origin --name-only --get-regexp remote.origin.url"
+2027-01-02T12:03:33.1309337Z [command]"C:\Program Files\Git\bin\git.exe" config --file D:\a\_temp\git-credentials-15333d85-9b1d-4bd0-a645-6133b9c83f30.config http.https://github.com/.extraheader "AUTHORIZATION: basic ***"
+2027-01-02T12:03:33.1724749Z [command]"C:\Program Files\Git\bin\git.exe" config --local includeIf.gitdir:D:/a/rcagent/rcagent/.git.path D:\a\_temp\git-credentials-15333d85-9b1d-4bd0-a645-6133b9c83f30.config
+2027-01-02T12:03:33.2086649Z [command]"C:\Program Files\Git\bin\git.exe" config --local includeIf.gitdir:D:/a/rcagent/rcagent/.git/worktrees/*.path D:\a\_temp\git-credentials-15333d85-9b1d-4bd0-a645-6133b9c83f30.config
+2027-01-02T12:03:33.2549568Z [command]"C:\Program Files\Git\bin\git.exe" config --local includeIf.gitdir:/github/workspace/.git.path /github/runner_temp/git-credentials-15333d85-9b1d-4bd0-a645-6133b9c83f30.config
+2027-01-02T12:03:33.2940640Z [command]"C:\Program Files\Git\bin\git.exe" config --local includeIf.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-15333d85-9b1d-4bd0-a645-6133b9c83f30.config
+2027-01-02T12:03:33.3312753Z ##[endgroup]
+2027-01-02T12:03:33.3313526Z ##[group]Fetching the repository
+2027-01-02T12:03:33.3330527Z [command]"C:\Program Files\Git\bin\git.exe" -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules origin +refs/heads/*:refs/remotes/origin/* +refs/tags/*:refs/tags/* +4660029ee203f4a33cc10ca81fc74fa64d62bfe4:refs/remotes/pull/395/merge
+2027-01-02T12:03:39.1526582Z From https://github.com/edithatogo/rcagent
+2027-01-02T12:03:39.1528859Z  * [new branch]      chore/astral-python-stack                -> origin/chore/astral-python-stack
+2027-01-02T12:03:39.1530070Z  * [new branch]      docs/pedigree-planning-closeout-20270102 -> origin/docs/pedigree-planning-closeout-20270102
+2027-01-02T12:03:39.1533166Z  * [new branch]      evidence/pedigree-presidio-intake-b12ee25b-20270102 -> origin/evidence/pedigree-presidio-intake-b12ee25b-20270102
+2027-01-02T12:03:39.1534470Z  * [new branch]      evidence/pedigree-recovery-20270102      -> origin/evidence/pedigree-recovery-20270102
+2027-01-02T12:03:39.1535741Z  * [new branch]      evidence/pedigree-resource-ef04-freeze-20270102 -> origin/evidence/pedigree-resource-ef04-freeze-20270102
+2027-01-02T12:03:39.1537071Z  * [new branch]      evidence/pedigree-resource-freeze-r1-20270102 -> origin/evidence/pedigree-resource-freeze-r1-20270102
+2027-01-02T12:03:39.1538371Z  * [new branch]      feat/carepath-production-receiving-20270101 -> origin/feat/carepath-production-receiving-20270101
+2027-01-02T12:03:39.1539671Z  * [new branch]      feat/cm01-native-robustness-20270102     -> origin/feat/cm01-native-robustness-20270102
+2027-01-02T12:03:39.1540833Z  * [new branch]      feat/cm01-standards-interchange-20270102 -> origin/feat/cm01-standards-interchange-20270102
+2027-01-02T12:03:39.1542085Z  * [new branch]      feat/cm04-decision-analysis-tree         -> origin/feat/cm04-decision-analysis-tree
+2027-01-02T12:03:39.1543263Z  * [new branch]      feat/pedigree-maturity-receiving-20270102 -> origin/feat/pedigree-maturity-receiving-20270102
+2027-01-02T12:03:39.1544360Z  * [new branch]      master                                   -> origin/master
+2027-01-02T12:03:39.1545586Z  * [new branch]      qualification/faw05-representative-assurance-20261210 -> origin/qualification/faw05-representative-assurance-20261210
+2027-01-02T12:03:39.1546982Z  * [new branch]      qualification/pytest-selectors-20261209  -> origin/qualification/pytest-selectors-20261209
+2027-01-02T12:03:39.1548181Z  * [new branch]      qualification/testmon-native-20261130    -> origin/qualification/testmon-native-20261130
+2027-01-02T12:03:39.1549372Z  * [new branch]      qualification/testmon-pinned-20261130    -> origin/qualification/testmon-pinned-20261130
+2027-01-02T12:03:39.1550556Z  * [new branch]      receiving/cm01-d-evidence-publication-20270102 -> origin/receiving/cm01-d-evidence-publication-20270102
+2027-01-02T12:03:39.1552426Z  * [new branch]      receiving/pedigree-profile-compatibility-20270102 -> origin/receiving/pedigree-profile-compatibility-20270102
+2027-01-02T12:03:39.1554983Z  * [new branch]      renovate/pypi-pillow-vulnerability       -> origin/renovate/pypi-pillow-vulnerability
+2027-01-02T12:03:39.1556383Z  * [new branch]      research/cm01-comparator-preparation-20270102 -> origin/research/cm01-comparator-preparation-20270102
+2027-01-02T12:03:39.1557672Z  * [new tag]         mermaid-clinical-diagrams-v0.3.2         -> mermaid-clinical-diagrams-v0.3.2
+2027-01-02T12:03:39.1558544Z  * [new tag]         v0.1.0                                   -> v0.1.0
+2027-01-02T12:03:39.1559238Z  * [new tag]         v0.1.1                                   -> v0.1.1
+2027-01-02T12:03:39.1560027Z  * [new ref]         4660029ee203f4a33cc10ca81fc74fa64d62bfe4 -> pull/395/merge
+2027-01-02T12:03:39.1574964Z ##[endgroup]
+2027-01-02T12:03:39.1575666Z ##[group]Determining the checkout info
+2027-01-02T12:03:39.1576517Z ##[endgroup]
+2027-01-02T12:03:39.1590102Z [command]"C:\Program Files\Git\bin\git.exe" sparse-checkout disable
+2027-01-02T12:03:39.2139303Z [command]"C:\Program Files\Git\bin\git.exe" config --local --unset-all extensions.worktreeConfig
+2027-01-02T12:03:39.2511032Z ##[group]Checking out the ref
+2027-01-02T12:03:39.2523031Z [command]"C:\Program Files\Git\bin\git.exe" checkout --progress --force refs/remotes/pull/395/merge
+2027-01-02T12:03:40.0034807Z ##[error]fatal: cannot create directory at 'conductor/tracks/investigation-representations_20261130/pedigree-maturity-20270102/receiving/reviews/contracts/snapshots/B/conductor/tracks/investigation-representations_20261130/pedigree-maturity-20270102/evidence/cm01-b-standards-interchange': Filename too long
+2027-01-02T12:03:40.0120949Z ##[error]The process 'C:\Program Files\Git\bin\git.exe' failed with exit code 128
+2027-01-02T12:03:40.0658418Z Post job cleanup.
+2027-01-02T12:03:40.2475225Z [command]"C:\Program Files\Git\bin\git.exe" version
+2027-01-02T12:03:40.2858851Z git version 2.56.1.windows.2
+2027-01-02T12:03:40.2916140Z Temporarily overriding HOME='D:\a\_temp\2c517f6b-7c38-4653-9122-38028248a240' before making global git config changes
+2027-01-02T12:03:40.2917026Z Adding repository directory to the temporary git global config as a safe directory
+2027-01-02T12:03:40.2926797Z [command]"C:\Program Files\Git\bin\git.exe" config --global --add safe.directory D:\a\rcagent\rcagent
+2027-01-02T12:03:40.3295109Z Removing SSH command configuration
+2027-01-02T12:03:40.3306163Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp core\.sshCommand
+2027-01-02T12:03:40.3684459Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :\""
+2027-01-02T12:03:41.0418998Z Removing HTTP extra header
+2027-01-02T12:03:41.0429577Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2027-01-02T12:03:41.0817135Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :\""
+2027-01-02T12:03:41.6091314Z Removing includeIf entries pointing to credentials config files
+2027-01-02T12:03:41.6102740Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp ^includeIf\.gitdir:
+2027-01-02T12:03:41.6422679Z includeif.gitdir:D:/a/rcagent/rcagent/.git.path
+2027-01-02T12:03:41.6423528Z includeif.gitdir:D:/a/rcagent/rcagent/.git/worktrees/*.path
+2027-01-02T12:03:41.6424448Z includeif.gitdir:/github/workspace/.git.path
+2027-01-02T12:03:41.6425095Z includeif.gitdir:/github/workspace/.git/worktrees/*.path
+2027-01-02T12:03:41.6464071Z [command]"C:\Program Files\Git\bin\git.exe" config --local --get-all includeif.gitdir:D:/a/rcagent/rcagent/.git.path
+2027-01-02T12:03:41.6780580Z D:\a\_temp\git-credentials-15333d85-9b1d-4bd0-a645-6133b9c83f30.config
+2027-01-02T12:03:41.6824493Z [command]"C:\Program Files\Git\bin\git.exe" config --local --unset includeif.gitdir:D:/a/rcagent/rcagent/.git.path D\:\\a\\_temp\\git\-credentials\-15333d85\-9b1d\-4bd0\-a645\-6133b9c83f30\.config
+2027-01-02T12:03:41.7195490Z [command]"C:\Program Files\Git\bin\git.exe" config --local --get-all includeif.gitdir:D:/a/rcagent/rcagent/.git/worktrees/*.path
+2027-01-02T12:03:41.7512724Z D:\a\_temp\git-credentials-15333d85-9b1d-4bd0-a645-6133b9c83f30.config
+2027-01-02T12:03:41.7554718Z [command]"C:\Program Files\Git\bin\git.exe" config --local --unset includeif.gitdir:D:/a/rcagent/rcagent/.git/worktrees/*.path D\:\\a\\_temp\\git\-credentials\-15333d85\-9b1d\-4bd0\-a645\-6133b9c83f30\.config
+2027-01-02T12:03:41.7911193Z [command]"C:\Program Files\Git\bin\git.exe" config --local --get-all includeif.gitdir:/github/workspace/.git.path
+2027-01-02T12:03:41.8223737Z /github/runner_temp/git-credentials-15333d85-9b1d-4bd0-a645-6133b9c83f30.config
+2027-01-02T12:03:41.8276591Z [command]"C:\Program Files\Git\bin\git.exe" config --local --unset includeif.gitdir:/github/workspace/.git.path \/github\/runner_temp\/git\-credentials\-15333d85\-9b1d\-4bd0\-a645\-6133b9c83f30\.config
+2027-01-02T12:03:41.8638360Z [command]"C:\Program Files\Git\bin\git.exe" config --local --get-all includeif.gitdir:/github/workspace/.git/worktrees/*.path
+2027-01-02T12:03:41.8953669Z /github/runner_temp/git-credentials-15333d85-9b1d-4bd0-a645-6133b9c83f30.config
+2027-01-02T12:03:41.8993554Z [command]"C:\Program Files\Git\bin\git.exe" config --local --unset includeif.gitdir:/github/workspace/.git/worktrees/*.path \/github\/runner_temp\/git\-credentials\-15333d85\-9b1d\-4bd0\-a645\-6133b9c83f30\.config
+2027-01-02T12:03:41.9357262Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "git config --local --show-origin --name-only --get-regexp remote.origin.url"
+2027-01-02T12:03:42.5065101Z Removing credentials config 'D:\a\_temp\git-credentials-15333d85-9b1d-4bd0-a645-6133b9c83f30.config'
+2027-01-02T12:03:42.5289206Z Cleaning up orphan processes
