@@ -218,4 +218,3 @@ export function importPedigree(input, options = {}) {
   checked(document, options.admission, 'import');
   return { format, document, mappings, losses, lossless: false };
 }
-
