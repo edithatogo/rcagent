@@ -133,8 +133,21 @@ lane may work within the existing two-implementation-lane portfolio limit.
   Markdown table and permutation-invariant SHA-256 `result_fingerprint`. No new
   renderer is added; actual licensed SVG asset admission, browser SVG review,
   CM09 cortical somatotopy exploration, and clinical qualification remain open.
-- [ ] CM04/CM05/CM10/CM11: retain decision-analysis, SBGN, genomic-track and
-  compartment candidates for their explicit fit/standard gates.
+- [~] CM11: bounded deterministic native-profile compartment/stock-flow
+  validator added (`tools/compartment_flow.py`, `tests/test_compartment_flow.py`)
+  enforcing namespaced `comp:<slug>` / `flow:<slug>` identifiers, consistent
+  quantity and rate units, explicit conservation assumptions
+  (`closed_conserved` rejecting external sources/sinks, `open_with_sources_sinks`,
+  `non_conservative`), topology checks (unknown endpoints, self-loops,
+  source-in/sink-out), and non-defaulted unknown quantities/rates
+  (`defaulted_to_zero_count: 0`, `None` net rates/totals when incident inputs
+  are unknown), emitting native Mermaid `flowchart LR` source, a companion
+  Markdown table, and a permutation-invariant SHA-256 `result_fingerprint`.
+  No ODE simulation, parameter fitting, new renderer, or clinical
+  qualification is performed; browser rendering review and empirical/clinical
+  qualification remain open.
+- [ ] CM04/CM05/CM10: retain decision-analysis, SBGN and genomic-track
+  candidates for their explicit fit/standard gates.
 - [x] Shared harness: planned-domain inventory, correction-linked sources and
   acceptance-case metadata received through PR #352 and replayed by the 34
   inventory checks in the native plugin run. The twelve-type catalogue remains
