@@ -32,13 +32,14 @@ const publicTypes = {
   assertStandalonePedigreeSource: 'function', assertStandaloneSvg: 'function', renderStandalonePedigree: 'function',
   PedigreeInterchangeError: 'function', serializePedigree: 'function', deserializePedigree: 'function',
   exportPedigree: 'function', importPedigree: 'function',
+  assessPedigreeConformance: 'function', projectPedigreeAnalysis: 'function',
 };
 const versions = ['0.1.0', '0.2.0', '0.3.0'];
 const boundaries = {
   node: 'dedicated contract suite', browser: 'separate existing hosted qualification',
   standards: 'separate source review', clinical: 'not established by software tests',
 };
-const gates = ['npm run test:coverage', 'npm run check:types', 'npm run render:examples', 'npm run test:browser'];
+const gates = ['npm run test:coverage', 'npm run check:types', 'npm run check:implementation', 'npm run render:examples', 'npm run test:browser'];
 const assuranceProfiles = [
   { id: 'clinical-pedigree-distribution-v1', contract_path: 'distribution-contract.json',
     test_path: 'test/packaged-consumer.test.mjs', command: 'npm run test:package',
@@ -46,10 +47,14 @@ const assuranceProfiles = [
   { id: 'pedigree-interpretation-review-v1', contract_path: 'qualification/interpretation-contract.json',
     test_path: 'test/interpretation-review.test.mjs', command: 'npm run review:prepare',
     claim: 'synthetic review preparation; no human clinical observations or deployment authority' },
+  { id: 'pedigree-source-and-analysis-v1', contract_path: 'qualification/notation-profile-v1.json',
+    test_path: 'test/public-profiles.test.mjs', command: 'npm run test:profiles',
+    claim: 'bounded source diagnostics and assumed analytical rows; no full rendered nomenclature or numerical calculation' },
 ];
 const assuranceScripts = {
   'test:package': 'node scripts/verify-package.mjs',
   'review:prepare': 'node scripts/prepare-interpretation-review.mjs',
+  'test:profiles': 'node --test test/conformance.test.mjs test/analysis.test.mjs test/public-profiles.test.mjs',
 };
 const trackedFiles = [...Object.values(paths), 'src/index.mjs', 'src/detector.mjs', 'index.d.ts',
   ...assuranceProfiles.flatMap(profile => [profile.contract_path, profile.test_path]),
@@ -78,7 +83,7 @@ function checkBindings(c, a = artifacts, handlers = acceptanceHandlers) {
   const acceptance = c.acceptance;
   requireBinding(object(acceptance) && sameMembers(Object.keys(acceptance),
     ['revision', 'test_path', 'command', 'requirements', 'execution_boundaries', 'required_gates']), 'ACCEPTANCE_SHAPE', 'Acceptance fields changed.');
-  equalBinding(acceptance.revision, 1, 'ACCEPTANCE_REVISION', 'Unsupported acceptance revision.');
+  equalBinding(acceptance.revision, 2, 'ACCEPTANCE_REVISION', 'Unsupported acceptance revision.');
   equalBinding(acceptance.test_path, paths.test_path, 'ACCEPTANCE_PATH', 'Dedicated suite path changed.');
   equalBinding(acceptance.command, 'npm run test:contracts', 'ACCEPTANCE_COMMAND', 'Dedicated command changed.');
   equalBinding(acceptance.execution_boundaries, boundaries, 'EXECUTION_BOUNDARY', 'Node execution cannot establish other qualifications.');
@@ -131,11 +136,11 @@ function checkBindings(c, a = artifacts, handlers = acceptanceHandlers) {
 function checkArtifacts(c, a) {
   equalBinding(c.contract_id, 'clinical-pedigree-contract-v0', 'CONTRACT_ID', 'Contract identity changed.');
   equalBinding(c.version, '0.3.0', 'CONTRACT_VERSION', 'Canonical model version changed.');
-  equalBinding(c.implementation_version, '0.3.2', 'IMPLEMENTATION_VERSION', 'Implementation version changed.');
+  equalBinding(c.implementation_version, '0.4.0', 'IMPLEMENTATION_VERSION', 'Implementation version changed.');
   equalBinding(c.assurance_profiles, assuranceProfiles, 'ASSURANCE_PROFILES', 'Companion assurance contracts and their limits must remain explicit.');
   for (const [name, command] of Object.entries(assuranceScripts))
     equalBinding(a.package.scripts?.[name], command, 'ASSURANCE_COMMAND', 'Companion assurance command changed: ' + name);
-  equalBinding([a.package.version, a.lock.version, a.lock.packages?.['']?.version], ['0.3.2', '0.3.2', '0.3.2'], 'PACKAGE_VERSIONS', 'Package and both lock roots must agree.');
+  equalBinding([a.package.version, a.lock.version, a.lock.packages?.['']?.version], ['0.4.0', '0.4.0', '0.4.0'], 'PACKAGE_VERSIONS', 'Package and both lock roots must agree.');
   equalBinding(c.supported_schema_versions, versions, 'SUPPORTED_VERSIONS', 'Legacy support changed.');
   equalBinding(a.schema.properties?.schemaVersion?.enum, versions, 'SCHEMA_VERSIONS', 'Schema versions changed.');
   equalBinding(a.schema.$id, 'urn:rcagent:clinical-pedigree:0.3.0', 'SCHEMA_ID', 'Schema identity changed.');

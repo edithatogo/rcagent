@@ -1,5 +1,5 @@
 import { createMermaid } from 'mermaid';
-import { registerClinicalDiagrams, renderStandalonePedigree } from '../src/index.mjs';
+import { registerClinicalDiagrams, renderStandalonePedigree, assertStandaloneSvg } from '../src/index.mjs';
 
 const mermaid = createMermaid();
 const required = id => {
@@ -56,7 +56,19 @@ async function renderFixture(name, theme = 'default') {
   return renderSource(name, fixture.source, theme);
 }
 
-window.pedigreeQualification = { fixtures: [], ready: Promise.resolve(), current: null, renderSource, renderFixture };
+// Qualification-only native host seam. The supplied standalone host keeps its
+// fixed theme policy; this exercises the public Mermaid configuration contract.
+async function renderNative(source, config, id) {
+  mermaid.initialize({ startOnLoad: false, securityLevel: 'strict', ...config });
+  const prepared = await mermaid.prepare(source);
+  const model = prepared.parse.model;
+  if (!model || model.kind !== 'pedigree') throw new Error('Native qualification requires a pedigree document');
+  const result = await mermaid.render(id, source);
+  assertStandaloneSvg(result.svg);
+  return { ...result, document: model };
+}
+
+window.pedigreeQualification = { fixtures: [], ready: Promise.resolve(), current: null, renderSource, renderFixture, renderNative };
 window.pedigreeQualification.ready = (async () => {
   await registerClinicalDiagrams(mermaid);
   const response = await fetch('/fixtures.json');

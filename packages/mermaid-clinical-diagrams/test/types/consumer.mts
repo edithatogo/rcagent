@@ -4,6 +4,7 @@ import {
   pedigreeDiagram, createPedigreeDiagram, registerClinicalDiagrams,
   assertStandalonePedigreeSource, assertStandaloneSvg, renderStandalonePedigree,
   serializePedigree, deserializePedigree, importPedigree, exportPedigree,
+  assessPedigreeConformance, projectPedigreeAnalysis,
   PedigreeSyntaxError, PedigreeInterchangeError,
   type PedigreeDocument, type PedigreeLayout, type PedigreePerson,
   type PedigreeAgeObservation, type PedigreeDateObservation, type PedigreeParentage,
@@ -11,11 +12,15 @@ import {
   type PedigreeAdmissionPolicy, type PedigreeAdmissionContext, type PedigreeOperation,
   type PedigreeInterchangeMappings, type PedigreeExportResult, type PedigreeImportResult,
   type PhenopacketsPedigree, type PedigreeDiagnostic,
+  type PedigreeConformanceResult, type PedigreeConformanceState,
+  type PedigreeAnalysisResult, type PedigreeAnalysisAssumptions,
 } from '@rcagent/mermaid-clinical-diagrams';
 
 const source = 'pedigree-beta\ndata synthetic\nsource S "Fixture"\nperson P "[Patient A]" symbol=diamond source=S';
 const document: PedigreeDocument = parsePedigree(source);
 const valid: boolean = validatePedigree(document).valid;
+// @ts-expect-error Validation returns an immutable diagnostics array.
+validatePedigree(document).diagnostics.push({ code: 'invented', path: '', message: 'Type-only negative' });
 const layout: PedigreeLayout = layoutPedigree(document);
 const width: number = layout.width;
 const svg: string = renderPedigree(document, { theme: 'dark' });
@@ -26,6 +31,23 @@ await mermaid.registerPlugins([plugin]);
 const result = await renderStandalonePedigree(mermaid, 'typed-example', source);
 const title: string = result.document.title;
 const person: PedigreePerson = { id: 'P', label: '[Patient A]', displaySymbol: 'diamond', sourceRefs: ['S'] };
+const conformance: PedigreeConformanceResult = assessPedigreeConformance(document, { profile: 'nsgc-2025corr-assertions-v1' });
+const state: PedigreeConformanceState | undefined = conformance.results[0]?.state;
+const assumptions: PedigreeAnalysisAssumptions = {
+  inheritance: 'diploid-autosomal', founders: 'unrelated-noninbred', missingParents: 'unrelated-unobserved',
+};
+const analysis: PedigreeAnalysisResult = projectPedigreeAnalysis(document, { assumptions, allowLoss: true, hypothesisId: null });
+const canonicalSource: PedigreeDocument = analysis.retainedSource;
+const mappedParent: string | null | undefined = analysis.rows[0]?.paternalId;
+// @ts-expect-error No full-standard or unversioned conformance profile is promised.
+assessPedigreeConformance(document, { profile: 'nsgc-complete' });
+// @ts-expect-error Numerical assumptions must be explicit at the public boundary.
+projectPedigreeAnalysis(document, { allowLoss: true });
+// @ts-expect-error This projection does not admit X-linked inheritance.
+projectPedigreeAnalysis(document, { assumptions: { ...assumptions, inheritance: 'x-linked' } });
+// @ts-expect-error A reduced analytical graph is not a lossless family-history interchange.
+const analyticalLossless: true = analysis.lossless;
+void [state, canonicalSource, mappedParent, analyticalLossless];
 
 // This file is compiled with strict, noUncheckedIndexedAccess, and
 // exactOptionalPropertyTypes. It is an external consumer of the package exports;
@@ -233,3 +255,15 @@ void [
   reductionDiagnostic, componentExport, importedDocument, importedSex, importedLossless,
   importedFam, asyncAdmission,
 ];
+
+// Validation freezes its outer result, diagnostics list and each entry.
+const frozenValidationResult = validatePedigree({});
+// @ts-expect-error Runtime-frozen result properties cannot be assigned.
+frozenValidationResult.valid = true;
+// @ts-expect-error Runtime-frozen result properties cannot be replaced.
+frozenValidationResult.diagnostics = [];
+const frozenDiagnosticEntry = frozenValidationResult.diagnostics[0];
+if (frozenDiagnosticEntry) {
+  // @ts-expect-error Runtime-frozen diagnostic entries are readonly.
+  frozenDiagnosticEntry.message = 'Synthetic declaration probe';
+}
