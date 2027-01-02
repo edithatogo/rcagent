@@ -1,0 +1,1252 @@
+{
+  "schema_version": 1,
+  "review_id": "CM01-publication-standards-independent-20270102",
+  "review_class": "independent_agent_repository_publication_standards_review",
+  "reviewer": "ChatGPT independent review session; no independent human authority claimed",
+  "reviewed_at_utc": "2027-01-02T11:22:30.951624+00:00",
+  "user_date": "2027-01-02",
+  "user_timezone": "Australia/Brisbane",
+  "verdict": "changes_requested_for_final_publication_readiness; retained author-review draft remains explicitly provisional",
+  "scope": {
+    "consumer_repository": "edithatogo/rcagent",
+    "commit": "a5a25bfcbaf8baeefa067979de33f6b45d623039",
+    "read_only": true,
+    "write_root": "/home/agent/cm01-d/publication-review-20270102/reviews/repository",
+    "excluded": [
+      "manuscript editing",
+      "textstat/prose execution assigned to owner",
+      "journal/reporting-guideline assessment assigned to another reviewer",
+      "live PR/merge-state reconciliation",
+      "dependency installation",
+      "pushes/messages/releases/submission",
+      "new paid provider",
+      "new human recruitment or ethics application"
+    ]
+  },
+  "authority_precedence": [
+    "Current user read-only scope",
+    "rcagent adopted AGENTS/Conductor/product contracts",
+    "explicit CM01 prospective requirements",
+    "specific adopted producer interface/pins",
+    "central policies only within explicit applicability/adoption",
+    "optional advisory tools and donor templates"
+  ],
+  "exact_sources": {
+    "rcagent": "a5a25bfcbaf8baeefa067979de33f6b45d623039",
+    "repository_standards_observed_main": "facb351e7b3ed05f3f8d22a0e46b62a249e62a04",
+    "CM01_adapter_pin": "c977621e6246766c6d4c2d4f30b1fc3088dd8fb7",
+    "Align_historical_producer_pin": "d88303bf133e887c68a05602c462b5f8fd3f894e",
+    "Align_pin": "03ff83e050fa1e6fd6b386520e9bca4b6b4eec52",
+    "authentext_gitlink": "ca39b86eb604a6fe4cfa9a0918638195af82c1af",
+    "sourceright_gitlink": "c5fa583431390eee1bf5eae04dc47b01c50d4a1e",
+    "privacy_action_pin": "731a9726d88d4a6fc8d6bd15ae97909bb0520cae"
+  },
+  "pin_comparisons": [
+    {
+      "path": "docs/research-publication-profile.md",
+      "adapter_pin_blob": "18ad932efe114ee14c16d53da2ffaea5dcd18d86",
+      "current_blob": "18ad932efe114ee14c16d53da2ffaea5dcd18d86",
+      "identical": true
+    },
+    {
+      "path": "docs/research-experiment-evidence-standard.md",
+      "adapter_pin_blob": "f6793b9321f916f68256c0ee13f72d235150cf38",
+      "current_blob": "f6793b9321f916f68256c0ee13f72d235150cf38",
+      "identical": true
+    },
+    {
+      "path": "scripts/research_evidence.py",
+      "adapter_pin_blob": "7812cc76e0531c004f088d4529f1ba741268ca12",
+      "current_blob": "7812cc76e0531c004f088d4529f1ba741268ca12",
+      "identical": true
+    },
+    {
+      "path": "schemas/research-evidence-run.schema.json",
+      "adapter_pin_blob": "2ff1768199004e1eed3ec912cf796f32fe82ea83",
+      "current_blob": "2ff1768199004e1eed3ec912cf796f32fe82ea83",
+      "identical": true
+    },
+    {
+      "path": "publishing/arxiv/scripts/audit_readability.py",
+      "adapter_pin_blob": "c39a3fb849809b7458968672ed1dea2d103f3910",
+      "current_blob": "c39a3fb849809b7458968672ed1dea2d103f3910",
+      "identical": true
+    }
+  ],
+  "policy_sources": {
+    "agent": {
+      "repository": "edithatogo/rcagent",
+      "commit": "a5a25bfcbaf8baeefa067979de33f6b45d623039",
+      "path": "AGENTS.md",
+      "section": "Agent Navigation Contract",
+      "blob_sha1": "c74ce66f6d2327e0b87390c2834a63a7b46f84c7",
+      "snapshot": "sources/rcagent/AGENTS.md",
+      "url": "https://github.com/edithatogo/rcagent/blob/a5a25bfcbaf8baeefa067979de33f6b45d623039/AGENTS.md"
+    },
+    "voice": {
+      "repository": "edithatogo/rcagent",
+      "commit": "a5a25bfcbaf8baeefa067979de33f6b45d623039",
+      "path": "conductor/product-guidelines.md",
+      "section": "Voice and Writing; Evidence and Citation; Templates; Content Quality Gate",
+      "blob_sha1": "40482997ee45886e49ae9ee2d66fb44cbb9e3e92",
+      "snapshot": "sources/rcagent/conductor/product-guidelines.md",
+      "url": "https://github.com/edithatogo/rcagent/blob/a5a25bfcbaf8baeefa067979de33f6b45d623039/conductor/product-guidelines.md"
+    },
+    "workflow": {
+      "repository": "edithatogo/rcagent",
+      "commit": "a5a25bfcbaf8baeefa067979de33f6b45d623039",
+      "path": "conductor/workflow.md",
+      "section": "Sources of Truth; Multi-Agent Review Panels; Validate; Record Evidence; Track Completion",
+      "blob_sha1": "9414b010ba4791c44871901ee69fa2bee17a9f6b",
+      "snapshot": "sources/rcagent/conductor/workflow.md",
+      "url": "https://github.com/edithatogo/rcagent/blob/a5a25bfcbaf8baeefa067979de33f6b45d623039/conductor/workflow.md"
+    },
+    "panel": {
+      "repository": "edithatogo/rcagent",
+      "commit": "a5a25bfcbaf8baeefa067979de33f6b45d623039",
+      "path": "conductor/decisions/20260830-001-legacy-agent-review.md",
+      "section": "Review protocol; Boundaries",
+      "blob_sha1": "029a5a3823078119547286f7411f00aeed25a6ae",
+      "snapshot": "sources/rcagent/conductor/decisions/20260830-001-legacy-agent-review.md",
+      "url": "https://github.com/edithatogo/rcagent/blob/a5a25bfcbaf8baeefa067979de33f6b45d623039/conductor/decisions/20260830-001-legacy-agent-review.md"
+    },
+    "protocol": {
+      "repository": "edithatogo/rcagent",
+      "commit": "a5a25bfcbaf8baeefa067979de33f6b45d623039",
+      "path": "conductor/tracks/investigation-representations_20261130/pedigree-maturity-20270102/protocol.md",
+      "section": "Common freeze and accounting; Reuse and reporting",
+      "blob_sha1": "6782da670e8a43bb1297771579ad903402221549",
+      "snapshot": "sources/rcagent/conductor/tracks/investigation-representations_20261130/pedigree-maturity-20270102/protocol.md",
+      "url": "https://github.com/edithatogo/rcagent/blob/a5a25bfcbaf8baeefa067979de33f6b45d623039/conductor/tracks/investigation-representations_20261130/pedigree-maturity-20270102/protocol.md"
+    },
+    "requirements": {
+      "repository": "edithatogo/rcagent",
+      "commit": "a5a25bfcbaf8baeefa067979de33f6b45d623039",
+      "path": "conductor/tracks/investigation-representations_20261130/pedigree-maturity-20270102/requirements.json",
+      "section": "PM-R01–PM-R04; PM-D01–PM-D02",
+      "blob_sha1": "dab96de9ddb82046bf86f99d73de015ce5301827",
+      "snapshot": "sources/rcagent/conductor/tracks/investigation-representations_20261130/pedigree-maturity-20270102/requirements.json",
+      "url": "https://github.com/edithatogo/rcagent/blob/a5a25bfcbaf8baeefa067979de33f6b45d623039/conductor/tracks/investigation-representations_20261130/pedigree-maturity-20270102/requirements.json"
+    },
+    "vale": {
+      "repository": "edithatogo/rcagent",
+      "commit": "a5a25bfcbaf8baeefa067979de33f6b45d623039",
+      "path": ".github/workflows/quality.yml",
+      "section": "Prose lint (Vale)",
+      "blob_sha1": "b985c0217f7e45bf1557060c2f04e518ddb5205b",
+      "snapshot": "sources/rcagent/.github/workflows/quality.yml",
+      "url": "https://github.com/edithatogo/rcagent/blob/a5a25bfcbaf8baeefa067979de33f6b45d623039/.github/workflows/quality.yml",
+      "lines": [
+        445,
+        461
+      ]
+    },
+    "vale_config": {
+      "repository": "edithatogo/rcagent",
+      "commit": "a5a25bfcbaf8baeefa067979de33f6b45d623039",
+      "path": ".vale.ini",
+      "section": "MinAlertLevel and RCA style",
+      "blob_sha1": "64627937b3af336d8ec76b0958e3c68851eb0d47",
+      "snapshot": "sources/rcagent/.vale.ini",
+      "url": "https://github.com/edithatogo/rcagent/blob/a5a25bfcbaf8baeefa067979de33f6b45d623039/.vale.ini"
+    },
+    "vale_rules": {
+      "repository": "edithatogo/rcagent",
+      "commit": "a5a25bfcbaf8baeefa067979de33f6b45d623039",
+      "path": ".github/vale/styles/RCA/PlainLanguage.yml",
+      "section": "PlainLanguage warning tokens",
+      "blob_sha1": "af3fb96c3029034b5d2775d1e3aa1ecef92590a2",
+      "snapshot": "sources/rcagent/.github/vale/styles/RCA/PlainLanguage.yml",
+      "url": "https://github.com/edithatogo/rcagent/blob/a5a25bfcbaf8baeefa067979de33f6b45d623039/.github/vale/styles/RCA/PlainLanguage.yml"
+    },
+    "privacy": {
+      "repository": "edithatogo/rcagent",
+      "commit": "a5a25bfcbaf8baeefa067979de33f6b45d623039",
+      "path": ".github/workflows/privacy-secrets.yml",
+      "section": "Scan with Presidio and Gitleaks",
+      "blob_sha1": "9eea4caf43caeb2c4e9dfd45228b9b76f1bb3c0c",
+      "snapshot": "sources/rcagent/.github/workflows/privacy-secrets.yml",
+      "url": "https://github.com/edithatogo/rcagent/blob/a5a25bfcbaf8baeefa067979de33f6b45d623039/.github/workflows/privacy-secrets.yml"
+    },
+    "reuse": {
+      "repository": "edithatogo/rcagent",
+      "commit": "a5a25bfcbaf8baeefa067979de33f6b45d623039",
+      "path": "conductor/tracks/investigation-representations_20261130/pedigree-maturity-20270102/receiving/adapter-reuse-decision.json",
+      "section": "Exact selected producer and historical consumer pins",
+      "blob_sha1": "9429ed5b0bb4b880f1d36a68d8f7b40b76b6759b",
+      "snapshot": "sources/rcagent/conductor/tracks/investigation-representations_20261130/pedigree-maturity-20270102/receiving/adapter-reuse-decision.json",
+      "url": "https://github.com/edithatogo/rcagent/blob/a5a25bfcbaf8baeefa067979de33f6b45d623039/conductor/tracks/investigation-representations_20261130/pedigree-maturity-20270102/receiving/adapter-reuse-decision.json"
+    },
+    "publication": {
+      "repository": "edithatogo/repository-standards",
+      "commit": "facb351e7b3ed05f3f8d22a0e46b62a249e62a04",
+      "path": "docs/research-publication-profile.md",
+      "section": "Applicability; One evidence package; Deterministic publication lifecycle; Adoption criteria",
+      "blob_sha1": "18ad932efe114ee14c16d53da2ffaea5dcd18d86",
+      "snapshot": "sources/repository-standards-current/docs/research-publication-profile.md",
+      "url": "https://github.com/edithatogo/repository-standards/blob/facb351e7b3ed05f3f8d22a0e46b62a249e62a04/docs/research-publication-profile.md"
+    },
+    "publication_profile": {
+      "repository": "edithatogo/repository-standards",
+      "commit": "facb351e7b3ed05f3f8d22a0e46b62a249e62a04",
+      "path": "profiles/continuous-publication.json",
+      "section": "central_received_pending_consumer_rollout; authority; renderers; validation_gates",
+      "blob_sha1": "e3bb60df0628787c0cc62a05515bc96883dc7009",
+      "snapshot": "sources/repository-standards-current/profiles/continuous-publication.json",
+      "url": "https://github.com/edithatogo/repository-standards/blob/facb351e7b3ed05f3f8d22a0e46b62a249e62a04/profiles/continuous-publication.json"
+    },
+    "evidence": {
+      "repository": "edithatogo/repository-standards",
+      "commit": "facb351e7b3ed05f3f8d22a0e46b62a249e62a04",
+      "path": "docs/research-experiment-evidence-standard.md",
+      "section": "Immutable definition; Dataset preservation; Diagrams; Manuscript reuse; Delivery and acceptance",
+      "blob_sha1": "f6793b9321f916f68256c0ee13f72d235150cf38",
+      "snapshot": "sources/repository-standards-current/docs/research-experiment-evidence-standard.md",
+      "url": "https://github.com/edithatogo/repository-standards/blob/facb351e7b3ed05f3f8d22a0e46b62a249e62a04/docs/research-experiment-evidence-standard.md"
+    },
+    "metadata": {
+      "repository": "edithatogo/repository-standards",
+      "commit": "facb351e7b3ed05f3f8d22a0e46b62a249e62a04",
+      "path": "docs/repository-product-metadata-standard.md",
+      "section": "Citation; Licensing and rights; Version authority",
+      "blob_sha1": "e7c885601eec95c862ab6fb25cd4aeafbeb09ca0",
+      "snapshot": "sources/repository-standards-current/docs/repository-product-metadata-standard.md",
+      "url": "https://github.com/edithatogo/repository-standards/blob/facb351e7b3ed05f3f8d22a0e46b62a249e62a04/docs/repository-product-metadata-standard.md"
+    },
+    "fair": {
+      "repository": "edithatogo/repository-standards",
+      "commit": "facb351e7b3ed05f3f8d22a0e46b62a249e62a04",
+      "path": "docs/fair-research-software-standard.md",
+      "section": "Scope and decision; Minimum evidence when opted in",
+      "blob_sha1": "6458d5f9edf936f44e36002978553210bf1b626e",
+      "snapshot": "sources/repository-standards-current/docs/fair-research-software-standard.md",
+      "url": "https://github.com/edithatogo/repository-standards/blob/facb351e7b3ed05f3f8d22a0e46b62a249e62a04/docs/fair-research-software-standard.md"
+    },
+    "arxiv_agent": {
+      "repository": "edithatogo/repository-standards",
+      "commit": "facb351e7b3ed05f3f8d22a0e46b62a249e62a04",
+      "path": "publishing/arxiv/AGENTS.md",
+      "section": "Canonical LaTeX; Textstat editorial evidence",
+      "blob_sha1": "b3bebf67d38f91e5550145465ce6d5ea612ab218",
+      "snapshot": "sources/repository-standards-current/publishing/arxiv/AGENTS.md",
+      "url": "https://github.com/edithatogo/repository-standards/blob/facb351e7b3ed05f3f8d22a0e46b62a249e62a04/publishing/arxiv/AGENTS.md"
+    },
+    "arxiv_readability": {
+      "repository": "edithatogo/repository-standards",
+      "commit": "facb351e7b3ed05f3f8d22a0e46b62a249e62a04",
+      "path": "publishing/arxiv/scripts/audit_readability.py",
+      "section": "normalize_text; extract_text; build_report; main",
+      "blob_sha1": "c39a3fb849809b7458968672ed1dea2d103f3910",
+      "snapshot": "sources/repository-standards-current/publishing/arxiv/scripts/audit_readability.py",
+      "url": "https://github.com/edithatogo/repository-standards/blob/facb351e7b3ed05f3f8d22a0e46b62a249e62a04/publishing/arxiv/scripts/audit_readability.py"
+    },
+    "arxiv_make": {
+      "repository": "edithatogo/repository-standards",
+      "commit": "facb351e7b3ed05f3f8d22a0e46b62a249e62a04",
+      "path": "publishing/arxiv/Makefile",
+      "section": "setup-tools; readability-report; quality",
+      "blob_sha1": "f64ca2a57c4ac5c5d5300033259a43f5bb311d39",
+      "snapshot": "sources/repository-standards-current/publishing/arxiv/Makefile",
+      "url": "https://github.com/edithatogo/repository-standards/blob/facb351e7b3ed05f3f8d22a0e46b62a249e62a04/publishing/arxiv/Makefile"
+    },
+    "arxiv_deps": {
+      "repository": "edithatogo/repository-standards",
+      "commit": "facb351e7b3ed05f3f8d22a0e46b62a249e62a04",
+      "path": "publishing/arxiv/requirements-arxiv.in",
+      "section": "Textstat and readability runtime pins",
+      "blob_sha1": "c7e8a6e605a1f741439ac406f9f6676d88fe1b12",
+      "snapshot": "sources/repository-standards-current/publishing/arxiv/requirements-arxiv.in",
+      "url": "https://github.com/edithatogo/repository-standards/blob/facb351e7b3ed05f3f8d22a0e46b62a249e62a04/publishing/arxiv/requirements-arxiv.in"
+    },
+    "publication_cli": {
+      "repository": "edithatogo/repository-standards",
+      "commit": "facb351e7b3ed05f3f8d22a0e46b62a249e62a04",
+      "path": "scripts/continuous_publication.py",
+      "section": "qualify_inert_fixtures; main",
+      "blob_sha1": "903b2acf97a92726b43fe2d32a36979899148cac",
+      "snapshot": "sources/repository-standards-current/scripts/continuous_publication.py",
+      "url": "https://github.com/edithatogo/repository-standards/blob/facb351e7b3ed05f3f8d22a0e46b62a249e62a04/scripts/continuous_publication.py"
+    },
+    "research_cli": {
+      "repository": "edithatogo/repository-standards",
+      "commit": "facb351e7b3ed05f3f8d22a0e46b62a249e62a04",
+      "path": "scripts/research_evidence.py",
+      "section": "verify_artifacts; main",
+      "blob_sha1": "7812cc76e0531c004f088d4529f1ba741268ca12",
+      "snapshot": "sources/repository-standards-current/scripts/research_evidence.py",
+      "url": "https://github.com/edithatogo/repository-standards/blob/facb351e7b3ed05f3f8d22a0e46b62a249e62a04/scripts/research_evidence.py"
+    },
+    "typesetting": {
+      "repository": "edithatogo/repository-standards",
+      "commit": "facb351e7b3ed05f3f8d22a0e46b62a249e62a04",
+      "path": "docs/typesetting-acceptance.md",
+      "section": "Scope; Maintained ownership; Protection and remaining acceptance",
+      "blob_sha1": "09a01426c98fc0b33127afe8b519440c06d10f82",
+      "snapshot": "sources/repository-standards-current/docs/typesetting-acceptance.md",
+      "url": "https://github.com/edithatogo/repository-standards/blob/facb351e7b3ed05f3f8d22a0e46b62a249e62a04/docs/typesetting-acceptance.md"
+    },
+    "authentext": {
+      "repository": "edithatogo/authentext",
+      "commit": "ca39b86eb604a6fe4cfa9a0918638195af82c1af",
+      "path": "SKILL.md",
+      "section": "Invariants; Protected spans; Academic routing",
+      "blob_sha1": "38f9a754a083db6cffff65d9a4ebe4e751c4fd38",
+      "snapshot": "sources/authentext-adopted/SKILL.md",
+      "url": "https://github.com/edithatogo/authentext/blob/ca39b86eb604a6fe4cfa9a0918638195af82c1af/SKILL.md"
+    },
+    "academic": {
+      "repository": "edithatogo/authentext",
+      "commit": "ca39b86eb604a6fe4cfa9a0918638195af82c1af",
+      "path": "references/academic.md",
+      "section": "Publisher disclosure; Interface artefacts; Citation and referencing",
+      "blob_sha1": "9496010473dd95548882909e919ba434877bbfe8",
+      "snapshot": "sources/authentext-adopted/references/academic.md",
+      "url": "https://github.com/edithatogo/authentext/blob/ca39b86eb604a6fe4cfa9a0918638195af82c1af/references/academic.md"
+    },
+    "clinical": {
+      "repository": "edithatogo/authentext",
+      "commit": "ca39b86eb604a6fe4cfa9a0918638195af82c1af",
+      "path": "references/clinical.md",
+      "section": "Hard-locked spans; Patient-facing material",
+      "blob_sha1": "79b726b6f14a50dbd8eff671a071b20cff68f6ef",
+      "snapshot": "sources/authentext-adopted/references/clinical.md",
+      "url": "https://github.com/edithatogo/authentext/blob/ca39b86eb604a6fe4cfa9a0918638195af82c1af/references/clinical.md"
+    },
+    "sourceright": {
+      "repository": "edithatogo/sourceright",
+      "commit": "c5fa583431390eee1bf5eae04dc47b01c50d4a1e",
+      "path": "README.md",
+      "section": "Technical preview; CLI; degraded-coverage report",
+      "blob_sha1": "41c011ecb434f2377a90df1155d522bb4f70a80b",
+      "snapshot": "sources/sourceright-adopted/README.md",
+      "url": "https://github.com/edithatogo/sourceright/blob/c5fa583431390eee1bf5eae04dc47b01c50d4a1e/README.md"
+    }
+  },
+  "requirement_mapping": [
+    {
+      "id": "RP01",
+      "classification": "required",
+      "authority_scope": "rcagent adopted local contract",
+      "requirement": "Distinguish evidence, inference, scope, uncertainty and acceptance state.",
+      "observed_status": "substantially_met_in_draft",
+      "evidence_or_gap": "The manuscript labels its author-review state, separates source cohorts and preserves current-head receiving limits. This is not final scientific acceptance.",
+      "source_ids": [
+        "voice",
+        "workflow",
+        "protocol"
+      ],
+      "condition": null
+    },
+    {
+      "id": "RP02",
+      "classification": "required",
+      "authority_scope": "rcagent adopted local contract",
+      "requirement": "Bind scientific claims, tables and outputs to exact source and retained evidence.",
+      "observed_status": "bounded_integrity_verified",
+      "evidence_or_gap": "20 claims and 56 artifact bindings matched; the 20 CSV rows match JSON title/result/inputRevision/limits. Claim truth and complete narrative-to-source support were not requalified.",
+      "source_ids": [
+        "voice",
+        "workflow",
+        "protocol",
+        "requirements"
+      ],
+      "condition": null
+    },
+    {
+      "id": "RP03",
+      "classification": "required",
+      "authority_scope": "rcagent adopted local contract",
+      "requirement": "Retain negative, failed, unsupported and superseded observations without relabelling their identities.",
+      "observed_status": "met_in_reviewed_scope",
+      "evidence_or_gap": "The historical failed native job, comparator failures/timeouts, unsupported analytical case and admission limits remain in the article and supplement.",
+      "source_ids": [
+        "voice",
+        "workflow",
+        "protocol"
+      ],
+      "condition": null
+    },
+    {
+      "id": "RP04",
+      "classification": "required",
+      "authority_scope": "CM01 prospective project contract",
+      "requirement": "Deliver one paper covering E1–E5; do not turn partial observations into completed prospective qualification.",
+      "observed_status": "open_scientific_gate",
+      "evidence_or_gap": "One manuscript exists, but the source declares prospective E1–E5 and E5 role/admission requirements open. Editing cannot close them.",
+      "source_ids": [
+        "requirements",
+        "protocol"
+      ],
+      "condition": null
+    },
+    {
+      "id": "RP05",
+      "classification": "required",
+      "authority_scope": "rcagent adopted content contract",
+      "requirement": "Make primary-source citations and cross-references resolve and correspond to relevant claims.",
+      "observed_status": "changes_needed",
+      "evidence_or_gap": "18 numbered references; only IDs 1–8 occur in three in-text citation spans. IDs 9–18 lack numbered callouts. No invalid numbered callout was found. External metadata/content support was not verified by this audit.",
+      "source_ids": [
+        "voice",
+        "protocol"
+      ],
+      "condition": null
+    },
+    {
+      "id": "RP06",
+      "classification": "required",
+      "authority_scope": "rcagent adopted local contract",
+      "requirement": "Use accurate synthetic-data, ethics, rights and disclosure statements.",
+      "observed_status": "met_for_declared_draft_scope",
+      "evidence_or_gap": "Declarations explicitly state no recruited humans, patient records, ethics approval/waiver or clinical qualification; third-party licences are kept distinct. Final publication-asset rights remain a separate check.",
+      "source_ids": [
+        "voice",
+        "protocol",
+        "requirements"
+      ],
+      "condition": null
+    },
+    {
+      "id": "RP07",
+      "classification": "required",
+      "authority_scope": "rcagent adopted local contract",
+      "requirement": "Describe AI/model involvement, exposed identity, unknowns and responsibility accurately.",
+      "observed_status": "present_followup_needed",
+      "evidence_or_gap": "The AI assistance statement is present. The follow-up editorial tool/run and protected-content comparison need to be added to its new revision evidence, without claiming undisclosed backend identities.",
+      "source_ids": [
+        "voice",
+        "protocol",
+        "academic"
+      ],
+      "condition": null
+    },
+    {
+      "id": "RP08",
+      "classification": "required",
+      "authority_scope": "rcagent adopted review decisions",
+      "requirement": "Use three explicit agent review roles for acceptance, evidence integrity and safety/privacy, tied to exact inputs and dispositions.",
+      "observed_status": "new_revision_review_open",
+      "evidence_or_gap": "Earlier panels are retained but expressly did not review later amendments. This independent standards review supplies one bounded review, not the complete panel or author approval.",
+      "source_ids": [
+        "agent",
+        "workflow",
+        "panel"
+      ],
+      "condition": null
+    },
+    {
+      "id": "RP09",
+      "classification": "required",
+      "authority_scope": "CM01 and rcagent numerical scoring contract",
+      "requirement": "Separate three blinded scoring submissions from post-submission adjudication; identify roles and correlated error.",
+      "observed_status": "open_scientific_gate",
+      "evidence_or_gap": "Supplement E5 role/admission section states a distinct adjudicator identity and required independent scoring submissions are not established. Three reader sessions do not satisfy those roles automatically.",
+      "source_ids": [
+        "panel",
+        "protocol",
+        "requirements"
+      ],
+      "condition": null
+    },
+    {
+      "id": "RP10",
+      "classification": "required",
+      "authority_scope": "rcagent adopted local contract",
+      "requirement": "Use Australian English, restrained accurate prose, appropriate headings and no interface/patch debris.",
+      "observed_status": "changes_needed",
+      "evidence_or_gap": "All four checked documents have one H1; five literal chatbot strings are absent. Supplement lines 119–120 retain literal plus-prefixed patch text. Full style review is assigned elsewhere.",
+      "source_ids": [
+        "voice",
+        "academic"
+      ],
+      "condition": null
+    },
+    {
+      "id": "RP11",
+      "classification": "required",
+      "authority_scope": "user instruction; assigned to prose reviewer",
+      "requirement": "Use Textstat and retain an interpretable report for the editorial pass.",
+      "observed_status": "not_assessed_by_this_reviewer",
+      "evidence_or_gap": "No Textstat result is part of the fixed manuscript input. Textstat/NLTK are unavailable in this reviewer environment; no dependency was installed and no score is invented.",
+      "source_ids": [
+        "arxiv_readability",
+        "arxiv_agent"
+      ],
+      "condition": null
+    },
+    {
+      "id": "RP12",
+      "classification": "required",
+      "authority_scope": "rcagent adopted local contract",
+      "requirement": "Keep merge, code release, journal submission and clinical deployment separate.",
+      "observed_status": "met_in_draft",
+      "evidence_or_gap": "Manuscript and receiving records separate historical beta publication, later candidate qualification, submission and clinical deployment. No external action performed by this reviewer.",
+      "source_ids": [
+        "workflow",
+        "protocol",
+        "requirements"
+      ],
+      "condition": null
+    },
+    {
+      "id": "RP13",
+      "classification": "required",
+      "authority_scope": "rcagent adopted local content and evidence contract",
+      "requirement": "Provide reproducible document outputs and actual audience-appropriate layout/accessibility checks.",
+      "observed_status": "final_output_gate_open",
+      "evidence_or_gap": "Tracked manuscript directory has Markdown, JSON and CSV, not a final reviewed submission binary or completed layout/accessibility receipt. Existing source checks cannot certify final DOCX/PDF output.",
+      "source_ids": [
+        "voice",
+        "workflow"
+      ],
+      "condition": null
+    },
+    {
+      "id": "RP14",
+      "classification": "required",
+      "authority_scope": "rcagent adopted privacy workflow",
+      "requirement": "Respect privacy/secrets checks and preserve source-specific failures.",
+      "observed_status": "not_rerun",
+      "evidence_or_gap": "Consumer action is pinned at 731a9726d88d4a6fc8d6bd15ae97909bb0520cae. Source content statements cannot override its gate. This audit does not claim current hosted PR status.",
+      "source_ids": [
+        "privacy",
+        "voice"
+      ],
+      "condition": null
+    },
+    {
+      "id": "RP15",
+      "classification": "required",
+      "authority_scope": "rcagent adopted authority contract",
+      "requirement": "Retain author responsibility and accurate author, funding, interests and contributions declarations before submission.",
+      "observed_status": "author_confirmation_open",
+      "evidence_or_gap": "Manuscript line 3 and Declarations explicitly reserve these items for author confirmation. This is a real final-submission gate, not a requirement to recruit an independent human reviewer.",
+      "source_ids": [
+        "workflow",
+        "protocol",
+        "voice"
+      ],
+      "condition": null
+    },
+    {
+      "id": "RP16",
+      "classification": "conditional",
+      "authority_scope": "existing pinned Authentext skill; user-authorized editorial work",
+      "requirement": "Preserve citations, quantities, technical literals, scope, negation and epistemic qualifiers; retain a verified editorial diff.",
+      "observed_status": "pending_prose_reviewer",
+      "evidence_or_gap": "Pinned skill prohibits detector-score optimization, invented human texture and changes to bibliography during a prose pass. Bibliographic repairs must be separately sourced.",
+      "source_ids": [
+        "authentext",
+        "academic",
+        "clinical"
+      ],
+      "condition": "Applies when the user-authorized humanizing/editing pass is performed."
+    },
+    {
+      "id": "RP17",
+      "classification": "recommended",
+      "authority_scope": "rcagent current advisory CI",
+      "requirement": "Run the existing Vale RCA plain-language rule set.",
+      "observed_status": "unavailable_locally_advisory",
+      "evidence_or_gap": "Vale is not installed. The workflow explicitly uses continue-on-error: true and fail_on_error: false. A missing Vale run is not a newly invented hard branch gate.",
+      "source_ids": [
+        "vale",
+        "vale_config",
+        "vale_rules"
+      ],
+      "condition": null
+    },
+    {
+      "id": "RP18",
+      "classification": "conditional",
+      "authority_scope": "central publication profile, not automatically enrolled",
+      "requirement": "Capture one publication projection and source/template/output identities with citations, numeric parity, figure provenance, layout, accessibility and audience-rights states.",
+      "observed_status": "not_adopted_as_full_framework",
+      "evidence_or_gap": "The existing CM01 claim map/receiving ledgers are the smallest reuse point. No explicit consumer rollout or projection schema adoption was found at the fixed rcagent source.",
+      "source_ids": [
+        "publication",
+        "publication_profile"
+      ],
+      "condition": "Only exact central-schema conformance requires deliberate consumer adoption; the same local evidence principles already apply."
+    },
+    {
+      "id": "RP19",
+      "classification": "conditional",
+      "authority_scope": "central output-format profile",
+      "requirement": "Use an accepted rendering format and share authoritative content rather than duplicating prose.",
+      "observed_status": "compatible_existing_workflow",
+      "evidence_or_gap": "Typst is a preferred candidate, not a mandatory migration. DOCX, LaTeX and other established receiving formats remain supported.",
+      "source_ids": [
+        "publication",
+        "publication_profile"
+      ],
+      "condition": "Native Typst/arXiv format-specific rules apply only if that format/component is selected."
+    },
+    {
+      "id": "RP20",
+      "classification": "conditional",
+      "authority_scope": "central arXiv publication component",
+      "requirement": "Use the native PDF Textstat runner, normalization, sample-size rules and retained JSON if claiming that component path.",
+      "observed_status": "not_executed",
+      "evidence_or_gap": "Runner uses en_US, minimum 50 words/3 sentences, and omits SMOG below 30 sentences. It has no acceptance threshold. Pins include textstat 0.7.13 and nltk 3.10.4.",
+      "source_ids": [
+        "arxiv_agent",
+        "arxiv_readability",
+        "arxiv_make",
+        "arxiv_deps"
+      ],
+      "condition": "CM01 is a Markdown/DOCX paper, not the arXiv template. Body-only metrics must be labelled separately from canonical-PDF metrics."
+    },
+    {
+      "id": "RP21",
+      "classification": "conditional",
+      "authority_scope": "central research evidence storage policy",
+      "requirement": "Preserve eligible input/output datasets at immutable durable locations; use the canonical HF destination or record a hold/approved alternative.",
+      "observed_status": "storage_mapping_needed_if_enrolled",
+      "evidence_or_gap": "Git preserves substantial evidence; the paper availability declaration lacks direct immutable access links. No full HF preservation adoption or transfer is inferred from invoking the evidence verifier.",
+      "source_ids": [
+        "evidence"
+      ],
+      "condition": "Apply through reviewed consumer/storage adoption and existing rights/authority; no new repository, DOI, credential, public upload or paid provider is required by this review."
+    },
+    {
+      "id": "RP22",
+      "classification": "conditional",
+      "authority_scope": "central research evidence diagram policy",
+      "requirement": "Retain editable material pipeline and lineage diagrams with actual guards and holds.",
+      "observed_status": "partly_present",
+      "evidence_or_gap": "Existing evidence-integration attempts contain BPMN, Mermaid flow and lineage sources. They describe adapter/release evidence; this does not establish an E1–E5-wide diagram or native visual qualification.",
+      "source_ids": [
+        "evidence"
+      ],
+      "condition": "For material analysis pipelines; use authored or existing diagrams where materially useful, with explicit not-applicable dispositions."
+    },
+    {
+      "id": "RP23",
+      "classification": "recommended",
+      "authority_scope": "central product-metadata standard",
+      "requirement": "Keep accurate software/publication citation metadata and third-party rights records.",
+      "observed_status": "metadata_gap",
+      "evidence_or_gap": "Root CITATION.cff exists and identifies the whole rcagent workbench, but lacks a licence field and a specific paper/software-version citation. Do not invent publication status, DOI, author contribution or release fields.",
+      "source_ids": [
+        "metadata"
+      ],
+      "condition": null
+    },
+    {
+      "id": "RP24",
+      "classification": "conditional",
+      "authority_scope": "central opt-in FAIR research-software profile",
+      "requirement": "Perform evidence-backed FAIR assessment only after explicit opt-in.",
+      "observed_status": "not_enabled",
+      "evidence_or_gap": "Current central rcagent registry row has no fair_software.enabled. The policy treats absence as disabled; a FAIR score, DOI, registry badge or ARDC review is not a mandatory publication gate.",
+      "source_ids": [
+        "fair"
+      ],
+      "condition": "Only if fair_software.enabled: true is explicitly adopted."
+    },
+    {
+      "id": "RP25",
+      "classification": "conditional",
+      "authority_scope": "pinned SourceRight optional capability",
+      "requirement": "Validate normalized references and reconcile citations with genuine verification sidecars.",
+      "observed_status": "not_executed",
+      "evidence_or_gap": "Pinned SourceRight is a technical preview. No binary or CM01 CSL/verification directory is available here. A CSL-only report explicitly reports degraded coverage.",
+      "source_ids": [
+        "sourceright"
+      ],
+      "condition": "Use the existing authorized capability if appropriate; installation, live-provider activation and citation writeback are not implicit."
+    },
+    {
+      "id": "RP26",
+      "classification": "conditional",
+      "authority_scope": "central component-specific arXiv contracts",
+      "requirement": "Enforce canonical paper/main.tex, arXiv categories, cleaner/collector diffs and upload-package rules.",
+      "observed_status": "not_applicable",
+      "evidence_or_gap": "These are donor component requirements and do not apply to the CM01 BMC Markdown/DOCX manuscript. Their author/upload gates are not recruitment requirements.",
+      "source_ids": [
+        "arxiv_agent"
+      ],
+      "condition": "Only if an arXiv submission/component is separately selected."
+    },
+    {
+      "id": "RP27",
+      "classification": "recommended",
+      "authority_scope": "publication audience/readability application",
+      "requirement": "Keep receiving chronology and detailed engineering hashes in the supplement while preserving scientifically necessary version distinctions in the article.",
+      "observed_status": "editorial_improvement",
+      "evidence_or_gap": "Methods and Results include very long receiving-audit paragraphs and repeated full hashes; preserving evidence does not require repeating every receipt in main prose.",
+      "source_ids": [
+        "voice",
+        "publication",
+        "authentext"
+      ],
+      "condition": null
+    },
+    {
+      "id": "RP28",
+      "classification": "conditional",
+      "authority_scope": "scientific article assets",
+      "requirement": "Bind every selected figure/table to exact data, transformation, caption, alt text and rights.",
+      "observed_status": "figure_selection_open",
+      "evidence_or_gap": "No figure is embedded in the reviewed manuscript. Existing synthetic outputs and machine-readable comparison tables can be reused; this review does not require a new figure solely to satisfy a checklist.",
+      "source_ids": [
+        "publication",
+        "voice"
+      ],
+      "condition": "Applies to each actual figure/table chosen for publication; no source figure plate may be copied merely because software is openly licensed."
+    }
+  ],
+  "findings": [
+    {
+      "id": "RPS-01",
+      "priority": "high",
+      "kind": "citation_correspondence",
+      "summary": "References 9–18 have no numbered in-text callouts. Only three citation spans occur: [1–3], [4–8], [3].",
+      "location": {
+        "path": "conductor/tracks/investigation-representations_20261130/pedigree-maturity-20270102/manuscript/Manuscript.md",
+        "section": "Background; Methods; References",
+        "lines": [
+          21,
+          234
+        ],
+        "commit": "a5a25bfcbaf8baeefa067979de33f6b45d623039"
+      },
+      "recommended_disposition": "Reconcile each retained reference with the supported statement; add verified callouts or move unused inventory entries to the supplementary inventory. Do not alter the bibliography as an unsourced style fix.",
+      "rule_ids": [
+        "RP05",
+        "RP16"
+      ]
+    },
+    {
+      "id": "RPS-02",
+      "priority": "high",
+      "kind": "publication_hygiene",
+      "summary": "The supplement contains a standalone + and a paragraph beginning +The later head.",
+      "location": {
+        "path": "conductor/tracks/investigation-representations_20261130/pedigree-maturity-20270102/manuscript/Supplementary_materials.md",
+        "section": "S12 receiving update: independent public-beta audit completed",
+        "lines": [
+          118,
+          120
+        ],
+        "commit": "a5a25bfcbaf8baeefa067979de33f6b45d623039"
+      },
+      "recommended_disposition": "Remove the two patch prefixes from the editorial document only, preserve original Git/evidence history, and inspect the rebuilt output.",
+      "rule_ids": [
+        "RP10",
+        "RP13"
+      ]
+    },
+    {
+      "id": "RPS-03",
+      "priority": "high",
+      "kind": "final_output_assurance",
+      "summary": "The fixed source contains no completed final-binary layout/accessibility/readability receipt. Source parsing and hash checks have narrower scope.",
+      "location": {
+        "path": "conductor/tracks/investigation-representations_20261130/pedigree-maturity-20270102/receiving/document-validation.json",
+        "section": "author_document_relative_links; source integrity fields",
+        "lines": null,
+        "commit": "a5a25bfcbaf8baeefa067979de33f6b45d623039"
+      },
+      "recommended_disposition": "Bind final canonical manuscript/supplement, generator/template versions and exported files; review actual layout, tables, links, figure alternatives and reading order. Keep unexecuted checks unknown.",
+      "rule_ids": [
+        "RP13",
+        "RP18",
+        "RP20"
+      ]
+    },
+    {
+      "id": "RPS-04",
+      "priority": "high",
+      "kind": "author_declarations",
+      "summary": "Affiliations, corresponding details, funding, competing interests and contributions are explicitly unconfirmed.",
+      "location": {
+        "path": "conductor/tracks/investigation-representations_20261130/pedigree-maturity-20270102/manuscript/Manuscript.md",
+        "section": "Front matter; Funding, interests and contributions",
+        "lines": [
+          3,
+          213
+        ],
+        "commit": "a5a25bfcbaf8baeefa067979de33f6b45d623039"
+      },
+      "recommended_disposition": "Keep these open in an author-review draft and obtain the actual author declarations before submission. Do not substitute no-new-expenditure for a funding statement.",
+      "rule_ids": [
+        "RP15"
+      ]
+    },
+    {
+      "id": "RPS-05",
+      "priority": "medium",
+      "kind": "artifact_discoverability",
+      "summary": "Data/code availability names the programme and pack without a directly usable immutable source/artifact URL; supplement paths are mostly literal code spans.",
+      "location": {
+        "path": "conductor/tracks/investigation-representations_20261130/pedigree-maturity-20270102/manuscript/Manuscript.md",
+        "section": "Data and code availability",
+        "lines": [
+          205,
+          207
+        ],
+        "commit": "a5a25bfcbaf8baeefa067979de33f6b45d623039"
+      },
+      "recommended_disposition": "Add verified stable repository/commit and package links plus an artifact inventory/retention disposition appropriate to the final submission. A DOI/HF transfer is conditional, not automatic.",
+      "rule_ids": [
+        "RP05",
+        "RP21",
+        "RP23"
+      ]
+    },
+    {
+      "id": "RPS-06",
+      "priority": "medium",
+      "kind": "editorial_provenance",
+      "summary": "The existing AI statement is honest but does not yet cover the requested follow-up editorial pass and its new output identities.",
+      "location": {
+        "path": "conductor/tracks/investigation-representations_20261130/pedigree-maturity-20270102/manuscript/Manuscript.md",
+        "section": "Artificial-intelligence assistance",
+        "lines": [
+          209,
+          213
+        ],
+        "commit": "a5a25bfcbaf8baeefa067979de33f6b45d623039"
+      },
+      "recommended_disposition": "Record actual editorial tools and exposed versions, purpose, affected sections, baseline/final digests, Textstat procedure and protected-content comparison. Reconcile exact venue wording with the separate journal reviewer.",
+      "rule_ids": [
+        "RP07",
+        "RP11",
+        "RP16"
+      ]
+    },
+    {
+      "id": "RPS-07",
+      "priority": "high",
+      "kind": "scientific_acceptance_open",
+      "summary": "Full E1–E5 programme acceptance and E5 role/admission reconciliation remain expressly open.",
+      "location": {
+        "path": "conductor/tracks/investigation-representations_20261130/pedigree-maturity-20270102/manuscript/Supplementary_materials.md",
+        "section": "E5 role and admission supplement; Open programme acceptance",
+        "lines": [
+          71,
+          83
+        ],
+        "commit": "a5a25bfcbaf8baeefa067979de33f6b45d623039"
+      },
+      "recommended_disposition": "Do not claim PM-R03 completion from a prose/checklist pass. Preserve all results and limits; later qualification must be a properly bound new attempt or a recorded scope decision.",
+      "rule_ids": [
+        "RP04",
+        "RP09"
+      ]
+    },
+    {
+      "id": "RPS-08",
+      "priority": "medium",
+      "kind": "review_scope",
+      "summary": "Earlier engineering panels did not retrospectively review later manuscript/receipt amendments.",
+      "location": {
+        "path": "conductor/tracks/investigation-representations_20261130/pedigree-maturity-20270102/manuscript/Supplementary_materials.md",
+        "section": "S12; late-amendment review scope",
+        "lines": [
+          104,
+          116
+        ],
+        "commit": "a5a25bfcbaf8baeefa067979de33f6b45d623039"
+      },
+      "recommended_disposition": "Complete a source-bound review/disposition for the actual revised publication, using the existing agent roles. This report is one independent standards review, not the whole panel.",
+      "rule_ids": [
+        "RP08"
+      ]
+    },
+    {
+      "id": "RPS-09",
+      "priority": "low",
+      "kind": "editorial_recommendation",
+      "summary": "The main Results repeat long engineering/reception histories and full hashes that interrupt scientific exposition.",
+      "location": {
+        "path": "conductor/tracks/investigation-representations_20261130/pedigree-maturity-20270102/manuscript/Manuscript.md",
+        "section": "Interoperability and numerical fidelity; Evidence integration and distribution boundary",
+        "lines": [
+          149,
+          183
+        ],
+        "commit": "a5a25bfcbaf8baeefa067979de33f6b45d623039"
+      },
+      "recommended_disposition": "Move operational detail into the supplement/claim ledger while preserving all source-specific counts, negative results and scientifically material identity distinctions.",
+      "rule_ids": [
+        "RP27"
+      ]
+    },
+    {
+      "id": "RPS-10",
+      "priority": "low",
+      "kind": "metadata_recommendation",
+      "summary": "Root CITATION.cff describes the general workbench and omits licence metadata; it does not provide a final CM01 publication citation.",
+      "location": {
+        "path": "CITATION.cff",
+        "section": "Entire metadata record",
+        "lines": [
+          1,
+          9
+        ],
+        "commit": "a5a25bfcbaf8baeefa067979de33f6b45d623039"
+      },
+      "recommended_disposition": "Consider scoped accurate citation metadata with the integrator after author/release details are confirmed. Do not replace repository-wide metadata with an unaccepted paper or fabricate a DOI.",
+      "rule_ids": [
+        "RP23"
+      ]
+    }
+  ],
+  "commands": [
+    {
+      "id": "CMD01",
+      "command": "python3 -B -m tools.validate_repository --root /home/agent/cm01-d/rcagent",
+      "cwd": "/home/agent/cm01-d/rcagent",
+      "source": {
+        "repository": "edithatogo/rcagent",
+        "commit": "a5a25bfcbaf8baeefa067979de33f6b45d623039",
+        "path": "tools/validate_repository.py",
+        "section": "main; validate",
+        "blob_sha1": "6b3856637c968ac7ef9a4f1c0392ac6c81c5a05d",
+        "snapshot": "sources/rcagent/tools/validate_repository.py",
+        "url": "https://github.com/edithatogo/rcagent/blob/a5a25bfcbaf8baeefa067979de33f6b45d623039/tools/validate_repository.py"
+      },
+      "status": "executed_exit_0",
+      "receipt": "governance-validation.json",
+      "verifies": "Repository/Conductor structural governance only.",
+      "limits": "Observer Python 3.12.16; not the locked supported-version quality matrix or manuscript citation/layout/acceptance gate."
+    },
+    {
+      "id": "CMD02",
+      "command": "vale --config=/home/agent/cm01-d/rcagent/.vale.ini /home/agent/cm01-d/rcagent/conductor/tracks/investigation-representations_20261130/pedigree-maturity-20270102/manuscript/Manuscript.md /home/agent/cm01-d/rcagent/conductor/tracks/investigation-representations_20261130/pedigree-maturity-20270102/manuscript/Supplementary_materials.md",
+      "source": {
+        "repository": "edithatogo/rcagent",
+        "commit": "a5a25bfcbaf8baeefa067979de33f6b45d623039",
+        "path": ".github/workflows/quality.yml",
+        "section": "Prose lint (Vale)",
+        "blob_sha1": "b985c0217f7e45bf1557060c2f04e518ddb5205b",
+        "snapshot": "sources/rcagent/.github/workflows/quality.yml",
+        "url": "https://github.com/edithatogo/rcagent/blob/a5a25bfcbaf8baeefa067979de33f6b45d623039/.github/workflows/quality.yml",
+        "lines": [
+          445,
+          461
+        ]
+      },
+      "status": "not_run_vale_unavailable",
+      "verifies": "Five configured RCA plain-language warning patterns.",
+      "limits": "Advisory job; no readability score or scientific/publication certification."
+    },
+    {
+      "id": "CMD03",
+      "command_template": "python3 -B scripts/research_evidence.py verify RECORD.json --artifact-root ARTIFACT_DIRECTORY",
+      "cwd_requirement": "Exact reviewed repository-standards checkout at c977621e6246766c6d4c2d4f30b1fc3088dd8fb7",
+      "source": {
+        "repository": "edithatogo/repository-standards",
+        "commit": "c977621e6246766c6d4c2d4f30b1fc3088dd8fb7",
+        "path": "scripts/research_evidence.py",
+        "section": "verify_artifacts; main",
+        "blob_sha1": "7812cc76e0531c004f088d4529f1ba741268ca12",
+        "snapshot": "sources/repository-standards-adapter-pin/scripts/research_evidence.py",
+        "url": "https://github.com/edithatogo/repository-standards/blob/c977621e6246766c6d4c2d4f30b1fc3088dd8fb7/scripts/research_evidence.py"
+      },
+      "status": "not_rerun_fastjsonschema_unavailable",
+      "verifies": "Envelope identity and bounded local artifact bytes when --artifact-root is supplied.",
+      "limits": "Without --artifact-root the command validates the envelope only. Remote/external references are not fetched. Prior CM01 executed receipts remain historical evidence; no new provenance authentication/durable-retention/scientific approval is inferred."
+    },
+    {
+      "id": "CMD04",
+      "command_template": ".venv-arxiv/bin/python scripts/audit_readability.py CANONICAL_REVIEW.pdf READABILITY.json",
+      "cwd_requirement": "Selected central publishing/arxiv checkout; existing isolated locked tools and CMUdict",
+      "source": {
+        "repository": "edithatogo/repository-standards",
+        "commit": "facb351e7b3ed05f3f8d22a0e46b62a249e62a04",
+        "path": "publishing/arxiv/scripts/audit_readability.py",
+        "section": "normalize_text; extract_text; build_report; main",
+        "blob_sha1": "c39a3fb849809b7458968672ed1dea2d103f3910",
+        "snapshot": "sources/repository-standards-current/publishing/arxiv/scripts/audit_readability.py",
+        "url": "https://github.com/edithatogo/repository-standards/blob/facb351e7b3ed05f3f8d22a0e46b62a249e62a04/publishing/arxiv/scripts/audit_readability.py"
+      },
+      "status": "not_run_assigned_to_prose_reviewer_and_dependencies_absent",
+      "verifies": "Deterministic PDF text extraction/normalization, counts and Textstat metrics.",
+      "limits": "No acceptance threshold; requires actual PDF, Textstat/NLTK/corpus; captures en_US metric language, not a mandate to replace Australian spelling. No install performed."
+    },
+    {
+      "id": "CMD05",
+      "command_template": "sourceright validate-csl --json references.csl.json; sourceright report --json SOURCE_DIRECTORY",
+      "source": {
+        "repository": "edithatogo/sourceright",
+        "commit": "c5fa583431390eee1bf5eae04dc47b01c50d4a1e",
+        "path": "README.md",
+        "section": "Technical preview; CLI; degraded-coverage report",
+        "blob_sha1": "41c011ecb434f2377a90df1155d522bb4f70a80b",
+        "snapshot": "sources/sourceright-adopted/README.md",
+        "url": "https://github.com/edithatogo/sourceright/blob/c5fa583431390eee1bf5eae04dc47b01c50d4a1e/README.md"
+      },
+      "status": "not_run_binary_and_CSL_sidecars_absent",
+      "verifies": "CSL shape and available reference-verification/report evidence.",
+      "limits": "Report is degraded without references.verification.json; schema validation is not source truth. Commands are separate invocations, not an instruction to install or initialize a provider."
+    },
+    {
+      "id": "CMD06",
+      "command_template": "python3 -B scripts/check_manuscript_citations.py --paper paper/paper.tex --csl paper/references.csl.json --json",
+      "cwd_requirement": "Selected publishing/arxiv-latex component",
+      "source": {
+        "repository": "edithatogo/repository-standards",
+        "commit": "facb351e7b3ed05f3f8d22a0e46b62a249e62a04",
+        "path": "publishing/arxiv-latex/scripts/check_manuscript_citations.py",
+        "section": "check_citations; main",
+        "blob_sha1": "07afec6d1b185738aed0da5933c983034df3ba5e",
+        "snapshot": "sources/repository-standards-current/publishing/arxiv-latex/scripts/check_manuscript_citations.py",
+        "url": "https://github.com/edithatogo/repository-standards/blob/facb351e7b3ed05f3f8d22a0e46b62a249e62a04/publishing/arxiv-latex/scripts/check_manuscript_citations.py"
+      },
+      "status": "not_applicable_to_current_markdown_source",
+      "verifies": "LaTeX cite/bibitem and CSL-ID agreement only.",
+      "limits": "Passing Markdown to this parser would not verify CM01 citations. Do not migrate the paper just to invoke it."
+    },
+    {
+      "id": "CMD07",
+      "command_template": "python3 -B scripts/continuous_publication.py validate-projection PROJECTION.json",
+      "source": {
+        "repository": "edithatogo/repository-standards",
+        "commit": "facb351e7b3ed05f3f8d22a0e46b62a249e62a04",
+        "path": "scripts/continuous_publication.py",
+        "section": "qualify_inert_fixtures; main",
+        "blob_sha1": "903b2acf97a92726b43fe2d32a36979899148cac",
+        "snapshot": "sources/repository-standards-current/scripts/continuous_publication.py",
+        "url": "https://github.com/edithatogo/repository-standards/blob/facb351e7b3ed05f3f8d22a0e46b62a249e62a04/scripts/continuous_publication.py"
+      },
+      "status": "conditional_not_adopted_not_run",
+      "verifies": "A supplied publication projection schema, identities and eligibility.",
+      "limits": "No CM01 projection schema adoption; fastjsonschema unavailable. qualify-fixtures expects specific inert Typst/Astro fixture names, not arbitrary CM01 Markdown/DOCX/PDF. Fixture source checks do not certify native rendering."
+    },
+    {
+      "id": "CMD08",
+      "command_template": "python3 -B scripts/audit_pdf.py REVIEW.pdf LATEX_BUILD.log",
+      "cwd_requirement": "Selected publishing/arxiv component",
+      "source": {
+        "repository": "edithatogo/repository-standards",
+        "commit": "facb351e7b3ed05f3f8d22a0e46b62a249e62a04",
+        "path": "publishing/arxiv/scripts/audit_pdf.py",
+        "section": "main",
+        "blob_sha1": "34f03a842e88c478f138c1862c86108db1eadc86",
+        "snapshot": "sources/repository-standards-current/publishing/arxiv/scripts/audit_pdf.py",
+        "url": "https://github.com/edithatogo/repository-standards/blob/facb351e7b3ed05f3f8d22a0e46b62a249e62a04/publishing/arxiv/scripts/audit_pdf.py"
+      },
+      "status": "conditional_not_run_no_review_pdf_log_qpdf",
+      "verifies": "qpdf structure, pages, encryption, embedded fonts and selected LaTeX log failures.",
+      "limits": "Not directly applicable to a Word export without a LaTeX log, nor a PDF/UA/accessibility certification."
+    },
+    {
+      "id": "CMD09",
+      "command": "pandoc --from=gfm --to=json INPUT.md --output REVIEW_SCOPE/AST.json",
+      "source_kind": "Existing installed Pandoc 3.1.11.1",
+      "status": "executed_twice_exit_0",
+      "receipt": "observations/pandoc-parse-receipt.json",
+      "verifies": "GFM parsing: manuscript 102 blocks/3 tables; supplement 45 blocks/3 tables.",
+      "limits": "Both patch-prefixed prose and unresolved editorial requirements can parse successfully. No final-format layout is checked."
+    },
+    {
+      "id": "CMD10",
+      "command": "python3 -B audit_publication_inputs.py",
+      "cwd": "/home/agent/cm01-d/publication-review-20270102/reviews/repository",
+      "source_kind": "New bounded independent-review script, not an adopted repository gate",
+      "status": "executed_exit_0_with_findings",
+      "receipt": "executed-publication-input-checks.json",
+      "verifies": "Fixed-commit artifact bytes, CSV claim fields, citation numbers, headings and bounded interface/patch scans.",
+      "limits": "No external reference-content verification, full style review, document rendering or scientific re-execution."
+    }
+  ],
+  "needed_publication_assets": [
+    {
+      "id": "AS01",
+      "classification": "required",
+      "asset": "Revised canonical manuscript and supplement, with exact baseline/final identities",
+      "observed_disposition": "Existing draft sources present; editorial fixes pending."
+    },
+    {
+      "id": "AS02",
+      "classification": "required",
+      "asset": "Citation-to-claim reconciliation and verified stable bibliography/source locators",
+      "observed_disposition": "18 references present; 9–18 need callout disposition. Machine-readable CSL/BibTeX is a recommended interoperable format, not a forced migration."
+    },
+    {
+      "id": "AS03",
+      "classification": "required",
+      "asset": "Claim-to-artifact map and machine-readable comparison/result tables",
+      "observed_disposition": "Existing 20-claim map and 56 bindings verified; 20 CSV rows agree. Regenerate affected mappings after substantive edits."
+    },
+    {
+      "id": "AS04",
+      "classification": "required",
+      "asset": "Final output generation receipt and layout/accessibility/link review",
+      "observed_disposition": "Source parsing is verified; final exported artifact review remains open at the reviewed commit. Record tool/template versions, output hashes and actual checks."
+    },
+    {
+      "id": "AS05",
+      "classification": "required_user_request",
+      "asset": "Textstat report and editorial before/after record",
+      "observed_disposition": "Owned by prose reviewer; preserve extraction language, text selection, normalization, versions, counts, sample-size limitations and input/output hashes. Metrics are review-only."
+    },
+    {
+      "id": "AS06",
+      "classification": "required",
+      "asset": "Accurate AI/tool-use statement and protected-content diff",
+      "observed_disposition": "Existing declaration present; bind actual follow-up work without inventing model/backend/corpus identities."
+    },
+    {
+      "id": "AS07",
+      "classification": "required_before_submission",
+      "asset": "Confirmed author/affiliation/contact/contributions/funding/interests and truthful ethics/data statements",
+      "observed_disposition": "Draft explicitly marks author fields pending; no independent human reviewer recruitment is required."
+    },
+    {
+      "id": "AS08",
+      "classification": "required_before_publication_readiness_claim",
+      "asset": "Exact-revision agent review/disposition record",
+      "observed_disposition": "Use existing acceptance, evidence-integrity and safety/privacy roles; include disagreements, abstentions and correlated-error limitations."
+    },
+    {
+      "id": "AS09",
+      "classification": "required",
+      "asset": "Accessible artifact index with rights, retention, immutable source and release distinctions",
+      "observed_disposition": "Historical evidence exists; provide directly usable immutable URLs and final-pack identities. HF preservation and DOI deposits require their real applicability/authority."
+    },
+    {
+      "id": "AS10",
+      "classification": "conditional",
+      "asset": "Selected figure sources, machine-readable source data, transformation, captions, alt text and rights ledger",
+      "observed_disposition": "Reuse original synthetic outputs; no embedded main-manuscript figures at the reviewed source. Do not copy publisher plates or mandate figures solely for a checklist."
+    },
+    {
+      "id": "AS11",
+      "classification": "conditional",
+      "asset": "Publication projection/review receipt conforming to central v1 schemas",
+      "observed_disposition": "Optional narrow consumer adoption; do not falsely label the current custom receiving ledger schema-conformant."
+    },
+    {
+      "id": "AS12",
+      "classification": "conditional",
+      "asset": "Canonical review PDF and PDF extraction/font/structure reports",
+      "observed_disposition": "Needed for the central PDF-specific Textstat path or chosen PDF delivery; Word remains a supported receiving format."
+    },
+    {
+      "id": "AS13",
+      "classification": "required_external_review_scope",
+      "asset": "Applicable journal/reporting-checklist crosswalk and current publisher requirements",
+      "observed_disposition": "Assigned to the other reviewer; no compliance determination here."
+    },
+    {
+      "id": "AS14",
+      "classification": "recommended",
+      "asset": "Accurate software and eventual manuscript citation metadata",
+      "observed_disposition": "CITATION.cff exists for rcagent; update only with confirmed scope, rights, author and release/publication facts."
+    }
+  ],
+  "policy_conflicts_and_nonapplicability": [
+    {
+      "id": "CF01",
+      "issue": "No single global repository-standards adoption pin",
+      "resolution": "The adapter explicitly selects c977621e..., Align keeps d88303bf..., and separate security/automation workflows have independent pins. Merely reading current main does not migrate any consumer."
+    },
+    {
+      "id": "CF02",
+      "issue": "Current central policy versus adopted adapter interface",
+      "resolution": "The publication profile and research-evidence policy existed unchanged at c977621e..., as did the current verifier/schema/readability script. Interface reuse does not enroll the full continuous-publication framework or HF/FAIR rollout."
+    },
+    {
+      "id": "CF03",
+      "issue": "Typst preference and arXiv canonical LaTeX versus existing Markdown/DOCX",
+      "resolution": "The central profile preserves working formats. paper/main.tex, arXiv categories, cleaner/collector and submission-template conditions apply only to that selected component."
+    },
+    {
+      "id": "CF04",
+      "issue": "Human-review wording in donor publication tooling",
+      "resolution": "rcagent explicitly uses agent panels for repository/research review. Actual author, rights and external submission authority remain separate. Do not invent a second maintainer, CODEOWNERS approval, recruited human cohort or ethics application."
+    },
+    {
+      "id": "CF05",
+      "issue": "Readability score versus meaning and technical precision",
+      "resolution": "No Textstat pass threshold is defined. Use metrics as editorial evidence; retain numeric values, negations, technical literals, citation tokens and limitations. Patient-facing reading-age provisions do not turn this software paper into patient material."
+    },
+    {
+      "id": "CF06",
+      "issue": "Central evidence-policy prose understates implemented byte verification",
+      "resolution": "The prose says the central verifier does not read referenced artifacts or verify source bytes. Actual verify --artifact-root at both c977621e... and current main checks confined local bytes. Bare verify is structural. Neither path authenticates producers, fetches remote artifacts, proves durable retention or grants scientific acceptance. Report the actual executed mode."
+    },
+    {
+      "id": "CF07",
+      "issue": "Central Textstat defaults versus Australian prose and corpus reproducibility",
+      "resolution": "The runner sets en_US and records Textstat version; the Makefile downloads cmudict without an explicit corpus revision/hash. Record the real analysis locale and corpus identity in the editorial receipt if available. Do not call it fully corpus-pinned or invent a hash. Australian English remains the manuscript style."
+    },
+    {
+      "id": "CF08",
+      "issue": "Passing central canary or repository quality checks versus paper compliance",
+      "resolution": "continuous_publication qualify-fixtures operates on specific inert Typst/Astro fixtures. tools.validate_repository checks Conductor structure. Neither is a generic current-manuscript citation/layout/clinical validity check."
+    },
+    {
+      "id": "CF09",
+      "issue": "Authentext bibliography prohibition versus a necessary reference repair",
+      "resolution": "Keep prose edits and sourced bibliographic repair as explicit, reviewable operations. The user-authorized standards audit can flag missing callouts; an Authentext pass cannot invent, silently complete or reformat references to conceal the gap."
+    },
+    {
+      "id": "CF10",
+      "issue": "FAIR badges, DOIs and all-repository hygiene versus manuscript readiness",
+      "resolution": "FAIR is explicitly disabled without opt-in. repo_hygiene_audit is a bounded public metadata/security observation tool, not a manuscript checker. No new identifier, archive, paid review or estate scan is a substitute for publication evidence."
+    }
+  ],
+  "executed_results": {
+    "fixed_source_checks": "executed-publication-input-checks.json",
+    "governance": "governance-validation.json",
+    "pandoc": "observations/pandoc-parse-receipt.json",
+    "claim_count": 20,
+    "artifact_bindings_matched": 56,
+    "artifact_bindings_total": 56,
+    "claim_csv_rows_matched": 20,
+    "claim_csv_rows_total": 20,
+    "reference_count": 18,
+    "uncited_numeric_reference_ids": [
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18
+    ],
+    "invalid_numeric_reference_ids": [],
+    "literal_patch_artifact_lines": [
+      119,
+      120
+    ],
+    "literal_interface_phrase_findings": 0,
+    "no_actual_inline_local_markdown_links_in_four_documents": true
+  },
+  "operational_failures_and_limits": [
+    {
+      "kind": "snapshot_transport_attempt",
+      "result": "A single oversized exec payload was rejected before process creation with Argument list too long; split per-file writes succeeded with exact Git blob verification. No repository source was affected."
+    },
+    {
+      "kind": "runtime_limit",
+      "result": "Read-only governance observer used Python 3.12.16, not the locked supported-version full matrix. No full-validation or application test gate was claimed."
+    },
+    {
+      "kind": "unavailable_tools",
+      "result": "Vale, SourceRight CLI, Authentext CLI, qpdf, Textstat, NLTK and fastjsonschema were unavailable in the observer environment. No dependency install or artificial pass was performed."
+    }
+  ],
+  "acceptance_boundaries": {
+    "repository_modified": false,
+    "dependencies_installed": false,
+    "messages_or_pushes_or_releases": false,
+    "new_human_reviewer_required": false,
+    "journal_compliance_certified": false,
+    "full_reporting_checklists_certified": false,
+    "scientific_acceptance_granted": false,
+    "submission_authorized_or_performed": false,
+    "clinical_deployment_qualified": false
+  },
+  "source_manifest": "source-manifest.json",
+  "source_snapshot_count": 83
+}

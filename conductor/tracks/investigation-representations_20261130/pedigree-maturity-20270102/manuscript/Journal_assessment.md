@@ -16,7 +16,7 @@ Springer Nature's AI guidance treats AI tools as tools rather than authors and a
 
 ## Concrete remaining submission gates
 
-The full CM01.9–12 acceptance record remains incomplete. Resolve or explicitly delimit the missing computational experiments, role/admission evidence, combined source qualification and public artifact receipt before representing the programme as complete. Complete author review of claims, references and final evidence; confirm the author list, affiliations, corresponding details, contributions, funding and competing interests; verify current journal format and data/code access; and obtain a separate decision on actual submission and any charge. No new ethics application, recruited participant or paid provider is introduced to satisfy a journal preference. No ethics exemption or approval number is invented.
+The full CM01.9–12 acceptance record remains incomplete. Resolve or explicitly delimit the missing computational experiments, role/admission evidence, combined source qualification and the later-candidate artifact receipt before representing the programme as complete. The historical 0.3.2 beta already has a preserved independent public-download receipt; that receipt does not qualify the later candidate. Complete author review of claims, references and final evidence; confirm the author list, affiliations, corresponding details, contributions, funding and competing interests; verify current journal format and data/code access; and obtain a separate decision on actual submission and any charge. No new ethics application, recruited participant or paid provider is introduced to satisfy a journal preference. No ethics exemption or approval number is invented.
 
 The package already contains one manuscript, one supplement, standards/software/dataset tables, a machine-readable claim map, frozen original evidence, exact source objects, failure records and receiving decisions. Author-review readiness is distinct from scientific acceptance, release readiness and submission readiness.
 
@@ -27,3 +27,10 @@ The package already contains one manuscript, one supplement, standards/software/
 - Springer Nature researcher guidance on AI: https://group.springernature.com/gp/group/guidance-for-researchers-on-use-of-ai-in-publishing/27826144
 
 Historical alternative-journal assessments remain in Git history; they are not reasserted as current policy in this revision.
+
+
+## Reporting and publication-quality follow-up
+
+The [reporting crosswalk](Reporting_checklists.md) now maps TRIPOD-LLM, CHART, MI-CLAIM-GEN and applicable computational/statistical reproducibility guidance to the exact revised manuscript and supplement. The 176 overlapping rows contain no unresolved editable partial row; unavailable historical evidence and author confirmations remain explicit. The [publication-quality record](publication-quality/README.md) supplies actual textstat, source-fidelity, Word/PDF, table, link, rights and dependency receipts. It does not certify the journal's current unpublished-to-this-review article rules.
+
+Browser inspection of the current journal instructions still exposed no complete article-type body; the legacy software page redirected. A later attempted full Springer Nature AI-policy URL returned HTTP 404. The draft retains explicit AI disclosure and human-author responsibility without asserting that a complete current policy text was obtained. Current template, category, limits, checklist forms and submission declarations require final version verification. No arbitrary readability or unverified 350-word threshold is used.

@@ -11,16 +11,35 @@
         {
           "path": "receiving-reconciliation.json",
           "bytes": 1366,
-          "sha256": "53c9ca9413bff6bfca04325fe4591cc05e0e9ac79ea5ea452f912c4cb6474f81"
+          "sha256": "53c9ca9413bff6bfca04325fe4591cc05e0e9ac79ea5ea452f912c4cb6474f81",
+          "supports": "Preservation of PR #383 and programme receipt only; does not support the attached numerical qualification counts."
+        },
+        {
+          "path": "release/notes.md",
+          "bytes": 3102,
+          "sha256": "6742c5b90c8b522b3c1b65c603bd96f43b52fec444129534ab5762ea01526cca",
+          "supports": "Frozen beta source, 477 Node tests, 183 browser cases, 116 contract checks and 24 SVGs; links actual qualification workflows."
+        },
+        {
+          "path": "../pedigree-followthrough-receiving-20270102.json",
+          "bytes": 15704,
+          "sha256": "d5cfae005db5068c07934b9a64825f43e1a476f44b48ca230b6bae2d2098ec76",
+          "supports": "Actual hosted result counts, software/head/tested-merge/receiving identities and current-head check inventory for beta #381."
+        },
+        {
+          "path": "../pedigree-followthrough-evidence-20270102/coverage.log",
+          "bytes": 38149,
+          "sha256": "f83bc108962cac799bbf653641aee900683777f08c7606d000f66c06520a2eb4",
+          "supports": "Retained Node coverage/test output; its own source applicability is given by the adjacent receiving/qualification records."
         }
       ],
-      "limits": "Historical counts are not pooled with later runs."
+      "limits": "Historical counts are not pooled with later runs. receiving-reconciliation.json supports preservation only; numerical counts are bound to release notes and the source-specific hosted receipt. The full hosted browser report is not recreated by this editorial audit."
     },
     {
       "id": "C02",
       "title": "Bounded normative profiles",
       "result": "12 rules: 8 NSGC-derived and 4 project; 17 authored test groups; 7 states",
-      "inputRevision": "5b1849dd56059c9b2ac2d155174824d413445c43",
+      "inputRevision": "dedicated E1 f8d92e36e86561f60a92813a9a1f56be09c1ee6f; later full-suite applicability production 5b1849dd56059c9b2ac2d155174824d413445c43 with oracle 9c212b546e4b615f462122a3b1907069e2c39d0d",
       "artifacts": [
         {
           "path": "receiving-evidence/standards-evidence/e1-protocol.json",
@@ -36,9 +55,27 @@
           "path": "receiving-evidence/e1-independent-review/review.json",
           "bytes": 3834,
           "sha256": "053fc34e449f52115d3bec7979fdb7a41eaab5ade11ac31cc5ec82eb12d3e470"
+        },
+        {
+          "path": "receiving-evidence/standards-evidence/e1.stdout.tap",
+          "bytes": 3622,
+          "sha256": "0e64f2195196aecbde29ae299a58dbff56e809647f90a6bd1fb1fd330c854fb5",
+          "supports": "Dedicated 17-test execution at f8d92e36; test names and passing outcomes."
+        },
+        {
+          "path": "experiments/e2/RESULTS.json",
+          "bytes": 10372,
+          "sha256": "55ce9d369ab7a8e9072456f2300bb029f52829f680ddae491c5ee9ee9fd79f40",
+          "supports": "Source and execution identity of the later complete suite."
+        },
+        {
+          "path": "experiments/e2/attempt-3/complete-suite.tap",
+          "bytes": 127085,
+          "sha256": "e4cb09111cf5cb11f13ac6aac160e36d24c70aff97cc768c6e691782b65f39c0",
+          "supports": "All 17 named conformance tests pass within the later complete suite; not additional independent observations."
         }
       ],
-      "limits": "Not exhaustive NSGC coverage; legal/guardian semantics unsupported; geometry not assessed by source API."
+      "limits": "Not exhaustive NSGC coverage; legal/guardian semantics unsupported; rendered geometry not assessed by source API. Original and later conformance implementations differ; dedicated execution and later applicability are separately bound. Existing developer-authored tests were reconfirmed after unblinded red/green development."
     },
     {
       "id": "C03",

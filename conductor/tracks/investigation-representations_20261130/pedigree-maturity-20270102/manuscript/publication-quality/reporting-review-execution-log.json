@@ -1,0 +1,64 @@
+{
+  "scope": "Reviewer artifact work only; no scientific experiment execution",
+  "reviewed_commit": "a5a25bfcbaf8baeefa067979de33f6b45d623039",
+  "events": [
+    {
+      "operation": "Initial baseline builder",
+      "result": "failed",
+      "receipt": "validation-attempt-1.json",
+      "error": "AssertionError: ('TRIPOD-LLM', 49, 50)",
+      "disposition": "Preserved and reconciled to the 49 observed official row IDs while retaining the published count 50."
+    },
+    {
+      "operation": "First patch attempt to update baseline-builder comment",
+      "result": "failed_no_file_change",
+      "error": "apply_patch could not find the exact expected comment string.",
+      "disposition": "Read the actual comment and applied a corrected patch."
+    },
+    {
+      "operation": "First revised-main builder",
+      "command": "PYTHONDONTWRITEBYTECODE=1 python3 /home/agent/cm01-d/publication-review-20270102/reviews/reporting/build_review.py",
+      "exit_code": 0,
+      "receipt": "history/first-revision-baseline/validation.json",
+      "items": 176
+    },
+    {
+      "operation": "Final-main comparison with first revision",
+      "result": "differences_detected",
+      "exit_code": 1,
+      "disposition": "Expected diff exit code; both input snapshots retained. This is not a failed scientific run."
+    },
+    {
+      "operation": "Final item-location/disposition builder",
+      "command": "PYTHONDONTWRITEBYTECODE=1 python3 /home/agent/cm01-d/publication-review-20270102/reviews/reporting/build_final_review.py",
+      "exit_code": 0,
+      "receipt": "validation.json",
+      "items": 176
+    },
+    {
+      "operation": "Final delta and frozen-key verifier",
+      "command": "PYTHONDONTWRITEBYTECODE=1 python3 /home/agent/cm01-d/publication-review-20270102/reviews/reporting/verify_final_delta.py",
+      "exit_code": 0,
+      "receipt": "final-delta-verification.json",
+      "model_reader_runs": 0
+    },
+    {
+      "operation": "First final-delta patch attempt",
+      "result": "failed_no_file_change",
+      "error": "apply_patch expected an incorrect existing A17 state string.",
+      "disposition": "Applied smaller verified patches and updated action lines by their unique identifiers."
+    },
+    {
+      "operation": "Final bounded-delta matrix builder",
+      "command": "PYTHONDONTWRITEBYTECODE=1 python3 /home/agent/cm01-d/publication-review-20270102/reviews/reporting/build_final_review.py",
+      "exit_code": 0,
+      "receipt": "validation.json",
+      "items": 176,
+      "editable_partial_rows_remaining": 0
+    }
+  ],
+  "no_production_edits": true,
+  "no_commits_pushes_or_external_messages": true,
+  "no_new_models_providers_or_recruited_humans": true,
+  "readability": "Parent reported actual textstat runs; this reviewer did not execute or independently verify their final output hashes."
+}

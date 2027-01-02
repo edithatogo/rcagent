@@ -1,0 +1,173 @@
+{
+  "schema_version": 1,
+  "operation": "deterministic descriptive aggregation of retained outputs; no software or model execution",
+  "sources": [
+    {
+      "path": "experiments/evidence/e3-case-table.csv",
+      "bytes": 3172,
+      "sha256": "bf4141c321191a8e692fe09afef6c003b99b5d21aeb603bd12f803abddf54df7"
+    },
+    {
+      "path": "experiments/evidence/scalability-v1/table.csv",
+      "bytes": 937,
+      "sha256": "9744d4d2a59fa6f33b86f92719aae0c1ec16ea79510e457ba9d921d545ee3727"
+    }
+  ],
+  "E3_common_template_resources": [
+    {
+      "tool": "rcagent",
+      "family_templates": 6,
+      "attempts_per_template": 3,
+      "median_of_template_medians_seconds": 0.26806486649911676,
+      "range_of_template_medians_seconds": [
+        0.19297561599887558,
+        0.5083820289983123
+      ],
+      "maximum_individual_process_rss_KiB": 55236
+    },
+    {
+      "tool": "pypedigree",
+      "family_templates": 6,
+      "attempts_per_template": 3,
+      "median_of_template_medians_seconds": 0.28125072200055,
+      "range_of_template_medians_seconds": [
+        0.22150968400092097,
+        0.48680559399872436
+      ],
+      "maximum_individual_process_rss_KiB": 18164
+    },
+    {
+      "tool": "ped_draw",
+      "family_templates": 6,
+      "attempts_per_template": 3,
+      "median_of_template_medians_seconds": 0.16329021599631233,
+      "range_of_template_medians_seconds": [
+        0.09415735899892752,
+        0.490980466001929
+      ],
+      "maximum_individual_process_rss_KiB": 9984
+    }
+  ],
+  "S2_resource_table": [
+    {
+      "topology": "wide",
+      "people": "10",
+      "samples": "3",
+      "medianPipelineMs": "130.66460999999998",
+      "minimumPipelineMs": "51.829792999999995",
+      "maximumPipelineMs": "645.5291030000001",
+      "maximumProcessRssKiB": "56392",
+      "svgBytes": "63079",
+      "svgWidth": "3308",
+      "svgHeight": "3524"
+    },
+    {
+      "topology": "wide",
+      "people": "25",
+      "samples": "3",
+      "medianPipelineMs": "288.175847",
+      "minimumPipelineMs": "149.811596",
+      "maximumPipelineMs": "410.44631300000015",
+      "maximumProcessRssKiB": "58304",
+      "svgBytes": "158124",
+      "svgWidth": "9608",
+      "svgHeight": "7169"
+    },
+    {
+      "topology": "wide",
+      "people": "50",
+      "samples": "3",
+      "medianPipelineMs": "167.52586299999996",
+      "minimumPipelineMs": "103.41058700000002",
+      "maximumPipelineMs": "195.881139",
+      "maximumProcessRssKiB": "61828",
+      "svgBytes": "316877",
+      "svgWidth": "20108",
+      "svgHeight": "13244"
+    },
+    {
+      "topology": "wide",
+      "people": "100",
+      "samples": "3",
+      "medianPipelineMs": "219.942494",
+      "minimumPipelineMs": "164.393153",
+      "maximumPipelineMs": "240.909451",
+      "maximumProcessRssKiB": "74780",
+      "svgBytes": "635156",
+      "svgWidth": "41108",
+      "svgHeight": "25394"
+    },
+    {
+      "topology": "wide",
+      "people": "200",
+      "samples": "3",
+      "medianPipelineMs": "1091.573746",
+      "minimumPipelineMs": "641.859398",
+      "maximumPipelineMs": "1251.848048",
+      "maximumProcessRssKiB": "95632",
+      "svgBytes": "1276276",
+      "svgWidth": "83108",
+      "svgHeight": "49694"
+    },
+    {
+      "topology": "deep",
+      "people": "10",
+      "samples": "3",
+      "medianPipelineMs": "67.40214499999999",
+      "minimumPipelineMs": "37.766805000000005",
+      "maximumPipelineMs": "92.27083299999998",
+      "maximumProcessRssKiB": "55240",
+      "svgBytes": "50198",
+      "svgWidth": "680",
+      "svgHeight": "6283"
+    },
+    {
+      "topology": "deep",
+      "people": "25",
+      "samples": "3",
+      "medianPipelineMs": "86.93445300000008",
+      "minimumPipelineMs": "66.96163000000001",
+      "maximumPipelineMs": "131.00784800000002",
+      "maximumProcessRssKiB": "58056",
+      "svgBytes": "118244",
+      "svgWidth": "680",
+      "svgHeight": "14518"
+    },
+    {
+      "topology": "deep",
+      "people": "50",
+      "samples": "3",
+      "medianPipelineMs": "237.10621400000002",
+      "minimumPipelineMs": "114.76642600000002",
+      "maximumPipelineMs": "289.1483460000002",
+      "maximumProcessRssKiB": "59204",
+      "svgBytes": "231948",
+      "svgWidth": "680",
+      "svgHeight": "28243"
+    },
+    {
+      "topology": "deep",
+      "people": "100",
+      "samples": "3",
+      "medianPipelineMs": "344.78425000000004",
+      "minimumPipelineMs": "177.16360600000002",
+      "maximumPipelineMs": "1089.459072",
+      "maximumProcessRssKiB": "71220",
+      "svgBytes": "459480",
+      "svgWidth": "680",
+      "svgHeight": "55693"
+    },
+    {
+      "topology": "deep",
+      "people": "200",
+      "samples": "3",
+      "medianPipelineMs": "406.69297399999994",
+      "minimumPipelineMs": "283.647617",
+      "maximumPipelineMs": "1009.314134",
+      "maximumProcessRssKiB": "78660",
+      "svgBytes": "919143",
+      "svgWidth": "680",
+      "svgHeight": "110593"
+    }
+  ]
+}

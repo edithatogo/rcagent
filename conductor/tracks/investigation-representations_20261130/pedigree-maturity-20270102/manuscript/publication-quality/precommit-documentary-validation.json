@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "observed_at_utc": "2027-01-02T12:01:24.470119+00:00",
+  "baseline_commit": "a5a25bfcbaf8baeefa067979de33f6b45d623039",
+  "scope": "Documentary change scope and repository/Conductor structure; Python 3.12.16 observer, not supported matrix or full hosted CI.",
+  "commands": [
+    {
+      "command": [
+        "git",
+        "diff",
+        "--check"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "python",
+        "-B",
+        "-m",
+        "tools.validate_repository",
+        "--root",
+        "/home/agent/cm01-d/rcagent"
+      ],
+      "exit_code": 0,
+      "stdout": "Repository governance validation passed.\n",
+      "stderr": ""
+    }
+  ],
+  "result": "passed"
+}

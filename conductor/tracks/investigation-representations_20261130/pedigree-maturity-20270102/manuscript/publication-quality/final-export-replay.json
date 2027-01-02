@@ -1,0 +1,184 @@
+{
+  "schema_version": 1,
+  "status": "passed",
+  "scope": "export and editorial replay; no E1\u2013E5 experiment rerun",
+  "python": "3.12.16 (main, Dec  8 2026, 22:30:23) [Clang 23.1.3 ]",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "pdf_textstat_script_sha256": "bda5b2098ba5889a1fdb65661df00e5ef48b14a99b2308b66c68aea637ee1a2c",
+  "renderer_versions": {
+    "reportlab": "4.4.10",
+    "python-docx": "1.2.0",
+    "PyMuPDF": "1.26.6",
+    "pypdf": "6.21.4",
+    "Pillow": "13.0.0"
+  },
+  "pandoc": "pandoc 3.1.11.1",
+  "exports": [
+    {
+      "file": "/workspace/scratch/81e2bf711cca/cm01-publication-20270102/CM01_Manuscript_2027-01-02.pdf",
+      "first_sha256": "faea6897418fcc1705a3ecc445021a2f51c23014e39cc64a2ea2fd6250ccec10",
+      "repeat_sha256": "faea6897418fcc1705a3ecc445021a2f51c23014e39cc64a2ea2fd6250ccec10",
+      "byte_equal": true
+    },
+    {
+      "file": "/workspace/scratch/81e2bf711cca/cm01-publication-20270102/CM01_Supplement_2027-01-02.pdf",
+      "first_sha256": "c4dbfa04017aedc523d8b97735b6e4ffeea58351490ac3b0f241e3278325f3e7",
+      "repeat_sha256": "c4dbfa04017aedc523d8b97735b6e4ffeea58351490ac3b0f241e3278325f3e7",
+      "byte_equal": true
+    },
+    {
+      "file": "/home/agent/cm01-d/deliverables/CM01_Manuscript_2027-01-02.docx",
+      "first_sha256": "2550173c9b86969e121f359b5be7eac636e037d7cf72350bba98e35ebcb6f4a7",
+      "repeat_sha256": "2550173c9b86969e121f359b5be7eac636e037d7cf72350bba98e35ebcb6f4a7",
+      "byte_equal": true
+    },
+    {
+      "file": "/home/agent/cm01-d/deliverables/CM01_Supplement_2027-01-02.docx",
+      "first_sha256": "b39e7bce4bb1cbebf76482792f3110b74fa991f22f21d0bd1dbab41ceeba46f9",
+      "repeat_sha256": "b39e7bce4bb1cbebf76482792f3110b74fa991f22f21d0bd1dbab41ceeba46f9",
+      "byte_equal": true
+    }
+  ],
+  "pdf_textstat": [
+    {
+      "pdf": "CM01_Manuscript_2027-01-02.pdf",
+      "pdf_sha256": "faea6897418fcc1705a3ecc445021a2f51c23014e39cc64a2ea2fd6250ccec10",
+      "output": "CM01_Manuscript_2027-01-02-pdf-textstat.json",
+      "sha256": "cd9bdc903876de4f0e14242515776b6074c712d51b4f39441bcc84b543f9ef9c",
+      "repeat_byte_equal": true
+    },
+    {
+      "pdf": "CM01_Supplement_2027-01-02.pdf",
+      "pdf_sha256": "c4dbfa04017aedc523d8b97735b6e4ffeea58351490ac3b0f241e3278325f3e7",
+      "output": "CM01_Supplement_2027-01-02-pdf-textstat.json",
+      "sha256": "27c03965ba2aa185a47012181a37096a0b0c566c3a5bac2f6fe680e65535012a",
+      "repeat_byte_equal": true
+    }
+  ],
+  "commands": [
+    {
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "/home/agent/cm01-d/publication-review-20270102/make_publication_documents.py",
+        "--output-dir",
+        "/home/agent/cm01-d/deliverables"
+      ],
+      "exit_code": 0,
+      "stdout": "[\n  {\n    \"source\": \"Manuscript-revised.md\",\n    \"source_sha256\": \"f52b063787704a0f6340c22c2e4a89a1a72eb457aea009798023e9e2c9326a3f\",\n    \"file\": \"CM01_Manuscript_2027-01-02.docx\",\n    \"bytes\": 44327,\n    \"sha256\": \"2550173c9b86969e121f359b5be7eac636e037d7cf72350bba98e35ebcb6f4a7\",\n    \"paragraphs\": 136,\n    \"tables\": 5,\n    \"readback_characters\": 42132,\n    \"critical_result_strings_present\": true,\n    \"docx_openxml_readback\": \"passed\",\n    \"visual_pagination_review\": \"not_performed\",\n    \"journal_submission_format\": \"not_certified\"\n  },\n  {\n    \"source\": \"Supplementary_materials-revised.md\",\n    \"source_sha256\": \"27c6eb6a42d2c3766eacc15d37dde49668e6f39abcb685108bb0c5e10fe70690\",\n    \"file\": \"CM01_Supplement_2027-01-02.docx\",\n    \"bytes\": 48741,\n    \"sha256\": \"b39e7bce4bb1cbebf76482792f3110b74fa991f22f21d0bd1dbab41ceeba46f9\",\n    \"paragraphs\": 108,\n    \"tables\": 9,\n    \"readback_characters\": 45409,\n    \"critical_result_strings_present\": true,\n    \"docx_openxml_readback\": \"passed\",\n    \"visual_pagination_review\": \"not_performed\",\n    \"journal_submission_format\": \"not_certified\"\n  }\n]\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "/home/agent/cm01-d/publication-review-20270102/render_review_pdf.py",
+        "--source",
+        "/home/agent/cm01-d/publication-review-20270102/Manuscript-revised.md",
+        "--output",
+        "/workspace/scratch/81e2bf711cca/cm01-publication-20270102/CM01_Manuscript_2027-01-02.pdf",
+        "--receipt",
+        "/home/agent/cm01-d/publication-review-20270102/render-main-reportlab.json"
+      ],
+      "exit_code": 0,
+      "stdout": "{\"source\": \"/home/agent/cm01-d/publication-review-20270102/Manuscript-revised.md\", \"source_sha256\": \"f52b063787704a0f6340c22c2e4a89a1a72eb457aea009798023e9e2c9326a3f\", \"output\": \"/workspace/scratch/81e2bf711cca/cm01-publication-20270102/CM01_Manuscript_2027-01-02.pdf\", \"bytes\": 156929, \"sha256\": \"faea6897418fcc1705a3ecc445021a2f51c23014e39cc64a2ea2fd6250ccec10\", \"tables\": 5, \"outline_entries\": 36, \"renderer\": \"reportlab\", \"renderer_version\": \"4.4.10\", \"status\": \"rendered\", \"layout_review\": \"pending\", \"pdf_ua_or_pdf_a_certification\": false}\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "/home/agent/cm01-d/publication-review-20270102/render_review_pdf.py",
+        "--source",
+        "/home/agent/cm01-d/publication-review-20270102/Supplementary_materials-revised.md",
+        "--output",
+        "/workspace/scratch/81e2bf711cca/cm01-publication-20270102/CM01_Supplement_2027-01-02.pdf",
+        "--receipt",
+        "/home/agent/cm01-d/publication-review-20270102/render-supp-reportlab.json"
+      ],
+      "exit_code": 0,
+      "stdout": "{\"source\": \"/home/agent/cm01-d/publication-review-20270102/Supplementary_materials-revised.md\", \"source_sha256\": \"27c6eb6a42d2c3766eacc15d37dde49668e6f39abcb685108bb0c5e10fe70690\", \"output\": \"/workspace/scratch/81e2bf711cca/cm01-publication-20270102/CM01_Supplement_2027-01-02.pdf\", \"bytes\": 157021, \"sha256\": \"c4dbfa04017aedc523d8b97735b6e4ffeea58351490ac3b0f241e3278325f3e7\", \"tables\": 9, \"outline_entries\": 28, \"renderer\": \"reportlab\", \"renderer_version\": \"4.4.10\", \"status\": \"rendered\", \"layout_review\": \"pending\", \"pdf_ua_or_pdf_a_certification\": false}\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "/home/agent/cm01-d/publication-review-20270102/readability_audit.py",
+        "--input",
+        "/home/agent/cm01-d/publication-review-20270102/Manuscript-revised.md",
+        "--output",
+        "/home/agent/cm01-d/publication-review-20270102/readability-final",
+        "--dependencies",
+        "/home/agent/cm01-d/publication-review-20270102/analysis-deps",
+        "--nltk-data",
+        "/home/agent/cm01-d/publication-review-20270102/nltk-data",
+        "--label",
+        "editorial-final"
+      ],
+      "exit_code": 0,
+      "stdout": "{\n  \"Abstract\": {\n    \"words\": 298,\n    \"sentences\": 23,\n    \"syllables\": 588,\n    \"flesch_reading_ease\": 26.75527137437993,\n    \"flesch_kincaid_grade\": 12.74626495477094,\n    \"gunning_fog\": 15.920863729209223,\n    \"coleman_liau_index\": 17.474496644295304,\n    \"automated_readability_index\": 14.825576305806827,\n    \"mean_words_per_sentence\": 12.956521739130435,\n    \"smog_index\": null,\n    \"smog_status\": \"not_reported_fewer_than_30_sentences\",\n    \"prose_sha256\": \"39930c63cca1d9a8c46970d4c55746cbc094d1cc5ef38d50436b64c53310d3e1\",\n    \"prose_file\": \"abstract.txt\"\n  },\n  \"Body\": {\n    \"words\": 3860,\n    \"sentences\": 302,\n    \"syllables\": 7733,\n    \"flesch_reading_ease\": 24.37689891226023,\n    \"flesch_kincaid_grade\": 13.034509144563021,\n    \"gunning_fog\": 16.293929931716022,\n    \"coleman_liau_index\": 17.829119170984466,\n    \"automated_readability_index\": 14.962966473723618,\n    \"mean_words_per_sentence\": 12.781456953642385,\n    \"smog_index\": 14.174677705774588,\n    \"smog_status\": \"reported\",\n    \"prose_sha256\": \"964d6202e7d9e82eff1edb0ff7016afac970f8890f81b18e0bc5133537bb867f\",\n    \"prose_file\": \"body.txt\"\n  },\n  \"Abstract and body\": {\n    \"words\": 4158,\n    \"sentences\": 325,\n    \"syllables\": 8321,\n    \"flesch_reading_ease\": 24.547514552114592,\n    \"flesch_kincaid_grade\": 13.013789514189511,\n    \"gunning_fog\": 16.26712961112961,\n    \"coleman_liau_index\": 17.803703703703707,\n    \"automated_readability_index\": 14.95309517663545,\n    \"mean_words_per_sentence\": 12.793846153846154,\n    \"smog_index\": 14.165658146590669,\n    \"smog_status\": \"reported\",\n    \"prose_sha256\": \"13a57b67bea84a239d136ae830f28f7aa7f69941768c49328223f6080bc266e2\",\n    \"prose_file\": \"abstract-and-body.txt\"\n  }\n}\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "/home/agent/cm01-d/publication-review-20270102/reviews/repository/sources/repository-standards-adapter-pin/publishing/arxiv/scripts/audit_readability.py",
+        "/workspace/scratch/81e2bf711cca/cm01-publication-20270102/CM01_Manuscript_2027-01-02.pdf",
+        "/home/agent/cm01-d/publication-review-20270102/CM01_Manuscript_2027-01-02-pdf-textstat.json"
+      ],
+      "exit_code": 0,
+      "stdout": "readability evidence: pass (5645 words, 417 sentences)\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "/home/agent/cm01-d/publication-review-20270102/reviews/repository/sources/repository-standards-adapter-pin/publishing/arxiv/scripts/audit_readability.py",
+        "/workspace/scratch/81e2bf711cca/cm01-publication-20270102/CM01_Manuscript_2027-01-02.pdf",
+        "/home/agent/cm01-d/publication-review-20270102/CM01_Manuscript_2027-01-02-pdf-textstat-repeat.json"
+      ],
+      "exit_code": 0,
+      "stdout": "readability evidence: pass (5645 words, 417 sentences)\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "/home/agent/cm01-d/publication-review-20270102/reviews/repository/sources/repository-standards-adapter-pin/publishing/arxiv/scripts/audit_readability.py",
+        "/workspace/scratch/81e2bf711cca/cm01-publication-20270102/CM01_Supplement_2027-01-02.pdf",
+        "/home/agent/cm01-d/publication-review-20270102/CM01_Supplement_2027-01-02-pdf-textstat.json"
+      ],
+      "exit_code": 0,
+      "stdout": "readability evidence: pass (5811 words, 395 sentences)\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "/home/agent/cm01-d/publication-review-20270102/reviews/repository/sources/repository-standards-adapter-pin/publishing/arxiv/scripts/audit_readability.py",
+        "/workspace/scratch/81e2bf711cca/cm01-publication-20270102/CM01_Supplement_2027-01-02.pdf",
+        "/home/agent/cm01-d/publication-review-20270102/CM01_Supplement_2027-01-02-pdf-textstat-repeat.json"
+      ],
+      "exit_code": 0,
+      "stdout": "readability evidence: pass (5811 words, 395 sentences)\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "/home/agent/cm01-d/publication-review-20270102/validate_publication.py",
+        "--source-dir",
+        "/home/agent/cm01-d/publication-review-20270102",
+        "--programme",
+        "/home/agent/cm01-d/rcagent/conductor/tracks/investigation-representations_20261130/pedigree-maturity-20270102",
+        "--docx-dir",
+        "/home/agent/cm01-d/deliverables",
+        "--pdf-dir",
+        "/workspace/scratch/81e2bf711cca/cm01-publication-20270102",
+        "--output",
+        "/home/agent/cm01-d/publication-review-20270102/publication-validation.json"
+      ],
+      "exit_code": 0,
+      "stdout": "{\n  \"status\": \"passed\",\n  \"citations\": {\n    \"references\": 18,\n    \"cited\": 18,\n    \"uncited\": [],\n    \"unresolved\": []\n  },\n  \"claims\": 20,\n  \"bindings\": 62,\n  \"documents\": [\n    {\n      \"source\": \"Manuscript-revised.md\",\n      \"tables\": 5,\n      \"table_cells_equal_in_docx\": 100,\n      \"table_cells_present_in_pdf\": 100,\n      \"pdf_pages\": 14,\n      \"all_fonts_embedded\": true\n    },\n    {\n      \"source\": \"Supplementary_materials-revised.md\",\n      \"tables\": 9,\n      \"table_cells_equal_in_docx\": 255,\n      \"table_cells_present_in_pdf\": 255,\n      \"pdf_pages\": 15,\n      \"all_fonts_embedded\": true\n    }\n  ]\n}\n",
+      "stderr": ""
+    }
+  ],
+  "deterministic_metadata_note": "Document metadata/ZIP dates use the fixed scientific-evidence cutoff for reproducibility; execution timestamps are separate."
+}

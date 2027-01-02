@@ -1,0 +1,20 @@
+Traceback (most recent call last):
+  File "/home/agent/cm01-d/publication-review-20270102/render_review_pdf.py", line 121, in <module>
+    result=build(args.source,args.output);args.receipt.write_text(json.dumps(result,indent=2)+'\n');print(json.dumps(result))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/agent/cm01-d/publication-review-20270102/render_review_pdf.py", line 116, in build
+    doc.build(story,onFirstPage=page,onLaterPages=page,canvasmaker=lambda *a,**kw:Canvas(*a,invariant=1,**kw))
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/reportlab/platypus/doctemplate.py", line 1322, in build
+    BaseDocTemplate.build(self,flowables, canvasmaker=canvasmaker)
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/reportlab/platypus/doctemplate.py", line 1062, in build
+    self._startBuild(filename,canvasmaker)
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/reportlab/platypus/doctemplate.py", line 1032, in _startBuild
+    self.canv = self._makeCanvas(filename=filename,canvasmaker=canvasmaker)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/reportlab/platypus/doctemplate.py", line 992, in _makeCanvas
+    canv = canvasmaker(filename or self.filename,
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/agent/cm01-d/publication-review-20270102/render_review_pdf.py", line 116, in <lambda>
+    doc.build(story,onFirstPage=page,onLaterPages=page,canvasmaker=lambda *a,**kw:Canvas(*a,invariant=1,**kw))
+                                                                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: reportlab.pdfgen.canvas.Canvas() got multiple values for keyword argument 'invariant'

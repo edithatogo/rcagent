@@ -1,0 +1,508 @@
+{
+  "observed_at_utc": "2027-01-02 11:54:40 UTC",
+  "observations": [
+    {
+      "key": "branch",
+      "head": "a5a25bfcbaf8baeefa067979de33f6b45d623039"
+    },
+    {
+      "key": "master",
+      "head": "54066dd2942e08ff745bd9d90284e3afc65aee76"
+    },
+    {
+      "key": "PR395",
+      "head": "a5a25bfcbaf8baeefa067979de33f6b45d623039",
+      "base": "7495672192d0c0c5fea158e988b7a18858b330bf",
+      "state": "open",
+      "draft": true,
+      "merged": false,
+      "merge_commit_sha": "ad48d7295ca82a0a7a1be816810958e096e81113",
+      "mergeable_state": "unstable",
+      "updated_at": "2027-01-02T11:39:55Z"
+    },
+    {
+      "key": "PR397",
+      "head": "402e3d7054ecd931696292e077a7353642861e21",
+      "base": "a5a25bfcbaf8baeefa067979de33f6b45d623039",
+      "state": "open",
+      "draft": true,
+      "merged": false,
+      "merge_commit_sha": "0c0ca0e1612a40a023242d91d85e073211f5abbd",
+      "mergeable_state": "clean",
+      "updated_at": "2027-01-02T11:39:28Z"
+    },
+    {
+      "key": "PR386",
+      "head": "4e0cdf234dd07ef649bba0189ef6ed601071409e",
+      "base": "207062da57d4df0cab83016afb815945d62142d7",
+      "state": "closed",
+      "draft": false,
+      "merged": true,
+      "merge_commit_sha": "5f4bc0cffb901cb0b666224dc27ca46ec7719128",
+      "mergeable_state": "unknown",
+      "updated_at": "2027-01-02T08:19:41Z"
+    },
+    {
+      "key": "PR383",
+      "head": "af9f5a596a7eb2241ae95be00aba543762f11d0e",
+      "base": "5acd825ce8f3bd702ac6377c339f01e5023e13fd",
+      "state": "closed",
+      "draft": false,
+      "merged": true,
+      "merge_commit_sha": "fba5fb4e60b7c90e3e8930f888af702acb4606a8",
+      "mergeable_state": "unknown",
+      "updated_at": "2027-01-02T05:49:08Z"
+    }
+  ],
+  "dependent_pull_requests": [
+    {
+      "number": 388,
+      "head": "7495672192d0c0c5fea158e988b7a18858b330bf",
+      "base": "4b12b0b4db4240ddc09e11f78b5c1053dd6b24a3",
+      "state": "open",
+      "draft": false,
+      "merged": false,
+      "mergeable_state": "dirty"
+    },
+    {
+      "number": 391,
+      "head": "0222376fac1cb635f79a106e873492996002213a",
+      "base": "5f4bc0cffb901cb0b666224dc27ca46ec7719128",
+      "state": "closed",
+      "draft": false,
+      "merged": false,
+      "mergeable_state": "unknown"
+    },
+    {
+      "number": 392,
+      "head": "638fa439b3e2af54dd68bda87558e9ecea2af436",
+      "base": "5f4bc0cffb901cb0b666224dc27ca46ec7719128",
+      "state": "open",
+      "draft": false,
+      "merged": false,
+      "mergeable_state": "behind"
+    }
+  ],
+  "check_runs": [
+    {
+      "key": "A",
+      "sha": "7495672192d0c0c5fea158e988b7a18858b330bf",
+      "total": 25,
+      "runs": [
+        {
+          "name": "Publish verified Python matrix coverage",
+          "id": 165003329192,
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2027-01-02T10:04:07Z",
+          "completed_at": "2027-01-02T10:04:20Z",
+          "url": "https://github.com/edithatogo/rcagent/actions/runs/53274603803/job/165003329192"
+        },
+        {
+          "name": "validate (ubuntu-latest)",
+          "id": 165003329111,
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2027-01-02T10:04:24Z",
+          "completed_at": "2027-01-02T10:04:27Z",
+          "url": "https://github.com/edithatogo/rcagent/actions/runs/53274603803/job/165003329111"
+        },
+        {
+          "name": "Complete matrix branch coverage",
+          "id": 165000167662,
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2027-01-02T09:52:00Z",
+          "completed_at": "2027-01-02T09:52:35Z",
+          "url": "https://github.com/edithatogo/rcagent/actions/runs/53274603803/job/165000167662"
+        },
+        {
+          "name": "Hosted pedigree Mermaid 13 browser qualification",
+          "id": 164993514013,
+          "status": "completed",
+          "conclusion": "failure",
+          "started_at": "2027-01-02T09:40:58Z",
+          "completed_at": "2027-01-02T09:43:04Z",
+          "url": "https://github.com/edithatogo/rcagent/actions/runs/53274603790/job/164993514013"
+        },
+        {
+          "name": "Hosted Mermaid browser qualification",
+          "id": 164993440570,
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2027-01-02T09:39:32Z",
+          "completed_at": "2027-01-02T09:46:58Z",
+          "url": "https://github.com/edithatogo/rcagent/actions/runs/53274603790/job/164993440570"
+        },
+        {
+          "name": "CodeQL",
+          "id": 164992601287,
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2027-01-02T09:19:57Z",
+          "completed_at": "2027-01-02T09:19:59Z",
+          "url": "https://github.com/edithatogo/rcagent/runs/164992601287"
+        },
+        {
+          "name": "Synthetic CPU and memory profile",
+          "id": 164986266437,
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2027-01-02T09:30:20Z",
+          "completed_at": "2027-01-02T09:30:36Z",
+          "url": "https://github.com/edithatogo/rcagent/actions/runs/53274603803/job/164986266437"
+        },
+        {
+          "name": "validate (macos-latest)",
+          "id": 164986266362,
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2027-01-02T09:21:13Z",
+          "completed_at": "2027-01-02T09:28:51Z",
+          "url": "https://github.com/edithatogo/rcagent/actions/runs/53274603803/job/164986266362"
+        },
+        {
+          "name": "Prose lint (Vale)",
+          "id": 164986266318,
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2027-01-02T09:29:41Z",
+          "completed_at": "2027-01-02T09:29:48Z",
+          "url": "https://github.com/edithatogo/rcagent/actions/runs/53274603803/job/164986266318"
+        },
+        {
+          "name": "Python validation (3.15.2)",
+          "id": 164986266285,
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2027-01-02T09:29:56Z",
+          "completed_at": "2027-01-02T09:34:40Z",
+          "url": "https://github.com/edithatogo/rcagent/actions/runs/53274603803/job/164986266285"
+        },
+        {
+          "name": "Python validation (3.14)",
+          "id": 164986266281,
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2027-01-02T09:27:13Z",
+          "completed_at": "2027-01-02T09:31:59Z",
+          "url": "https://github.com/edithatogo/rcagent/actions/runs/53274603803/job/164986266281"
+        },
+        {
+          "name": "Release boundary mutation gate",
+          "id": 164986266226,
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2027-01-02T09:28:29Z",
+          "completed_at": "2027-01-02T09:28:51Z",
+          "url": "https://github.com/edithatogo/rcagent/actions/runs/53274603803/job/164986266226"
+        },
+        {
+          "name": "validate (windows-latest)",
+          "id": 164986265985,
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2027-01-02T09:26:59Z",
+          "completed_at": "2027-01-02T09:42:52Z",
+          "url": "https://github.com/edithatogo/rcagent/actions/runs/53274603803/job/164986265985"
+        },
+        {
+          "name": "Clinical pedigree native v13 contracts and rendering",
+          "id": 164982989121,
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2027-01-02T09:21:54Z",
+          "completed_at": "2027-01-02T09:22:33Z",
+          "url": "https://github.com/edithatogo/rcagent/actions/runs/53274603790/job/164982989121"
+        },
+        {
+          "name": "Mermaid parsers and renderers",
+          "id": 164982988855,
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2027-01-02T09:21:26Z",
+          "completed_at": "2027-01-02T09:22:21Z",
+          "url": "https://github.com/edithatogo/rcagent/actions/runs/53274603790/job/164982988855"
+        },
+        {
+          "name": "execute",
+          "id": 164982985996,
+          "status": "completed",
+          "conclusion": "skipped",
+          "started_at": "2027-01-02T08:51:10Z",
+          "completed_at": "2027-01-02T08:51:10Z",
+          "url": "https://github.com/edithatogo/rcagent/actions/runs/53274603907/job/164982985996"
+        },
+        {
+          "name": "study",
+          "id": 164982985826,
+          "status": "completed",
+          "conclusion": "skipped",
+          "started_at": "2027-01-02T08:51:10Z",
+          "completed_at": "2027-01-02T08:51:10Z",
+          "url": "https://github.com/edithatogo/rcagent/actions/runs/53274603909/job/164982985826"
+        },
+        {
+          "name": "opengrep-sast / OpenGrep SAST (Python)",
+          "id": 164982985531,
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2027-01-02T09:19:41Z",
+          "completed_at": "2027-01-02T09:20:14Z",
+          "url": "https://github.com/edithatogo/rcagent/actions/runs/53274604188/job/164982985531"
+        },
+        {
+          "name": "Qodana all tracked source (advisory findings)",
+          "id": 164982985115,
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2027-01-02T09:19:43Z",
+          "completed_at": "2027-01-02T09:20:55Z",
+          "url": "https://github.com/edithatogo/rcagent/actions/runs/53274604188/job/164982985115"
+        },
+        {
+          "name": "Analyze (python)",
+          "id": 164982984540,
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2027-01-02T09:20:16Z",
+          "completed_at": "2027-01-02T09:21:24Z",
+          "url": "https://github.com/edithatogo/rcagent/actions/runs/53274602505/job/164982984540"
+        },
+        {
+          "name": "privacy-and-secrets",
+          "id": 164982984502,
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2027-01-02T09:20:49Z",
+          "completed_at": "2027-01-02T09:21:12Z",
+          "url": "https://github.com/edithatogo/rcagent/actions/runs/53274603913/job/164982984502"
+        },
+        {
+          "name": "Analyze (rust)",
+          "id": 164982984399,
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2027-01-02T09:20:14Z",
+          "completed_at": "2027-01-02T09:21:48Z",
+          "url": "https://github.com/edithatogo/rcagent/actions/runs/53274602505/job/164982984399"
+        },
+        {
+          "name": "Analyze (javascript-typescript)",
+          "id": 164982984385,
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2027-01-02T09:20:21Z",
+          "completed_at": "2027-01-02T09:21:20Z",
+          "url": "https://github.com/edithatogo/rcagent/actions/runs/53274602505/job/164982984385"
+        },
+        {
+          "name": "Analyze (actions)",
+          "id": 164982984220,
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2027-01-02T09:19:35Z",
+          "completed_at": "2027-01-02T09:20:06Z",
+          "url": "https://github.com/edithatogo/rcagent/actions/runs/53274602505/job/164982984220"
+        },
+        {
+          "name": "dependency-review",
+          "id": 164982984217,
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2027-01-02T09:19:38Z",
+          "completed_at": "2027-01-02T09:19:43Z",
+          "url": "https://github.com/edithatogo/rcagent/actions/runs/53274603865/job/164982984217"
+        }
+      ]
+    },
+    {
+      "key": "incoming397",
+      "sha": "402e3d7054ecd931696292e077a7353642861e21",
+      "total": 20,
+      "runs": [
+        {
+          "name": "Publish verified Python matrix coverage",
+          "id": 165042232598,
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2027-01-02T11:50:00Z",
+          "completed_at": "2027-01-02T11:50:08Z",
+          "url": "https://github.com/edithatogo/rcagent/actions/runs/53292142546/job/165042232598"
+        },
+        {
+          "name": "validate (ubuntu-latest)",
+          "id": 165042232575,
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2027-01-02T11:50:15Z",
+          "completed_at": "2027-01-02T11:50:17Z",
+          "url": "https://github.com/edithatogo/rcagent/actions/runs/53292142546/job/165042232575"
+        },
+        {
+          "name": "Complete matrix branch coverage",
+          "id": 165041994651,
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2027-01-02T11:49:16Z",
+          "completed_at": "2027-01-02T11:49:58Z",
+          "url": "https://github.com/edithatogo/rcagent/actions/runs/53292142546/job/165041994651"
+        },
+        {
+          "name": "Hosted pedigree Mermaid 13 browser qualification",
+          "id": 165039111940,
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2027-01-02T11:40:33Z",
+          "completed_at": "2027-01-02T11:42:16Z",
+          "url": "https://github.com/edithatogo/rcagent/actions/runs/53292142593/job/165039111940"
+        },
+        {
+          "name": "Hosted Mermaid browser qualification",
+          "id": 165039091681,
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2027-01-02T11:40:29Z",
+          "completed_at": "2027-01-02T11:49:16Z",
+          "url": "https://github.com/edithatogo/rcagent/actions/runs/53292142593/job/165039091681"
+        },
+        {
+          "name": "study",
+          "id": 165038838741,
+          "status": "completed",
+          "conclusion": "skipped",
+          "started_at": "2027-01-02T11:39:41Z",
+          "completed_at": "2027-01-02T11:39:34Z",
+          "url": "https://github.com/edithatogo/rcagent/actions/runs/53292142608/job/165038838741"
+        },
+        {
+          "name": "execute",
+          "id": 165038838481,
+          "status": "completed",
+          "conclusion": "skipped",
+          "started_at": "2027-01-02T11:39:41Z",
+          "completed_at": "2027-01-02T11:39:34Z",
+          "url": "https://github.com/edithatogo/rcagent/actions/runs/53292142545/job/165038838481"
+        },
+        {
+          "name": "opengrep-sast / OpenGrep SAST (Python)",
+          "id": 165038802832,
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2027-01-02T11:40:12Z",
+          "completed_at": "2027-01-02T11:40:38Z",
+          "url": "https://github.com/edithatogo/rcagent/actions/runs/53292142970/job/165038802832"
+        },
+        {
+          "name": "Qodana all tracked source (advisory findings)",
+          "id": 165038802504,
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2027-01-02T11:39:57Z",
+          "completed_at": "2027-01-02T11:42:13Z",
+          "url": "https://github.com/edithatogo/rcagent/actions/runs/53292142970/job/165038802504"
+        },
+        {
+          "name": "validate (macos-latest)",
+          "id": 165038801769,
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2027-01-02T11:39:48Z",
+          "completed_at": "2027-01-02T11:48:25Z",
+          "url": "https://github.com/edithatogo/rcagent/actions/runs/53292142546/job/165038801769"
+        },
+        {
+          "name": "Python validation (3.15.2)",
+          "id": 165038801764,
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2027-01-02T11:40:10Z",
+          "completed_at": "2027-01-02T11:45:15Z",
+          "url": "https://github.com/edithatogo/rcagent/actions/runs/53292142546/job/165038801764"
+        },
+        {
+          "name": "Synthetic CPU and memory profile",
+          "id": 165038801744,
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2027-01-02T11:40:05Z",
+          "completed_at": "2027-01-02T11:40:25Z",
+          "url": "https://github.com/edithatogo/rcagent/actions/runs/53292142546/job/165038801744"
+        },
+        {
+          "name": "Prose lint (Vale)",
+          "id": 165038801703,
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2027-01-02T11:40:15Z",
+          "completed_at": "2027-01-02T11:40:27Z",
+          "url": "https://github.com/edithatogo/rcagent/actions/runs/53292142546/job/165038801703"
+        },
+        {
+          "name": "Python validation (3.14)",
+          "id": 165038801658,
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2027-01-02T11:40:05Z",
+          "completed_at": "2027-01-02T11:46:28Z",
+          "url": "https://github.com/edithatogo/rcagent/actions/runs/53292142546/job/165038801658"
+        },
+        {
+          "name": "validate (windows-latest)",
+          "id": 165038801654,
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2027-01-02T11:39:47Z",
+          "completed_at": "2027-01-02T11:49:13Z",
+          "url": "https://github.com/edithatogo/rcagent/actions/runs/53292142546/job/165038801654"
+        },
+        {
+          "name": "Clinical pedigree native v13 contracts and rendering",
+          "id": 165038801607,
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2027-01-02T11:39:47Z",
+          "completed_at": "2027-01-02T11:40:31Z",
+          "url": "https://github.com/edithatogo/rcagent/actions/runs/53292142593/job/165038801607"
+        },
+        {
+          "name": "privacy-and-secrets",
+          "id": 165038801482,
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2027-01-02T11:39:38Z",
+          "completed_at": "2027-01-02T11:40:07Z",
+          "url": "https://github.com/edithatogo/rcagent/actions/runs/53292142622/job/165038801482"
+        },
+        {
+          "name": "Release boundary mutation gate",
+          "id": 165038801427,
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2027-01-02T11:39:51Z",
+          "completed_at": "2027-01-02T11:40:21Z",
+          "url": "https://github.com/edithatogo/rcagent/actions/runs/53292142546/job/165038801427"
+        },
+        {
+          "name": "Mermaid parsers and renderers",
+          "id": 165038801237,
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2027-01-02T11:39:39Z",
+          "completed_at": "2027-01-02T11:40:27Z",
+          "url": "https://github.com/edithatogo/rcagent/actions/runs/53292142593/job/165038801237"
+        },
+        {
+          "name": "dependency-review",
+          "id": 165038800894,
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2027-01-02T11:40:03Z",
+          "completed_at": "2027-01-02T11:40:13Z",
+          "url": "https://github.com/edithatogo/rcagent/actions/runs/53292142541/job/165038800894"
+        }
+      ]
+    }
+  ],
+  "scope": "Live receiving observations only; manuscript scientific-evidence cutoff remains 2027-01-02T09:49:00Z. Check status is not a new experimental count or protected merge."
+}
