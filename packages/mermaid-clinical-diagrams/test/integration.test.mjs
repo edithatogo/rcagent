@@ -70,6 +70,21 @@ test('native child identifiers retain the exact context prefix and resolve acces
   assert.equal([...sets[0]].filter(id => sets[1].has(id)).length, 0);
 });
 
+test('native literal spacing keeps the SVG policy for repeated and wrap-edge spaces', async () => {
+  const mermaid = await instance();
+  const label = '  Alpha  Beta  Gamma  Delta  Epsilon  Zeta  ';
+  const literal = source.replace('[Person A]', label);
+  const result = await mermaid.render('literal-space-policy', literal);
+  const document = xml(result.svg);
+  const labels = [...document.querySelectorAll('text.pedigree-label')];
+  assert.ok(labels.length > 0);
+  assert.ok(labels.every(element => element.getAttributeNS('http://www.w3.org/XML/1998/namespace', 'space') === 'preserve'));
+  const lines = [...document.querySelectorAll('.pedigree-person[data-id="A"] > text.pedigree-label tspan')].map(span => span.textContent);
+  assert.ok(lines.some(line => line.startsWith(' ') || line.endsWith(' ')), 'wrap-edge spaces remain literal');
+  assert.ok(lines.join('').includes(label), 'repeated and edge spaces survive wrapping');
+  assert.equal(metadata(result.svg).persons[0].label, label);
+});
+
 test('native frontmatter and directives preserve original source positions and supplied fields', async () => {
   const mermaid = await instance();
   const preamble = '---\r\ntitle: "Synthetic Ω title"\r\nconfig:\r\n  theme: dark\r\n---\r\n';

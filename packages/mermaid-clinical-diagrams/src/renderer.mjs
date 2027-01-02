@@ -38,7 +38,7 @@ function text(w, value, x, y, width, palette, options = {}) {
   const lines = options.lines ?? wrapPedigreeText(value, width);
   const typography = options.marker ? undefined : palette.typography;
   const lineHeight = typography?.lineHeight ?? PEDIGREE_LINE_HEIGHT;
-  w.open('text', { class: options.className ?? 'pedigree-label', x, y, ...palette.font,
+  w.open('text', { class: options.className ?? 'pedigree-label', x, y, ...palette.font, 'xml:space': 'preserve',
     'font-size': typography?.font.size ?? PEDIGREE_FONT_SIZE, 'font-weight': options.bold ? 'bold' : 'normal',
     'text-anchor': options.anchor ?? 'start', fill: options.muted ? palette.muted : palette.text });
   for (const [index, line] of lines.entries()) {
