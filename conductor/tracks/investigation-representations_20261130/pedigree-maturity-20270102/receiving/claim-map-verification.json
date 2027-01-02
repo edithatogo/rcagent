@@ -2,8 +2,8 @@
   "schema_version": 1,
   "claims": 20,
   "claims_with_hash_bound_artifacts": 20,
-  "artifact_checks": 54,
-  "matched": 54,
+  "artifact_checks": 56,
+  "matched": 56,
   "rows": [
     {
       "claim": "C01",
@@ -314,6 +314,20 @@
       "match": true
     },
     {
+      "claim": "C17",
+      "path": "receiving/a-hosted-native-failure-20270102.json",
+      "bytes": 1671,
+      "sha256": "2cea36ae9a02970be2c24f1b25e42a13695422a1435c271c80517066f34a4c48",
+      "match": true
+    },
+    {
+      "claim": "C17",
+      "path": "receiving/a-hosted-native-failure-20270102.log",
+      "bytes": 222637,
+      "sha256": "0d8aad7c814289774f92fdfe6ec0bccee18a9978e5fc1e5ccec00a7add88906b",
+      "match": true
+    },
+    {
       "claim": "C18",
       "path": "receiving/reviews/experiments/new-verification/hash-summary.json",
       "bytes": 12546,
@@ -384,5 +398,5 @@
       "match": true
     }
   ],
-  "scope": "Read-time integrity, not independent scientific/clinical approval."
+  "scope": "Read-time artifact integrity including failed hosted counterresult."
 }
