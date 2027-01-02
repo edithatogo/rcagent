@@ -188,7 +188,38 @@ export interface PedigreeAnalysisResult {
   retainedSource: PedigreeDocument;
   inverse: string;
 }
-export function projectPedigreeAnalysis(document: PedigreeDocument, options: PedigreeAnalysisOptions): PedigreeAnalysisResult;
+export function projectPedigreeAnalysisDag(document: PedigreeDocument, options: PedigreeAnalysisOptions): PedigreeAnalysisResult;
+
+export interface PedigreeStrictAnalysisOptions {
+  inheritance: 'diploid-autosomal';
+  founderAssumption: 'unrelated-noninbred';
+  hypothesisId?: string;
+  admission?: PedigreeAdmissionPolicy;
+}
+export interface PedigreeStrictAnalysisResult {
+  profile: 'explicit-diploid-autosomal-v1';
+  revision: 1;
+  sourceDocumentId: string;
+  ids: string[];
+  edges: PedigreeParentage[];
+  founders: string[];
+  monozygoticGroups: string[][];
+  selectedHypothesis: string | null;
+  excludedAssertions: {
+    path: string;
+    reason: 'unselected-hypothesis' | 'non-genetic-assertion' | 'non-autosomal-contribution';
+    assertion: PedigreeParentage;
+  }[];
+  assumptions: {
+    inheritance: 'diploid-autosomal';
+    founderAssumption: 'unrelated-noninbred';
+    missingParentPolicy: 'abstain';
+    genotypeEstimated: false;
+  };
+  canonicalSource: PedigreeDocument;
+  limits: string;
+}
+export function projectPedigreeAnalysis(document: PedigreeDocument, options: PedigreeStrictAnalysisOptions): PedigreeStrictAnalysisResult;
 
 export { projectPedigreeForKinship2, PEDIGREE_ANALYSIS_PROFILE, PedigreeAnalysisError, createKinship2Request, acceptKinship2Result, pedigreeInverseLimit } from './src/analysis-kinship2.mjs';
 export type { AnalysisOptions as PedigreeKinship2AnalysisOptions, EngineOptions as PedigreeEngineOptions, EngineResult as PedigreeEngineResult } from './src/analysis-kinship2.mjs';
