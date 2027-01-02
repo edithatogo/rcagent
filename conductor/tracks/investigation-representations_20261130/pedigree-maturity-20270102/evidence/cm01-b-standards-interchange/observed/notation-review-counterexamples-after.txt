@@ -1,0 +1,35 @@
+✔ N01 woman/circle versus square preserves contradictory identity (8.054044ms)
+✔ N01 unknown and unmapped literal gender never infer identity (9.460457ms)
+✔ N03 selected proband affectedness and N04 consultand are independent (14.765765ms)
+✔ N05 absence, unknown, uncertainty and unrecorded remain distinguishable (7.871591ms)
+✔ N06 carrier state cannot certify its rendered pattern (7.360015ms)
+✔ N07 G requires explicit carrier status; N08 donation is explicit (3.325372ms)
+✔ N09-N12 retain typed relations, hypotheses, MZ membership and outcomes (18.65142ms)
+✔ N13-N14 seven-state exact-profile diagnostic contract (11.083634ms)
+✔ invalid inputs/options fail before diagnostics disclose source (3.788596ms)
+✔ independent source inventory binds each notation rule to its owner and locator (9.840185ms)
+✖ reproductive diagnostics retain uncertainty and marker eligibility independently (4.891414ms)
+ℹ tests 11
+ℹ suites 0
+ℹ pass 10
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 342.666267
+
+✖ failing tests:
+
+test at test/conformance.test.mjs:132:1
+✖ reproductive diagnostics retain uncertainty and marker eligibility independently (4.891414ms)
+  Error [PedigreeConformanceError]: Canonical validity/admission must pass before notation assessment
+      at assessPedigreeConformance (file:///workspace/scratch/4bd8fc3bd56e/rcagent/packages/mermaid-clinical-diagrams/src/conformance.mjs:32:29)
+      at TestContext.<anonymous> (file:///workspace/scratch/4bd8fc3bd56e/rcagent/packages/mermaid-clinical-diagrams/test/conformance.test.mjs:139:20)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1004:18)
+      at Test.postRun (node:internal/test_runner/test:1572:19)
+      at Test.run (node:internal/test_runner/test:1497:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1004:7) {
+    diagnostics: [ { code: 'IDENTIFIED_PARENT_CERTAINTY', path: '/parentages/0/certainty', message: 'Use reported or uncertain for an identified candidate parent.' }, { code: 'IDENTIFIED_PARENT_CERTAINTY', path: '/parentages/1/certainty', message: 'Use reported or uncertain for an identified candidate parent.' } ]
+  }

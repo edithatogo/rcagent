@@ -1,0 +1,15 @@
+pedigree-beta
+data synthetic
+id REVIEW_ALTERNATIVE_PARENTAGE
+title "[Original synthetic review] Alternative parentage"
+accTitle "Original synthetic interpretation case: Alternative parentage"
+source S "[Original synthetic review source]"
+person A "[Person A]" symbol=diamond source=S
+person B "[Person B]" symbol=diamond source=S
+person C "[Person C]" symbol=diamond source=S
+person D "[Person D]" symbol=diamond source=S
+hypothesis H1 "[Candidate scenario one]" source=S
+hypothesis H2 "[Candidate scenario two]" source=S
+parent AC A -> C kind=genetic certainty=uncertain hypothesis=H1 role=paternal source=S
+parent BC B -> C kind=genetic certainty=uncertain hypothesis=H2 role=paternal source=S
+parent DC D -> C kind=genetic certainty=reported role=maternal source=S

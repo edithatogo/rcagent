@@ -133,8 +133,36 @@ lane may work within the existing two-implementation-lane portfolio limit.
   Markdown table and permutation-invariant SHA-256 `result_fingerprint`. No new
   renderer is added; actual licensed SVG asset admission, browser SVG review,
   CM09 cortical somatotopy exploration, and clinical qualification remain open.
-- [ ] CM04/CM05/CM10/CM11: retain decision-analysis, SBGN, genomic-track and
-  compartment candidates for their explicit fit/standard gates.
+- [~] CM11: bounded deterministic native-profile compartment/stock-flow
+  validator added (`tools/compartment_flow.py`, `tests/test_compartment_flow.py`)
+  enforcing namespaced `comp:<slug>` / `flow:<slug>` identifiers, consistent
+  quantity and rate units, explicit conservation assumptions
+  (`closed_conserved` rejecting external sources/sinks, `open_with_sources_sinks`,
+  `non_conservative`), topology checks (unknown endpoints, self-loops,
+  source-in/sink-out), and non-defaulted unknown quantities/rates
+  (`defaulted_to_zero_count: 0`, `None` net rates/totals when incident inputs
+  are unknown), emitting native Mermaid `flowchart LR` source, a companion
+  Markdown table, and a permutation-invariant SHA-256 `result_fingerprint`.
+  No ODE simulation, parameter fitting, new renderer, or clinical
+  qualification is performed; browser rendering review and empirical/clinical
+  qualification remain open.
+- [~] CM04: bounded deterministic decision/chance/outcome tree validator added
+  (`tools/decision_analysis_tree.py`, `tests/test_decision_analysis_tree.py`)
+  enforcing namespaced `dec:<slug>` / `chn:<slug>` / `out:<slug>` / `br:<slug>`
+  identifiers, rooted-tree topology (single root, in-degree 1 for non-root
+  nodes, terminal outcomes, non-terminal decision/chance nodes, cycle/reachability
+  checks), explicit probability-sum modes (`strict_sum_to_one` and
+  `incomplete_explicit`), probability rejection on decision branches, consistent
+  `utility_unit` on outcome nodes, non-defaulted unknown probabilities/utilities
+  (`defaulted_to_zero_count: 0`), and rejection of out-of-scope numerical and
+  clinical keys, emitting native Mermaid `flowchart LR` source, a companion
+  Markdown table, and a permutation-invariant SHA-256 `result_fingerprint`.
+  No new renderer, expected-value rollback, optimal-strategy selection,
+  sensitivity analysis, or clinical qualification is performed; numerical
+  modelling stays with Track 17 and browser rendering review and
+  empirical/clinical qualification remain open.
+- [ ] CM05/CM10: retain SBGN and genomic-track candidates for their explicit
+  fit/standard gates.
 - [x] Shared harness: planned-domain inventory, correction-linked sources and
   acceptance-case metadata received through PR #352 and replayed by the 34
   inventory checks in the native plugin run. The twelve-type catalogue remains
@@ -442,10 +470,16 @@ from the [timeline study](../../research/cognitive-autopsy/timeline-study.md).
 - [x] Publish the reviewed tree in
   [fork PR #3](https://github.com/edithatogo/mermaid/pull/3), based on the existing
   successor branch.
-- [ ] Obtain successful hosted qualification; CI remains pending, dependency
-  review passed, and inherited review/label workflows have startup failures.
-- [ ] Submit to the successor owner and obtain profile acceptance. GitHub
-  rejected the connected integration's upstream PR creation with HTTP 403.
+- [x] Obtain successful full native qualification at
+  `037949281124daac7db357232691ee2798ba6772` in
+  [run 53238926223](https://github.com/edithatogo/mermaid/actions/runs/53238926223):
+  all 27 jobs passed. The original receipts retain inherited skips and reported
+  CodeQL findings.
+- [x] Submit the six-case parser-only constituent-membership profile to the
+  successor owners in [#9252](https://github.com/mermaid-js/mermaid/issues/9252#issuecomment-8295784539).
+  The earlier upstream PR-creation HTTP 403 remains historical evidence.
+- [ ] Obtain successor-owner acceptance of this bounded profile; identity,
+  payload and compound-trigger limitations remain disclosed.
 - [ ] Resolve the existing layout/first-party receiving decisions with the
   successor owner. No competing port or full BPMN conformance is claimed.
 

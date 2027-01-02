@@ -1,0 +1,91 @@
+✔ analytical projection needs explicit assumptions and source admission (109.551034ms)
+✔ only explicit nuclear genetic assertions enter the DAG and canonical source stays intact (30.213099ms)
+✔ uncertainty, missing parent, unsupported contribution and aggregate identities abstain (15.860791ms)
+✔ hypothesis selection is explicit, conditional and source preserving (17.108543ms)
+✔ directed cycles fail, while consanguineous reconnection remains valid (19.756827ms)
+✔ explicit MZ sharing is preserved and unknown zygosity is never DZ (8.163107ms)
+✔ kinship2 restrictions never invent parental slots or sex (8.688262ms)
+✔ engine results align by identity and retain estimand/convention limitations (18.675043ms)
+✔ matrix/image/genotype inverse is explicitly non-identifiable (5.769674ms)
+✖ independent review: matrix is bound to the requested graph and scenario (7.637763ms)
+✖ independent review: MZ founders cannot also be unrelated model founders (1.044129ms)
+✖ independent review: explicit malformed engine mappings are not absent mappings (0.762038ms)
+✖ independent review: supplied falsy hypotheses are invalid selections (0.391234ms)
+ℹ tests 13
+ℹ suites 0
+ℹ pass 9
+ℹ fail 4
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1132.837411
+
+✖ failing tests:
+
+test at test/analysis.test.mjs:85:1
+✖ independent review: matrix is bound to the requested graph and scenario (7.637763ms)
+  AssertionError [ERR_ASSERTION]: Missing expected exception.
+      at TestContext.<anonymous> (file:///workspace/scratch/4bd8fc3bd56e/rcagent/packages/mermaid-clinical-diagrams/test/analysis.test.mjs:88:10)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1004:18)
+      at Test.postRun (node:internal/test_runner/test:1572:19)
+      at Test.run (node:internal/test_runner/test:1497:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1004:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    operator: 'throws',
+    diff: 'simple'
+  }
+
+test at test/analysis.test.mjs:90:1
+✖ independent review: MZ founders cannot also be unrelated model founders (1.044129ms)
+  AssertionError [ERR_ASSERTION]: Missing expected exception.
+      at TestContext.<anonymous> (file:///workspace/scratch/4bd8fc3bd56e/rcagent/packages/mermaid-clinical-diagrams/test/analysis.test.mjs:92:10)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1004:18)
+      at Test.postRun (node:internal/test_runner/test:1572:19)
+      at Test.run (node:internal/test_runner/test:1497:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1004:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    operator: 'throws',
+    diff: 'simple'
+  }
+
+test at test/analysis.test.mjs:94:1
+✖ independent review: explicit malformed engine mappings are not absent mappings (0.762038ms)
+  AssertionError [ERR_ASSERTION]: Missing expected exception.
+      at TestContext.<anonymous> (file:///workspace/scratch/4bd8fc3bd56e/rcagent/packages/mermaid-clinical-diagrams/test/analysis.test.mjs:96:12)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1004:18)
+      at Test.postRun (node:internal/test_runner/test:1572:19)
+      at Test.run (node:internal/test_runner/test:1497:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1004:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    operator: 'throws',
+    diff: 'simple'
+  }
+
+test at test/analysis.test.mjs:99:1
+✖ independent review: supplied falsy hypotheses are invalid selections (0.391234ms)
+  AssertionError [ERR_ASSERTION]: Missing expected exception.
+      at TestContext.<anonymous> (file:///workspace/scratch/4bd8fc3bd56e/rcagent/packages/mermaid-clinical-diagrams/test/analysis.test.mjs:100:70)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1004:18)
+      at Test.postRun (node:internal/test_runner/test:1572:19)
+      at Test.run (node:internal/test_runner/test:1497:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1004:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    operator: 'throws',
+    diff: 'simple'
+  }

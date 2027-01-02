@@ -1,0 +1,514 @@
+{
+  "comparator": "kinship2",
+  "version": "1.9.6.2",
+  "artifact_url": "https://cran.r-project.org/src/contrib/kinship2_1.9.6.2.tar.gz",
+  "artifact_sha256": "85b628c95b8b077e8ff329e5b84d7bc7ab48063f5f0f3da3300b886ab90aea4e",
+  "source_unmodified": true,
+  "public_api": "kinship2::kinship(kinship2::pedigree(...), chrtype='autosome')",
+  "command": [
+    "/workspace/scratch/4bd8fc3bd56e/runtime/r/usr/bin/R",
+    "--vanilla",
+    "--slave",
+    "-f",
+    "/workspace/scratch/4bd8fc3bd56e/kinship2_oracle_harness.R",
+    "--args",
+    "/workspace/scratch/4bd8fc3bd56e/runtime/kinship2-oracles-run1"
+  ],
+  "scoped_environment": {
+    "R_LIBS_SITE": "/workspace/scratch/4bd8fc3bd56e/runtime/r/usr/lib/R/site-library",
+    "R_LIBS_USER": "/workspace/scratch/4bd8fc3bd56e/runtime/r-library"
+  },
+  "return_code": 0,
+  "cases_planned": 7,
+  "cases_reported": 7,
+  "cases_passed": 7,
+  "cases_failed": 0,
+  "cases_missing": 0,
+  "outcomes": [
+    {
+      "case": "single_noninbred_founder",
+      "status": "pass",
+      "maximum_absolute_error": "0",
+      "message": "",
+      "warnings": ""
+    },
+    {
+      "case": "trio",
+      "status": "pass",
+      "maximum_absolute_error": "0",
+      "message": "",
+      "warnings": ""
+    },
+    {
+      "case": "full_siblings",
+      "status": "pass",
+      "maximum_absolute_error": "0",
+      "message": "",
+      "warnings": ""
+    },
+    {
+      "case": "half_siblings",
+      "status": "pass",
+      "maximum_absolute_error": "0",
+      "message": "",
+      "warnings": ""
+    },
+    {
+      "case": "first_cousin_child",
+      "status": "pass",
+      "maximum_absolute_error": "0",
+      "message": "",
+      "warnings": ""
+    },
+    {
+      "case": "full_sibling_child",
+      "status": "pass",
+      "maximum_absolute_error": "0",
+      "message": "",
+      "warnings": ""
+    },
+    {
+      "case": "mz_with_descendants",
+      "status": "pass",
+      "maximum_absolute_error": "0",
+      "message": "",
+      "warnings": ""
+    }
+  ],
+  "results": [
+    {
+      "case": "single_noninbred_founder",
+      "phi": [
+        [
+          0.5
+        ]
+      ]
+    },
+    {
+      "case": "trio",
+      "phi": [
+        [
+          0.5,
+          0.0,
+          0.25
+        ],
+        [
+          0.0,
+          0.5,
+          0.25
+        ],
+        [
+          0.25,
+          0.25,
+          0.5
+        ]
+      ]
+    },
+    {
+      "case": "full_siblings",
+      "phi": [
+        [
+          0.5,
+          0.0,
+          0.25,
+          0.25
+        ],
+        [
+          0.0,
+          0.5,
+          0.25,
+          0.25
+        ],
+        [
+          0.25,
+          0.25,
+          0.5,
+          0.25
+        ],
+        [
+          0.25,
+          0.25,
+          0.25,
+          0.5
+        ]
+      ]
+    },
+    {
+      "case": "half_siblings",
+      "phi": [
+        [
+          0.5,
+          0.0,
+          0.0,
+          0.25,
+          0.25
+        ],
+        [
+          0.0,
+          0.5,
+          0.0,
+          0.25,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.5,
+          0.0,
+          0.25
+        ],
+        [
+          0.25,
+          0.25,
+          0.0,
+          0.5,
+          0.125
+        ],
+        [
+          0.25,
+          0.0,
+          0.25,
+          0.125,
+          0.5
+        ]
+      ]
+    },
+    {
+      "case": "first_cousin_child",
+      "phi": [
+        [
+          0.5,
+          0.0,
+          0.0,
+          0.0,
+          0.25,
+          0.25,
+          0.125,
+          0.125,
+          0.125
+        ],
+        [
+          0.0,
+          0.5,
+          0.0,
+          0.0,
+          0.25,
+          0.25,
+          0.125,
+          0.125,
+          0.125
+        ],
+        [
+          0.0,
+          0.0,
+          0.5,
+          0.0,
+          0.0,
+          0.0,
+          0.25,
+          0.0,
+          0.125
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.5,
+          0.0,
+          0.0,
+          0.0,
+          0.25,
+          0.125
+        ],
+        [
+          0.25,
+          0.25,
+          0.0,
+          0.0,
+          0.5,
+          0.25,
+          0.25,
+          0.125,
+          0.1875
+        ],
+        [
+          0.25,
+          0.25,
+          0.0,
+          0.0,
+          0.25,
+          0.5,
+          0.125,
+          0.25,
+          0.1875
+        ],
+        [
+          0.125,
+          0.125,
+          0.25,
+          0.0,
+          0.25,
+          0.125,
+          0.5,
+          0.0625,
+          0.28125
+        ],
+        [
+          0.125,
+          0.125,
+          0.0,
+          0.25,
+          0.125,
+          0.25,
+          0.0625,
+          0.5,
+          0.28125
+        ],
+        [
+          0.125,
+          0.125,
+          0.125,
+          0.125,
+          0.1875,
+          0.1875,
+          0.28125,
+          0.28125,
+          0.53125
+        ]
+      ]
+    },
+    {
+      "case": "full_sibling_child",
+      "phi": [
+        [
+          0.5,
+          0.0,
+          0.25,
+          0.25,
+          0.25
+        ],
+        [
+          0.0,
+          0.5,
+          0.25,
+          0.25,
+          0.25
+        ],
+        [
+          0.25,
+          0.25,
+          0.5,
+          0.25,
+          0.375
+        ],
+        [
+          0.25,
+          0.25,
+          0.25,
+          0.5,
+          0.375
+        ],
+        [
+          0.25,
+          0.25,
+          0.375,
+          0.375,
+          0.625
+        ]
+      ]
+    },
+    {
+      "case": "mz_with_descendants",
+      "phi": [
+        [
+          0.5,
+          0.0,
+          0.0,
+          0.0,
+          0.25,
+          0.25,
+          0.125,
+          0.125
+        ],
+        [
+          0.0,
+          0.5,
+          0.0,
+          0.0,
+          0.25,
+          0.25,
+          0.125,
+          0.125
+        ],
+        [
+          0.0,
+          0.0,
+          0.5,
+          0.0,
+          0.0,
+          0.0,
+          0.25,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.5,
+          0.0,
+          0.0,
+          0.0,
+          0.25
+        ],
+        [
+          0.25,
+          0.25,
+          0.0,
+          0.0,
+          0.5,
+          0.5,
+          0.25,
+          0.25
+        ],
+        [
+          0.25,
+          0.25,
+          0.0,
+          0.0,
+          0.5,
+          0.5,
+          0.25,
+          0.25
+        ],
+        [
+          0.125,
+          0.125,
+          0.25,
+          0.0,
+          0.25,
+          0.25,
+          0.5,
+          0.125
+        ],
+        [
+          0.125,
+          0.125,
+          0.0,
+          0.25,
+          0.25,
+          0.25,
+          0.125,
+          0.5
+        ]
+      ]
+    }
+  ],
+  "absolute_tolerance": 1e-12,
+  "data_classification": "original_synthetic",
+  "fixture_engine_sex": {
+    "single_noninbred_founder": {
+      "A": "male"
+    },
+    "trio": {
+      "A": "male",
+      "B": "female",
+      "C": "female"
+    },
+    "full_siblings": {
+      "A": "male",
+      "B": "female",
+      "C": "male",
+      "D": "female"
+    },
+    "half_siblings": {
+      "A": "male",
+      "B": "female",
+      "E": "female",
+      "C": "male",
+      "D": "female"
+    },
+    "first_cousin_child": {
+      "G1": "male",
+      "G2": "female",
+      "U1": "female",
+      "U2": "female",
+      "S1": "male",
+      "S2": "male",
+      "C1": "male",
+      "C2": "female",
+      "J": "female"
+    },
+    "full_sibling_child": {
+      "A": "male",
+      "B": "female",
+      "C": "male",
+      "D": "female",
+      "E": "female"
+    },
+    "mz_with_descendants": {
+      "A": "male",
+      "B": "female",
+      "U": "female",
+      "V": "female",
+      "T1": "male",
+      "T2": "male",
+      "C1": "female",
+      "C2": "female"
+    }
+  },
+  "limitations": [
+    "Development oracle cases; not a preregistered held-out E4 corpus.",
+    "Numeric comparator only; graphical output and other inheritance models not qualified.",
+    "Unrelated noninbred founders; explicit MZ groups; no source identity or sex inferred.",
+    "pedigree() requires binary-compatible parent-slot sex mappings and both parents or neither.",
+    "The earlier programme Git pin failed installation; this is the separately registered CRAN release."
+  ],
+  "harness_sources": {
+    "numerical_oracle_review.py": "a4c831d3e24b6b961c12fd610c9e0bcb0cf23b3ee3446dbe6f0f59fb226257ed",
+    "run_kinship2_oracles.py": "91a515c6eaf413d29b2092afc57a769e21fa1a4c9c96814cbb11cff6c16b4b46",
+    "kinship2_oracle_harness.R": "5bb2fc82932f09ad490c6a776f70bf75e069a989a20954ef207aa55aebc20c2a"
+  },
+  "files": {
+    "case-index.tsv": "10d9d28619a4afc9b1111884dc43f8be52900984f515000638438f98a1ac10c1",
+    "first_cousin_child/expected-phi.csv": "c450c56b161a893552a29ebe9ecc9d1f91ff18ff360ccb16083832ee9c0157ae",
+    "first_cousin_child/observed-inbreeding.tsv": "1af2328f191496025fcabd9eb94f6a9dce8667d3d27fd71da60564841bb93350",
+    "first_cousin_child/observed-phi.csv": "1af0a51acd8afcbf30f73cb112f1dcbf8452724bb7568a26b495c08f3c7d5a0c",
+    "first_cousin_child/people.tsv": "c4377b05520c8d876ae63fdfa08d6dc4e969b11c8b2c618a2ec5bba491c25d79",
+    "first_cousin_child/twins.tsv": "ae94736800a47d09e23c1d1c92e1bc9df2fb168fb97f38e384c620d1ccf8c4b4",
+    "full_sibling_child/expected-phi.csv": "0bf1cc7f5751cb6842ed12ae2fb276dca8879c05b789f3c252731cbbf621a102",
+    "full_sibling_child/observed-inbreeding.tsv": "791ab20efe5fdd939a4afe06fe1b5372b29a0797961cab961b567b41e2bf8194",
+    "full_sibling_child/observed-phi.csv": "7f6d9147ce9281e04832ed013437c8748e6ecb092376ab2d58270a161db1b80b",
+    "full_sibling_child/people.tsv": "12d859577dcd93d1fd0933874a43ae1678bfead6ab8bb7782ecfc2ba9930fac2",
+    "full_sibling_child/twins.tsv": "ae94736800a47d09e23c1d1c92e1bc9df2fb168fb97f38e384c620d1ccf8c4b4",
+    "full_siblings/expected-phi.csv": "143e7e5ada78ee9d359ea502dd56c007cfb05d83b42f744fb6639d1bc9ab8bb5",
+    "full_siblings/observed-inbreeding.tsv": "e158a790d7a284f07ae9f2ce196644a8f656f8370c97f66a42c22c152ac9f93f",
+    "full_siblings/observed-phi.csv": "453d7fca39be55845b6673c42030254f6cfd1008ecd9a984fc5172260cb26e77",
+    "full_siblings/people.tsv": "357dddeff1cb937f6503ef707bf7e8ccbce51b69d48809d061fbb3f03d297c52",
+    "full_siblings/twins.tsv": "ae94736800a47d09e23c1d1c92e1bc9df2fb168fb97f38e384c620d1ccf8c4b4",
+    "half_siblings/expected-phi.csv": "bf63963da913fc0aba6a9456913ebbde3195aee167d5a95d673bb9c68e43d1ca",
+    "half_siblings/observed-inbreeding.tsv": "cd1ccd8fb281f99197bccfade5a2057baff2d19fe0a1735b4da11664b7a6c692",
+    "half_siblings/observed-phi.csv": "d7e7115a99c53534de9431ad016a810536bd8d505f90ad6b6690c841f931a528",
+    "half_siblings/people.tsv": "ed55abc79ae8c1029e5cb177d5467e2cea2a3b74b5f3b653c00deb9e3b79c1df",
+    "half_siblings/twins.tsv": "ae94736800a47d09e23c1d1c92e1bc9df2fb168fb97f38e384c620d1ccf8c4b4",
+    "independent-oracle.json": "71c62b806af6f4fae04c0d2008a619912da6f6bd3d7b63f0e5dcadb43b8aee09",
+    "mz_with_descendants/expected-phi.csv": "190de1bb045abcb45a39c509b43b42eb4b36b09d1388227cb2d29d4cd360ca96",
+    "mz_with_descendants/observed-inbreeding.tsv": "860fbf3bc2b43be6cb2745a634791f8bd712ad972df7e9c1ac7c093f2ccd591c",
+    "mz_with_descendants/observed-phi.csv": "588bb6b4d94f6d1ff5c802d295ab19b7184ef5c4bd111c4172964915549a7396",
+    "mz_with_descendants/people.tsv": "3f40553fa7e343e9008d810bc6e1acfe149ca84419dee96793b655a9bc8f3896",
+    "mz_with_descendants/twins.tsv": "22c3b17f46c915a38f66e6ff963617ec5a7eb9295b0bbff0ddad6de5e731644a",
+    "outcomes.tsv": "96811769f163d276d3749f9b1c1980a5cd55c76039ba16181cd0ceff300825ba",
+    "session-info.txt": "c30fd917e63f25fd4232716b0c44f3ce76e4383442a7e54b0cc837dd45c05cb3",
+    "single_noninbred_founder/expected-phi.csv": "e8af88677b2417fae6c419694b6bd2f063700f69472249462c31cde2a00a426c",
+    "single_noninbred_founder/observed-inbreeding.tsv": "46a4250fa31d512fb87b742306e584e99b0df1805df64e23a0b421f762936d80",
+    "single_noninbred_founder/observed-phi.csv": "b862b34ac2e8985cbd79efa69a672a766c785af76661459808bed4a4fd504bc8",
+    "single_noninbred_founder/people.tsv": "5372fe19c6581eeb498975615962ca54ee00f60fa98dfe2dd303bd5c8313bc86",
+    "single_noninbred_founder/twins.tsv": "ae94736800a47d09e23c1d1c92e1bc9df2fb168fb97f38e384c620d1ccf8c4b4",
+    "stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stdout.log": "ef85387e4e3b7d6ae6c7fc6c710bb826fdacc3cb64e52c9939ecd2826c4e23f5",
+    "trio/expected-phi.csv": "3182d20ace41ede8c572250a2adb04fece61954c652da61cbaf2099d4cd38a54",
+    "trio/observed-inbreeding.tsv": "3144d43e295a514dd60111687b56d87df24c9b44e95ffc49d70357af4c674c19",
+    "trio/observed-phi.csv": "f385e95df2dc249ea083dabd399b7530cb6cd7f387fe7ca013ccc6756f14226e",
+    "trio/people.tsv": "bea6c7a2043fb5a4e2c06aff73e63b106e839e855314ac282de957bcb87d5c82",
+    "trio/twins.tsv": "ae94736800a47d09e23c1d1c92e1bc9df2fb168fb97f38e384c620d1ccf8c4b4"
+  }
+}
