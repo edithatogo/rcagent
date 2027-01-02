@@ -1,12 +1,12 @@
 # Mermaid clinical pedigree diagrams
 
-`@rcagent/mermaid-clinical-diagrams` 0.3.1 supplies `pedigree-beta` through the
+`@rcagent/mermaid-clinical-diagrams` 0.3.2 supplies `pedigree-beta` through the
 native **Mermaid/core 13.0.0 stateless plugin interface**. Text and canonical JSON
 feed the same validator, relationship layout, original SVG geometry and complete
 textual reading alternative. Existing 0.1/0.2 JSON remains supported under its
 original versioned field contracts. The current canonical data schema is 0.3.0;
-the 0.3.1 package patch repairs loss receipts and age annotations without changing
-that schema.
+package 0.3.2 adds installed-artifact verification and preparation for interpretation
+review. The earlier loss-receipt and age-annotation repairs remain included.
 
 The source baseline is NSGC pedigree nomenclature **2008**, its **2022 revision**
 and **2025 correction**. The [symbol profile](docs/symbol-profile.md) distinguishes
@@ -30,7 +30,13 @@ data-preservation package; it performs no inheritance, kinship or risk calculati
 - Default/dark rendering, Unicode labels, accessible descriptions and complete
   canonical-source metadata. No external artwork or network retrieval is used.
 
-## Render an example
+## Install or render an example
+
+The [distribution guide](docs/distribution.md) covers installing a verified
+package tarball into a host project. The package remains guarded against npm
+registry publication; a passing package test is not a public release.
+
+From a source checkout, in `packages/mermaid-clinical-diagrams`:
 
 ```sh
 npm ci --ignore-scripts
@@ -86,8 +92,9 @@ const directSvg = renderPedigree(model, { theme: 'dark', id: 'family-json' });
 const restored = deserializePedigree(serializePedigree(model));
 ```
 
-The package is currently private in the repository; the import above shows its
-package export when installed or linked by a host. There is no mutable shared
+The `private: true` package setting prevents registry publication and permits
+installation from a verified tarball. The import above is checked from an isolated
+installed package by `npm run test:package`. There is no mutable shared
 diagram database. Native parse/prepare/render and lazy plugin registration retain
 the independent Mermaid 13 contract; the separate Mermaid 12 investigation
 package has its own registry and qualification.
@@ -130,27 +137,36 @@ decision and permitted storage/disclosure. This interface does not verify
 consent, anonymise records, approve clinical use or send records anywhere.
 SVG contains the complete source, including metadata and accessibility text.
 
-## Verification
+## Source-checkout verification
+
+Run these commands from the repository package with its lockfile and development
+dependencies installed. Tests, browser tooling and `render:examples` are source
+qualification commands; their implementations are not shipped in the tarball.
 
 ```sh
 npm run test:contracts
 npm test
 npm run test:coverage
 npm run check:types
+npm run test:package -- /tmp/new-pedigree-package-evidence
 npm run render:examples -- /tmp/new-pedigree-evidence
 ```
 
 The machine-readable [contract](contract.json) assigns stable requirement IDs to
-all 21 declared capabilities. The dedicated [contract suite](test/contract.test.mjs)
+all 21 declared capabilities. The dedicated [contract suite](https://github.com/edithatogo/rcagent/blob/master/packages/mermaid-clinical-diagrams/test/contract.test.mjs)
 binds those declarations to independent public-API checks and rejects missing,
 duplicate or misassigned requirements, capability drift and unsupported authority
 claims. It is included in the existing full test and coverage commands. See
 [contract testing](docs/contract-testing.md) for the requirement map and the
 distinction between Node checks, hosted browser evidence and clinical validation.
+The separate [distribution contract](distribution-contract.json) verifies the
+actual tarball, offline installation from the locked dependency cache, public
+imports and types, native lazy registration, CLI operation and shipped links.
+Its artifact and content-hash receipt are written to a fresh output directory.
 
 The existing hosted GitHub Actions boundary runs Chromium with zero retries
 across themes, wide/narrow viewports and 200% CSS zoom. It measures actual SVG
 bounds and checks independently specified relationships and symbols. See the
-[current contract increment](../../conductor/tracks/investigation-representations_20261130/pedigree-contract-completion-20270102.md)
+[received contract increment](https://github.com/edithatogo/rcagent/blob/a3a3da25ccfc9b2c3b10b8c3e7d925d1856e795a/conductor/tracks/investigation-representations_20261130/pedigree-contract-completion-20270102.md)
 for exact implementation, review, execution and receiving state. Engineering
 qualification and clinical validation remain separate.

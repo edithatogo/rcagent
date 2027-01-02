@@ -65,6 +65,19 @@ independent positive/rejection checks or an explicit declaration guard. Test
 missing and misassigned bindings; do not generate the entire expected test set
 from the manifest being checked. The contract suite is included in the existing
 Node gate and does not substitute for hosted browser or clinical qualification.
+For distribution, also execute `npm run test:package`: it must install the real
+npm-packed artifact into an isolated consumer, exercise its public entries and
+retain the tarball and content-hash manifest. Repository self-imports do not
+prove installability. Keep source-only evidence scripts out of the shipped
+package and make shipped documentation links resolve without a checkout.
+Run `npm run review:prepare` to produce the synthetic interpretation instrument;
+its fixed questions, blank responses, source identities and native SVGs are
+preparation evidence. Preserve the distinction between browser geometry,
+recorded human interpretation and actual clinical/deployment authority.
+Review the companion contracts and their independent requirement bindings when
+changing either assurance path. Route the upstream proposal through existing
+Mermaid #1589; first-party syntax and adoption require maintainer agreement.
+
 Retain the [schema 0.3 expansion receipt](../../conductor/tracks/investigation-representations_20261130/pedigree-expansion-20270101.md)
 as historical evidence.
 Retain the [original runtime receipt](../../conductor/tracks/investigation-representations_20261130/pedigree-plugin-20261231.md)

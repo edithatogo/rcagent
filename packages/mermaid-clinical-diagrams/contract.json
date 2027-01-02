@@ -51,7 +51,7 @@
     "mermaid_registration": "implemented",
     "clinical_calculation": "not_implemented",
     "clinical_qualification": "not_qualified",
-    "release": "not_released",
+    "release": "not_published_to_npm",
     "accessible_reading_alternative": "implemented",
     "multiple_births": "implemented",
     "typed_social_and_reproductive_relationships": "implemented",
@@ -109,7 +109,7 @@
   },
   "interchange_path": "src/interchange.mjs",
   "admission_path": "src/admission.mjs",
-  "implementation_version": "0.3.1",
+  "implementation_version": "0.3.2",
   "acceptance": {
     "revision": 1,
     "test_path": "test/contract.test.mjs",
@@ -284,5 +284,21 @@
       "npm run render:examples",
       "npm run test:browser"
     ]
-  }
+  },
+  "assurance_profiles": [
+    {
+      "id": "clinical-pedigree-distribution-v1",
+      "contract_path": "distribution-contract.json",
+      "test_path": "test/packaged-consumer.test.mjs",
+      "command": "npm run test:package",
+      "claim": "installed tarball qualification; external publication is separately evidenced"
+    },
+    {
+      "id": "pedigree-interpretation-review-v1",
+      "contract_path": "qualification/interpretation-contract.json",
+      "test_path": "test/interpretation-review.test.mjs",
+      "command": "npm run review:prepare",
+      "claim": "synthetic review preparation; no human clinical observations or deployment authority"
+    }
+  ]
 }

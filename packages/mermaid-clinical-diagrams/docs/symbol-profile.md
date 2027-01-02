@@ -78,5 +78,5 @@ placement, source-preserving annotations, mutually exclusive hypotheses, exact
 interchange mappings and default-denied clinical paths. Node checks do not replace
 hosted browser measurement or source review. Exact executed results, source hashes,
 review findings and protected receiving belong in the
-[current Conductor increment](../../../conductor/tracks/investigation-representations_20261130/pedigree-expansion-20270101.md).
+[received Conductor increment](https://github.com/edithatogo/rcagent/blob/a3a3da25ccfc9b2c3b10b8c3e7d925d1856e795a/conductor/tracks/investigation-representations_20261130/pedigree-expansion-20270101.md).
 Clinical validation and public release retain separate authority.

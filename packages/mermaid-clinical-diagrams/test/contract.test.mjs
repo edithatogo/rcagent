@@ -39,7 +39,21 @@ const boundaries = {
   standards: 'separate source review', clinical: 'not established by software tests',
 };
 const gates = ['npm run test:coverage', 'npm run check:types', 'npm run render:examples', 'npm run test:browser'];
-const trackedFiles = [...Object.values(paths), 'src/index.mjs', 'src/detector.mjs', 'index.d.ts'];
+const assuranceProfiles = [
+  { id: 'clinical-pedigree-distribution-v1', contract_path: 'distribution-contract.json',
+    test_path: 'test/packaged-consumer.test.mjs', command: 'npm run test:package',
+    claim: 'installed tarball qualification; external publication is separately evidenced' },
+  { id: 'pedigree-interpretation-review-v1', contract_path: 'qualification/interpretation-contract.json',
+    test_path: 'test/interpretation-review.test.mjs', command: 'npm run review:prepare',
+    claim: 'synthetic review preparation; no human clinical observations or deployment authority' },
+];
+const assuranceScripts = {
+  'test:package': 'node scripts/verify-package.mjs',
+  'review:prepare': 'node scripts/prepare-interpretation-review.mjs',
+};
+const trackedFiles = [...Object.values(paths), 'src/index.mjs', 'src/detector.mjs', 'index.d.ts',
+  ...assuranceProfiles.flatMap(profile => [profile.contract_path, profile.test_path]),
+  'scripts/verify-package.mjs', 'scripts/prepare-interpretation-review.mjs'];
 const artifacts = {
   package: readJson('package.json'), lock: readJson('package-lock.json'), schema: readJson(paths.schema_path),
   runtime: { mermaid: readJson('node_modules/mermaid/package.json').version, core: readJson('node_modules/@mermaid-js/core/package.json').version },
@@ -117,8 +131,11 @@ function checkBindings(c, a = artifacts, handlers = acceptanceHandlers) {
 function checkArtifacts(c, a) {
   equalBinding(c.contract_id, 'clinical-pedigree-contract-v0', 'CONTRACT_ID', 'Contract identity changed.');
   equalBinding(c.version, '0.3.0', 'CONTRACT_VERSION', 'Canonical model version changed.');
-  equalBinding(c.implementation_version, '0.3.1', 'IMPLEMENTATION_VERSION', 'Implementation version changed.');
-  equalBinding([a.package.version, a.lock.version, a.lock.packages?.['']?.version], ['0.3.1', '0.3.1', '0.3.1'], 'PACKAGE_VERSIONS', 'Package and both lock roots must agree.');
+  equalBinding(c.implementation_version, '0.3.2', 'IMPLEMENTATION_VERSION', 'Implementation version changed.');
+  equalBinding(c.assurance_profiles, assuranceProfiles, 'ASSURANCE_PROFILES', 'Companion assurance contracts and their limits must remain explicit.');
+  for (const [name, command] of Object.entries(assuranceScripts))
+    equalBinding(a.package.scripts?.[name], command, 'ASSURANCE_COMMAND', 'Companion assurance command changed: ' + name);
+  equalBinding([a.package.version, a.lock.version, a.lock.packages?.['']?.version], ['0.3.2', '0.3.2', '0.3.2'], 'PACKAGE_VERSIONS', 'Package and both lock roots must agree.');
   equalBinding(c.supported_schema_versions, versions, 'SUPPORTED_VERSIONS', 'Legacy support changed.');
   equalBinding(a.schema.properties?.schemaVersion?.enum, versions, 'SCHEMA_VERSIONS', 'Schema versions changed.');
   equalBinding(a.schema.$id, 'urn:rcagent:clinical-pedigree:0.3.0', 'SCHEMA_ID', 'Schema identity changed.');
@@ -134,7 +151,7 @@ function checkArtifacts(c, a) {
   equalBinding(a.runtime, { mermaid: '13.0.0', core: '13.0.0' }, 'INSTALLED_RUNTIME', 'Installed runtime changed.');
   equalBinding(a.package.peerDependencies, { mermaid: '13.0.0', '@mermaid-js/core': '13.0.0' }, 'PEER_RUNTIME', 'Peer runtime changed.');
   equalBinding(a.package.name, '@rcagent/mermaid-clinical-diagrams', 'PACKAGE_ID', 'Public package identity changed.');
-  equalBinding(a.package.private, true, 'RELEASE_BOUNDARY', 'This contract does not authorise public release.');
+  equalBinding(a.package.private, true, 'RELEASE_BOUNDARY', 'This package remains guarded against npm registry publication; release records are external evidence.');
   equalBinding(a.package.exports, { '.': { types: './index.d.ts', import: './src/index.mjs' }, './package.json': './package.json' }, 'PUBLIC_ENTRY', 'Public entry changed.');
   equalBinding(a.exports, publicTypes, 'PUBLIC_EXPORTS', 'Accepted public names and types changed.');
   equalBinding(a.package.mermaid, { plugin: 'diagram', id: 'rcagent-pedigree', formats: ['svg'], detector: './src/detector.mjs', entry: './src/integration.mjs', export: 'pedigreeDiagram' }, 'PLUGIN_MANIFEST', 'Native manifest changed.');
@@ -169,6 +186,8 @@ async function declarationAcceptance(t) {
       ['unsupported state: ' + name, 'CAPABILITY_STATE', c => { c.capabilities[name] = 'qualified'; }]),
     ['canonical version drift', 'CONTRACT_VERSION', c => { c.version = '0.4.0'; }],
     ['implementation version drift', 'IMPLEMENTATION_VERSION', c => { c.implementation_version = '0.3.0'; }],
+    ['missing companion contract', 'ASSURANCE_PROFILES', c => { c.assurance_profiles.pop(); }],
+    ['review preparation promoted to clinical proof', 'ASSURANCE_PROFILES', c => { c.assurance_profiles[1].claim = 'clinical validation established'; }],
     ['dropped legacy support', 'SUPPORTED_VERSIONS', c => { c.supported_schema_versions.shift(); }],
     ['unsupported input profile', 'INPUT_PROFILES', c => { c.input_format.push('full PLINK PED/MAP'); }],
     ['mutable v12 declaration', 'RUNTIME_CONTRACT', c => { c.runtime.integration = 'mutable_v12_db'; }],
@@ -190,10 +209,12 @@ async function declarationAcceptance(t) {
     ['lockfile package drift', 'PACKAGE_VERSIONS', a => { a.lock.packages[''].version = '0.3.0'; }],
     ['unimplemented schema version', 'SCHEMA_VERSIONS', a => { a.schema.properties.schemaVersion.enum.push('0.4.0'); }],
     ['runtime mismatch', 'INSTALLED_RUNTIME', a => { a.runtime.mermaid = '12.0.0'; }],
-    ['public release claim', 'RELEASE_BOUNDARY', a => { a.package.private = false; }],
+    ['npm publication guard removed', 'RELEASE_BOUNDARY', a => { a.package.private = false; }],
     ['missing module file', 'MISSING_CONTRACT_FILE', a => { a.files[paths.renderer_path] = false; }],
     ['missing dedicated test file', 'MISSING_CONTRACT_FILE', a => { a.files[paths.test_path] = false; }],
     ['nonexecuting command', 'CONTRACT_SCRIPT', a => { a.package.scripts['test:contracts'] = 'node --version'; }],
+    ['nonexecuting distribution command', 'ASSURANCE_COMMAND', a => { a.package.scripts['test:package'] = 'node --version'; }],
+    ['missing companion contract file', 'MISSING_CONTRACT_FILE', a => { a.files['distribution-contract.json'] = false; }],
   ]) await t.test('rejects ' + name, () => {
     const changed = structuredClone(artifacts); change(changed);
     assert.throws(() => checkBindings(contract, changed), error => error.code === code);
@@ -459,7 +480,7 @@ function admissionAcceptance() {
 
 const acceptanceHandlers = [
   { id: 'PED-CONTRACT-001', kind: 'declaration_guard', capabilities: {
-    clinical_calculation: 'not_implemented', clinical_qualification: 'not_qualified', release: 'not_released',
+    clinical_calculation: 'not_implemented', clinical_qualification: 'not_qualified', release: 'not_published_to_npm',
     actual_clinical_data_use: 'not_authorised_by_software', standards_profile_qualification: 'independent_agent_source_review_passed',
   }, run: declarationAcceptance },
   { id: 'PED-MODEL-001', kind: 'behavior', capabilities: { bounded_domain_validation: 'implemented', synthetic_fixtures: 'implemented' }, run: modelAcceptance },

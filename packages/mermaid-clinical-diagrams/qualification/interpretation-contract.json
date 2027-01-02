@@ -1,0 +1,43 @@
+{
+  "schemaVersion": 1,
+  "contractId": "pedigree-interpretation-review-v1",
+  "instrumentId": "pedigree-interpretation-exercise-v1",
+  "scope": "Original synthetic interpretation review preparation; not clinical validation, human observation, deployment or data-use approval.",
+  "implementationPath": "scripts/prepare-interpretation-review.mjs",
+  "testPath": "test/interpretation-review.test.mjs",
+  "caseManifest": "qualification/interpretation-cases.json",
+  "expectedReadings": "qualification/expected-readings.json",
+  "requirements": [
+    {
+      "id": "PED-REVIEW-001",
+      "guarantee": "Eight original synthetic cases and independently fixed readings have complete unique question/choice bindings.",
+      "positive": "Admit the fixed inventory and independently verify supplied source semantics.",
+      "negative": "Reject missing, duplicate, unbound or invalid question/choice/key bindings and non-synthetic input."
+    },
+    {
+      "id": "PED-REVIEW-002",
+      "guarantee": "Exact shipped source and actual runtime produce both native SVG themes with a content-bound receipt.",
+      "positive": "Render natively and independently verify source, runtime, input and artifact identities.",
+      "negative": "Reject runtime mismatch and source drift; no completion receipt for interrupted preparation."
+    },
+    {
+      "id": "PED-REVIEW-003",
+      "guarantee": "Participant questions and blank responses contain no expected answers or fabricated reader observations.",
+      "positive": "Prepare blank responses and a separate complete key; preserve all authority limits.",
+      "negative": "Promotion of human observations, clinical qualification or deployment authority fails independent acceptance checks."
+    },
+    {
+      "id": "PED-REVIEW-004",
+      "guarantee": "Preparation uses shipped files and does not overwrite an existing result.",
+      "positive": "Use package-relative resources without repository tests or lockfiles; accept one fresh destination.",
+      "negative": "Refuse an existing destination and unsupported CLI arguments before replacing a result."
+    }
+  ],
+  "evidenceStates": {
+    "preparation": "executed_native_rendering_only",
+    "readerObservations": "none_collected",
+    "clinicalQualification": "not_established",
+    "deploymentApproval": "not_granted",
+    "patientDataAuthority": "not_granted"
+  }
+}

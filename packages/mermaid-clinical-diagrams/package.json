@@ -1,6 +1,6 @@
 {
   "name": "@rcagent/mermaid-clinical-diagrams",
-  "version": "0.3.1",
+  "version": "0.3.2",
   "private": true,
   "description": "Optional standards-referenced clinical pedigree diagrams for Mermaid",
   "type": "module",
@@ -24,7 +24,9 @@
     "docs",
     "examples",
     "scripts/render.mjs",
-    "scripts/render-examples.mjs"
+    "distribution-contract.json",
+    "qualification",
+    "scripts/prepare-interpretation-review.mjs"
   ],
   "scripts": {
     "test": "node --test test/*.test.mjs",
@@ -34,7 +36,9 @@
     "test:browser": "playwright test",
     "render": "node scripts/render.mjs",
     "render:examples": "node scripts/render-examples.mjs",
-    "test:contracts": "node --test test/contract.test.mjs"
+    "test:contracts": "node --test test/contract.test.mjs",
+    "test:package": "node scripts/verify-package.mjs",
+    "review:prepare": "node scripts/prepare-interpretation-review.mjs"
   },
   "peerDependencies": {
     "mermaid": "13.0.0",
@@ -57,5 +61,13 @@
     "detector": "./src/detector.mjs",
     "entry": "./src/integration.mjs",
     "export": "pedigreeDiagram"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/edithatogo/rcagent.git",
+    "directory": "packages/mermaid-clinical-diagrams"
+  },
+  "bugs": {
+    "url": "https://github.com/edithatogo/rcagent/issues/162"
   }
 }

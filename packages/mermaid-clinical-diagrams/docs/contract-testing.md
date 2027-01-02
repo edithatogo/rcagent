@@ -4,10 +4,11 @@ The package's [contract.json](../contract.json) is the machine-readable declarat
 of supported inputs, schema versions, public source entry points, runtime,
 capabilities and qualification boundaries. Canonical schema/contract version
 **0.3.0** remains compatible with the original 0.1 and 0.2 field contracts.
-`implementation_version` identifies package **0.3.1** independently of the data
+`implementation_version` identifies package **0.3.2** independently of the data
 format. A runtime repair does not itself change the canonical schema.
 
-Run the dedicated suite from this package:
+Run the dedicated suite from this package in a source checkout, which includes
+the lockfile and test sources:
 
 ```sh
 npm ci --ignore-scripts
@@ -56,13 +57,13 @@ to both the declaration and the independent handlers.
 
 ## Regressions retained from the completion review
 
-The existing [interchange suite](../test/interchange.test.mjs) checks explicit
+The existing [interchange suite](https://github.com/edithatogo/rcagent/blob/master/packages/mermaid-clinical-diagrams/test/interchange.test.mjs) checks explicit
 empty root, person and nested collections in both PLINK FAM and Phenopackets
 Pedigree exports. Empty collections receive `FIELD_NOT_REPRESENTED` at their
 JSON-pointer path. Omitted fields receive no invented entries. Default refusal
 returns the same loss report as an explicitly acknowledged export.
 
-The existing [domain acceptance suite](../test/expanded-domain-acceptance.test.mjs)
+The existing [domain acceptance suite](https://github.com/edithatogo/rcagent/blob/master/packages/mermaid-clinical-diagrams/test/expanded-domain-acceptance.test.mjs)
 checks ordinary and gestational ages across reported, unknown and not-recorded
 statuses in both themes. A supplied assessment date remains visible even when
 the age is unknown, and the reading alternative associates that date with its
@@ -70,7 +71,21 @@ own source references. These are supplied observations; no age or date is
 calculated. The tests also check complete canonical metadata and source
 nonmutation.
 
+The release capability state `not_published_to_npm` refers specifically to the
+npm registry. A separately issued GitHub beta tarball needs an actual publication
+receipt and downloaded-asset verification; package tests cannot establish either.
+`private: true` continues to guard registry publication.
+
 ## Execution and authority
+
+The companion [distribution contract](../distribution-contract.json) and
+[package gate](distribution.md) check the actual npm tarball in an isolated
+consumer. `npm run test:package -- <new-output-directory>` exercises installed
+imports and declarations, canonical output, native registration and CLI paths,
+plus installed interpretation preparation. Its separate unit tests reject
+missing files, broken packaged links, dependency-lock drift and process failures
+masquerading as a successful rejection. Source self-import and artifact
+installation are distinct checks.
 
 `npm test` and `npm run test:coverage` already discover the contract suite through
 `test/*.test.mjs`; no separate workflow is introduced. The existing coverage
@@ -84,5 +99,5 @@ state; it does not repeat the independent source review. Neither a contract test
 nor hosted software qualification establishes clinical validation, permission
 to use patient data, upstream Mermaid acceptance or registry publication.
 
-See the [Conductor completion record](../../../conductor/tracks/investigation-representations_20261130/pedigree-contract-completion-20270102.md)
+See the [received Conductor completion record](https://github.com/edithatogo/rcagent/blob/a3a3da25ccfc9b2c3b10b8c3e7d925d1856e795a/conductor/tracks/investigation-representations_20261130/pedigree-contract-completion-20270102.md)
 for the baseline, regression evidence, validation and receiving authority.
